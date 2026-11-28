@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "archive_ttl_days": 60,
+  "archive_ttl_days": 30,
   "date": "2026-11-25",
   "generated_at": "2026-11-26T04:37:28Z",
   "synthesis_mode": "gemini",
@@ -8,56 +8,57 @@
     "news": "ok",
     "markets": "ok",
     "conflicts": "ok",
-    "politics": "ok"
+    "politics": "ok",
+    "local_news": "ok"
   },
   "morning_brief": {
     "generated_at": "2026-11-25T15:00:28Z",
     "bullets": [
       {
         "text": "Tech and AI shares led a **sharp Nasdaq pullback (-1.48%, XLK -3.26%)** as **Nvidia fell 7%** amid scrutiny over CEO Jensen Huang's reinstatement, while rotational buying lifted the **Dow Jones (+0.85%)** and **Russell 2000 (+0.57%)**.",
-        "category": "Economy",
-        "sentiment": "slightly_negative",
         "points": [
           "Tech and AI shares led a **sharp Nasdaq pullback (-1.48%, XLK -3.26%)** as **Nvidia fell 7%** amid scrutiny over CEO *Jensen Huang*'s reinstatement.",
           "Rotational buying lifted the **Dow Jones (+0.85%)** and **Russell 2000 (+0.57%)**."
-        ]
+        ],
+        "category": "Economy",
+        "sentiment": "slightly_negative"
       },
       {
         "text": "A New York federal jury found **Huawei guilty of stealing US trade secrets** while **acquitting the firm of racketeering**, concluding a multi-year legal battle.",
-        "category": "Tech",
-        "sentiment": "negative",
         "points": [
           "A New York federal jury found **Huawei guilty of stealing US trade secrets** while **acquitting the firm of racketeering**, concluding a multi-year legal battle."
-        ]
+        ],
+        "category": "Tech",
+        "sentiment": "negative"
       },
       {
         "text": "Middle East and Red Sea tensions remain acute, with the **Strait of Hormuz facing severe shipping paralysis**, Houthi strikes hitting Riyadh, and US investigators probing **potential Iranian cyberattacks on up to 50 commercial vessels**.",
-        "category": "World",
-        "sentiment": "very_negative",
         "points": [
           "Middle East and Red Sea tensions remain acute as the **Strait of Hormuz faces severe shipping paralysis**.",
           "Houthi strikes hit Riyadh.",
           "US investigators are probing **potential Iranian cyberattacks on up to 50 commercial vessels**."
-        ]
+        ],
+        "category": "World",
+        "sentiment": "very_negative"
       },
       {
         "text": "Leaked Russian records point to **nearly 500,000 deaths in the Ukraine war** as Ukrainian naval drones struck Russian vessels off Libya and a **Russian drone entered Polish airspace**.",
-        "category": "World",
-        "sentiment": "very_negative",
         "points": [
           "Leaked Russian records point to **nearly 500,000 deaths in the Ukraine war**.",
           "Ukrainian naval drones struck Russian vessels off Libya.",
           "A **Russian drone entered Polish airspace**."
-        ]
+        ],
+        "category": "World",
+        "sentiment": "very_negative"
       },
       {
         "text": "In Washington, bipartisan lawmakers are pressing for **China chip export restrictions** and investigating White House ties to Nvidia's leadership reversal, while **Rep. Jimmy Gomez announced his resignation effective Dec. 1**.",
-        "category": "Policy",
-        "sentiment": "slightly_negative",
         "points": [
           "Bipartisan lawmakers in Washington are pressing for **China chip export restrictions** and investigating White House ties to Nvidia's leadership reversal.",
           "**Rep. *Jimmy Gomez* announced his resignation effective Dec. 1**."
-        ]
+        ],
+        "category": "Policy",
+        "sentiment": "slightly_negative"
       }
     ]
   },
@@ -66,38 +67,38 @@
     "bullets": [
       {
         "text": "**US equities staged a sharp afternoon rebound** as the Dow (+0.33%, 50,182.95) and Russell 2000 (+0.71%, 2,704.06) flipped positive, the S&P 500 (-0.25%, 7,182.78) and Nasdaq (-0.62%, 23,585.80) trimmed losses, and the **VIX cooled to 28.29** while Meta (+2.97%) and WTI crude (+2.43% to $84.04) rallied against declines in Nvidia (-3.62%).",
-        "category": "Economy",
-        "sentiment": "slightly_positive",
         "points": [
           "**US equities staged a sharp afternoon rebound** as the Dow (+0.33%, 50,182.95) and Russell 2000 (+0.71%, 2,704.06) flipped positive, while the S&P 500 (-0.25%) and Nasdaq (-0.62%) trimmed losses.",
           "The **VIX cooled to 28.29**, with Meta (+2.97%) and WTI crude (+2.43% to $84.04) rallying against declines in Nvidia (-3.62%)."
-        ]
+        ],
+        "category": "Economy",
+        "sentiment": "slightly_positive"
       },
       {
         "text": "The **US announced new tariffs on major trading partners** including China and the EU, while disclosures showed President *Donald Trump*'s accounts **traded Nvidia shares 44 times this year** amid Capitol Hill scrutiny of CEO *Jensen Huang*.",
-        "category": "Policy",
-        "sentiment": "negative",
         "points": [
           "The **US announced new tariffs on major trading partners** including China and the EU.",
           "Disclosures showed President *Donald Trump*'s accounts **traded Nvidia shares 44 times this year** amid Capitol Hill scrutiny of CEO *Jensen Huang*."
-        ]
+        ],
+        "category": "Policy",
+        "sentiment": "negative"
       },
       {
         "text": "In the Middle East, **Israeli judges recommended dropping the most serious charges** against Prime Minister *Benjamin Netanyahu* in one of his three corruption cases, while a **Cairo highway fuel tanker crash and fire** killed 31 people.",
-        "category": "World",
-        "sentiment": "negative",
         "points": [
           "**Israeli judges recommended dropping the most serious charges** against Prime Minister *Benjamin Netanyahu* in one of his three corruption cases.",
           "A **Cairo highway fuel tanker crash and fire** killed 31 people."
-        ]
+        ],
+        "category": "World",
+        "sentiment": "negative"
       },
       {
         "text": "In science and space, **Europe's Hera spacecraft returned close-up images** revealing a **stadium-sized crater** on the asteroid struck in NASA's planetary defense deflection test.",
-        "category": "Science",
-        "sentiment": "positive",
         "points": [
           "**Europe's Hera spacecraft returned close-up images** revealing a **stadium-sized crater** on the asteroid struck in NASA's planetary defense deflection test."
-        ]
+        ],
+        "category": "Science",
+        "sentiment": "positive"
       }
     ]
   },
@@ -108,6 +109,7 @@
       "headline": "Israeli judges recommend dropping most serious charges against Netanyahu",
       "summary": "**Israeli judges said there was little chance of conviction** on the most serious charges in one of three corruption cases against Prime Minister *Benjamin Netanyahu*. *Benjamin Netanyahu* responded by calling for his long-running trial to end.",
       "why_it_matters": "A collapse of the flagship charges could **reshape Israeli domestic politics** and remove a major legal overhang for *Benjamin Netanyahu*'s governing coalition.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -116,7 +118,8 @@
       ],
       "sentiment": "slightly_negative",
       "continued_from_prior": false,
-      "is_afternoon": true
+      "is_afternoon": true,
+      "entities": []
     },
     {
       "id": "trump-nvidia-trades",
@@ -124,6 +127,7 @@
       "headline": "Disclosures show Trump's accounts traded Nvidia shares 44 times this year",
       "summary": "A review of US financial disclosures found that **President *Donald Trump*'s investment portfolios traded Nvidia shares 44 times** this year. The revelation lands as lawmakers investigate White House involvement in CEO *Jensen Huang*'s reinstatement.",
       "why_it_matters": "Frequent trading in a flagship AI chipmaker **intensifies conflict-of-interest scrutiny** as Washington debates export controls and corporate governance oversight.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -136,7 +140,8 @@
       ],
       "sentiment": "negative",
       "continued_from_prior": false,
-      "is_afternoon": true
+      "is_afternoon": true,
+      "entities": []
     },
     {
       "id": "hera-asteroid-crater",
@@ -144,6 +149,7 @@
       "headline": "Europe's Hera mission reveals stadium-sized crater from NASA asteroid test",
       "summary": "Close-up images from the **European Hera spacecraft revealed a stadium-sized crater** and chaotic surface debris left by NASA's deliberate asteroid deflection crash four years ago. Scientists say the data provides an unprecedented look at how kinetic impactors reshape small bodies.",
       "why_it_matters": "Direct post-impact measurements **validate planetary defense modeling** needed to deflect potentially hazardous asteroids in the future.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Ars Technica",
@@ -156,7 +162,8 @@
       ],
       "sentiment": "positive",
       "continued_from_prior": false,
-      "is_afternoon": true
+      "is_afternoon": true,
+      "entities": []
     },
     {
       "id": "cairo-tanker-fire",
@@ -164,6 +171,7 @@
       "headline": "Thirty-one killed in massive fire after fuel tanker crashes on Cairo highway",
       "summary": "**Thirty-one people were killed and 21 injured** after a fuel tanker overturned and erupted into a massive fire on a busy ring road in Egypt's capital. Emergency crews worked to contain the blaze and clear the major commuter artery.",
       "why_it_matters": "The deadly crash underscores **persistent road-safety and hazardous-transport risks** across densely populated Middle East urban corridors.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -172,7 +180,8 @@
       ],
       "sentiment": "very_negative",
       "continued_from_prior": false,
-      "is_afternoon": true
+      "is_afternoon": true,
+      "entities": []
     },
     {
       "id": "nvidia-ag-congress",
@@ -180,6 +189,7 @@
       "headline": "Nvidia drops over 6% as lawmakers question AG on Trump's role in Huang's return",
       "summary": "US lawmakers pressed the Attorney General for answers regarding President Donald Trump's involvement in CEO Jensen Huang's reinstatement at Nvidia. The scrutiny weighed on investor sentiment, with Nvidia shares sliding 6.35% on the day.",
       "why_it_matters": "The political backlash highlights growing regulatory and governance risks for mega-cap tech firms navigating direct White House involvement in corporate leadership.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -192,7 +202,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "huawei-verdict",
@@ -200,6 +211,7 @@
       "headline": "Huawei convicted of US trade secrets theft, acquitted of racketeering",
       "summary": "Following a months-long federal trial in New York, a jury found Chinese tech giant Huawei guilty of stealing US trade secrets. However, the court acquitted the company of more sweeping racketeering charges.",
       "why_it_matters": "The split verdict concludes a major legal chapter in US-China technology friction while reinforcing intellectual property enforcement against foreign telecom firms.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -212,7 +224,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "tariffs-and-pce",
@@ -220,6 +233,7 @@
       "headline": "White House proposes new China and EU tariffs as October PCE rises 0.3%",
       "summary": "The Trump administration rolled out proposed tariffs on more than a dozen countries, including 20% levies on Chinese imports and new duties on the European Union. Separately, Bureau of Economic Analysis data showed the Federal Reserve's preferred PCE inflation gauge rose 0.3% in October ahead of its final 2026 rate meeting.",
       "why_it_matters": "Renewed tariff escalation alongside sticky monthly inflation complicates the Federal Reserve's policy path and adds cost pressures for US businesses and consumers.",
+      "reader_text": "",
       "sources": [
         {
           "name": "The Hill",
@@ -232,7 +246,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "ukraine-strikes-russia-losses",
@@ -240,6 +255,7 @@
       "headline": "Ukraine hits Russian jets and warship off Libya as leaked data shows nearly 500,000 Russian dead",
       "summary": "Ukraine reported hitting five Russian military jets at the Savasleyka airfield and confirmed its naval drones sank the Russian corvette Merkury off the Libyan coast. Meanwhile, Russian strikes killed five people and caused power outages across five Ukrainian regions, even as leaked mortality data pointed to nearly 500,000 Russian deaths in the war.",
       "why_it_matters": "Long-range Ukrainian drone operations are extending pressure far beyond the front lines while demographic and military attrition inside Russia continues to mount.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -256,7 +272,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "solomon-islands-australia",
@@ -264,6 +281,7 @@
       "headline": "Solomon Islands ends China security pact in favor of Australian treaty",
       "summary": "The Solomon Islands ended its controversial security agreement with China and signed a new security deal with Australia. Under the pact, the Pacific nation will consult Canberra before entering new security or infrastructure arrangements.",
       "why_it_matters": "The pivot marks a notable geopolitical shift in the South Pacific, reducing Beijing's security footprint and strengthening Australia's regional defense ties.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -276,7 +294,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "abrego-garcia-spain",
@@ -284,6 +303,7 @@
       "headline": "Kilmar Abrego Garcia voluntarily departs US for Spain after two-year legal battle",
       "summary": "Salvadoran migrant Kilmar Abrego Garcia **voluntarily left the United States for Spain** on Tuesday, according to his attorneys and the Department of Homeland Security. His earlier deportation to El Salvador and court-ordered return had become a **central flashpoint in Trump administration immigration policy**.",
       "why_it_matters": "His departure closes a closely watched legal test of **executive deportation authority and judicial oversight**.",
+      "reader_text": "",
       "sources": [
         {
           "name": "NPR News",
@@ -296,7 +316,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "china-chen-jining",
@@ -304,6 +325,7 @@
       "headline": "China places Shanghai party chief Chen Jining under investigation",
       "summary": "Chinese authorities have launched an investigation into Politburo member and Shanghai Communist Party chief Chen Jining. He is the latest high-ranking official targeted under President Xi Jinping's sweeping anti-corruption campaign.",
       "why_it_matters": "Targeting a sitting Politburo member overseeing China's financial hub underscores the continued reach and political intensity of Xi's internal discipline drive.",
+      "reader_text": "",
       "sources": [
         {
           "name": "NPR News",
@@ -312,7 +334,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     },
     {
       "id": "holiday-shopping-trends",
@@ -320,6 +343,7 @@
       "headline": "Value-seeking holiday shoppers turn to secondhand goods and AI agents",
       "summary": "Secondhand shopping is gaining mainstream traction this holiday season as consumers hunt for budget-friendly gifts amid elevated living costs. Meanwhile, a National Retail Federation survey indicates 59% of US shoppers plan to use AI agents for Black Friday and holiday purchases.",
       "why_it_matters": "Shifting consumer habits highlight both persistent household price sensitivity and rapid mainstream adoption of AI-assisted retail.",
+      "reader_text": "",
       "sources": [
         {
           "name": "CNBC Top News",
@@ -332,7 +356,8 @@
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": false
+      "is_afternoon": false,
+      "entities": []
     }
   ],
   "markets": {
@@ -4165,6 +4190,7 @@
     "headline": "Viral infections drop 68% among Brazilian schoolchildren after Wolbachia mosquito release",
     "summary": "A population-scale public health trial in Brazil found that releasing mosquitoes carrying naturally occurring Wolbachia bacteria **reduced the risk of mosquito-borne viral infections among schoolchildren by 68%**. The biological control method **blocks viruses like dengue from replicating inside mosquitoes** without relying on chemical insecticides.",
     "why_it_matters": "**Scalable, self-sustaining biological interventions** offer a durable way to curb dengue and other tropical viral outbreaks across high-risk urban populations.",
+    "reader_text": "",
     "sources": [
       {
         "name": "Good News Network",
@@ -4173,7 +4199,8 @@
     ],
     "sentiment": "very_positive",
     "continued_from_prior": false,
-    "is_afternoon": false
+    "is_afternoon": false,
+    "entities": []
   },
   "local_news": [
     {
@@ -4186,6 +4213,7 @@
           "headline": "King tides bring coastal flooding and San Francisco flood advisory",
           "summary": "Monster king tides are flooding low-lying areas across the Bay Area, prompting a flood advisory for San Francisco County through early morning. Forecasters have outlined peak tide windows across the region as coastal communities brace for high water.",
           "why_it_matters": "Seasonal king tides disrupt coastal transit and underscore ongoing shoreline vulnerability to sea-level rise.",
+          "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
@@ -4194,7 +4222,8 @@
           ],
           "sentiment": "neutral",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "bay-area-city-cyberattacks",
@@ -4202,6 +4231,7 @@
           "headline": "Hackers target Bay Area cities and public institutions for millions",
           "summary": "Cybercriminals are stealing millions of dollars and sensitive data from municipalities and public institutions across the Bay Area. Local officials are confronting escalating ransomware and financial fraud risks.",
           "why_it_matters": "Municipal breaches disrupt essential public services and expose resident data while straining local budgets.",
+          "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
@@ -4210,7 +4240,8 @@
           ],
           "sentiment": "neutral",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "bay-area-shipwreck-oil",
@@ -4218,6 +4249,7 @@
           "headline": "1953 shipwreck off San Francisco coast linked to oiled birds",
           "summary": "Authorities linked a 1953 shipwreck off the San Francisco coast to dozens of oil-covered birds washing up in the region. Wildlife responders are monitoring affected seabirds and assessing lingering pollution from the submerged vessel.",
           "why_it_matters": "Aging underwater wrecks continue to pose sporadic environmental hazards to California's marine ecosystems.",
+          "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
@@ -4226,7 +4258,8 @@
           ],
           "sentiment": "neutral",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "bay-area-sf-reparations",
@@ -4234,6 +4267,7 @@
           "headline": "Taxpayer group challenges San Francisco reparations fund in court",
           "summary": "A taxpayer rights organization is continuing its legal challenge against San Francisco's reparations fund. The lawsuit contests the structure and constitutionality of the city's proposed program.",
           "why_it_matters": "The litigation could set a legal precedent for how California municipalities design and fund local reparations initiatives.",
+          "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
@@ -4242,7 +4276,8 @@
           ],
           "sentiment": "neutral",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         }
       ],
       "stories_en": []
@@ -4257,6 +4292,7 @@
           "headline": "美国拟对中国等14个贸易伙伴加征新关税，中国商品面临最高20%税率",
           "summary": "特朗普政府提议对14个贸易伙伴加征新一轮关税，其中**中国商品面临最高20%的关税税率**。北京方面对此予以反驳，称美方指责的**“产能过剩是伪命题”**。",
           "why_it_matters": "新一轮关税威胁将进一步加剧**中美经贸摩擦**，并直接影响中国制造业出口与跨国供应链布局。",
+          "reader_text": "",
           "sources": [
             {
               "name": "Deutsche Welle",
@@ -4269,7 +4305,8 @@
           ],
           "sentiment": "negative",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "cn-ai-taiwan-election-bbc",
@@ -4277,6 +4314,7 @@
           "headline": "BBC事实查核：与中国有关账号利用AI生成视频攻击台湾选举候选人",
           "summary": "BBC事实查核调查发现，一批**与中国有关的社交媒体账号利用AI生成视频**，针对台湾执政党关键人物（包括赖清德及台北地方选举候选人沈伯洋）发动抹黑攻击。",
           "why_it_matters": "随着台湾地方“九合一”选举临近，**生成式AI虚假信息**正成为两岸舆论与选举安全的新焦点。",
+          "reader_text": "",
           "sources": [
             {
               "name": "BBC 中文",
@@ -4285,7 +4323,8 @@
           ],
           "sentiment": "negative",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "cn-mfa-briefing-nov25",
@@ -4293,6 +4332,7 @@
           "headline": "中国外交部举行11月25日例行记者会，回应近期涉华外交与经贸关切",
           "summary": "外交部发言人郭嘉昆于**11月25日主持例行记者会**，就近期国际热点与涉华经贸外交议题阐述北京官方立场。",
           "why_it_matters": "外交部例行表态为外界观察**北京在关税、科技与地区安全问题上的政策基调**提供直接风向标。",
+          "reader_text": "",
           "sources": [
             {
               "name": "中华人民共和国外交部",
@@ -4301,7 +4341,8 @@
           ],
           "sentiment": "neutral",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         }
       ],
       "stories_en": [
@@ -4311,6 +4352,7 @@
           "headline": "US proposes new tariffs on 14 trading partners, with Chinese goods facing up to 20%",
           "summary": "The Trump administration has proposed a new round of tariffs on 14 trading partners, under which **Chinese goods face rates of up to 20%**. Beijing pushed back, dismissing US claims of **\"overcapacity\" as a false proposition**.",
           "why_it_matters": "Fresh tariff threats deepen **US-China trade friction** and directly pressure Chinese manufacturing exports and global supply chains.",
+          "reader_text": "",
           "sources": [
             {
               "name": "Deutsche Welle",
@@ -4323,7 +4365,8 @@
           ],
           "sentiment": "negative",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "cn-ai-taiwan-election-bbc",
@@ -4331,6 +4374,7 @@
           "headline": "BBC Verify: China-linked accounts use AI-generated videos to target Taiwan election candidates",
           "summary": "A BBC Verify investigation found a **network of China-linked accounts using AI-generated videos** to smear key figures in Taiwan's ruling party, including President Lai Ching-te and Taipei mayoral candidate Puma Shen.",
           "why_it_matters": "Ahead of Taiwan's local elections, **generative AI disinformation** has emerged as a major cross-strait election-security concern.",
+          "reader_text": "",
           "sources": [
             {
               "name": "BBC 中文",
@@ -4339,7 +4383,8 @@
           ],
           "sentiment": "negative",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         },
         {
           "id": "cn-mfa-briefing-nov25",
@@ -4347,6 +4392,7 @@
           "headline": "China Foreign Ministry holds Nov. 25 regular press briefing on trade and diplomatic issues",
           "summary": "Foreign Ministry spokesperson Guo Jiakun **hosted the Nov. 25 regular press conference**, outlining Beijing's official stance on recent international developments and trade-diplomacy issues.",
           "why_it_matters": "Regular MFA briefings serve as a direct signal of **Beijing's policy posture on tariffs, technology, and regional security**.",
+          "reader_text": "",
           "sources": [
             {
               "name": "中华人民共和国外交部",
@@ -4355,7 +4401,8 @@
           ],
           "sentiment": "neutral",
           "continued_from_prior": false,
-          "is_afternoon": false
+          "is_afternoon": false,
+          "entities": []
         }
       ]
     }

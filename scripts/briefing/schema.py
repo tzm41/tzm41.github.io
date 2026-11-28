@@ -187,6 +187,15 @@ class PredictionMarket(BaseModel):
     volume_usd: float = 0.0
     url: str = ""
     source: str = ""
+    region: Literal["us", "global"] = "us"
+    history_30d: list[float] = Field(
+        default_factory=list,
+        description="Up to 60 twice-daily (12h) implied YES probability points over 30 days (0-100 scale).",
+    )
+    history_dates_30d: list[str] = Field(
+        default_factory=list,
+        description="Matching UTC ISO timestamps (YYYY-MM-DDTHH:MMZ) for history_30d.",
+    )
 
 
 class PolicyItem(BaseModel):

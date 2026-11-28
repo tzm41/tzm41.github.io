@@ -559,11 +559,32 @@ export function initSectionSettings({
     applyLayout(current, { applyCollapse: true });
   }
 
+  const setSectionCollapsed = (id, isCollapsed) => {
+    if (!sectionMap.has(id)) return;
+    const nextCollapsed = Boolean(isCollapsed);
+    const curSet = new Set(current.collapsed);
+    const wasCollapsed = curSet.has(id);
+    if (wasCollapsed === nextCollapsed) return;
+    if (nextCollapsed) curSet.add(id);
+    else curSet.delete(id);
+    current.collapsed = current.order.filter((secId) => curSet.has(secId));
+    onSave({
+      order: [...current.order],
+      hidden: [...current.hidden],
+      collapsed: [...current.collapsed],
+    });
+    syncExpandAllUi();
+    if (modalEl && !modalEl.classList.contains("hidden")) {
+      renderRows();
+    }
+  };
+
   return {
     prefKey,
     openModal,
     closeModal,
     applyLayout,
+    setSectionCollapsed,
     syncBriefStyle: syncBriefStyleUi,
     syncShowListen: syncShowListenUi,
     syncSort: syncSortUi,

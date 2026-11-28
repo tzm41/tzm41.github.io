@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import time
+from datetime import datetime, timezone
 from typing import Any
 
 import feedparser
@@ -41,6 +43,148 @@ US_POLITICS_KEYWORDS = (
     "midterm",
     "governor",
 )
+
+NON_US_POLITICS_KEYWORDS = (
+    "taipei",
+    "taiwan",
+    "french",
+    "france",
+    "prime minister",
+    "uk ",
+    "u.k.",
+    "britain",
+    "british",
+    "canada",
+    "canadian",
+    "germany",
+    "german",
+    "spain",
+    "spanish",
+    "italy",
+    "italian",
+    "japan",
+    "japanese",
+    "korea",
+    "korean",
+    "china",
+    "chinese",
+    "brazil",
+    "brazilian",
+    "mexico",
+    "mexican",
+    "israel",
+    "israeli",
+    "ukraine",
+    "ukrainian",
+    "russia",
+    "russian",
+    "australia",
+    "australian",
+    "india",
+    "indian",
+    "iran",
+    "iranian",
+    "european",
+    "eu ",
+    "poland",
+    "polish",
+    "turkey",
+    "turkish",
+    "argentina",
+    "colombia",
+    "peru",
+    "chile",
+    "netherlands",
+    "dutch",
+    "sweden",
+    "norway",
+    "ireland",
+    "scotland",
+    "hungary",
+    "romania",
+    "greece",
+    "pope",
+)
+
+POLYMARKET_CLOB_HISTORY_URL = "https://clob.polymarket.com/prices-history"
+KALSHI_BASE_URL = "https://api.elections.kalshi.com/trade-api/v2"
+
+
+def classify_market_region(question: str, title: str = "") -> str:
+    """Return 'us' for US political markets and 'global' for non-US markets."""
+    blob = f" {question} {title} ".lower()
+    if any(kw in blob for kw in NON_US_POLITICS_KEYWORDS):
+        return "global"
+    return "us"
+
+
+async def _fetch_polymarket_history_30d(
+    client: httpx.AsyncClient, token_id: str
+) -> tuple[list[float], list[str]]:
+    if not token_id:
+        return [], []
+    try:
+        resp = await client.get(
+            POLYMARKET_CLOB_HISTORY_URL,
+            params={"market": token_id, "interval": "1m", "fidelity": 720},
+        )
+        resp.raise_for_status()
+        history = resp.json().get("history") or []
+        by_bucket: dict[str, float] = {}
+        for pt in history:
+            ts = pt.get("t")
+            p = pt.get("p")
+            if ts is None or p is None:
+                continue
+            dt = datetime.fromtimestamp(int(ts), tz=timezone.utc)
+            half_hour = "00:00" if dt.hour < 12 else "12:00"
+            bucket = f"{dt.strftime('%Y-%m-%d')}T{half_hour}Z"
+            by_bucket[bucket] = round(float(p) * 100.0, 1)
+        items = sorted(by_bucket.items())[-60:]
+        return [v for _, v in items], [d for d, _ in items]
+    except Exception:
+        return [], []
+
+
+async def _fetch_kalshi_history_30d(
+    client: httpx.AsyncClient, series_ticker: str, market_ticker: str
+) -> tuple[list[float], list[str]]:
+    if not series_ticker or not market_ticker:
+        return [], []
+    now_ts = int(time.time())
+    start_ts = now_ts - 30 * 86400
+    try:
+        # Kalshi supports 60-min (hourly) and 1440-min (daily) candlesticks; downsample hourly to 12h buckets
+        resp = await client.get(
+            f"{KALSHI_BASE_URL}/series/{series_ticker}/markets/{market_ticker}/candlesticks",
+            params={"start_ts": start_ts, "end_ts": now_ts, "period_interval": 60},
+        )
+        resp.raise_for_status()
+        candles = resp.json().get("candlesticks") or []
+        by_bucket: dict[str, float] = {}
+        for c in candles:
+            end_ts = c.get("end_period_ts")
+            if not end_ts:
+                continue
+            price_obj = c.get("price") or {}
+            p = _parse_kalshi_float(price_obj.get("close_dollars"))
+            if p is None:
+                p = _parse_kalshi_float(price_obj.get("previous_dollars"))
+            if p is None:
+                bid = _parse_kalshi_float((c.get("yes_bid") or {}).get("close_dollars"))
+                ask = _parse_kalshi_float((c.get("yes_ask") or {}).get("close_dollars"))
+                if bid is not None and ask is not None:
+                    p = (bid + ask) / 2.0
+            if p is None:
+                continue
+            dt = datetime.fromtimestamp(int(end_ts), tz=timezone.utc)
+            half_hour = "00:00" if dt.hour < 12 else "12:00"
+            bucket = f"{dt.strftime('%Y-%m-%d')}T{half_hour}Z"
+            by_bucket[bucket] = round(p * 100.0, 1)
+        items = sorted(by_bucket.items())[-60:]
+        return [v for _, v in items], [d for d, _ in items]
+    except Exception:
+        return [], []
 
 
 def _parse_yes_probability(market: dict[str, Any]) -> float | None:
@@ -112,6 +256,14 @@ async def _fetch_polymarket(client: httpx.AsyncClient) -> list[dict[str, Any]]:
             except (TypeError, ValueError):
                 delta_24h = 0.0
 
+            tids = m_obj.get("clobTokenIds")
+            if isinstance(tids, str):
+                try:
+                    tids = json.loads(tids)
+                except json.JSONDecodeError:
+                    tids = []
+            yes_token = str(tids[0]) if isinstance(tids, list) and tids else ""
+
             results.append(
                 {
                     "question": question,
@@ -120,9 +272,11 @@ async def _fetch_polymarket(client: httpx.AsyncClient) -> list[dict[str, Any]]:
                     "volume_usd": round(float(event.get("volume") or best_vol or 0.0), 2),
                     "url": f"https://polymarket.com/event/{slug}" if slug else "https://polymarket.com",
                     "source": "Polymarket",
+                    "region": classify_market_region(question, title),
+                    "_poly_token": yes_token,
                 }
             )
-            if len(results) >= 6:
+            if len(results) >= 10:
                 break
         return results
     except Exception as exc:
@@ -189,7 +343,9 @@ async def _fetch_kalshi(client: httpx.AsyncClient) -> list[dict[str, Any]]:
             prev_prob = _parse_kalshi_float(m_obj.get("previous_price_dollars"))
             delta_24h = round(prob - prev_prob, 4) if prev_prob is not None else 0.0
             total_vol = _parse_kalshi_float(m_obj.get("volume_fp")) or best_vol
-            series = (event.get("series_ticker") or event.get("event_ticker") or "").strip().lower()
+            series_raw = (event.get("series_ticker") or "").strip()
+            series = (series_raw or event.get("event_ticker") or "").strip().lower()
+            market_ticker = (m_obj.get("ticker") or "").strip()
             url = f"https://kalshi.com/markets/{series}" if series else "https://kalshi.com/markets"
 
             candidates.append(
@@ -200,11 +356,14 @@ async def _fetch_kalshi(client: httpx.AsyncClient) -> list[dict[str, Any]]:
                     "volume_usd": round(total_vol, 2),
                     "url": url,
                     "source": "Kalshi",
+                    "region": classify_market_region(question, title),
+                    "_kalshi_series": series_raw,
+                    "_kalshi_ticker": market_ticker,
                 }
             )
 
         candidates.sort(key=lambda x: x["volume_usd"], reverse=True)
-        return candidates[:6]
+        return candidates[:8]
     except Exception as exc:
         print(f"[politics] Kalshi fetch failed: {exc}")
         return []
@@ -260,30 +419,51 @@ async def fetch_politics() -> tuple[dict[str, Any], str]:
             poly_task, kalshi_task, *feed_tasks
         )
 
-        # Merge Polymarket (primary) with Kalshi (supplement/fallback, up to 6 total)
-        combined_markets: list[dict[str, Any]] = []
+        # Merge Polymarket (primary) + Kalshi (supplement): up to 6 US + up to 4 non-US
         seen_questions: set[str] = set()
-        poly_limit = 4 if kalshi_markets else 6
+        us_markets: list[dict[str, Any]] = []
+        global_markets: list[dict[str, Any]] = []
+
+        def _add_candidate(m: dict[str, Any]) -> None:
+            norm = m["question"].strip().lower()
+            if norm in seen_questions:
+                return
+            bucket = global_markets if m.get("region") == "global" else us_markets
+            cap = 4 if m.get("region") == "global" else 6
+            if len(bucket) >= cap:
+                return
+            seen_questions.add(norm)
+            bucket.append(m)
+
+        poly_limit = 6 if kalshi_markets else 10
         for m in poly_markets[:poly_limit]:
-            norm = m["question"].strip().lower()
-            if norm not in seen_questions:
-                seen_questions.add(norm)
-                combined_markets.append(m)
+            _add_candidate(m)
         for m in kalshi_markets:
-            if len(combined_markets) >= 6:
-                break
-            norm = m["question"].strip().lower()
-            if norm not in seen_questions:
-                seen_questions.add(norm)
-                combined_markets.append(m)
-        # Backfill remaining slots from Polymarket if Kalshi had fewer than needed
+            _add_candidate(m)
         for m in poly_markets[poly_limit:]:
-            if len(combined_markets) >= 6:
-                break
-            norm = m["question"].strip().lower()
-            if norm not in seen_questions:
-                seen_questions.add(norm)
-                combined_markets.append(m)
+            _add_candidate(m)
+
+        combined_markets = us_markets + global_markets
+
+        # Fetch 30-day probability history in parallel for all selected markets
+        async def _enrich_history(m: dict[str, Any]) -> dict[str, Any]:
+            if m.get("source") == "Polymarket":
+                vals, dates = await _fetch_polymarket_history_30d(client, m.pop("_poly_token", ""))
+            else:
+                vals, dates = await _fetch_kalshi_history_30d(
+                    client, m.pop("_kalshi_series", ""), m.pop("_kalshi_ticker", "")
+                )
+            m.pop("_poly_token", None)
+            m.pop("_kalshi_series", None)
+            m.pop("_kalshi_ticker", None)
+            m["history_30d"] = vals
+            m["history_dates_30d"] = dates
+            return m
+
+        if combined_markets:
+            combined_markets = list(
+                await asyncio.gather(*[_enrich_history(m) for m in combined_markets])
+            )
 
         articles = [item for batch in feed_results for item in batch]
         feeds_ok = sum(1 for r in feed_results if r)

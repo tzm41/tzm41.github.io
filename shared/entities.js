@@ -378,7 +378,7 @@ export function buildEntityIdentityMap(...entityLists) {
         canonical_name: String(item.canonical_name || "").trim(),
         domain: String(item.domain || "").trim().toLowerCase(),
         country_code: String(item.country_code || "").trim().toLowerCase(),
-        wiki_title: String(item.wiki_title || "").trim(),
+        wiki_title: normalizeWikiTitle(item.wiki_title),
       });
     }
   }
@@ -386,7 +386,16 @@ export function buildEntityIdentityMap(...entityLists) {
 }
 
 function normalizeWikiTitle(title) {
-  return String(title || "").replace(/_/g, " ").trim();
+  let raw = String(title || "").trim();
+  if (!raw) return "";
+  if (raw.includes("%")) {
+    try {
+      raw = decodeURIComponent(raw);
+    } catch {
+      // Keep literal '%' if not valid percent-encoding
+    }
+  }
+  return raw.replace(/_/g, " ").trim();
 }
 
 function renderPersonSpan(raw, wikiTitleOverride = "") {

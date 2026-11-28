@@ -502,7 +502,10 @@ export function anchorCollapsedSection(sectionEl) {
   }
 }
 
-export function createCollapsibleManager(btnExpandAll, { extraIsOpen = null, extraSetOpen = null } = {}) {
+export function createCollapsibleManager(
+  btnExpandAll,
+  { extraIsOpen = null, extraSetOpen = null, onUserToggle = null } = {}
+) {
   const controllers = [];
 
   const areAllExpanded = () => {
@@ -548,6 +551,9 @@ export function createCollapsibleManager(btnExpandAll, { extraIsOpen = null, ext
       setOpen(nextOpen);
       if (!nextOpen) {
         anchorCollapsedSection(anchorTarget);
+      }
+      if (sectionEl?.id && anchorTarget === sectionEl && typeof onUserToggle === "function") {
+        onUserToggle(sectionEl.id, nextOpen);
       }
     };
 

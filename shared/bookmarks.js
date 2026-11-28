@@ -47,7 +47,7 @@ export function renderShareButton({ edition, date, id, title = "story" } = {}) {
 
 export const BOOKMARKS_STORAGE_KEY = "briefing-bookmarks-v1";
 export const MAX_BOOKMARKS = 100;
-export const ARCHIVE_TTL_DAYS = Object.freeze({ daily: 60, weekly: 364 });
+export const ARCHIVE_TTL_DAYS = Object.freeze({ daily: 30, weekly: 182 });
 export const EXPIRING_SOON_DAYS = 7;
 export const TOMBSTONE_MAX_AGE_SEC = 35 * 86400;
 export const MAX_TOMBSTONES = 100;
@@ -146,7 +146,7 @@ export function computeBookmarkTtl(
   { nowMs = Date.now(), ttlOverrides = null, availableDatesSet = null } = {}
 ) {
   const edition = record?.edition === "weekly" ? "weekly" : "daily";
-  const ttlDays = Number(ttlOverrides?.[edition] ?? ARCHIVE_TTL_DAYS[edition] ?? 60);
+  const ttlDays = Number(ttlOverrides?.[edition] ?? ARCHIVE_TTL_DAYS[edition] ?? 30);
   const editionMs = Date.parse(`${record?.date || ""}T00:00:00Z`);
 
   if (Number.isNaN(editionMs)) {

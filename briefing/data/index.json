@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-28T15:05:48Z",
+  "updated_at": "2026-11-28T18:54:29Z",
   "latest_date": "2026-11-28",
-  "archive_ttl_days": 60,
+  "archive_ttl_days": 30,
   "dates": [
     "2026-11-28",
     "2026-11-27",

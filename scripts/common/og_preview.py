@@ -365,7 +365,7 @@ def generate_static_site_ogs() -> None:
         items=[
             "Saved stories across Daily Briefing and Weekly Briefing",
             "Categorized by topic with cloud sync across devices",
-            "Daily retained 60 days · Weekly retained 52 weeks",
+            "Daily retained 30 days · Weekly retained 26 weeks",
         ],
     )
     _render_html_to_png(bm_html, REPO_ROOT / "bookmarks" / "og-bookmarks.png")

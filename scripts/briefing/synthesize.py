@@ -450,7 +450,7 @@ def merge_synthesis(
             pulse_summary=ai.politics_pulse_summary,
             prediction_markets=[
                 PredictionMarket(**m)
-                for m in raw_politics.get("prediction_markets", [])[:6]
+                for m in raw_politics.get("prediction_markets", [])[:10]
             ],
             legislative_and_executive=ai.legislative_and_executive,
             trending_topics=ai.trending_topics,

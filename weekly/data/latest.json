@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "archive_ttl_days": 364,
+  "archive_ttl_days": 182,
   "date": "2026-11-27",
   "week_label": "Nov 21 – 27, 2026",
   "generated_at": "2026-11-27T08:02:07Z",
@@ -8,47 +8,47 @@
   "digest": [
     {
       "text": "Mathematicians are scrutinizing **dual human- and AI-assisted proofs of the Riemann hypothesis**, while physicists expand precision experiments hunting for **ultralight dark matter**.",
-      "category": "Science",
-      "sentiment": "very_positive",
       "points": [
         "Mathematicians are scrutinizing **dual human- and AI-assisted proofs of the Riemann hypothesis**.",
         "Physicists are expanding precision experiments hunting for **ultralight dark matter**."
-      ]
+      ],
+      "category": "Science",
+      "sentiment": "very_positive"
     },
     {
       "text": "Recordings across 43 brain regions challenge decades of textbook neuroscience by showing **most neurons act as versatile multitaskers** rather than single-purpose specialists.",
-      "category": "Science",
-      "sentiment": "positive",
       "points": [
         "Recordings across 43 brain regions challenge decades of textbook neuroscience by showing **most neurons act as versatile multitaskers** rather than single-purpose specialists."
-      ]
+      ],
+      "category": "Science",
+      "sentiment": "positive"
     },
     {
       "text": "Museum exhibitions and digital archives highlight **the hidden craft of art and geometry** — from *M.C. Escher*'s self-taught hyperbolic worlds and *William Morris*'s textile paradox to empty antique picture frames taking center stage in Toronto.",
-      "category": "Culture & Arts",
-      "sentiment": "positive",
       "points": [
         "Museum exhibitions and digital archives highlight *M.C. Escher*'s **self-taught hyperbolic worlds** and *William Morris*'s **textile paradox**.",
         "Empty antique picture frames are taking center stage in a new Toronto exhibition."
-      ]
+      ],
+      "category": "Culture & Arts",
+      "sentiment": "positive"
     },
     {
       "text": "Archaeologists uncovered **subterranean tunnels beneath Istanbul's Hagia Sophia**, nearly 100 Acheulean hand axes in Botswana's Kalahari Desert, and a Ptolemaic limestone foundation in Alexandria.",
-      "category": "History",
-      "sentiment": "positive",
       "points": [
         "Archaeologists uncovered **subterranean tunnels beneath Istanbul's Hagia Sophia**.",
         "Excavations revealed **nearly 100 Acheulean hand axes** in Botswana's Kalahari Desert and a **Ptolemaic limestone foundation** in Alexandria."
-      ]
+      ],
+      "category": "History",
+      "sentiment": "positive"
     },
     {
       "text": "Long-form essays trace how **deep environmental and cultural memory shapes the present** — from *Dagomar Degroot* on millennia of El Niño disruptions to architect *Lina Ghotmeh*'s \"archaeology of the future.\"",
-      "category": "Long Reads",
-      "sentiment": "slightly_positive",
       "points": [
         "*Dagomar Degroot* traces **millennia of El Niño climate disruptions** shaping human history.",
         "Architect *Lina Ghotmeh* outlines her **\"archaeology of the future\"** design philosophy."
-      ]
+      ],
+      "category": "Long Reads",
+      "sentiment": "slightly_positive"
     }
   ],
   "featured_quote": {
@@ -66,13 +66,15 @@
         "headline": "Dual Human and AI Proofs of the Riemann Hypothesis Enter Rigorous Peer Scrutiny",
         "summary": "Mathematicians worldwide are examining **two separate proposed proofs of the 167-year-old Riemann hypothesis** — one human-written and one generated with AI assistance. Because the conjecture governs the distribution of prime numbers across mathematics and cryptography, specialists emphasize that line-by-line verification will take careful, independent checking.",
         "takeaway": "Whether confirmed or refuted, **AI-assisted formal proof search** is moving from toy benchmarks into mathematics' deepest unsolved conjectures.",
+        "reader_text": "",
         "sentiment": "very_positive",
         "sources": [
           {
             "name": "Nature",
             "url": "https://www.nature.com/articles/d41586-026-03853-y"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "sci-ultralight-dark-matter",
@@ -81,13 +83,15 @@
         "headline": "Novel Precision Experiments Expand the Hunt for 'Ultralight' Dark Matter",
         "summary": "After decades of fruitless searches for heavy dark-matter particles, physicists are building **tabletop quantum sensors, atomic clocks, and resonant cavities to detect wave-like ultralight dark matter**. Rather than colliding like billiard balls, these wispy fields would gently oscillate fundamental constants and electromagnetic fields across galaxies.",
         "takeaway": "Reframing dark matter from **rare particle collisions to continuous cosmic waves** opens a vast, previously unsearched slice of physics.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Quanta Magazine",
             "url": "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "sci-neurons-multitaskers",
@@ -96,13 +100,15 @@
         "headline": "Brain-Wide Recordings Reveal Most Neurons Are Versatile Multitaskers",
         "summary": "Analyzing neural activity across **43 regions of the mouse brain**, researchers found that while some cells remain narrowly tuned, **the majority of neurons participate flexibly across multiple sensory, motor, and cognitive tasks**. The findings challenge the classical textbook picture of cleanly segregated, single-function brain modules.",
         "takeaway": "Intelligence in biological brains relies less on **rigid specialist circuits** and more on dynamic, overlapping coalitions of generalist cells.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "ScienceDaily",
             "url": "https://www.sciencedaily.com/releases/2026/11/261125045302.htm"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "sci-dna-repair-editing",
@@ -111,13 +117,15 @@
         "headline": "How Cells' Elegant DNA Repair Machinery Makes Modern Gene Editing Possible",
         "summary": "Every cell endures thousands of physical DNA breaks daily yet preserves genetic continuity through **an intricate suite of natural molecular repair pathways**. Rather than inventing editing from scratch, CRISPR and newer precision editors hijack these ancient cellular repair enzymes to rewrite sequences cleanly.",
         "takeaway": "Gene editing is fundamentally **a collaboration with billions of years of evolved cellular error-correction**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Quanta Magazine",
             "url": "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "sci-euclid-comet",
@@ -126,13 +134,15 @@
         "headline": "ESA's Euclid Dark-Matter Telescope Unexpectedly Spots a Distant Long-Period Comet",
         "summary": "Built to map billions of distant galaxies and probe dark energy, **ESA's Euclid space telescope has discovered its first previously unknown comet** roughly 1.3 billion kilometers from Earth. The icy visitor travels along an elongated orbit spanning thousands of years.",
         "takeaway": "Wide-field deep-sky surveys built for cosmology routinely unlock **serendipitous discoveries inside our own solar system**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "ScienceDaily",
             "url": "https://www.sciencedaily.com/releases/2026/11/261124055852.htm"
           }
-        ]
+        ],
+        "entities": []
       }
     ]
   },
@@ -146,13 +156,15 @@
         "headline": "How M.C. Escher's Self-Taught Vision Built Bizarre Mathematical Worlds",
         "summary": "Though *M.C. Escher* had no formal mathematical training, a new exhibition highlights how **his intuitive tessellations, impossible staircases, and hyperbolic tilings anticipated and inspired formal mathematical research**. Decades later, geometers still credit his prints with giving visual intuition to non-Euclidean space and symmetry groups.",
         "takeaway": "Deep visual experimentation can uncover **rigorous structural truths** long before equations formalize them.",
+        "reader_text": "",
         "sentiment": "very_positive",
         "sources": [
           {
             "name": "Quanta Magazine",
             "url": "https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "cult-ghent-altarpiece",
@@ -161,13 +173,15 @@
         "headline": "Zooming Inside the Ghent Altarpiece, One of the Most Detailed Paintings Ever Made",
         "summary": "Ultra-high-resolution digital imaging allows viewers to inspect **microscopic brushwork, botanical specimens, and luminous oil glazes on the 1432 Ghent Altarpiece** at magnification impossible inside a cathedral or museum. The restoration archive reveals how *Jan van Eyck* and *Hubert van Eyck* pioneered optical realism in early oil painting.",
         "takeaway": "Gigapixel art conservation turns centuries-old masterpieces into **living scientific and historical lenses**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Open Culture",
             "url": "https://www.openculture.com/2026/11/behold-the-most-detailed-painting-in-history-the-ghent-altarpiece.html"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "cult-william-morris",
@@ -176,13 +190,15 @@
         "headline": "William Morris's Textiles and the Enduring Tension Between Craft and Accessibility",
         "summary": "The 19th-century British designer *William Morris* championed beauty as a universal human right, yet **the labor-intensive handcraft required for his intricate botanical textiles priced out the very working people he hoped to reach**. Fresh curatorial re-examinations trace how that paradox still haunts sustainable design today.",
         "takeaway": "*William Morris*'s dilemma remains central to modern design: **how to honor skilled human craft without making beauty exclusive**.",
+        "reader_text": "",
         "sentiment": "neutral",
         "sources": [
           {
             "name": "Smithsonian",
             "url": "https://www.smithsonianmag.com/arts-culture/intricate-textile-designs-william-morris-bring-conflict-concepts-art-accessibility-180989837/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "cult-empty-frames",
@@ -191,13 +207,15 @@
         "headline": "Art Gallery of Ontario Displays 37 Empty Picture Frames to Spotlight Forgotten Craft",
         "summary": "By removing the paintings altogether, a bold exhibition at the Art Gallery of Ontario in Canada puts **37 carved, gilded, and hand-joined historical frames under the gallery lights**. The show reveals how frame-makers shaped the lighting, proportion, and social meaning of European and North American art.",
         "takeaway": "Shifting focus from the centerpiece to its border uncovers **an entire lineage of anonymous sculptural craftsmanship**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Smithsonian",
             "url": "https://www.smithsonianmag.com/history/why-are-all-37-of-the-picture-frames-in-this-exhibition-empty-the-frames-themselves-are-the-stars-of-the-show-180989860/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "cult-astronomy-art",
@@ -206,13 +224,15 @@
         "headline": "Astronomers and Art Historians Team Up to Decode Celestial Clues in Classic Paintings",
         "summary": "By cross-referencing historical star charts, eclipses, and twilight atmospheric optics against brushwork, **astronomers and art historians are pinning down exact dates, locations, and real sky events captured in famous paintings and literature** — even distinguishing painted stars from centuries of dust.",
         "takeaway": "Great artworks double as **accidental observational records of skies and climates from centuries past**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Smithsonian",
             "url": "https://www.smithsonianmag.com/arts-culture/how-astronomers-art-historians-working-together-identify-inspiration-behind-famous-works-art-180989649/"
           }
-        ]
+        ],
+        "entities": []
       }
     ]
   },
@@ -226,13 +246,15 @@
         "headline": "Archaeologists Clear 3,000 Tons of Debris to Reveal Tunnels Beneath Hagia Sophia",
         "summary": "Conservation teams in Istanbul, Turkey, have removed roughly **3,000 tons of accumulated earth and rubble from subterranean passages beneath the 6th-century Hagia Sophia**. Clearing the hidden vaults helps engineers protect the monument's drainage and ventilation while shedding light on Byzantine underground construction.",
         "takeaway": "Even the world's most studied monuments conceal **living structural networks engineered fifteen centuries ago**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Archaeology",
             "url": "https://archaeology.org/news/2026/11/24/tunnels-underneath-hagia-sophia-excavated/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "hist-kalahari-handaxes",
@@ -241,13 +263,15 @@
         "headline": "Nearly 100 Acheulean Hand Axes Uncovered in Botswana's Kalahari Desert",
         "summary": "Fieldwork in the Okwa Valley of Botswana has recovered **close to 100 bifacial Acheulean stone hand axes** from what is now arid Kalahari terrain. The dense assemblage points to ancient wetter phases when early human ancestors gathered and manufactured durable toolkits along seasonal waterways.",
         "takeaway": "Today's deserts frequently preserve **the richest archives of early human adaptation across shifting ancient climates**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Archaeology",
             "url": "https://archaeology.org/news/2026/11/25/acheulean-handaxes-found-in-kalahari-desert/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "hist-alexandria-ptolemaic",
@@ -256,13 +280,15 @@
         "headline": "Ptolemaic Limestone Foundation and Subterranean Tunnel Unearthed in Alexandria",
         "summary": "Excavations in Alexandria, Egypt, have revealed **a monumental limestone-block foundation paired with an underground tunnel dating to the Ptolemaic dynasty**. The discovery adds a fresh piece to the urban grid of the ancient Mediterranean capital founded after *Alexander the Great*.",
         "takeaway": "Beneath modern Alexandria, Hellenistic infrastructure continues to emerge **block by block from beneath centuries of urban layering**.",
+        "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Archaeology",
             "url": "https://archaeology.org/news/2026/11/25/ptolemaic-foundation-unearthed-in-alexandria/"
           }
-        ]
+        ],
+        "entities": []
       },
       {
         "id": "hist-athens-churches-1854",
@@ -271,13 +297,15 @@
         "headline": "Bickering Buildings: When an 1854 Athenian Newspaper Let the City's Churches Argue",
         "summary": "In 1854, an anonymous Greek satirist published **a lively newspaper dialogue in which the churches of Athens bickered over architectural taste, foreign neoclassical influence, and national identity**. Historian *Nikos Magouliotis* revisits the text to illuminate how newly independent Greece negotiated between Byzantine memory and European modernity.",
         "takeaway": "Historical satire often preserves **public anxieties about urban heritage far more vividly than official architectural treaties**.",
+        "reader_text": "",
         "sentiment": "slightly_positive",
         "sources": [
           {
             "name": "Public Domain Review",
             "url": "https://publicdomainreview.org/essay/bickering-buildings"
           }
-        ]
+        ],
+        "entities": []
       }
     ]
   },
@@ -323,6 +351,7 @@
       "feature_type": "Hydrothermal",
       "title": "A Supervolcano's Living Rainbow Thermometer",
       "fact": "Fed by magma beneath the Yellowstone Caldera, Grand Prismatic Spring discharges **over 2,000 liters of near-boiling water per minute**. Its vivid rings of deep blue, emerald, orange, and crimson act as a natural thermometer formed by distinct heat-loving microbial mats arranged along the cooling temperature gradient.",
+      "reader_text": "",
       "wiki_title": "Grand Prismatic Spring"
     },
     {
@@ -336,6 +365,7 @@
       "feature_type": "Geochemistry",
       "title": "A Salt Flat So Level Satellites Calibrate Against It",
       "fact": "Left behind when prehistoric Lake Minchin evaporated across the Andean Altiplano, Salar de Uyuni spans **10,582 square kilometers with less than one meter of elevation variation**. Its mirror-like flatness and high reflectance make it the preferred calibration target for Earth-observing satellites.",
+      "reader_text": "",
       "wiki_title": "Salar de Uyuni"
     },
     {
@@ -349,6 +379,7 @@
       "feature_type": "Volcanology",
       "title": "40,000 Hexagonal Columns Sculpted by Cooling Physics",
       "fact": "Roughly **60 million years ago**, thick Paleogene basalt lava flows cooled slowly and contracted uniformly, cracking into **around 40,000 interlocking hexagonal pillars**. The same fracture-energy physics that minimizes strain in drying mud carved these geometric coastal staircases.",
+      "reader_text": "",
       "wiki_title": "Giant's Causeway"
     },
     {
@@ -362,6 +393,7 @@
       "feature_type": "Geomorphology",
       "title": "The 'Eye of the Sahara' Is Not an Impact Crater",
       "fact": "Mistaken by early Gemini astronauts for a giant meteorite scar, this **40-kilometer-wide desert bullseye** is actually a deeply eroded geological dome uplifted by magma around 100 million years ago. Wind and ancient rivers selectively wore away softer sediments, leaving concentric rings of resistant quartzite standing proud.",
+      "reader_text": "",
       "wiki_title": "Richat Structure"
     },
     {
@@ -375,6 +407,7 @@
       "feature_type": "Stratigraphy",
       "title": "Painted Mountains Tilted Upward by the Himalayan Collision",
       "fact": "These surreal bands of crimson, ochre, and teal accumulated over **24 million years of Cretaceous red sandstone and mineral-rich siltstone deposition**. Later, the same Indo-Eurasian tectonic collision that raised the Himalayas folded and tilted the flat strata skyward, exposing cross-sections of ancient desert basins.",
+      "reader_text": "",
       "wiki_title": "Zhangye National Geopark"
     },
     {
@@ -388,6 +421,7 @@
       "feature_type": "Deep Time",
       "title": "Living Rock Reefs From Earth's First Oxygen Revolution",
       "fact": "Because Hamelin Pool is **twice as salty as ordinary seawater**, grazing marine animals cannot survive there — allowing ancient cyanobacterial colonies called stromatolites to build layered limestone mounds undisturbed. Similar microbial reefs helped **oxygenate Earth's atmosphere more than 2.4 billion years ago**.",
+      "reader_text": "",
       "wiki_title": "Hamelin Pool Marine Nature Reserve"
     },
     {
@@ -401,6 +435,7 @@
       "feature_type": "Regional Dish",
       "title": "Thirty Toasted Ingredients Simmered Into Velvet",
       "fact": "Known as the most complex of Oaxaca's seven traditional moles, **mole negro blends over 30 toasted chilies, charred tortillas, nuts, warm spices, and dark Mexican chocolate** into a deeply smoky sauce. Its technique bridges pre-Hispanic Mesoamerican chili pastes with ingredients carried across colonial trade routes.",
+      "reader_text": "",
       "wiki_title": "Mole (sauce)"
     },
     {
@@ -414,6 +449,7 @@
       "feature_type": "Culinary Heritage",
       "title": "Volcanic Tomatoes and a 90-Second Wood-Fired Bake",
       "fact": "Recognized by UNESCO as Intangible Cultural Heritage, authentic Neapolitan pizza pairs **San Marzano tomatoes grown in Mount Vesuvius's mineral-rich volcanic soil** with buffalo mozzarella and long-fermented dough. Baked at roughly **485 °C for just 60 to 90 seconds**, the crust blisters into an airy leopard-spotted rim.",
+      "reader_text": "",
       "wiki_title": "Neapolitan pizza"
     },
     {
@@ -427,6 +463,7 @@
       "feature_type": "Fermentation",
       "title": "A Three-Day Sourdough Flatbread That Doubles as Plate and Utensil",
       "fact": "Made from tiny iron-rich **teff grains native to the Ethiopian Highlands**, injera batter ferments for up to three days before hitting a clay mitad griddle to form thousands of sauce-catching bubbles. Communal platters of spiced berbere wot stews are served directly on top so diners tear and scoop together.",
+      "reader_text": "",
       "wiki_title": "Injera"
     },
     {
@@ -440,6 +477,7 @@
       "feature_type": "Aromatics",
       "title": "Aromatic Balance of Sour, Heat, Salt, and Citrus Leaf",
       "fact": "Rather than relying on long-simmered stocks, central Thailand's signature prawn soup builds electric depth in minutes by bruising **lemongrass, galangal root, makrut lime leaves, bird's-eye chilies, and fish sauce** right before serving. The broth exemplifies Thai cuisine's pursuit of sharp sensory contrast in every spoonful.",
+      "reader_text": "",
       "wiki_title": "Tom yum"
     },
     {
@@ -453,6 +491,7 @@
       "feature_type": "Street Food",
       "title": "Cast-Iron Octopus Spheres Powered by Kombu Dashi",
       "fact": "Invented in 1935 Osaka by street vendor *Tomekichi Endo*, takoyaki turns a whisper-thin **kombu kelp and bonito dashi batter** into crisp-shelled, custardy spheres around diced octopus and pickled ginger. Skilled cooks flip each sphere mid-bake with metal picks in molded cast-iron pans before finishing with bonito flakes that dance in the steam.",
+      "reader_text": "",
       "wiki_title": "Takoyaki"
     }
   ],
@@ -463,12 +502,14 @@
       "reading_time": "14 min read",
       "headline": "A Colossal Oscillation: How El Niño Has Shaped Human Civilizations for Millennia",
       "summary": "Historian *Dagomar Degroot* traces how **Pacific El Niño swings repeatedly toppled harvests, redirected empires, and sparked social adaptation** across ancient Peru, Asia, and Europe. Looking backward offers grounded lessons for navigating an era of amplified climate volatility.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
           "url": "https://aeon.co/essays/what-can-we-learn-from-the-past-experience-of-el-nino"
         }
-      ]
+      ],
+      "entities": []
     },
     {
       "id": "lr-lina-ghotmeh",
@@ -476,12 +517,14 @@
       "reading_time": "10 min watch",
       "headline": "Lina Ghotmeh and the 'Archaeology of the Future'",
       "summary": "Lebanese-born architect *Lina Ghotmeh* explains how **excavating a site's cultural memory, local earth, and historical scars produces buildings that heal rather than erase**. Her practice reframes contemporary architecture as a deeply rooted dialogue with place.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
           "url": "https://aeon.co/videos/a-lebanese-architects-mission-to-build-structures-that-heal"
         }
-      ]
+      ],
+      "entities": []
     },
     {
       "id": "lr-wunderkammer",
@@ -489,12 +532,14 @@
       "reading_time": "9 min watch",
       "headline": "Wunderkammer: How Cabinets of Curiosity Invented the Modern Museum",
       "summary": "From nautilus shells and clockwork automata to narwhal tusks passed off as unicorn horns, **early modern Europe's curiosity cabinets mixed art, natural science, and wonder in a single room**. This short documentary traces how those eclectic private collections evolved into today's public museums.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
           "url": "https://aeon.co/videos/how-curiosity-cabinets-paved-the-way-for-modern-museums"
         }
-      ]
+      ],
+      "entities": []
     },
     {
       "id": "lr-ancient-philosophy-map",
@@ -502,12 +547,14 @@
       "reading_time": "12 min read",
       "headline": "The Map of Ancient Philosophy: Connecting Socrates, Confucius, and the Buddha",
       "summary": "Science communicator *Dominic Walliman* charts **how ancient Greek, Indian, and Chinese philosophical traditions emerged in parallel** and branched into ethics, metaphysics, and political thought. The visual synthesis makes centuries of cross-cultural intellectual lineage graspable at a glance.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Open Culture",
           "url": "https://www.openculture.com/2026/11/the-map-of-ancient-philosophy.html"
         }
-      ]
+      ],
+      "entities": []
     },
     {
       "id": "lr-mental-illness-culture",
@@ -515,46 +562,48 @@
       "reading_time": "15 min read",
       "headline": "Is Mental Illness Universal or Shaped by Culture?",
       "summary": "Writer *Alexander Pereira* explores the long-running psychiatric debate over **which patterns of psychological distress transcend borders and which are sculpted by language, ritual, and community**. The essay challenges purely biomedical models with rich cross-cultural case histories.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
           "url": "https://aeon.co/essays/are-mental-illnesses-universal-or-are-they-culturally-specific"
         }
-      ]
+      ],
+      "entities": []
     }
   ],
   "week_in_brief": [
     {
       "text": "Europe's Hera spacecraft revealed **a stadium-sized crater on asteroid Dimorphos** left by NASA's DART planetary-defense impact test, confirming kinetic deflection physics.",
-      "category": "Tech",
-      "sentiment": "positive",
       "points": [
         "Europe's Hera spacecraft revealed **a stadium-sized crater on asteroid Dimorphos** left by NASA's DART planetary-defense impact test, confirming kinetic deflection physics."
-      ]
+      ],
+      "category": "Tech",
+      "sentiment": "positive"
     },
     {
       "text": "Nvidia paused select AI chip shipments to Southeast Asia amid **tightening semiconductor export controls**, underscoring ongoing supply-chain realignments.",
-      "category": "Economy",
-      "sentiment": "slightly_negative",
       "points": [
         "Nvidia paused select AI chip shipments to Southeast Asia amid **tightening semiconductor export controls**, underscoring ongoing supply-chain realignments."
-      ]
+      ],
+      "category": "Economy",
+      "sentiment": "slightly_negative"
     },
     {
       "text": "Argentina enacted a monetary guardrail **barring its central bank from printing money to finance government spending** as part of its inflation-curbing overhaul.",
-      "category": "Policy",
-      "sentiment": "neutral",
       "points": [
         "Argentina enacted a monetary guardrail **barring its central bank from printing money to finance government spending** as part of its inflation-curbing overhaul."
-      ]
+      ],
+      "category": "Policy",
+      "sentiment": "neutral"
     },
     {
       "text": "Severe Thanksgiving winter storms swept across parts of the United States, **cutting power to nearly one million customers** and snarling holiday travel.",
-      "category": "Climate",
-      "sentiment": "negative",
       "points": [
         "Severe Thanksgiving winter storms swept across parts of the United States, **cutting power to nearly one million customers** and snarling holiday travel."
-      ]
+      ],
+      "category": "Climate",
+      "sentiment": "negative"
     }
   ],
   "source_health": {

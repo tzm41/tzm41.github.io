@@ -133,7 +133,12 @@ const entityFormatter = createEntityFormatter({
 });
 const { formatEntitiesInPlain, highlightSummaryHtml } = entityFormatter;
 
-const collapsibles = createCollapsibleManager(els.btnExpandAll);
+let sectionSettingsRef = null;
+const collapsibles = createCollapsibleManager(els.btnExpandAll, {
+  onUserToggle: (secId, isOpen) => {
+    sectionSettingsRef?.setSectionCollapsed(secId, !isOpen);
+  },
+});
 
 /* ---------- Status & Helpers ---------- */
 
@@ -903,6 +908,7 @@ async function bootstrap() {
       { id: "pulse", label: "Week in Brief", defaultCollapsed: true, setOpen: setPulseOpen },
     ],
   });
+  sectionSettingsRef = sectionSettings;
   collapsibles.syncExpandAllButton();
 
   bindTtsTriggers(appRoot, {

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import tempfile
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -209,7 +210,11 @@ def normalize_edition_entities(edition_dict: dict[str, Any]) -> tuple[list[dict[
         if not mention or mention in seen_top or mention not in prose_blob:
             continue
         seen_top.add(mention)
-        top_level.append(dict(ent))
+        cleaned = dict(ent)
+        raw_wiki = str(cleaned.get("wiki_title") or "").strip()
+        if raw_wiki:
+            cleaned["wiki_title"] = urllib.parse.unquote(raw_wiki).replace("_", " ").strip()
+        top_level.append(cleaned)
 
     covered: set[str] = set()
     _collect_entity_mentions(edition_dict, covered)

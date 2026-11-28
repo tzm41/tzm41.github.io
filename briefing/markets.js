@@ -163,7 +163,7 @@ export function buildSparklineSvg(
     if (seg.length >= 2) {
       shapesHtml += `
         <polygon points="${toArea(seg)}" fill="${color}" fill-opacity="${ext ? "0.05" : "0.12"}"></polygon>
-        <polyline points="${toPoly(seg)}" fill="none" stroke="${color}" stroke-opacity="${ext ? "0.45" : "1"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <polyline points="${toPoly(seg)}" fill="none" stroke="${color}" stroke-opacity="${ext ? "0.45" : "1"}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></polyline>
       `;
     }
     runStart = runEnd;
@@ -171,11 +171,11 @@ export function buildSparklineSvg(
 
   const openLineHtml =
     layout?.openX != null
-      ? `<line class="spark-close-line" x1="${layout.openX.toFixed(1)}" y1="0" x2="${layout.openX.toFixed(1)}" y2="${h}"></line>`
+      ? `<line class="spark-close-line" vector-effect="non-scaling-stroke" x1="${layout.openX.toFixed(1)}" y1="0" x2="${layout.openX.toFixed(1)}" y2="${h}"></line>`
       : "";
   const closeLineHtml =
     layout?.closeX != null
-      ? `<line class="spark-close-line" x1="${layout.closeX.toFixed(1)}" y1="0" x2="${layout.closeX.toFixed(1)}" y2="${h}"></line>`
+      ? `<line class="spark-close-line" vector-effect="non-scaling-stroke" x1="${layout.closeX.toFixed(1)}" y1="0" x2="${layout.closeX.toFixed(1)}" y2="${h}"></line>`
       : "";
 
   if (!interactive) {
@@ -191,7 +191,7 @@ export function buildSparklineSvg(
     <svg class="${className}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
       ${openLineHtml}${closeLineHtml}
       ${shapesHtml}
-      <line class="spark-guide" x1="0" y1="0" x2="0" y2="${h}"></line>
+      <line class="spark-guide" vector-effect="non-scaling-stroke" x1="0" y1="0" x2="0" y2="${h}"></line>
     </svg>
     <span class="spark-dot" style="background:${color}" aria-hidden="true"></span>
   `;
@@ -592,7 +592,6 @@ export function createMarketsController({
       ["Prev Close", fg.previous_close],
       ["1W Ago", fg.previous_1_week],
       ["1M Ago", fg.previous_1_month],
-      ["1Y Ago", fg.previous_1_year],
     ]
       .filter(([, val]) => val != null)
       .map(([label, val]) => `<span>${label}: <strong>${Number(val).toFixed(1)}</strong></span>`)
@@ -602,7 +601,7 @@ export function createMarketsController({
     els.fearGreedCard.innerHTML = `
       <div class="fg-top">
         <div class="fg-title-group">
-          <span class="fg-label">Market Fear &amp; Greed Index</span>
+          <span class="fg-label">Fear &amp; Greed</span>
           <span class="fg-score">${score.toFixed(1)}</span>
           <span class="fg-scale">/ 100</span>
           <span class="fg-rating ${escapeHtml(slug)}">${escapeHtml(rating)}</span>
@@ -973,8 +972,10 @@ export function createMarketsController({
         const valText =
           kind === "gdelt"
             ? `${Number(val).toFixed(0)}`
-            : fmtPrice(val, wrap.dataset.symbol);
-        const timeText = times[idx] ? fmtSparkTime(times[idx], kind) : "";
+            : kind === "prob"
+              ? `${Number(val).toFixed(1)}%`
+              : fmtPrice(val, wrap.dataset.symbol);
+        const timeText = times[idx] ? fmtSparkTime(times[idx], kind === "prob" ? "5d" : kind) : "";
         tip.innerHTML = timeText
           ? `<span class="spark-tip-time">${escapeHtml(timeText)}</span> ${escapeHtml(valText)}`
           : escapeHtml(valText);

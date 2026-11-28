@@ -3,12 +3,12 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "2026-11-28-15";
+const SW_VERSION = "2026-11-28-16";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
 const ACTIVE_CACHES = new Set([STATIC_CACHE, DATA_CACHE, ARCHIVE_CACHE]);
-const MAX_ARCHIVE_ENTRIES = 60;
+const MAX_ARCHIVE_ENTRIES = 56;
 
 const PRECACHE_URLS = [
   "/",
@@ -24,7 +24,7 @@ const PRECACHE_URLS = [
   "/shared/auth.css?v=3",
   "/shared/briefing-base.css?v=22",
   "/shared/theme-boot.js?v=2",
-  "/briefing/styles.css?v=64",
+  "/briefing/styles.css?v=65",
   "/weekly/styles.css?v=11",
   "/bookmarks/styles.css?v=5",
 ];

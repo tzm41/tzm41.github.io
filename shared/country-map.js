@@ -331,8 +331,9 @@ const RAW_CN_PROVINCES = [
   ["65", "Xinjiang", "Ürümqi", ["Xinjiang", "新疆"]],
 ];
 
-// All 21 Prefecture-Level Cities in Guangdong: [slug, name, lon, lat, aliases[]]
+// All 21 Prefecture-Level Cities & Regions in Guangdong: [slug, name, lon, lat, aliases[]]
 const RAW_GD_CITIES = [
+  ["greater-bay-area", "Greater Bay Area", 113.55, 22.65, ["Greater Bay Area", "Guangdong-Hong Kong-Macao Greater Bay Area", "Pearl River Delta", "粤港澳大湾区", "大湾区", "珠三角"]],
   ["guangzhou", "Guangzhou", 113.26, 23.13, ["Guangzhou", "广州"]],
   ["shenzhen", "Shenzhen", 114.06, 22.54, ["Shenzhen", "深圳"]],
   ["dongguan", "Dongguan", 113.75, 23.02, ["Dongguan", "东莞"]],
@@ -1302,6 +1303,10 @@ function buildPlaceSvg(features, placeId) {
 
   let bgPaths = "";
   let fgPaths = "";
+  let tMinLon = Infinity;
+  let tMaxLon = -Infinity;
+  let tMinLat = Infinity;
+  let tMaxLat = -Infinity;
   for (const f of features) {
     const [bMinLon, bMaxLon, bMinLat, bMaxLat] = f.bbox;
     if (bMaxLon < minLon - 5 || bMinLon > maxLon + 5 || bMaxLat < minLat - 5 || bMinLat > maxLat + 5) {
@@ -1316,6 +1321,10 @@ function buildPlaceSvg(features, placeId) {
     if (!pathStr) continue;
     if (isTarget) {
       fgPaths += pathStr;
+      if (bMinLon < tMinLon) tMinLon = bMinLon;
+      if (bMaxLon > tMaxLon) tMaxLon = bMaxLon;
+      if (bMinLat < tMinLat) tMinLat = bMinLat;
+      if (bMaxLat > tMaxLat) tMaxLat = bMaxLat;
     } else {
       bgPaths += pathStr;
     }
@@ -1327,6 +1336,14 @@ function buildPlaceSvg(features, placeId) {
     cx = Math.max(8, Math.min(w - 8, cx));
     cy = Math.max(8, Math.min(h - 8, cy));
     dotSvg = `<circle class="cmap-dot-ring" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5"/><circle class="cmap-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.8"/>`;
+  } else if (fgPaths && Number.isFinite(tMinLon)) {
+    const [x1, y1] = proj(tMinLon, tMaxLat);
+    const [x2, y2] = proj(tMaxLon, tMinLat);
+    if (Math.abs(x2 - x1) < 9 || Math.abs(y2 - y1) < 9) {
+      const cx = Math.max(8, Math.min(w - 8, (x1 + x2) / 2));
+      const cy = Math.max(8, Math.min(h - 8, (y1 + y2) / 2));
+      dotSvg = `<circle class="cmap-dot-ring" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5"/><circle class="cmap-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.8"/>`;
+    }
   }
 
   const clipId = `cmap-clip-${placeId.replace(/[^a-z0-9-]/gi, "")}`;
@@ -1359,6 +1376,7 @@ const PLACE_WIKI_OVERRIDES = {
   "us-city-nyc": "New_York_City",
   "ca-silicon-valley": "Silicon_Valley",
   "ca-bay-area": "San_Francisco_Bay_Area",
+  "gd-greater-bay-area": "Guangdong%E2%80%93Hong_Kong%E2%80%93Macao_Greater_Bay_Area",
   "can-city-quebec-city": "Quebec_City",
   "city-san-jose-cr": "San_José,_Costa_Rica",
   "city-cordoba": "Córdoba,_Argentina",

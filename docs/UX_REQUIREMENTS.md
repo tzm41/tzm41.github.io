@@ -102,7 +102,7 @@ Consolidated user-experience, visual, and interaction specification across `coli
   - Share links point to `https://colintan.dev/s/{d|w}/{date}/{cardId}` (routed via Cloudflare Worker).
   - Social/messaging crawlers (iMessage, Slack, WhatsApp, X) receive dynamic card-specific `og:title`, `og:description`, and absolute `colintan.dev` favicons; human visitors redirect straight to `https://colintan.dev/{briefing|weekly}/?date=...&card=...`, which auto-expands the target section/card, smoothly scrolls to it, and pulses its border.
 - **Bookmarks Page (`/bookmarks/`):**
-  - Subtitle: **`Daily retained 60 days · Weekly retained 52 weeks`**.
+  - Subtitle: **`Daily retained 30 days · Weekly retained 26 weeks`**.
   - Supports cross-device sync (LWW merge + tombstones) and retention/expiring-soon indicators.
 
 ---

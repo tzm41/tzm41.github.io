@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "archive_ttl_days": 60,
+  "archive_ttl_days": 30,
   "date": "2026-11-27",
   "generated_at": "2026-11-28T01:01:48Z",
   "synthesis_mode": "gemini",
@@ -109,6 +109,7 @@
       "headline": "U.S. Disables Ship Breaching Iran Blockade as Italy Links Kuwait Drone to Tehran",
       "summary": "The U.S. military disabled the propulsion of a Palau-flagged merchant ship on Friday after it departed an Iranian port and ignored warnings not to breach the blockade, leaving the crew unharmed. Separately, Italian Foreign Minister *Antonio Tajani* said the drone used in the deadly strike in Kuwait was manufactured in Iran.",
       "why_it_matters": "Simultaneous maritime enforcement and European attribution of the Kuwait attack raise the risk of broader regional escalation and shipping disruptions around the Persian Gulf.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Al Jazeera",
@@ -130,6 +131,7 @@
       "headline": "Canada's Top Court Largely Upholds Quebec Religious Symbols Ban for Public Servants",
       "summary": "The Supreme Court of Canada largely upheld Quebec's secularism law barring public servants—including teachers, judges, and police officers—from wearing religious symbols at work. The ruling rejected key arguments from Muslim, Sikh, and Catholic educators who contended the measure violated fundamental rights.",
       "why_it_matters": "The decision entrenches Quebec's use of Canada's constitutional notwithstanding clause to shield provincial identity laws from federal Charter challenges.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -147,6 +149,7 @@
       "headline": "Taiwan Votes Saturday on Reviving Nuclear Power to Meet AI Energy Demand",
       "summary": "Voters in Taiwan head to the polls on Saturday to decide whether to overturn the island's longstanding 'nuclear-free homeland' policy and restart nuclear generation. Supporters argue reliable baseload power is essential as semiconductor fabs and AI data centers drive electricity demand higher.",
       "why_it_matters": "The referendum outcome could reshape Taiwan's energy security and semiconductor supply-chain resilience at a time of intense global competition for AI compute.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Al Jazeera",
@@ -164,6 +167,7 @@
       "headline": "Kenyan Doomsday Cult Leader Convicted Over 123 More Starvation Deaths",
       "summary": "Kenyan cult leader *Paul Mackenzie*, founder of the Good News International Church, was found guilty of manslaughter in connection with more than 123 additional starvation deaths of his followers. *Mackenzie* is already serving a 200-year sentence following an earlier conviction for the mass murder of children.",
       "why_it_matters": "The verdict delivers further accountability in one of East Africa's deadliest cult tragedies and intensifies pressure on Kenyan authorities over religious oversight.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -185,6 +189,7 @@
       "headline": "Hackers Breach U.S. Air Force Cloud One Platform, Risking Sensitive Data",
       "summary": "Hackers breached the **U.S. Air Force's primary cloud computing platform, Cloud One**, in recent weeks, potentially exposing sensitive data, according to a Reuters report. The intrusion marks the latest in a **string of cyber incidents and outages** targeting federal agencies.",
       "why_it_matters": "Compromising a core defense cloud environment underscores persistent **vulnerabilities in U.S. military IT infrastructure** and could prompt tighter federal cybersecurity mandates.",
+      "reader_text": "",
       "sources": [
         {
           "name": "The Hill",
@@ -202,6 +207,7 @@
       "headline": "Zelensky Criticizes Trump-Putin Ties as EU Deadlocks on Ukraine Aid Budget",
       "summary": "In a BBC interview, Ukrainian President *Volodymyr Zelensky* called *Donald Trump*'s characterization of Russian President *Vladimir Putin* as a friend **\"strange\" and akin to appeasing *Hitler* in WWII**, arguing the U.S. is not pressing Moscow hard enough in peace talks. Separately, **EU leaders failed to resolve budget disputes**—including aid for Ukraine—as talks stalled ahead of a year-end deadline.",
       "why_it_matters": "Deepening friction between Kyiv and Washington alongside **stalled European financing** increases diplomatic and fiscal pressure on Ukraine as it braces for **potential Russian winter grid strikes**.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -227,6 +233,7 @@
       "headline": "Hundreds of Thousands Without Power After Thanksgiving Storms as Black Friday Begins",
       "summary": "Severe Thanksgiving storms battering both U.S. coasts left **hundreds of thousands of customers without power** on Friday, with Pennsylvania and neighboring states among the hardest hit. Despite weather disruptions that also forced **New York City to postpone Macy's Thanksgiving Day Parade to Saturday**, analysts expect **Black Friday holiday spending to reach record levels**.",
       "why_it_matters": "Prolonged grid outages test regional emergency response while **resilient holiday retail demand** offers a key gauge of U.S. consumer health amid elevated prices.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -252,6 +259,7 @@
       "headline": "Supreme Court to Weigh Trump Asylum Overhaul as Advocates Push to Restore Access",
       "summary": "The U.S. Supreme Court will soon review whether key elements of President *Donald Trump*'s **asylum ban, mass firings, and procedural shifts** unlawfully deny migrants due process. Legal advocates say the sweeping measures have **effectively ended asylum access** at the U.S. border.",
       "why_it_matters": "The high court's ruling will define the **constitutional limits of executive immigration authority** and determine whether asylum seekers can regain legal pathways to protection.",
+      "reader_text": "",
       "sources": [
         {
           "name": "NPR News",
@@ -269,6 +277,7 @@
       "headline": "UN Warns Famine Risks Are Rising Across 16 Global Hotspots Amid Conflict and El Niño",
       "summary": "The United Nations warned that **acute hunger and famine risks are escalating** across 16 global hotspots, driven by **armed conflict, high fuel costs, aid cuts, and El Niño weather shocks**. Three of the four newly identified hunger hotspots are located in **Africa**, alongside worsening food insecurity in the Middle East.",
       "why_it_matters": "Converging climate and geopolitical shocks threaten to overwhelm **shrinking international humanitarian budgets**, raising the risk of mass displacement and instability.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Al Jazeera",
@@ -286,6 +295,7 @@
       "headline": "French Actor Gérard Depardieu Ordered to Stand Trial for Rape and Sexual Assault",
       "summary": "French cinema star *Gérard Depardieu* has been **ordered to stand trial on charges of rape and sexual assault**, advancing one of France's highest-profile accountability cases. The prosecution comes amid ongoing debate over how **France's #MeToo movement** has been received within the country's arts establishment.",
       "why_it_matters": "The trial represents a **watershed legal test** for how French courts handle allegations against prominent cultural figures.",
+      "reader_text": "",
       "sources": [
         {
           "name": "NPR News",
@@ -303,6 +313,7 @@
       "headline": "Venezuela Moves to Scrap Law Barring Opposition Figures From Public Office",
       "summary": "Venezuela is moving to **repeal legislation introduced two years ago** that barred opposition politicians from holding public office. Critics have long condemned the measure as a tool for **systematic political persecution**.",
       "why_it_matters": "Eliminating the ban could reopen **formal political participation for opposition leaders**, though its practical impact on future elections remains to be seen.",
+      "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
@@ -320,6 +331,7 @@
       "headline": "Android Rolls Out AI-Powered DIY Widgets With Gemini",
       "summary": "Google's Android is introducing **AI-generated DIY widgets powered by Gemini**, enabling users to \"vibe-code\" custom home-screen tools using natural language. Early use cases include **real-time local bus arrival trackers** without opening dedicated transit apps.",
       "why_it_matters": "Bringing **on-demand micro-app creation** directly to mobile home screens signals a shift from static app ecosystems toward personalized AI utilities.",
+      "reader_text": "",
       "sources": [
         {
           "name": "The Verge",
@@ -3742,6 +3754,7 @@
       "headline": "Aerial Photos Show Florida Bay Recovering as Everglades Restoration Flows",
       "summary": "New aerial imagery reveals **noticeable ecological recovery across Florida Bay** as Everglades restoration projects channel **fresh water southward into the estuary**. The restored flow is helping **rebalance salinity levels** and revive seagrass habitats.",
       "why_it_matters": "The visual turnaround demonstrates that **large-scale wetland restoration** can measurably reverse decades of coastal habitat degradation.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Mongabay",
@@ -3759,6 +3772,7 @@
       "headline": "Classical Roman Glass Unearthed in Elite Xiongnu Silk Road Tomb in Mongolia",
       "summary": "Archaeologists excavating a **nomadic Xiongnu noble's tomb in Mongolia** discovered **objects originating from Classical Rome**, including rare Roman glassware. The find highlights the **extraordinary geographic reach of ancient Silk Road trade networks**.",
       "why_it_matters": "Linking Central Asian nomadic elites to **Mediterranean craftsmanship** deepens historians' understanding of early trans-Eurasian cultural and economic exchange.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Good News Network",
@@ -3776,6 +3790,7 @@
       "headline": "Texas Volunteers Farm Borrowed Land to Fund $3 Million in College Scholarships",
       "summary": "For 15 years, Texas residents have **volunteered their time farming land they do not own** to raise money for local students' higher education. The community effort has generated **$3 million in college scholarships** for hundreds of high schoolers.",
       "why_it_matters": "Sustained grassroots generosity shows how **collective civic effort** can create lasting educational opportunities across generations.",
+      "reader_text": "",
       "sources": [
         {
           "name": "Good News Network",
@@ -3799,6 +3814,7 @@
           "headline": "Coastal Flood Advisory Extended for San Francisco County Through Sunday Evening",
           "summary": "Forecasters issued an updated **coastal flood advisory for San Francisco County** remaining in effect **until early Sunday evening**. Residents along low-lying shorelines are advised to prepare for **minor tidal flooding**.",
           "why_it_matters": "Extended **high-water advisories** over the holiday weekend can disrupt coastal roadways, transit, and waterfront businesses.",
+          "reader_text": "",
           "sources": [
             {
               "name": "Sacramento Bee",
@@ -3816,6 +3832,7 @@
           "headline": "AI Giants Continue to Dominate Bay Area's Largest Venture Capital Deals",
           "summary": "Artificial intelligence firms captured the **largest share of Bay Area venture funding** in recent deals, outpacing other local tech sectors. Investors continue to concentrate capital in **frontier AI startups** across San Francisco and Silicon Valley.",
           "why_it_matters": "Heavy capital concentration in AI **reinforces the Bay Area's startup ecosystem** even as broader tech hiring and valuations remain selective.",
+          "reader_text": "",
           "sources": [
             {
               "name": "The Business Journals",
@@ -3833,6 +3850,7 @@
           "headline": "Oakland's Underground Art Scene Endures and Evolves Ten Years After Ghost Ship",
           "summary": "A decade after the tragic **Ghost Ship warehouse fire**, Oakland's **underground art community has adapted** rather than disappeared. Artists and organizers have reshaped spaces around **safer, more sustainable venues** while preserving creative experimentation.",
           "why_it_matters": "The evolution highlights how **grassroots cultural hubs** balance fire-safety compliance with affordability in the East Bay.",
+          "reader_text": "",
           "sources": [
             {
               "name": "San Francisco Chronicle",
@@ -3850,6 +3868,7 @@
           "headline": "San Jose's Christmas in the Park Opens With Two New Holiday Displays",
           "summary": "San Jose's annual **Christmas in the Park** tradition is opening for the season featuring **two brand-new displays**. The downtown event draws **thousands of Bay Area families** throughout the winter holidays.",
           "why_it_matters": "Expanding **free community holiday attractions** helps drive foot traffic to downtown San Jose small businesses.",
+          "reader_text": "",
           "sources": [
             {
               "name": "The Mercury News",
@@ -3874,6 +3893,7 @@
           "headline": "中国成功发射遥感五十号04星",
           "summary": "北京时间11月27日21时05分，中国在太原卫星发射中心使用**长征六号改运载火箭**，将**遥感五十号04星**成功发射升空。卫星顺利进入预定轨道，发射任务取得圆满成功。",
           "why_it_matters": "此次发射进一步完善了**中国对地观测卫星星座布局**，为国土资源监测和防灾减灾提供数据支撑。",
+          "reader_text": "",
           "sources": [
             {
               "name": "中新网",
@@ -3891,6 +3911,7 @@
           "headline": "中国科大实现效率超过90%的可集成量子存储",
           "summary": "中国科学技术大学科研团队在量子信息领域取得突破，成功实现**效率超过90%的可集成量子存储**。该成果为构建**大规模实用化量子网络**提供了关键器件基础。",
           "why_it_matters": "高效率集成量子存储器是**量子中继和长距离量子通信**的核心环节，有助于推动量子互联网技术走向工程化。",
+          "reader_text": "",
           "sources": [
             {
               "name": "中国科大新闻网",
@@ -3908,6 +3929,7 @@
           "headline": "中国正式启动6G试点工作",
           "summary": "据澎湃新闻报道，中国**6G试点已正式启动**，标志着下一代移动通信技术从标准预研迈向**关键技术验证与场景试验**阶段。产业界将围绕空天地一体化、通感算融合等方向展开测试。",
           "why_it_matters": "率先推进6G试点有助于中国在**全球下一代通信标准竞争与产业链布局**中占据先发优势。",
+          "reader_text": "",
           "sources": [
             {
               "name": "澎湃/财新/一财/界面",
@@ -3925,6 +3947,7 @@
           "headline": "2026兴隆湖能源电力创新发展大会在成都举行 聚焦“人工智能+能源”",
           "summary": "11月27日，由清华四川能源互联网研究院与四川省电力行业协会联合主办的**2026兴隆湖能源电力创新发展大会**在成都举行。会议聚焦**“人工智能+能源”深度融合**，探讨新型电力系统的智能化升级路径。",
           "why_it_matters": "AI大模型与能源电网的结合有望提升**新能源消纳能力与电网调度效率**，加速能源产业数字化转型。",
+          "reader_text": "",
           "sources": [
             {
               "name": "中新网",
@@ -3944,6 +3967,7 @@
           "headline": "China Successfully Launches Yaogan-50 04 Remote Sensing Satellite",
           "summary": "At 21:05 Beijing Time on November 27, China launched the **Yaogan-50 04 satellite** atop a **Long March-6A carrier rocket** from the Taiyuan Satellite Launch Center. The satellite entered its **preset orbit**, marking a complete success for the mission.",
           "why_it_matters": "The launch further expands **China's Earth-observation constellation**, strengthening capabilities for land monitoring and disaster response.",
+          "reader_text": "",
           "sources": [
             {
               "name": "中新网",
@@ -3961,6 +3985,7 @@
           "headline": "USTC Achieves Over 90% Efficiency in Integrable Quantum Memory",
           "summary": "Researchers at the **University of Science and Technology of China (USTC)** achieved a breakthrough in quantum information by demonstrating **integrable quantum memory with efficiency exceeding 90%**. The advance lays key hardware groundwork for **large-scale practical quantum networks**.",
           "why_it_matters": "High-efficiency integrable memory is a **critical building block for quantum repeaters** and long-distance quantum communication.",
+          "reader_text": "",
           "sources": [
             {
               "name": "中国科大新闻网",
@@ -3978,6 +4003,7 @@
           "headline": "China Officially Launches 6G Pilot Trials",
           "summary": "China has **officially launched 6G pilot trials**, signaling a shift from early research toward **key technology validation and real-world scenario testing**. Industry participants will test **integrated space-air-ground networks** and joint sensing-communication architectures.",
           "why_it_matters": "Early pilot deployment helps position Chinese telecom firms in the **global race to shape 6G standards** and hardware supply chains.",
+          "reader_text": "",
           "sources": [
             {
               "name": "澎湃/财新/一财/界面",
@@ -3995,6 +4021,7 @@
           "headline": "2026 Xinglong Lake Energy Innovation Conference in Chengdu Focuses on 'AI + Energy'",
           "summary": "Co-hosted by Tsinghua Sichuan Energy Internet Research Institute and the Sichuan Electric Power Industry Association, the **2026 Xinglong Lake Energy & Power Innovation Conference** convened in Chengdu on November 27. Discussions centered on **integrating AI with modern power grids** to accelerate intelligent upgrades.",
           "why_it_matters": "Pairing AI models with grid operations can improve **renewable energy integration and dispatch efficiency** across China's power sector.",
+          "reader_text": "",
           "sources": [
             {
               "name": "中新网",

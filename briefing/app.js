@@ -632,6 +632,56 @@ function renderConflicts(conflicts = {}) {
     .join("");
 }
 
+const NON_US_PREDICTION_RE =
+  /\b(taipei|taiwan|french|france|prime minister|u\.?k\.?|britain|british|canada|canadian|germany|german|spain|spanish|italy|italian|japan|japanese|korea|korean|china|chinese|brazil|brazilian|mexico|mexican|israel|israeli|ukraine|ukrainian|russia|russian|australia|australian|india|indian|iran|iranian|european|poland|polish|turkey|turkish|argentina|colombia|peru|chile|netherlands|dutch|sweden|norway|ireland|scotland|hungary|romania|greece|pope)\b/i;
+
+function isNonUsPredictionMarket(m) {
+  if (m?.region === "global") return true;
+  if (m?.region === "us") return false;
+  return NON_US_PREDICTION_RE.test(String(m?.question || ""));
+}
+
+function renderPredictionCard(m) {
+  const pct = Math.round((m.yes_prob || 0) * 100);
+  const deltaPts = (m.delta_24h || 0) * 100;
+  const dCls = deltaClass(deltaPts);
+  const sourceLabel =
+    m.source ||
+    (String(m.url || "").includes("kalshi.com") ? "Kalshi" : "Polymarket");
+
+  const rawHist = Array.isArray(m.history_30d) ? m.history_30d.filter((v) => Number.isFinite(Number(v))).map(Number) : [];
+  const rawDates = Array.isArray(m.history_dates_30d) ? m.history_dates_30d : [];
+  const curPct = Number(((m.yes_prob || 0) * 100).toFixed(1));
+  const series =
+    rawHist.length >= 2
+      ? rawHist
+      : [Math.max(0, Math.min(100, Number((curPct - deltaPts).toFixed(1)))), curPct];
+  const times = rawHist.length >= 2 && rawDates.length === rawHist.length ? rawDates : [];
+
+  const trendDelta = series.length >= 2 ? series[series.length - 1] - series[0] : deltaPts;
+  const strokeColor =
+    trendDelta > 0.5 ? "var(--pos)" : trendDelta < -0.5 ? "var(--neg)" : "var(--accent)";
+
+  return `
+    <div class="poly-card">
+      <div class="poly-top">
+        <a class="poly-q poly-q-link" href="${safeUrl(m.url)}" target="_blank" rel="noopener noreferrer">${formatEntitiesInPlain(m.question)}</a>
+        <div class="poly-odds">
+          <div class="poly-pct">${pct}%</div>
+        </div>
+      </div>
+      <div class="sparkline-wrap poly-spark-wrap" data-kind="prob" data-values="${escapeHtml(JSON.stringify(series))}" data-times="${escapeHtml(JSON.stringify(times))}">
+        <div class="spark-tooltip hidden"></div>
+        ${buildSparklineSvg(series, strokeColor, "poly-spark", true)}
+      </div>
+      <div class="poly-foot">
+        <span>${escapeHtml(sourceLabel)} &middot; ${fmtUsdCompact(m.volume_usd)}</span>
+        <span class="delta-pill ${dCls}">24h: ${deltaPts >= 0 ? "+" : ""}${deltaPts.toFixed(1)} pts</span>
+      </div>
+    </div>
+  `;
+}
+
 function renderPolitics(politics = {}) {
   els.politicsPulse.innerHTML = highlightSummaryHtml(politics.pulse_summary || "");
 
@@ -639,33 +689,41 @@ function renderPolitics(politics = {}) {
   if (!markets.length) {
     els.polymarketList.innerHTML = `<div class="empty-state">No prediction market quotes captured for this edition.</div>`;
   } else {
-    els.polymarketList.innerHTML = markets
-      .map((m) => {
-        const pct = Math.round((m.yes_prob || 0) * 100);
-        const deltaPts = (m.delta_24h || 0) * 100;
-        const dCls = deltaClass(deltaPts);
-        const sourceLabel =
-          m.source ||
-          (String(m.url || "").includes("kalshi.com") ? "Kalshi" : "Polymarket");
-        return `
-          <a class="poly-card" href="${safeUrl(m.url)}" target="_blank" rel="noopener noreferrer">
-            <div class="poly-top">
-              <span class="poly-q">${formatEntitiesInPlain(m.question)}</span>
-              <div class="poly-odds">
-                <div class="poly-pct">${pct}%</div>
-              </div>
-            </div>
-            <div class="poly-bar-track">
-              <div class="poly-bar-fill" style="width:${pct}%"></div>
-            </div>
-            <div class="poly-foot">
-              <span>${escapeHtml(sourceLabel)} &middot; ${fmtUsdCompact(m.volume_usd)}</span>
-              <span class="delta-pill ${dCls}">24h: ${deltaPts >= 0 ? "+" : ""}${deltaPts.toFixed(1)} pts</span>
-            </div>
-          </a>
-        `;
-      })
-      .join("");
+    const usMarkets = [];
+    const nonUsMarkets = [];
+    for (const m of markets) {
+      if (isNonUsPredictionMarket(m)) nonUsMarkets.push(m);
+      else usMarkets.push(m);
+    }
+
+    const usHtml = usMarkets.length
+      ? usMarkets.map(renderPredictionCard).join("")
+      : `<div class="empty-state">No US prediction market quotes captured for this edition.</div>`;
+
+    const nonUsHtml = nonUsMarkets.length
+      ? `
+        <div class="poly-nonus-block">
+          <button type="button" class="poly-nonus-toggle" aria-expanded="false" aria-controls="poly-nonus-list">
+            <span class="poly-nonus-title">Non-US Markets <span class="poly-nonus-count">(${nonUsMarkets.length})</span></span>
+            <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="polymarket-list poly-nonus-list hidden" id="poly-nonus-list">
+            ${nonUsMarkets.map(renderPredictionCard).join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+    els.polymarketList.innerHTML = usHtml + nonUsHtml;
+    const nonUsBtn = els.polymarketList.querySelector(".poly-nonus-toggle");
+    const nonUsList = els.polymarketList.querySelector("#poly-nonus-list");
+    if (nonUsBtn && nonUsList) {
+      nonUsBtn.addEventListener("click", () => {
+        const nextOpen = nonUsList.classList.contains("hidden");
+        nonUsList.classList.toggle("hidden", !nextOpen);
+        nonUsBtn.setAttribute("aria-expanded", String(nextOpen));
+      });
+    }
   }
 
   const policies = politics.legislative_and_executive || [];
@@ -994,7 +1052,11 @@ async function bootstrap() {
   });
 
   // Collapsible sections: Overview, Top News, Markets, Global Conflicts, US Politics, Local News, Positive News
+  let sectionSettingsRef = null;
   const { wireCollapsible, syncExpandAllButton: syncAll, areAllExpanded, toggleAll } = createCollapsibleManager(els.btnExpandAll, {
+    onUserToggle: (secId, isOpen) => {
+      sectionSettingsRef?.setSectionCollapsed(secId, !isOpen);
+    },
     extraIsOpen: () => {
       const localVisible =
         els.localSection &&
@@ -1054,6 +1116,7 @@ async function bootstrap() {
       { id: "positive", label: "Positive News", defaultCollapsed: true, setOpen: setPositiveOpen },
     ],
   });
+  sectionSettingsRef = sectionSettings;
   syncExpandAllButton();
 
   bindTtsTriggers(document.getElementById("app-root"), {
@@ -1149,24 +1212,36 @@ async function bootstrap() {
   });
 
   // Local news expand/collapse & location toggle
-  els.btnToggleLocal?.addEventListener("click", () => {
-    setLocalExpanded(!state.localExpanded, { anchor: true });
-  });
+  const toggleLocalFromUser = () => {
+    const nextOpen = !state.localExpanded;
+    setLocalExpanded(nextOpen, { anchor: true });
+    sectionSettings.setSectionCollapsed("local-news", !nextOpen);
+  };
+  els.btnToggleLocal?.addEventListener("click", toggleLocalFromUser);
   const localHeading = els.localSection?.querySelector(".section-header h2");
   if (localHeading) {
     localHeading.classList.add("collapsible-title");
-    localHeading.addEventListener("click", () => setLocalExpanded(!state.localExpanded, { anchor: true }));
+    localHeading.addEventListener("click", toggleLocalFromUser);
     attachCollapseToHeading(els.btnToggleLocal, localHeading);
   }
 
+  const visitedLocalRegions = new Set();
   els.localLocationToggle?.addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
-    state.localRegionId = btn.dataset.regionId;
+    const nextRegion = btn.dataset.regionId;
+    if (!nextRegion || nextRegion === state.localRegionId) return;
+    if (state.localRegionId) visitedLocalRegions.add(state.localRegionId);
+    const isFirstVisit = !visitedLocalRegions.has(nextRegion);
+    visitedLocalRegions.add(nextRegion);
+    state.localRegionId = nextRegion;
     setPreference("local_region", state.localRegionId);
     if (!state.localExpanded) setLocalExpanded(true);
     stopTtsIfSection("local_news");
     if (state.briefing) renderLocalNews(state.briefing.local_news);
+    if (isFirstVisit) {
+      anchorCollapsedSection(els.localSection);
+    }
   });
 
   els.localLangToggle?.addEventListener("click", (e) => {

@@ -13,7 +13,7 @@ WEEKLY_MEMORY_PATH = DATA_DIR / "weekly_memory.json"
 WEEKLY_MEMORY_EDITIONS = 3
 DAILY_ARCHIVE_DIR = REPO_ROOT / "briefing" / "data" / "archive"
 
-MAX_ARCHIVE_WEEKS = 52
+MAX_ARCHIVE_WEEKS = 26
 HTTP_TIMEOUT_SECONDS = 16.0
 USER_AGENT = "WeeklyBriefingBot/1.0 (+https://colintan.dev/weekly/)"
 
