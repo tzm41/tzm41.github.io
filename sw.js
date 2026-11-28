@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "2026-11-28-17";
+const SW_VERSION = "2026-11-28-18";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
@@ -16,7 +16,8 @@ const PRECACHE_URLS = [
   "/weekly/",
   "/bookmarks/",
   "/manifest.json",
-  "/favicon.svg?v=2",
+  "/favicon.svg",
+  "/apple-touch-icon.png",
   "/briefing/icon-192.png",
   "/briefing/icon-512.png",
   "/briefing/icon-512-maskable.png",
