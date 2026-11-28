@@ -190,7 +190,7 @@ class PredictionMarket(BaseModel):
     region: Literal["us", "global"] = "us"
     history_30d: list[float] = Field(
         default_factory=list,
-        description="Up to 60 twice-daily (12h) implied YES probability points over 30 days (0-100 scale).",
+        description="Up to 90 thrice-daily (8h) implied YES probability points over 30 days (0-100 scale).",
     )
     history_dates_30d: list[str] = Field(
         default_factory=list,

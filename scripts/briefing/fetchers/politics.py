@@ -119,42 +119,52 @@ def classify_market_region(question: str, title: str = "") -> str:
 
 
 async def _fetch_polymarket_history_30d(
-    client: httpx.AsyncClient, token_id: str
+    client: httpx.AsyncClient, token_id: str, end_ts: int | None = None
 ) -> tuple[list[float], list[str]]:
     if not token_id:
         return [], []
     try:
-        resp = await client.get(
-            POLYMARKET_CLOB_HISTORY_URL,
-            params={"market": token_id, "interval": "1m", "fidelity": 720},
-        )
+        # Use interval="1m" (or "max" for historical backfills) and slice to [end_ts-30d, end_ts]
+        now_ts = int(time.time())
+        use_max = end_ts is not None and (now_ts - end_ts) > 86400
+        params: dict[str, Any] = {
+            "market": token_id,
+            "interval": "max" if use_max else "1m",
+            "fidelity": 480,
+        }
+        resp = await client.get(POLYMARKET_CLOB_HISTORY_URL, params=params)
         resp.raise_for_status()
         history = resp.json().get("history") or []
+        cutoff_hi = end_ts if end_ts is not None else now_ts + 3600
+        cutoff_lo = cutoff_hi - 30 * 86400
         by_bucket: dict[str, float] = {}
         for pt in history:
             ts = pt.get("t")
             p = pt.get("p")
             if ts is None or p is None:
                 continue
-            dt = datetime.fromtimestamp(int(ts), tz=timezone.utc)
-            half_hour = "00:00" if dt.hour < 12 else "12:00"
-            bucket = f"{dt.strftime('%Y-%m-%d')}T{half_hour}Z"
+            ts_int = int(ts)
+            if ts_int < cutoff_lo or ts_int > cutoff_hi:
+                continue
+            dt = datetime.fromtimestamp(ts_int, tz=timezone.utc)
+            slot = (dt.hour // 8) * 8
+            bucket = f"{dt.strftime('%Y-%m-%d')}T{slot:02d}:00Z"
             by_bucket[bucket] = round(float(p) * 100.0, 1)
-        items = sorted(by_bucket.items())[-60:]
+        items = sorted(by_bucket.items())[-90:]
         return [v for _, v in items], [d for d, _ in items]
     except Exception:
         return [], []
 
 
 async def _fetch_kalshi_history_30d(
-    client: httpx.AsyncClient, series_ticker: str, market_ticker: str
+    client: httpx.AsyncClient, series_ticker: str, market_ticker: str, end_ts: int | None = None
 ) -> tuple[list[float], list[str]]:
     if not series_ticker or not market_ticker:
         return [], []
-    now_ts = int(time.time())
+    now_ts = end_ts if end_ts is not None else int(time.time())
     start_ts = now_ts - 30 * 86400
     try:
-        # Kalshi supports 60-min (hourly) and 1440-min (daily) candlesticks; downsample hourly to 12h buckets
+        # Kalshi supports 60-min (hourly) candlesticks; downsample hourly to 8h buckets (3/day)
         resp = await client.get(
             f"{KALSHI_BASE_URL}/series/{series_ticker}/markets/{market_ticker}/candlesticks",
             params={"start_ts": start_ts, "end_ts": now_ts, "period_interval": 60},
@@ -163,8 +173,8 @@ async def _fetch_kalshi_history_30d(
         candles = resp.json().get("candlesticks") or []
         by_bucket: dict[str, float] = {}
         for c in candles:
-            end_ts = c.get("end_period_ts")
-            if not end_ts:
+            c_ts = c.get("end_period_ts")
+            if not c_ts:
                 continue
             price_obj = c.get("price") or {}
             p = _parse_kalshi_float(price_obj.get("close_dollars"))
@@ -177,11 +187,11 @@ async def _fetch_kalshi_history_30d(
                     p = (bid + ask) / 2.0
             if p is None:
                 continue
-            dt = datetime.fromtimestamp(int(end_ts), tz=timezone.utc)
-            half_hour = "00:00" if dt.hour < 12 else "12:00"
-            bucket = f"{dt.strftime('%Y-%m-%d')}T{half_hour}Z"
+            dt = datetime.fromtimestamp(int(c_ts), tz=timezone.utc)
+            slot = (dt.hour // 8) * 8
+            bucket = f"{dt.strftime('%Y-%m-%d')}T{slot:02d}:00Z"
             by_bucket[bucket] = round(p * 100.0, 1)
-        items = sorted(by_bucket.items())[-60:]
+        items = sorted(by_bucket.items())[-90:]
         return [v for _, v in items], [d for d, _ in items]
     except Exception:
         return [], []
