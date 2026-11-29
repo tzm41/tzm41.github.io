@@ -3,7 +3,13 @@
  * Used by both Daily Briefing (/briefing/) and Weekly Briefing (/weekly/).
  */
 
-import { PLACE_ALIASES, PLACE_META, initCountryMapTooltip } from "./country-map.js";
+import {
+  PLACE_ALIASES,
+  PLACE_META,
+  buildPlaceWikiUrl,
+  loadPlaceRegistry,
+  onPlaceRegistryHydrated,
+} from "./places.js";
 import { BIAS_TONE_COLOR, buildHalfRingSvg, initSourceBiasPopover } from "./ui.js";
 import { escapeHtml, escapeRegex, fetchJson } from "./utils.js";
 
@@ -130,6 +136,14 @@ let entitiesPromise = null;
 const PRIMARY_ALIAS_KEYS = new Set();
 const KNOWN_PERSON_SET = new Set();
 let registryVersion = 0;
+
+onPlaceRegistryHydrated(() => {
+  const placeKeys = Object.keys(PLACE_ALIASES);
+  if (placeKeys.length) {
+    insertIntoPrefixTrie(BASE_ENTITY_TRIE, placeKeys);
+  }
+  registryVersion += 1;
+});
 
 /** Fallback title for italic mentions without an LLM-provided identity: the raw text minus honorifics. */
 export function resolvePersonFullName(rawName) {
@@ -419,11 +433,31 @@ export function createEntityFormatter({
   deltaClass = () => "flat",
   pillCompaniesInSummary = true,
 } = {}) {
+  let cachedGlobalRef = undefined;
+  let cachedGlobalVersion = -1;
+  let cachedGlobalCtx = { entityMap: null, overlayTrie: null };
+
   const resolveEntityContext = (opts) => {
     const globalList = typeof getEntities === "function" ? getEntities() : null;
     const localList = opts?.entities || null;
     if ((!globalList || !globalList.length) && (!localList || !localList.length)) {
       return { entityMap: null, overlayTrie: null };
+    }
+    if (!localList || !localList.length) {
+      if (globalList === cachedGlobalRef && registryVersion === cachedGlobalVersion) {
+        return cachedGlobalCtx;
+      }
+      const entityMap = buildEntityIdentityMap(globalList);
+      const extraKeys = [...entityMap.keys()].filter(
+        (k) => !COMPANY_LOGOS[k] && !PLACE_ALIASES[k] && !US_PARTY_TAGS[k]
+      );
+      cachedGlobalRef = globalList;
+      cachedGlobalVersion = registryVersion;
+      cachedGlobalCtx = {
+        entityMap,
+        overlayTrie: extraKeys.length ? buildPrefixTrie(extraKeys) : null,
+      };
+      return cachedGlobalCtx;
     }
     const entityMap = buildEntityIdentityMap(globalList, localList);
     const extraKeys = [...entityMap.keys()].filter(
@@ -866,13 +900,122 @@ export function initFloatingTooltips(getCompanyFacts = () => null) {
   window.addEventListener("scroll", hide, { passive: true });
 }
 
+function initLazyCountryMapTooltip(getCountryLeaders) {
+  const COUNTRY_SEL = ".country-mention[data-country-code]";
+  const canHover = () => window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  let lastPointerType = "mouse";
+  let pendingEl = null;
+  let mapModulePromise = null;
+  let loaded = false;
+
+  const getLeader = (code) => {
+    const leaders = typeof getCountryLeaders === "function" ? getCountryLeaders() : null;
+    return leaders?.leaders?.[code] || null;
+  };
+
+  function cleanupBootstrap() {
+    document.removeEventListener("pointerover", onPointerOver);
+    document.removeEventListener("pointerout", onPointerOut);
+    document.removeEventListener("focusin", onFocusIn);
+    document.removeEventListener("focusout", onFocusOut);
+    document.removeEventListener("pointerdown", onPointerDown);
+    document.removeEventListener("click", onClick);
+  }
+
+  function ensureLoaded() {
+    if (!mapModulePromise) {
+      mapModulePromise = import("./country-map.js")
+        .then((mod) => {
+          const api = mod.initCountryMapTooltip(escapeHtml, renderCountryFlagImg, getLeader);
+          loaded = true;
+          cleanupBootstrap();
+          return api;
+        })
+        .catch((err) => {
+          mapModulePromise = null;
+          throw err;
+        });
+    }
+    return mapModulePromise;
+  }
+
+  function onPointerOver(e) {
+    if (loaded || e.pointerType === "touch" || !canHover()) return;
+    const el = e.target.closest?.(COUNTRY_SEL);
+    if (!el) return;
+    pendingEl = el;
+    ensureLoaded()
+      .then((api) => {
+        if (pendingEl === el && el.isConnected) api.show(el, false);
+      })
+      .catch(() => {});
+  }
+
+  function onPointerOut(e) {
+    if (loaded || e.pointerType === "touch" || !canHover()) return;
+    const el = e.target.closest?.(COUNTRY_SEL);
+    if (el && el === pendingEl) pendingEl = null;
+  }
+
+  function onFocusIn(e) {
+    if (loaded || lastPointerType === "touch" || !canHover()) return;
+    const el = e.target.closest?.(COUNTRY_SEL);
+    if (!el) return;
+    pendingEl = el;
+    ensureLoaded()
+      .then((api) => {
+        if (pendingEl === el && el.isConnected) api.show(el, false);
+      })
+      .catch(() => {});
+  }
+
+  function onFocusOut(e) {
+    if (loaded || lastPointerType === "touch" || !canHover()) return;
+    const el = e.target.closest?.(COUNTRY_SEL);
+    if (el && el === pendingEl) pendingEl = null;
+  }
+
+  function onPointerDown(e) {
+    lastPointerType = e.pointerType || "mouse";
+  }
+
+  function onClick(e) {
+    if (loaded) return;
+    const el = e.target.closest?.(COUNTRY_SEL);
+    if (!el) return;
+    const isTouch = lastPointerType === "touch" || !canHover();
+    if (!isTouch) {
+      const placeId = el.dataset.countryCode;
+      const meta = placeId ? PLACE_META[placeId] : null;
+      const wikiUrl = buildPlaceWikiUrl(placeId, meta);
+      if (wikiUrl) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(wikiUrl, "_blank", "noopener,noreferrer");
+      }
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    ensureLoaded()
+      .then((api) => {
+        if (el.isConnected) api.show(el, true);
+      })
+      .catch(() => {});
+  }
+
+  document.addEventListener("pointerover", onPointerOver);
+  document.addEventListener("pointerout", onPointerOut);
+  document.addEventListener("focusin", onFocusIn);
+  document.addEventListener("focusout", onFocusOut);
+  document.addEventListener("pointerdown", onPointerDown, { passive: true });
+  document.addEventListener("click", onClick);
+}
+
 export function initEntityOverlays({ getCompanyFacts, getCountryLeaders }) {
   initSourceBiasPopover();
   initFloatingTooltips(getCompanyFacts);
-  initCountryMapTooltip(escapeHtml, renderCountryFlagImg, (code) => {
-    const leaders = typeof getCountryLeaders === "function" ? getCountryLeaders() : null;
-    return leaders?.leaders?.[code] || null;
-  });
+  initLazyCountryMapTooltip(getCountryLeaders);
 }
 
 const ENTITIES_URL = new URL("./data/entities.json", import.meta.url).href;
@@ -900,10 +1043,11 @@ export async function loadEntityRegistry({ cache = "no-store" } = {}) {
   return entitiesPromise;
 }
 
-/** Bootstrap loader: fetches `entities.json` and `country_leaders.json` in parallel. */
+/** Bootstrap loader: fetches `entities.json`, `places.json`, and `country_leaders.json` in parallel. */
 export async function loadSharedEntityData(briefingDataBase, { cache = "no-store" } = {}) {
-  const [, leadersRes] = await Promise.allSettled([
+  const [, , leadersRes] = await Promise.allSettled([
     loadEntityRegistry({ cache }),
+    loadPlaceRegistry({ cache }),
     fetchJson(`${briefingDataBase}/country_leaders.json`, { cache }),
   ]);
   return {

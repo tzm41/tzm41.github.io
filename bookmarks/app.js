@@ -44,7 +44,7 @@ import {
   buildReaderText,
   renderTtsCardButton,
   bindTtsTriggers,
-} from "../shared/tts.js";
+} from "../shared/tts-loader.js";
 
 const BRIEFING_DATA = "../briefing/data";
 const WEEKLY_DATA = "../weekly/data";

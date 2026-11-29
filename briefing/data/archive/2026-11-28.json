@@ -6109,7 +6109,7 @@
             }
           ],
           "sentiment": "positive",
-          "continued_from_prior": true,
+          "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
         },
@@ -6145,7 +6145,7 @@
             }
           ],
           "sentiment": "positive",
-          "continued_from_prior": true,
+          "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
         },

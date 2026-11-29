@@ -305,8 +305,20 @@ _STOPWORDS = frozenset({
 })
 
 
+_CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]{2,}")
+_YEAR_RE = re.compile(r"^\d{4}$")
+
+
 def _content_tokens(text: str) -> set[str]:
-    return {w for w in _WORD_RE.findall((text or "").lower()) if w not in _STOPWORDS}
+    low = (text or "").lower()
+    tokens = {
+        w for w in _WORD_RE.findall(low)
+        if w not in _STOPWORDS and not _YEAR_RE.match(w)
+    }
+    for run in _CJK_RUN_RE.findall(low):
+        for i in range(len(run) - 1):
+            tokens.add(run[i : i + 2])
+    return tokens
 
 
 def _is_similar_story(story: NewsStory, prior_items: list[dict[str, Any]]) -> bool:
@@ -314,7 +326,7 @@ def _is_similar_story(story: NewsStory, prior_items: list[dict[str, Any]]) -> bo
     h_cur = (story.headline or "").lower().strip()
     t_head_cur = _content_tokens(story.headline)
     t_full_cur = _content_tokens(f"{story.headline} {story.summary}")
-    if not t_head_cur:
+    if len(t_head_cur) < 2 and len(t_full_cur) < 2:
         return False
 
     for prev in prior_items:
@@ -324,12 +336,12 @@ def _is_similar_story(story: NewsStory, prior_items: list[dict[str, Any]]) -> bo
             if m.quick_ratio() >= 0.58 and m.ratio() >= 0.58:
                 return True
         t_head_prev = _content_tokens(prev.get("headline", ""))
-        if t_head_prev:
+        if len(t_head_cur) >= 2 and len(t_head_prev) >= 2:
             union_h = len(t_head_cur | t_head_prev)
             if union_h and len(t_head_cur & t_head_prev) / union_h >= 0.42:
                 return True
         t_full_prev = _content_tokens(f"{prev.get('headline', '')} {prev.get('summary', '')}")
-        if t_full_prev:
+        if len(t_full_cur) >= 2 and len(t_full_prev) >= 2:
             union_f = len(t_full_cur | t_full_prev)
             if union_f and len(t_full_cur & t_full_prev) / union_f >= 0.35:
                 return True

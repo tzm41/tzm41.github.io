@@ -34,6 +34,9 @@ import {
   createBookmarkRegistry,
   bindBookmarkCountBadge,
   bindBookmarkToggle,
+  renderShareButton,
+  syncPageShareButton,
+  makeShareSlug,
 } from "../shared/bookmarks.js";
 import {
   initAuth,
@@ -56,7 +59,7 @@ import {
   renderTtsCardButton,
   createTtsRegistry,
   bindTtsTriggers,
-} from "../shared/tts.js";
+} from "../shared/tts-loader.js";
 import {
   fmtPct,
   fmtPrice,
@@ -95,6 +98,7 @@ const els = {
   btnPrevDay: document.getElementById("btn-prev-day"),
   btnNextDay: document.getElementById("btn-next-day"),
   btnExpandAll: document.getElementById("btn-expand-all"),
+  btnSharePage: document.getElementById("btn-share-page"),
   btnRefresh: document.getElementById("btn-refresh"),
   themeToggle: document.getElementById("theme-toggle"),
   authMount: document.getElementById("auth-mount"),
@@ -105,6 +109,7 @@ const els = {
   btnToggleKpi: document.getElementById("btn-toggle-kpi"),
   kpiToggleSummary: document.getElementById("kpi-toggle-summary"),
   kpiStrip: document.getElementById("kpi-strip"),
+  morningPanel: document.getElementById("morning-panel"),
   synthesisModeTag: document.getElementById("synthesis-mode-tag"),
   executiveList: document.getElementById("executive-list"),
   afternoonPanel: document.getElementById("afternoon-panel"),
@@ -428,6 +433,20 @@ function renderBriefBullets(bullets = [], sectionId = "morning_brief") {
   });
 }
 
+function ensurePanelShareButton(panelEl, { date, id, title, enabled = true }) {
+  if (!panelEl) return;
+  panelEl.querySelector(":scope > .share-btn")?.remove();
+  if (!enabled || !date) return;
+  const html = renderShareButton({
+    edition: "daily",
+    date,
+    id,
+    title,
+    extraClass: "share-btn-solo",
+  });
+  if (html) panelEl.insertAdjacentHTML("afterbegin", html);
+}
+
 function renderExecutiveBrief(briefing) {
   const morning = briefing.morning_brief || {
     generated_at: briefing.generated_at,
@@ -441,8 +460,10 @@ function renderExecutiveBrief(briefing) {
   if (!bullets.length) {
     ttsRegistry.clearSection("morning_brief");
     els.executiveList.innerHTML = `<li>No executive summary items available for this edition.</li>`;
+    ensurePanelShareButton(els.morningPanel, { date: briefing.date, id: "morning-brief", title: "Morning Brief", enabled: false });
   } else {
     els.executiveList.innerHTML = renderBriefBullets(bullets, "morning_brief");
+    ensurePanelShareButton(els.morningPanel, { date: briefing.date, id: "morning-brief", title: "Morning Brief", enabled: true });
   }
 
   const afternoon = briefing.afternoon_brief;
@@ -454,10 +475,12 @@ function renderExecutiveBrief(briefing) {
         els.afternoonTimeTag.title = `Generated ${fmtLocalTimestamp(afternoon.generated_at)}`;
       }
       els.afternoonList.innerHTML = renderBriefBullets(afternoon.bullets, "afternoon_brief");
+      ensurePanelShareButton(els.afternoonPanel, { date: briefing.date, id: "afternoon-brief", title: "Afternoon Brief", enabled: true });
     } else {
       ttsRegistry.clearSection("afternoon_brief");
       els.afternoonPanel.classList.add("hidden");
       els.afternoonList.innerHTML = "";
+      ensurePanelShareButton(els.afternoonPanel, { date: briefing.date, id: "afternoon-brief", title: "Afternoon Brief", enabled: false });
     }
   }
 }
@@ -472,16 +495,21 @@ const SIMILAR_STOPWORDS = new Set([
 ]);
 
 function contentTokens(text) {
-  const words = String(text || "").toLowerCase().match(/[a-z0-9]{4,}/g) || [];
+  const raw = String(text || "").toLowerCase();
   const set = new Set();
-  for (const w of words) {
-    if (!SIMILAR_STOPWORDS.has(w)) set.add(w);
+  for (const w of raw.match(/[a-z0-9]{4,}/g) || []) {
+    if (!SIMILAR_STOPWORDS.has(w) && !/^\d{4}$/.test(w)) set.add(w);
+  }
+  for (const run of raw.match(/[\u4e00-\u9fff]{2,}/g) || []) {
+    for (let i = 0; i < run.length - 1; i++) {
+      set.add(run.slice(i, i + 2));
+    }
   }
   return set;
 }
 
 function jaccard(setA, setB) {
-  if (!setA.size || !setB.size) return 0;
+  if (setA.size < 2 || setB.size < 2) return 0;
   let inter = 0;
   for (const w of setA) {
     if (setB.has(w)) inter += 1;
@@ -581,9 +609,18 @@ function renderConflicts(conflicts = {}) {
   }
 
   const trendArrow = { up: "↑ Rising", flat: "→ Steady", down: "↓ Cooling" };
+  const editionDate = state.currentDate || state.briefing?.date || "";
 
   els.conflictsGrid.innerHTML = theaters
-    .map((t) => {
+    .map((t, idx) => {
+      const cardId = t.id || makeShareSlug(t.name || `theater-${idx + 1}`, "conflict");
+      const shareHtml = renderShareButton({
+        edition: "daily",
+        date: editionDate,
+        id: cardId,
+        title: t.name || "Conflict Tracker",
+        extraClass: "share-btn-solo",
+      });
       const sparkColor =
         t.status === "escalating"
           ? "var(--neg)"
@@ -603,7 +640,8 @@ function renderConflicts(conflicts = {}) {
         .join("");
 
       return `
-        <article class="conflict-card">
+        <article class="conflict-card" data-card-id="${escapeHtml(cardId)}">
+          ${shareHtml}
           <div class="conflict-head">
             <div>
               <span class="conflict-region">${escapeHtml(t.region)}</span>
@@ -614,7 +652,7 @@ function renderConflicts(conflicts = {}) {
 
           <div class="intensity-row">
             <div class="intensity-meta">
-              14D GDELT Intensity: <strong>${Number(t.intensity_score || 0).toFixed(0)}</strong>
+              14D GDELT: <strong>${Number(t.intensity_score || 0).toFixed(0)}</strong>
               &middot; 7D: <strong>${trendArrow[t.trend_7d] || "→ Steady"}</strong>
             </div>
             <div class="sparkline-wrap intensity-spark-wrap" data-kind="gdelt" data-values="${escapeHtml(JSON.stringify(t.intensity_series_14d || []))}" data-times="${escapeHtml(JSON.stringify(t.intensity_dates_14d || []))}">
@@ -661,9 +699,19 @@ function renderPredictionCard(m) {
   const trendDelta = series.length >= 2 ? series[series.length - 1] - series[0] : deltaPts;
   const strokeColor =
     trendDelta > 0.5 ? "var(--pos)" : trendDelta < -0.5 ? "var(--neg)" : "var(--accent)";
+  const editionDate = state.currentDate || state.briefing?.date || "";
+  const cardId = m.id || makeShareSlug(m.question || "market", "poly");
+  const shareHtml = renderShareButton({
+    edition: "daily",
+    date: editionDate,
+    id: cardId,
+    title: m.question || "Prediction Market",
+    extraClass: "share-btn-solo",
+  });
 
   return `
-    <div class="poly-card">
+    <div class="poly-card" data-card-id="${escapeHtml(cardId)}">
+      ${shareHtml}
       <div class="poly-top">
         <a class="poly-q poly-q-link" href="${safeUrl(m.url)}" target="_blank" rel="noopener noreferrer">${formatEntitiesInPlain(m.question)}</a>
         <div class="poly-odds">
@@ -726,22 +774,32 @@ function renderPolitics(politics = {}) {
     }
   }
 
+  const editionDate = state.currentDate || state.briefing?.date || "";
   const policies = politics.legislative_and_executive || [];
   if (!policies.length) {
     els.policyList.innerHTML = `<div class="empty-state">No legislative or executive updates listed.</div>`;
   } else {
     els.policyList.innerHTML = policies
-      .map(
-        (p) => `
-          <article class="policy-card">
+      .map((p, idx) => {
+        const cardId = p.id || makeShareSlug(p.title || `policy-${idx + 1}`, "policy");
+        const shareHtml = renderShareButton({
+          edition: "daily",
+          date: editionDate,
+          id: cardId,
+          title: p.title || "Politics Update",
+          extraClass: "share-btn-solo",
+        });
+        return `
+          <article class="policy-card" data-card-id="${escapeHtml(cardId)}">
+            ${shareHtml}
             <div class="policy-head">
               <span class="branch-tag">${escapeHtml(p.chamber_or_branch)}</span>
               <a class="policy-title" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">${formatEntitiesInPlain(p.title)}</a>
             </div>
             <p class="policy-summary">${highlightSummaryHtml(p.summary)}</p>
           </article>
-        `
-      )
+        `;
+      })
       .join("");
   }
 
@@ -750,17 +808,26 @@ function renderPolitics(politics = {}) {
     els.topicsList.innerHTML = `<div class="empty-state">No trending topic notes available.</div>`;
   } else {
     els.topicsList.innerHTML = topics
-      .map(
-        (t) => `
-          <article class="topic-card">
+      .map((t, idx) => {
+        const cardId = t.id || makeShareSlug(t.topic || `topic-${idx + 1}`, "topic");
+        const shareHtml = renderShareButton({
+          edition: "daily",
+          date: editionDate,
+          id: cardId,
+          title: t.topic || "Politics Pulse",
+          extraClass: "share-btn-solo",
+        });
+        return `
+          <article class="topic-card" data-card-id="${escapeHtml(cardId)}">
+            ${shareHtml}
             <div class="topic-top">
               <span class="topic-name">${formatEntitiesInPlain(t.topic)}</span>
               <span class="momentum-pill ${escapeHtml(t.momentum)}">${escapeHtml(t.momentum)}</span>
             </div>
             <p class="topic-note">${highlightSummaryHtml(t.framing_note)}</p>
           </article>
-        `
-      )
+        `;
+      })
       .join("");
   }
 }
@@ -903,6 +970,11 @@ function renderAll(briefing) {
     ""
   );
   els.generatedMeta.textContent = `Updated ${fmtLocalTimestamp(latestUpdateTs)}`;
+  syncPageShareButton(els.btnSharePage, {
+    edition: "daily",
+    date: briefing.date,
+    title: `Daily Briefing (${briefing.date})`,
+  });
   renderSourceHealth(briefing.source_health, briefing.local_news);
   renderKpiStrip(briefing);
   renderExecutiveBrief(briefing);
@@ -915,9 +987,36 @@ function renderAll(briefing) {
 
   focusSharedCardFromUrl({
     onBeforeFind(cardId) {
+      const expand = (bodyId, btnId) => {
+        document.getElementById(bodyId)?.classList.remove("hidden");
+        document.getElementById(btnId)?.setAttribute("aria-expanded", "true");
+      };
       if (state.newsCategory !== "All" && (briefing.top_news || []).some((s) => s?.id === cardId)) {
         state.newsCategory = "All";
         renderNews(briefing.top_news);
+      }
+      if (cardId === "morning-brief" || cardId === "afternoon-brief") {
+        expand("executive-body", "btn-toggle-executive");
+      } else if (cardId.startsWith("conflict-")) {
+        expand("conflicts-body", "btn-toggle-conflicts");
+      } else if (cardId.startsWith("poly-") || cardId.startsWith("policy-") || cardId.startsWith("topic-")) {
+        expand("politics-body", "btn-toggle-politics");
+        const nonUsList = document.getElementById("poly-nonus-list");
+        if (nonUsList?.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`)) {
+          nonUsList.classList.remove("hidden");
+          els.polymarketList?.querySelector(".poly-nonus-toggle")?.setAttribute("aria-expanded", "true");
+        }
+      } else if (cardId.startsWith("quote-")) {
+        expand("markets-body", "btn-toggle-markets");
+        const qCard = document.querySelector(`.quote-card[data-card-id="${CSS.escape(cardId)}"]`);
+        if (qCard?.dataset?.symbol) {
+          state.expandedQuoteSymbol = qCard.dataset.symbol;
+          document.querySelectorAll("#markets-body .quote-card").forEach((el) => {
+            const expanded = el.dataset.symbol === state.expandedQuoteSymbol;
+            el.classList.toggle("is-expanded", expanded);
+            el.setAttribute("aria-expanded", String(expanded));
+          });
+        }
       }
       const localReg = (briefing.local_news || []).find(
         (r) =>
@@ -972,22 +1071,31 @@ async function loadBriefingForDate(dateStr) {
     archiveNav.updateControls();
 
     state.priorBriefing = null;
-    const dates = state.index?.dates || [];
-    const curIdx = dates.indexOf(data.date);
-    const priorPromise =
-      curIdx !== -1 && curIdx + 1 < dates.length
-        ? fetchJson(
-            `${DATA_BASE}/archive/${encodeURIComponent(dates[curIdx + 1])}.json`
-          ).catch(() => null)
-        : Promise.resolve(null);
-
-    state.priorBriefing = await priorPromise;
-
     renderAll(data);
     if (isLatest) {
       refreshLiveMarkets();
     } else {
       els.marketsLivePill?.classList.add("hidden");
+    }
+
+    // Load yesterday's edition in the background (non-blocking) only to supplement
+    // "From yesterday" pills on older editions that lack precomputed flags.
+    const dates = state.index?.dates || [];
+    const curIdx = dates.indexOf(data.date);
+    if (curIdx !== -1 && curIdx + 1 < dates.length) {
+      const targetDate = data.date;
+      fetchJson(`${DATA_BASE}/archive/${encodeURIComponent(dates[curIdx + 1])}.json`)
+        .then((priorData) => {
+          if (!priorData || state.currentDate !== targetDate || state.briefing !== data) return;
+          state.priorBriefing = priorData;
+          const priorTop = priorData.top_news || [];
+          const hasNewTopMatch = (data.top_news || []).some(
+            (s) => !s.continued_from_prior && isContinuedFromPrior(s, priorTop)
+          );
+          if (hasNewTopMatch) renderNews(data.top_news);
+          if (state.localExpanded) renderLocalNews(data.local_news);
+        })
+        .catch(() => {});
     }
   } catch (err) {
     els.statusBanner.textContent = `Could not load briefing (${dateStr || "latest"}): ${err.message}`;
@@ -1197,7 +1305,7 @@ async function bootstrap() {
       sparkDragged = false;
       return;
     }
-    if (e.target.closest(".quote-name[data-company-domain], .quote-prev-badge[data-tooltip]")) {
+    if (e.target.closest(".quote-name[data-company-domain], .quote-prev-badge[data-tooltip], .share-btn")) {
       return;
     }
     const card = e.target.closest(".quote-card");

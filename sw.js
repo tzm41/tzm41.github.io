@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "2026-11-28-21";
+const SW_VERSION = "v-5c44c5a8";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
@@ -21,19 +21,19 @@ const PRECACHE_URLS = [
   "/briefing/icon-192.png",
   "/briefing/icon-512.png",
   "/briefing/icon-512-maskable.png",
-  "/shared/tokens.css?v=2",
-  "/shared/auth.css?v=3",
-  "/shared/briefing-base.css?v=23",
-  "/shared/theme-boot.js?v=2",
-  "/briefing/styles.css?v=65",
-  "/weekly/styles.css?v=11",
-  "/bookmarks/styles.css?v=5",
+  "/shared/tokens.css?v=b0d309e9",
+  "/shared/auth.css?v=f7b63afb",
+  "/shared/briefing-base.css?v=a4f2a482",
+  "/shared/theme-boot.js?v=65897940",
+  "/briefing/styles.css?v=a01291bb",
+  "/weekly/styles.css?v=6979eed2",
+  "/bookmarks/styles.css?v=0e266c50",
 ];
 
 const BYPASS_PATH_RE = /^\/(?:auth|user|markets|s)(?:\/|$)/;
 const ARCHIVE_JSON_RE = /^\/(briefing|weekly)\/data\/archive\/[^/]+\.json$/;
 const MUTABLE_JSON_RE =
-  /^\/(?:(?:briefing|weekly)\/data\/(?:latest|index|markets_live|country_leaders)\.json|shared\/data\/entities\.json)$/;
+  /^\/(?:(?:briefing|weekly)\/data\/(?:latest|index|markets_live|country_leaders)\.json|shared\/data\/(?:entities|places)\.json)$/;
 const STATIC_ASSET_RE = /\.(?:css|js|svg|png|ico|webp|woff2)$/i;
 
 const OFFLINE_HTML = `<!DOCTYPE html>

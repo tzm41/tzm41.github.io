@@ -266,7 +266,7 @@ function initStickyMasthead() {
   // Close overflow menu after activating non-auth controls (e.g. Customize, Refresh, Expand All)
   controls?.addEventListener("click", (e) => {
     if (!masthead.classList.contains("is-overflow-open")) return;
-    if (e.target.closest("#auth-mount, select")) return;
+    if (e.target.closest("#auth-mount, select, .share-page-btn")) return;
     if (e.target.closest("button")) {
       window.setTimeout(closeOverflow, 0);
     }
@@ -274,7 +274,7 @@ function initStickyMasthead() {
 
   document.addEventListener("click", (e) => {
     if (!masthead.classList.contains("is-overflow-open")) return;
-    if (masthead.contains(e.target)) return;
+    if (masthead.contains(e.target) || e.target.closest?.(".share-popover")) return;
     closeOverflow();
   });
 

@@ -10,7 +10,14 @@ import {
   readJsonStorage,
   writeJsonStorage,
 } from "./utils.js";
-import { renderCardToPngBlob } from "./share-card.js";
+
+let shareCardModulePromise = null;
+function loadShareCardModule() {
+  if (!shareCardModulePromise) {
+    shareCardModulePromise = import("./share-card.js");
+  }
+  return shareCardModulePromise;
+}
 
 const SHARE_ORIGIN = "https://colintan.dev";
 const SHARE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5L11 13L13.5 21Z"/><path d="M11 13L21 3" fill="none"/></svg>`;
@@ -40,12 +47,44 @@ export function buildCardShareUrl({ edition, date, id } = {}) {
   return `${SHARE_ORIGIN}/s/${ed}/${encodeURIComponent(date)}/${encodeURIComponent(id)}`;
 }
 
-export function renderShareButton({ edition, date, id, title = "story" } = {}) {
-  const url = buildCardShareUrl({ edition, date, id });
+export function buildPageShareUrl({ edition, date } = {}) {
+  const path = edition === "weekly" ? "/weekly/" : "/briefing/";
+  if (date) return `${SHARE_ORIGIN}${path}?date=${encodeURIComponent(date)}`;
+  return `${SHARE_ORIGIN}${path}`;
+}
+
+export function makeShareSlug(raw, prefix = "item", maxLen = 48) {
+  const base = String(raw || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, maxLen);
+  return `${prefix}-${base || "1"}`;
+}
+
+export function renderShareButton({
+  edition,
+  date,
+  id,
+  title = "story",
+  extraClass = "",
+  directUrl = "",
+} = {}) {
+  const url = directUrl || buildCardShareUrl({ edition, date, id });
   if (!url) return "";
   const safeUrlAttr = escapeHtml(url);
   const safeTitle = escapeHtml(String(title || "story").trim() || "story");
-  return `<button type="button" class="share-btn" data-share-url="${safeUrlAttr}" data-share-title="${safeTitle}" aria-label="Share ${safeTitle}" title="Share link to this card">${SHARE_SVG}</button>`;
+  const cls = `share-btn${extraClass ? ` ${escapeHtml(extraClass)}` : ""}`;
+  return `<button type="button" class="${cls}" data-share-url="${safeUrlAttr}" data-share-title="${safeTitle}" aria-label="Share ${safeTitle}" title="Share">${SHARE_SVG}</button>`;
+}
+
+export function syncPageShareButton(btn, { edition, date, title } = {}) {
+  if (!btn) return;
+  const url = buildPageShareUrl({ edition, date });
+  const cleanTitle = String(title || (edition === "weekly" ? "Weekly Briefing" : "Daily Briefing")).trim();
+  btn.dataset.shareUrl = url;
+  btn.dataset.shareTitle = cleanTitle;
+  btn.dataset.shareMode = edition === "weekly" ? "page-weekly" : "page-daily";
 }
 
 export const BOOKMARKS_STORAGE_KEY = "briefing-bookmarks-v1";
@@ -822,33 +861,42 @@ export function bindBookmarkToggle(
       const targetBtn = activeShareBtn;
       const shareUrl = targetBtn.dataset.shareUrl;
       const shareTitle = targetBtn.dataset.shareTitle || document.title;
-      const cardEl = targetBtn.closest?.(CARD_SELECTOR);
+      const shareMode = targetBtn.dataset.shareMode || "";
+      const isPageShare = shareMode.startsWith("page-");
+      const cardEl = isPageShare ? null : targetBtn.closest?.(CARD_SELECTOR);
+      const savedIconHtml = targetBtn.innerHTML;
       closeSharePop();
+      const masthead = document.querySelector(".masthead.is-overflow-open");
+      if (masthead) {
+        masthead.classList.remove("is-overflow-open");
+        masthead.querySelector(".masthead-overflow-btn")?.setAttribute("aria-expanded", "false");
+      }
 
       const flashCopied = () => {
         targetBtn.classList.add("is-copied");
         targetBtn.innerHTML = CHECK_SVG;
         window.setTimeout(() => {
           targetBtn.classList.remove("is-copied");
-          targetBtn.innerHTML = SHARE_SVG;
+          targetBtn.innerHTML = savedIconHtml || SHARE_SVG;
         }, 1600);
       };
 
       if (action === "link") {
         if (!shareUrl) return;
+        const noun = isPageShare ? "Page" : "Card";
         const copyFallback = () => {
           if (navigator.clipboard?.writeText) {
             navigator.clipboard
               .writeText(shareUrl)
               .then(() => {
                 flashCopied();
-                showToast("Card link copied to clipboard");
+                showToast(`${noun} link copied to clipboard`);
               })
               .catch(() => {
-                window.prompt("Copy card link:", shareUrl);
+                window.prompt(`Copy ${noun.toLowerCase()} link:`, shareUrl);
               });
           } else {
-            window.prompt("Copy card link:", shareUrl);
+            window.prompt(`Copy ${noun.toLowerCase()} link:`, shareUrl);
           }
         };
         const isTouch = window.matchMedia?.("(hover: none), (pointer: coarse)")?.matches;
@@ -863,9 +911,14 @@ export function bindBookmarkToggle(
       }
 
       if (action === "image") {
-        if (!cardEl) return;
+        if (!isPageShare && !cardEl) return;
+        const noun = isPageShare ? "Briefing" : "Card";
         try {
-          const { blob, file, filename } = await renderCardToPngBlob(cardEl, { title: shareTitle });
+          const { renderCardToPngBlob } = await loadShareCardModule();
+          const { blob, file, filename } = await renderCardToPngBlob(cardEl, {
+            title: shareTitle,
+            mode: shareMode,
+          });
           const downloadFallback = () => {
             const objUrl = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -876,14 +929,14 @@ export function bindBookmarkToggle(
             a.remove();
             window.setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
             flashCopied();
-            showToast("Card image saved");
+            showToast(`${noun} image saved`);
           };
           const copyImageFallback = async () => {
             if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
               try {
                 await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
                 flashCopied();
-                showToast("Card image copied to clipboard");
+                showToast(`${noun} image copied to clipboard`);
                 return;
               } catch {
                 // Fall back to download
@@ -909,7 +962,7 @@ export function bindBookmarkToggle(
           }
         } catch (err) {
           console.error("[share-card] failed:", err);
-          showToast("Could not render card image");
+          showToast(`Could not render ${noun.toLowerCase()} image`);
         }
       }
     });
@@ -924,6 +977,8 @@ export function bindBookmarkToggle(
       return;
     }
     activeShareBtn = btn;
+    // Warm-preload the share-card renderer while the user chooses Link vs Image
+    loadShareCardModule().catch(() => {});
     pop.classList.remove("hidden");
     const rect = btn.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
@@ -937,15 +992,16 @@ export function bindBookmarkToggle(
     pop.style.top = `${top.toFixed(1)}px`;
   };
 
-  const handler = (e) => {
+  const shareClickHandler = (e) => {
     const shareBtn = e.target?.closest?.(".share-btn[data-share-url]");
-    if (shareBtn && root.contains(shareBtn)) {
-      e.preventDefault();
-      e.stopPropagation();
-      openSharePopFor(shareBtn);
-      return;
-    }
+    if (!shareBtn) return;
+    if (!root.contains(shareBtn) && !shareBtn.dataset.shareMode?.startsWith("page-")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openSharePopFor(shareBtn);
+  };
 
+  const handler = (e) => {
     const btn = e.target?.closest?.(".bookmark-btn[data-bookmark-key]");
     if (!btn || !root.contains(btn)) return;
     e.preventDefault();
@@ -974,7 +1030,8 @@ export function bindBookmarkToggle(
     }
   };
 
-  const CARD_SELECTOR = ".news-card, .positive-card, .geo-fact-popover, .geo-mobile-card";
+  const CARD_SELECTOR =
+    ".news-card, .positive-card, .geo-fact-popover, .geo-mobile-card, .brief-panel, .quote-card:not([data-symbol]), .quote-card.is-expanded, .history-milestone, .conflict-card, .poly-card, .policy-card, .topic-card";
   let revealedCard = null;
 
   const setRevealedCard = (card) => {
@@ -988,7 +1045,7 @@ export function bindBookmarkToggle(
   };
 
   const INTERACTIVE_SKIP_SEL =
-    ".bookmark-btn, .share-btn, .tts-btn, .card-toggle-btn, .bm-lang-btn, .source-chip, .country-mention[data-country-code], [data-company-domain], [data-wiki-title], [data-tooltip], .ticker-tag, a, button";
+    ".bookmark-btn, .share-btn, .tts-btn, .card-toggle-btn, .bm-lang-btn, .source-chip, .country-mention[data-country-code], [data-company-domain], [data-wiki-title], [data-tooltip], .ticker-tag, .sparkline-wrap, a, button";
 
   const revealHandler = (e) => {
     if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
@@ -1024,6 +1081,7 @@ export function bindBookmarkToggle(
 
   root.addEventListener("click", handler);
   if (typeof document !== "undefined") {
+    document.addEventListener("click", shareClickHandler);
     document.addEventListener("pointerdown", revealHandler, { passive: true });
     document.addEventListener("click", outsideClickHandler, { passive: true });
     document.addEventListener("keydown", keydownHandler);
@@ -1032,6 +1090,7 @@ export function bindBookmarkToggle(
   return () => {
     root.removeEventListener("click", handler);
     if (typeof document !== "undefined") {
+      document.removeEventListener("click", shareClickHandler);
       document.removeEventListener("pointerdown", revealHandler);
       document.removeEventListener("click", outsideClickHandler);
       document.removeEventListener("keydown", keydownHandler);

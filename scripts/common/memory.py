@@ -37,8 +37,15 @@ def normalize_url(url: str) -> str:
 
 
 def content_tokens(text: str) -> list[str]:
-    words = re.findall(r"[a-z0-9]{4,}|[\u4e00-\u9fff]{2,}", str(text or "").lower())
-    return sorted({w for w in words if w not in _STOPWORDS})
+    low = str(text or "").lower()
+    tokens = {
+        w for w in re.findall(r"[a-z0-9]{4,}", low)
+        if w not in _STOPWORDS and not re.match(r"^\d{4}$", w)
+    }
+    for run in re.findall(r"[\u4e00-\u9fff]{2,}", low):
+        for i in range(len(run) - 1):
+            tokens.add(run[i : i + 2])
+    return sorted(tokens)
 
 
 def jaccard(a: set[str], b: set[str]) -> float:

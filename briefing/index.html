@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://briefing-markets-proxy.tzm41.workers.dev https://accounts.google.com https://cdn.jsdelivr.net https://query1.finance.yahoo.com https://corsproxy.io https://api.allorigins.win; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com https://cdn.jsdelivr.net; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self';">
   <title>Daily Briefing — News, Markets, Conflicts &amp; US Politics</title>
   <meta name="description" content="Automated daily intelligence briefing aggregating top world news, stock market &amp; sector trends, global conflict trackers, and US politics signals.">
   <!-- og:start -->
@@ -35,11 +35,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
-  <script src="../shared/theme-boot.js?v=2"></script>
-  <link rel="stylesheet" href="../shared/tokens.css?v=2">
-  <link rel="stylesheet" href="../shared/auth.css?v=3">
-  <link rel="stylesheet" href="../shared/briefing-base.css?v=23">
-  <link rel="stylesheet" href="./styles.css?v=65">
+  <script src="../shared/theme-boot.js?v=65897940"></script>
+  <link rel="stylesheet" href="../shared/tokens.css?v=b0d309e9">
+  <link rel="stylesheet" href="../shared/auth.css?v=f7b63afb">
+  <link rel="stylesheet" href="../shared/briefing-base.css?v=a4f2a482">
+  <link rel="stylesheet" href="./styles.css?v=a01291bb">
 </head>
 <body>
   <header class="masthead" id="top">
@@ -70,6 +70,10 @@
       </div>
 
       <div class="masthead-controls">
+        <button type="button" id="btn-share-page" class="masthead-icon-btn share-btn share-page-btn" data-share-mode="page-daily" data-share-url="https://colintan.dev/briefing/" data-share-title="Daily Briefing" aria-label="Share Daily Briefing" title="Share Daily Briefing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5L11 13L13.5 21Z"/><path d="M11 13L21 3"/></svg>
+        </button>
+
         <button type="button" id="btn-refresh" class="masthead-icon-btn" aria-label="Refresh briefing data" title="Refresh briefing data">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
@@ -123,7 +127,7 @@
           <div class="kpi-strip" id="kpi-strip"></div>
         </div>
 
-        <article class="brief-panel">
+        <article class="brief-panel" id="morning-panel" data-card-id="morning-brief">
           <div class="panel-header">
             <div>
               <h2>Morning Brief</h2>
@@ -143,7 +147,7 @@
           </ul>
         </article>
 
-        <article class="brief-panel afternoon-panel hidden" id="afternoon-panel">
+        <article class="brief-panel afternoon-panel hidden" id="afternoon-panel" data-card-id="afternoon-brief">
           <div class="panel-header">
             <div>
               <h2>Afternoon Brief</h2>
@@ -355,6 +359,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=130"></script>
+  <script type="module" src="./app.js?v=88311720"></script>
 </body>
 </html>

@@ -33,6 +33,9 @@ import {
   createBookmarkRegistry,
   bindBookmarkCountBadge,
   bindBookmarkToggle,
+  renderShareButton,
+  syncPageShareButton,
+  makeShareSlug,
 } from "../shared/bookmarks.js";
 import {
   initAuth,
@@ -55,7 +58,7 @@ import {
   renderTtsCardButton,
   createTtsRegistry,
   bindTtsTriggers,
-} from "../shared/tts.js";
+} from "../shared/tts-loader.js";
 
 const DATA_BASE = "./data";
 const SHARED_DATA_BASE = "../briefing/data";
@@ -97,11 +100,13 @@ const els = {
   btnPrevWeek: document.getElementById("btn-prev-week"),
   btnNextWeek: document.getElementById("btn-next-week"),
   btnExpandAll: document.getElementById("btn-expand-all"),
+  btnSharePage: document.getElementById("btn-share-page"),
   btnRefresh: document.getElementById("btn-refresh"),
   themeToggle: document.getElementById("theme-toggle"),
   authMount: document.getElementById("auth-mount"),
   navBookmarksCount: document.getElementById("nav-bookmarks-count"),
   statusBanner: document.getElementById("status-banner"),
+  digestPanel: document.getElementById("sunday-digest-panel"),
   digestList: document.getElementById("weekly-digest-list"),
   featuredQuoteCard: document.getElementById("featured-quote-card"),
   scienceNarrative: document.getElementById("science-narrative"),
@@ -122,6 +127,7 @@ const els = {
   worldMapMobileSlot: document.getElementById("world-map-mobile-slot"),
   worldMapLegend: document.getElementById("world-map-legend"),
   longreadsGrid: document.getElementById("longreads-grid"),
+  pulsePanel: document.getElementById("week-in-brief-panel"),
   pulseList: document.getElementById("pulse-list"),
   sourceHealth: document.getElementById("source-health"),
 };
@@ -186,9 +192,28 @@ function collectEditionTexts(ed) {
 
 /* ---------- Renderers ---------- */
 
+function ensurePanelShareButton(panelEl, { date, id, title, enabled = true }) {
+  if (!panelEl) return;
+  panelEl.querySelector(":scope > .share-btn")?.remove();
+  if (!enabled || !date) return;
+  const html = renderShareButton({
+    edition: "weekly",
+    date,
+    id,
+    title,
+    extraClass: "share-btn-solo",
+  });
+  if (html) panelEl.insertAdjacentHTML("afterbegin", html);
+}
+
 function renderHeader(ed) {
   renderEditionDate(els.editionDate, ed.date);
   els.generatedMeta.textContent = `Published ${fmtLocalTimestamp(ed.generated_at)}`;
+  syncPageShareButton(els.btnSharePage, {
+    edition: "weekly",
+    date: ed.date,
+    title: ed.theme_title ? `Weekly Briefing — ${ed.theme_title}` : `Weekly Briefing (${ed.date})`,
+  });
 }
 
 function renderBriefBullets(bullets = [], sectionId = "digest") {
@@ -212,9 +237,11 @@ function renderDigest(ed) {
   if (!bullets.length) {
     ttsRegistry.clearSection("digest");
     els.digestList.innerHTML = `<li class="empty-state">No weekly digest bullets available for this edition.</li>`;
+    ensurePanelShareButton(els.digestPanel, { date: ed.date, id: "sunday-digest", title: "Sunday Digest", enabled: false });
     return;
   }
   els.digestList.innerHTML = renderBriefBullets(bullets, "digest");
+  ensurePanelShareButton(els.digestPanel, { date: ed.date, id: "sunday-digest", title: "Sunday Digest", enabled: true });
 }
 
 function renderFeaturedQuote(ed) {
@@ -225,10 +252,18 @@ function renderFeaturedQuote(ed) {
     return;
   }
   els.featuredQuoteCard.classList.remove("hidden");
+  const shareHtml = renderShareButton({
+    edition: "weekly",
+    date: ed.date,
+    id: "featured-quote",
+    title: q.author ? `Quote of the Week — ${q.author}` : "Quote of the Week",
+    extraClass: "share-btn-solo",
+  });
   const contextHtml = q.context
     ? `<span class="quote-card-context">&mdash; ${formatEntitiesInPlain(q.context)}</span>`
     : "";
   els.featuredQuoteCard.innerHTML = `
+    ${shareHtml}
     <span class="quote-card-kicker">Idea &amp; Quote of the Week</span>
     <blockquote>&ldquo;${formatEntitiesInPlain(q.quote)}&rdquo;</blockquote>
     <div class="quote-card-meta">
@@ -303,9 +338,18 @@ function renderHistoryMilestones(ed) {
     els.milestonesNote.textContent = `Anniversaries for ${ed.week_label}`;
   }
   els.historyTimeline.innerHTML = milestones
-    .map(
-      (m) => `
-      <article class="history-milestone">
+    .map((m, idx) => {
+      const cardId = m.id || makeShareSlug(`${m.year || idx + 1}-${m.title || ""}`, "milestone");
+      const shareHtml = renderShareButton({
+        edition: "weekly",
+        date: ed.date,
+        id: cardId,
+        title: m.title ? `${m.year} — ${m.title}` : "This Week in History",
+        extraClass: "share-btn-solo",
+      });
+      return `
+      <article class="history-milestone" data-card-id="${escapeHtml(cardId)}">
+        ${shareHtml}
         <div class="milestone-year-col">
           <span class="milestone-year">${escapeHtml(String(m.year ?? ""))}</span>
           ${m.date_label ? `<span class="milestone-date">${escapeHtml(m.date_label)}</span>` : ""}
@@ -315,8 +359,8 @@ function renderHistoryMilestones(ed) {
           <p class="milestone-summary">${highlightSummaryHtml(m.summary)}</p>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
@@ -751,9 +795,11 @@ function renderWeekInBrief(ed) {
   if (!items.length) {
     ttsRegistry.clearSection("week_in_brief");
     els.pulseList.innerHTML = `<li class="empty-state">No macro recap available for this week.</li>`;
+    ensurePanelShareButton(els.pulsePanel, { date: ed.date, id: "week-in-brief", title: "Week in Brief", enabled: false });
     return;
   }
   els.pulseList.innerHTML = renderBriefBullets(items, "week_in_brief");
+  ensurePanelShareButton(els.pulsePanel, { date: ed.date, id: "week-in-brief", title: "Week in Brief", enabled: true });
 }
 
 function renderSourceHealth(health = {}) {
@@ -789,11 +835,21 @@ function renderEdition(ed) {
 
   focusSharedCardFromUrl({
     onBeforeFind(cardId) {
-      if ((ed.long_reads || []).some((it) => it?.id === cardId)) {
-        const body = document.getElementById("longreads-body");
-        const btn = document.getElementById("btn-toggle-longreads");
-        body?.classList.remove("hidden");
-        btn?.setAttribute("aria-expanded", "true");
+      const expand = (bodyId, btnId) => {
+        document.getElementById(bodyId)?.classList.remove("hidden");
+        document.getElementById(btnId)?.setAttribute("aria-expanded", "true");
+      };
+      if (cardId === "sunday-digest" || cardId === "featured-quote") {
+        expand("overview-body", "btn-toggle-overview");
+      } else if (cardId === "week-in-brief") {
+        expand("pulse-body", "btn-toggle-pulse");
+      } else if (
+        cardId.startsWith("milestone-") ||
+        (ed.this_week_in_history || []).some((m) => m?.id === cardId)
+      ) {
+        expand("history-body", "btn-toggle-history");
+      } else if ((ed.long_reads || []).some((it) => it?.id === cardId)) {
+        expand("longreads-body", "btn-toggle-longreads");
       }
     },
   });

@@ -4,6 +4,7 @@
 
 import { escapeHtml, readJsonStorage, writeJsonStorage } from "../shared/utils.js";
 import { COMPANY_LOGOS, renderCompanyLogoImg } from "../shared/entities.js";
+import { renderShareButton } from "../shared/bookmarks.js";
 
 export function fmtPct(val) {
   const num = Number(val ?? 0);
@@ -332,116 +333,6 @@ function recordCloudflareFetch(symbols) {
   writeJsonStorage(CF_RL_KEY, next);
 }
 
-function parseYahooChartClient(symbol, payload) {
-  const result = payload?.chart?.result?.[0];
-  if (!result) return null;
-  const meta = result.meta || {};
-  const rawTimestamps = Array.isArray(result.timestamp) ? result.timestamp : [];
-  const rawCloses = result.indicators?.quote?.[0]?.close || [];
-
-  const isRolling24h = symbol === "BTC-USD";
-  const cutoffSec = isRolling24h ? Math.floor(Date.now() / 1000) - 86400 : 0;
-
-  const valid = [];
-  for (let i = 0; i < rawTimestamps.length; i++) {
-    const ts = rawTimestamps[i];
-    const v = rawCloses[i];
-    if (v == null || !Number.isFinite(Number(v))) continue;
-    if (isRolling24h && ts < cutoffSec) continue;
-    valid.push([ts, Number(v)]);
-  }
-
-  const sparkVals = [];
-  const sparkTimes = [];
-  const step = valid.length > 96 ? Math.ceil(valid.length / 96) : 1;
-  for (let i = 0; i < valid.length; i++) {
-    if (i % step === 0 || i === valid.length - 1) {
-      sparkVals.push(Number(valid[i][1].toFixed(4)));
-      sparkTimes.push(new Date(valid[i][0] * 1000).toISOString());
-    }
-  }
-
-  const lastBar = sparkVals.length ? sparkVals[sparkVals.length - 1] : null;
-  const regularPrice =
-    typeof meta.regularMarketPrice === "number" && Number.isFinite(meta.regularMarketPrice)
-      ? meta.regularMarketPrice
-      : null;
-  const price =
-    symbol === "^TNX" || symbol.startsWith("^")
-      ? regularPrice ?? lastBar
-      : lastBar ?? regularPrice;
-  const prevClose = isRolling24h
-    ? sparkVals.length
-      ? sparkVals[0]
-      : null
-    : typeof meta.chartPreviousClose === "number" && meta.chartPreviousClose > 0
-    ? meta.chartPreviousClose
-    : typeof meta.previousClose === "number" && meta.previousClose > 0
-    ? meta.previousClose
-    : sparkVals.length
-    ? sparkVals[0]
-    : null;
-  if (price == null || !Number.isFinite(price)) return null;
-  const changePct =
-    prevClose && prevClose > 0 ? Number((((price - prevClose) / prevClose) * 100).toFixed(2)) : 0;
-
-  return {
-    symbol,
-    price: Number(price.toFixed(symbol === "^TNX" ? 3 : 2)),
-    change_pct: changePct,
-    sparkline_1d: sparkVals,
-    sparkline_1d_times: sparkTimes,
-  };
-}
-
-async function fetchSymbolViaPublicCors(symbol) {
-  const isRolling24h = symbol === "BTC-USD";
-  const rangeParams = isRolling24h
-    ? "range=2d&interval=15m"
-    : "range=1d&interval=5m&includePrePost=true";
-  const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
-    symbol
-  )}?${rangeParams}`;
-  const relays = [
-    `https://api.allorigins.win/raw?url=${encodeURIComponent(yfUrl)}`,
-    `https://corsproxy.io/?url=${encodeURIComponent(yfUrl)}`,
-  ];
-  for (const relayUrl of relays) {
-    try {
-      const ctrl = new AbortController();
-      const timer = window.setTimeout(() => ctrl.abort(), 6500);
-      const resp = await fetch(relayUrl, { signal: ctrl.signal, cache: "no-store" });
-      window.clearTimeout(timer);
-      if (!resp.ok) continue;
-      const payload = await resp.json();
-      const parsed = parseYahooChartClient(symbol, payload);
-      if (parsed) return parsed;
-    } catch {
-      // Try next public relay
-    }
-  }
-  return null;
-}
-
-async function fetchViaPublicCorsFallback(symbols) {
-  const quotes = {};
-  const batchSize = 6;
-  for (let i = 0; i < symbols.length; i += batchSize) {
-    const batch = symbols.slice(i, i + batchSize);
-    const results = await Promise.all(batch.map(fetchSymbolViaPublicCors));
-    for (const q of results) {
-      if (q) quotes[q.symbol] = q;
-    }
-  }
-  if (!Object.keys(quotes).length) return null;
-  return {
-    updated_at: new Date().toISOString(),
-    fetched_at_ms: Date.now(),
-    source: "cors-fallback",
-    quotes,
-  };
-}
-
 const NY_PARTS_FMT = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   weekday: "short",
@@ -551,8 +442,17 @@ export function createMarketsController({
         const prevBadgeHtml = prevBadge
           ? `<span class="quote-prev-badge" tabindex="0" data-tooltip="${escapeHtml(prevBadge.title)}">${escapeHtml(prevBadge.label)}</span>`
           : "";
+        const cardId = `quote-${String(q.symbol || "").replace(/[^A-Za-z0-9._-]/g, "_")}`;
+        const shareHtml = renderShareButton({
+          edition: "daily",
+          date: state.currentDate || state.briefing?.date || "",
+          id: cardId,
+          title: `${q.name} (${q.symbol})`,
+          extraClass: "share-btn-solo quote-share-btn",
+        });
         return `
-          <div class="quote-card${isExpanded ? " is-expanded" : ""}" data-symbol="${escapeHtml(q.symbol)}" role="button" tabindex="0" aria-expanded="${isExpanded}">
+          <div class="quote-card${isExpanded ? " is-expanded" : ""}" data-card-id="${escapeHtml(cardId)}" data-symbol="${escapeHtml(q.symbol)}" role="button" tabindex="0" aria-expanded="${isExpanded}">
+            ${shareHtml}
             <div class="quote-top">
               <span class="quote-name"${domainAttr}>${logoHtml}${escapeHtml(q.name)}</span>
               <span class="quote-top-right">${prevBadgeHtml}<span class="quote-sym">${escapeHtml(q.symbol)}</span></span>
@@ -846,24 +746,6 @@ export function createMarketsController({
         }
       } catch {
         // Keep daily briefing snapshot
-      }
-    }
-
-    if (activeSymbols.length) {
-      const corsPatch = await fetchViaPublicCorsFallback(activeSymbols);
-      if (corsPatch?.quotes && Object.keys(corsPatch.quotes).length) {
-        applyMarketQuotesPatch(corsPatch.quotes, corsPatch.updated_at, "cors-fallback");
-        writeJsonStorage(LIVE_CACHE_KEY, {
-          fetched_at_ms: Date.now(),
-          source: "cors-fallback",
-          snapshot: {
-            updated_at: corsPatch.updated_at,
-            watchlist: state.briefing.markets.watchlist,
-            big7: state.briefing.markets.big7,
-            sectors: state.briefing.markets.sectors,
-            fear_greed: state.briefing.markets.fear_greed,
-          },
-        });
       }
     }
   }

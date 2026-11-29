@@ -1168,14 +1168,30 @@ h3 {
 .news-card,
 .positive-card,
 .geo-fact-popover,
-.geo-mobile-card {
+.geo-mobile-card,
+.brief-panel,
+.quote-card,
+.history-milestone,
+.conflict-card,
+.poly-card,
+.policy-card,
+.topic-card {
+  position: relative;
+  overflow: hidden;
   isolation: isolate;
 }
 
 .news-card > :not(.bookmark-btn):not(.share-btn),
 .positive-card > :not(.bookmark-btn):not(.share-btn),
 .geo-fact-popover > :not(.bookmark-btn):not(.share-btn),
-.geo-mobile-card > :not(.bookmark-btn):not(.share-btn) {
+.geo-mobile-card > :not(.bookmark-btn):not(.share-btn),
+.brief-panel > :not(.bookmark-btn):not(.share-btn),
+.quote-card > :not(.bookmark-btn):not(.share-btn),
+.history-milestone > :not(.bookmark-btn):not(.share-btn),
+.conflict-card > :not(.bookmark-btn):not(.share-btn),
+.poly-card > :not(.bookmark-btn):not(.share-btn),
+.policy-card > :not(.bookmark-btn):not(.share-btn),
+.topic-card > :not(.bookmark-btn):not(.share-btn) {
   position: relative;
   z-index: 2;
 }
@@ -1184,7 +1200,13 @@ h3 {
 .positive-card > .positive-meta,
 .geo-fact-popover > .geo-fact-head,
 .geo-mobile-card > .geo-fact-head,
-.news-card > .bm-origin-row {
+.news-card > .bm-origin-row,
+.brief-panel > .panel-header,
+.conflict-card > .conflict-head,
+.poly-card > .poly-top,
+.policy-card > .policy-head,
+.topic-card > .topic-top,
+.quote-card.is-expanded > .quote-top {
   pointer-events: none;
 }
 
@@ -1192,7 +1214,13 @@ h3 {
 .positive-card > .positive-meta > *,
 .geo-fact-popover > .geo-fact-head > *,
 .geo-mobile-card > .geo-fact-head > *,
-.news-card > .bm-origin-row > * {
+.news-card > .bm-origin-row > *,
+.brief-panel > .panel-header > *,
+.conflict-card > .conflict-head > *,
+.poly-card > .poly-top > *,
+.policy-card > .policy-head > *,
+.topic-card > .topic-top > *,
+.quote-card.is-expanded > .quote-top > * {
   pointer-events: auto;
 }
 
@@ -1293,7 +1321,7 @@ h3 {
   }
 }
 
-.share-btn {
+.share-btn:not(.share-page-btn) {
   position: absolute;
   top: 0;
   right: 44px;
@@ -1316,13 +1344,17 @@ h3 {
   transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
 }
 
-.share-btn::after {
+.share-btn.share-btn-solo {
+  right: 14px;
+}
+
+.share-btn:not(.share-page-btn)::after {
   content: "";
   position: absolute;
   inset: -4px -8px -10px -8px;
 }
 
-.share-btn svg {
+.share-btn:not(.share-page-btn) svg {
   width: 21px;
   height: 21px;
   display: block;
@@ -1334,27 +1366,74 @@ h3 {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
 }
 
+/* Expanded stock cards only: hide share button when collapsed, show clearly when expanded */
+.quote-card > .quote-share-btn {
+  display: none;
+}
+
+.quote-card.is-expanded > .quote-share-btn {
+  display: inline-flex;
+  opacity: 0.78;
+  pointer-events: auto;
+  transform: translateY(-7px);
+}
+
+.quote-card.is-expanded > .quote-share-btn:hover,
+.quote-card.is-expanded > .quote-share-btn:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+  transform: translateY(1px);
+}
+
+/* Page-wise titlebar share button */
+.masthead-icon-btn.share-page-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.masthead-icon-btn.share-page-btn.is-copied {
+  color: var(--pos);
+  border-color: var(--pos);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .news-card:hover > .share-btn:not(.is-copied),
-  .positive-card:hover > .share-btn:not(.is-copied),
-  .geo-fact-popover:hover > .share-btn:not(.is-copied),
-  .geo-mobile-card:hover > .share-btn:not(.is-copied) {
+  .news-card:hover > .share-btn:not(.is-copied):not(.quote-share-btn),
+  .positive-card:hover > .share-btn:not(.is-copied):not(.quote-share-btn),
+  .geo-fact-popover:hover > .share-btn:not(.is-copied):not(.quote-share-btn),
+  .geo-mobile-card:hover > .share-btn:not(.is-copied):not(.quote-share-btn),
+  .brief-panel:hover > .share-btn:not(.is-copied):not(.quote-share-btn),
+  .quote-card:not([data-symbol]):hover > .share-btn:not(.is-copied),
+  .history-milestone:hover > .share-btn:not(.is-copied),
+  .conflict-card:hover > .share-btn:not(.is-copied),
+  .poly-card:hover > .share-btn:not(.is-copied),
+  .policy-card:hover > .share-btn:not(.is-copied),
+  .topic-card:hover > .share-btn:not(.is-copied) {
     opacity: 0.78;
     pointer-events: auto;
     transform: translateY(-7px);
   }
 }
 
-.news-card.bm-card-revealed > .share-btn:not(.is-copied),
-.positive-card.bm-card-revealed > .share-btn:not(.is-copied),
-.geo-fact-popover.bm-card-revealed > .share-btn:not(.is-copied),
-.geo-mobile-card.bm-card-revealed > .share-btn:not(.is-copied) {
+.news-card.bm-card-revealed > .share-btn:not(.is-copied):not(.quote-share-btn),
+.positive-card.bm-card-revealed > .share-btn:not(.is-copied):not(.quote-share-btn),
+.geo-fact-popover.bm-card-revealed > .share-btn:not(.is-copied):not(.quote-share-btn),
+.geo-mobile-card.bm-card-revealed > .share-btn:not(.is-copied):not(.quote-share-btn),
+.brief-panel.bm-card-revealed > .share-btn:not(.is-copied),
+.quote-card:not([data-symbol]).bm-card-revealed > .share-btn:not(.is-copied),
+.history-milestone.bm-card-revealed > .share-btn:not(.is-copied),
+.conflict-card.bm-card-revealed > .share-btn:not(.is-copied),
+.poly-card.bm-card-revealed > .share-btn:not(.is-copied),
+.policy-card.bm-card-revealed > .share-btn:not(.is-copied),
+.topic-card.bm-card-revealed > .share-btn:not(.is-copied) {
   opacity: 0.78;
   pointer-events: auto;
   transform: translateY(-7px);
 }
 
-.share-btn:focus-visible {
+.share-btn:not(.share-page-btn):focus-visible {
   opacity: 1;
   pointer-events: auto;
   color: var(--accent);
@@ -1362,7 +1441,7 @@ h3 {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .share-btn:hover,
+  .share-btn:not(.share-page-btn):not(.quote-share-btn):hover,
   .news-card:hover > .share-btn:hover,
   .news-card.bm-card-revealed > .share-btn:hover,
   .positive-card:hover > .share-btn:hover,
@@ -1370,21 +1449,35 @@ h3 {
   .geo-fact-popover:hover > .share-btn:hover,
   .geo-fact-popover.bm-card-revealed > .share-btn:hover,
   .geo-mobile-card:hover > .share-btn:hover,
-  .geo-mobile-card.bm-card-revealed > .share-btn:hover {
+  .geo-mobile-card.bm-card-revealed > .share-btn:hover,
+  .brief-panel:hover > .share-btn:hover,
+  .brief-panel.bm-card-revealed > .share-btn:hover,
+  .quote-card:not([data-symbol]):hover > .share-btn:hover,
+  .quote-card:not([data-symbol]).bm-card-revealed > .share-btn:hover,
+  .history-milestone:hover > .share-btn:hover,
+  .history-milestone.bm-card-revealed > .share-btn:hover,
+  .conflict-card:hover > .share-btn:hover,
+  .conflict-card.bm-card-revealed > .share-btn:hover,
+  .poly-card:hover > .share-btn:hover,
+  .poly-card.bm-card-revealed > .share-btn:hover,
+  .policy-card:hover > .share-btn:hover,
+  .policy-card.bm-card-revealed > .share-btn:hover,
+  .topic-card:hover > .share-btn:hover,
+  .topic-card.bm-card-revealed > .share-btn:hover {
     opacity: 1;
     color: var(--accent);
     transform: translateY(1px);
   }
 }
 
-.share-btn.is-copied {
+.share-btn:not(.share-page-btn).is-copied {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(1px);
   color: var(--pos);
 }
 
-.share-btn.is-copied svg {
+.share-btn:not(.share-page-btn).is-copied svg {
   fill: none;
 }
 
