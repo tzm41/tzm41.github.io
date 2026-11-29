@@ -15,7 +15,6 @@ const DPR = 2;
 const ICON_TIMEOUT_MS = 900;
 
 const CJK_CHAR_RE = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
-const GOOGLE_FAVICON_RE = /^https:\/\/www\.google\.com\/s2\/favicons\?.*?[?&]domain=([^&]+)/i;
 const SKIP_EL_SEL =
   ".bookmark-btn, .share-btn, .tts-btn, .card-toggle-btn, .bm-lang-btn, .geo-fact-close, .sentiment-gauge";
 
@@ -44,16 +43,17 @@ function getThemePalette() {
 function toCorsSafeIconUrl(rawSrc) {
   const src = String(rawSrc || "").trim();
   if (!src) return "";
-  const m = src.match(GOOGLE_FAVICON_RE);
-  if (m) {
-    try {
-      const domain = decodeURIComponent(m[1]).trim().toLowerCase();
+  try {
+    const base = typeof window !== "undefined" ? window.location.href : "https://colintan.dev/";
+    const u = new URL(src, base);
+    if (u.hostname === "www.google.com" && u.pathname === "/s2/favicons") {
+      const domain = (u.searchParams.get("domain") || "").trim().toLowerCase();
       if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) {
         return `/logo?domain=${encodeURIComponent(domain)}`;
       }
-    } catch {
       return "";
     }
+  } catch {
     return "";
   }
   return src;
