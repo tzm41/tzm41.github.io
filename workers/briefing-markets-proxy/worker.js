@@ -1247,6 +1247,28 @@ export default {
       return handleHtmlRewriterPreview(request, url, "weekly", false);
     }
 
+    if (url.pathname === "/logo") {
+      const domain = (url.searchParams.get("domain") || "").trim().toLowerCase();
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain) || domain.length > 100) {
+        return new Response("Invalid domain", { status: 400 });
+      }
+      const upstream = await fetch(
+        `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`,
+        { cf: { cacheTtl: 604800, cacheEverything: true } }
+      );
+      if (!upstream.ok) {
+        return new Response("Not found", { status: 404 });
+      }
+      return new Response(upstream.body, {
+        status: 200,
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") || "image/png",
+          "Cache-Control": "public, max-age=604800",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+
     if (url.pathname === "/markets" || url.pathname === "/") {
       const force = url.searchParams.get("force") === "1";
       const rawParam = url.searchParams.get("symbols");

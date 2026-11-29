@@ -11,6 +11,7 @@ routes = [
   { pattern = "colintan.dev/auth/*", zone_name = "colintan.dev" },
   { pattern = "colintan.dev/user/*", zone_name = "colintan.dev" },
   { pattern = "colintan.dev/markets", zone_name = "colintan.dev" },
+  { pattern = "colintan.dev/logo", zone_name = "colintan.dev" },
 ]
 
 [triggers]

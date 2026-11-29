@@ -498,8 +498,12 @@ function bindWorldMapEvents() {
 
   const scheduleHide = () => {
     if (pinnedGeoId) return;
+    if (document.querySelector(".share-popover:not(.hidden)")) return;
     if (geoHideTimer) clearTimeout(geoHideTimer);
-    geoHideTimer = setTimeout(() => hideGeoCard(false), 160);
+    geoHideTimer = setTimeout(() => {
+      if (document.querySelector(".share-popover:not(.hidden)")) return;
+      hideGeoCard(false);
+    }, 160);
   };
 
   const findItem = (id) => currentGeoItems.find((g) => g.id === id);
@@ -570,7 +574,8 @@ function bindWorldMapEvents() {
     }
   });
 
-  els.worldMapPopover?.addEventListener("pointerleave", () => {
+  els.worldMapPopover?.addEventListener("pointerleave", (e) => {
+    if (e.relatedTarget?.closest?.(".share-popover")) return;
     scheduleHide();
   });
 
@@ -598,6 +603,7 @@ function bindWorldMapEvents() {
       e.target.closest?.(".floating-tip") ||
       e.target.closest?.(".country-map-tip") ||
       e.target.closest?.(".source-popover") ||
+      e.target.closest?.(".share-popover") ||
       e.target.closest?.(".tts-player")
     ) {
       return;

@@ -10,10 +10,13 @@ import {
   readJsonStorage,
   writeJsonStorage,
 } from "./utils.js";
+import { renderCardToPngBlob } from "./share-card.js";
 
 const SHARE_ORIGIN = "https://colintan.dev";
 const SHARE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5L11 13L13.5 21Z"/><path d="M11 13L21 3" fill="none"/></svg>`;
 const CHECK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="19 8 10 17 5 12" fill="none"/></svg>`;
+const SHARE_LINK_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+const SHARE_IMAGE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5" ry="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
 
 function showToast(msg) {
   if (typeof document === "undefined") return;
@@ -789,48 +792,157 @@ export function bindBookmarkToggle(
 ) {
   if (!root || typeof root.addEventListener !== "function") return () => {};
 
+  let sharePop = null;
+  let activeShareBtn = null;
+
+  const closeSharePop = () => {
+    if (sharePop) sharePop.classList.add("hidden");
+    activeShareBtn = null;
+  };
+
+  const ensureSharePop = () => {
+    if (sharePop) return sharePop;
+    sharePop = document.createElement("div");
+    sharePop.className = "share-popover hidden";
+    sharePop.setAttribute("role", "menu");
+    sharePop.setAttribute("aria-label", "Share options");
+    sharePop.innerHTML = `
+      <button type="button" class="share-pop-btn" data-share-action="link" role="menuitem" aria-label="Share link" title="Share link">${SHARE_LINK_ICON_SVG}</button>
+      <button type="button" class="share-pop-btn" data-share-action="image" role="menuitem" aria-label="Share as image" title="Share as image">${SHARE_IMAGE_ICON_SVG}</button>
+    `;
+    document.body.appendChild(sharePop);
+
+    sharePop.addEventListener("click", async (ev) => {
+      const actBtn = ev.target?.closest?.(".share-pop-btn[data-share-action]");
+      if (!actBtn || !activeShareBtn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+
+      const action = actBtn.dataset.shareAction;
+      const targetBtn = activeShareBtn;
+      const shareUrl = targetBtn.dataset.shareUrl;
+      const shareTitle = targetBtn.dataset.shareTitle || document.title;
+      const cardEl = targetBtn.closest?.(CARD_SELECTOR);
+      closeSharePop();
+
+      const flashCopied = () => {
+        targetBtn.classList.add("is-copied");
+        targetBtn.innerHTML = CHECK_SVG;
+        window.setTimeout(() => {
+          targetBtn.classList.remove("is-copied");
+          targetBtn.innerHTML = SHARE_SVG;
+        }, 1600);
+      };
+
+      if (action === "link") {
+        if (!shareUrl) return;
+        const copyFallback = () => {
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard
+              .writeText(shareUrl)
+              .then(() => {
+                flashCopied();
+                showToast("Card link copied to clipboard");
+              })
+              .catch(() => {
+                window.prompt("Copy card link:", shareUrl);
+              });
+          } else {
+            window.prompt("Copy card link:", shareUrl);
+          }
+        };
+        const isTouch = window.matchMedia?.("(hover: none), (pointer: coarse)")?.matches;
+        if (isTouch && typeof navigator.share === "function") {
+          navigator.share({ title: shareTitle, url: shareUrl }).catch((err) => {
+            if (err?.name !== "AbortError") copyFallback();
+          });
+        } else {
+          copyFallback();
+        }
+        return;
+      }
+
+      if (action === "image") {
+        if (!cardEl) return;
+        try {
+          const { blob, file, filename } = await renderCardToPngBlob(cardEl, { title: shareTitle });
+          const downloadFallback = () => {
+            const objUrl = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = objUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            window.setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+            flashCopied();
+            showToast("Card image saved");
+          };
+          const copyImageFallback = async () => {
+            if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+              try {
+                await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+                flashCopied();
+                showToast("Card image copied to clipboard");
+                return;
+              } catch {
+                // Fall back to download
+              }
+            }
+            downloadFallback();
+          };
+          const isTouch = window.matchMedia?.("(hover: none), (pointer: coarse)")?.matches;
+          if (
+            isTouch &&
+            file &&
+            typeof navigator.share === "function" &&
+            (!navigator.canShare || navigator.canShare({ files: [file] }))
+          ) {
+            try {
+              await navigator.share({ files: [file], title: shareTitle });
+              flashCopied();
+            } catch (err) {
+              if (err?.name !== "AbortError") await copyImageFallback();
+            }
+          } else {
+            await copyImageFallback();
+          }
+        } catch (err) {
+          console.error("[share-card] failed:", err);
+          showToast("Could not render card image");
+        }
+      }
+    });
+
+    return sharePop;
+  };
+
+  const openSharePopFor = (btn) => {
+    const pop = ensureSharePop();
+    if (activeShareBtn === btn && !pop.classList.contains("hidden")) {
+      closeSharePop();
+      return;
+    }
+    activeShareBtn = btn;
+    pop.classList.remove("hidden");
+    const rect = btn.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const left = Math.max(
+      12,
+      Math.min(window.innerWidth - popRect.width - 12, rect.left + rect.width / 2 - popRect.width / 2)
+    );
+    let top = rect.top - popRect.height - 6;
+    if (top < 12) top = rect.bottom + 6;
+    pop.style.left = `${left.toFixed(1)}px`;
+    pop.style.top = `${top.toFixed(1)}px`;
+  };
+
   const handler = (e) => {
     const shareBtn = e.target?.closest?.(".share-btn[data-share-url]");
     if (shareBtn && root.contains(shareBtn)) {
       e.preventDefault();
       e.stopPropagation();
-      const shareUrl = shareBtn.dataset.shareUrl;
-      const shareTitle = shareBtn.dataset.shareTitle || document.title;
-      if (!shareUrl) return;
-
-      const flashCopied = () => {
-        shareBtn.classList.add("is-copied");
-        shareBtn.innerHTML = CHECK_SVG;
-        window.setTimeout(() => {
-          shareBtn.classList.remove("is-copied");
-          shareBtn.innerHTML = SHARE_SVG;
-        }, 1600);
-      };
-
-      const copyFallback = () => {
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard
-            .writeText(shareUrl)
-            .then(() => {
-              flashCopied();
-              showToast("Card link copied to clipboard");
-            })
-            .catch(() => {
-              window.prompt("Copy card link:", shareUrl);
-            });
-        } else {
-          window.prompt("Copy card link:", shareUrl);
-        }
-      };
-
-      const isTouch = window.matchMedia?.("(hover: none), (pointer: coarse)")?.matches;
-      if (isTouch && typeof navigator.share === "function") {
-        navigator.share({ title: shareTitle, url: shareUrl }).catch((err) => {
-          if (err?.name !== "AbortError") copyFallback();
-        });
-      } else {
-        copyFallback();
-      }
+      openSharePopFor(shareBtn);
       return;
     }
 
@@ -895,23 +1007,37 @@ export function bindBookmarkToggle(
   };
 
   const outsideClickHandler = (e) => {
+    if (sharePop && !sharePop.classList.contains("hidden")) {
+      if (!sharePop.contains(e.target) && !e.target?.closest?.(".share-btn")) {
+        closeSharePop();
+      }
+    }
     if (!revealedCard) return;
-    if (!revealedCard.contains(e.target)) {
+    if (!revealedCard.contains(e.target) && !sharePop?.contains(e.target)) {
       setRevealedCard(null);
     }
+  };
+
+  const keydownHandler = (e) => {
+    if (e.key === "Escape") closeSharePop();
   };
 
   root.addEventListener("click", handler);
   if (typeof document !== "undefined") {
     document.addEventListener("pointerdown", revealHandler, { passive: true });
     document.addEventListener("click", outsideClickHandler, { passive: true });
+    document.addEventListener("keydown", keydownHandler);
+    window.addEventListener("scroll", closeSharePop, { passive: true });
   }
   return () => {
     root.removeEventListener("click", handler);
     if (typeof document !== "undefined") {
       document.removeEventListener("pointerdown", revealHandler);
       document.removeEventListener("click", outsideClickHandler);
+      document.removeEventListener("keydown", keydownHandler);
+      window.removeEventListener("scroll", closeSharePop);
     }
+    sharePop?.remove();
     setRevealedCard(null);
   };
 }

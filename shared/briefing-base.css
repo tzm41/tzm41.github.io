@@ -1388,6 +1388,46 @@ h3 {
   fill: none;
 }
 
+.share-popover {
+  position: fixed;
+  z-index: 220;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+}
+
+.share-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.share-pop-btn:hover,
+.share-pop-btn:focus-visible {
+  background: var(--surface-subtle);
+  color: var(--accent);
+}
+
+.share-pop-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
 @keyframes shared-card-pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(166, 58, 43, 0.45);
