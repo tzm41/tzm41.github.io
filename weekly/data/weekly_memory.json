@@ -1,10 +1,549 @@
 {
-  "updated_at": "2026-11-27T08:43:42Z",
+  "updated_at": "2026-11-29T15:07:55Z",
   "window_editions": 3,
   "editions": [
+    "2026-11-29",
     "2026-11-27"
   ],
   "items": [
+    {
+      "date": "2026-11-29",
+      "section": "science",
+      "id": "sci-galaxy-survey-cosmos",
+      "headline": "What Makes Up the Cosmos? A 20-Year Survey Hints Something Is Missing",
+      "urls": [
+        "https://www.quantamagazine.org/what-makes-up-the-cosmos-a-20-year-survey-hints-that-something-is-missing-20261116"
+      ],
+      "tokens": [
+        "cosmos",
+        "hints",
+        "makes",
+        "missing",
+        "something",
+        "survey"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "science",
+      "id": "sci-network-perfect-resilience",
+      "headline": "Network Researchers Nail Down Theory of 'Perfect Resilience'",
+      "urls": [
+        "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120"
+      ],
+      "tokens": [
+        "down",
+        "nail",
+        "network",
+        "perfect",
+        "researchers",
+        "resilience",
+        "theory"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "science",
+      "id": "sci-earth-tectonics-2-5-billion",
+      "headline": "Earth's Tectonic Engine May Have Switched On 2.5 Billion Years Ago",
+      "urls": [
+        "https://www.sciencedaily.com/releases/2026/11/261128193114.htm"
+      ],
+      "tokens": [
+        "billion",
+        "earth",
+        "engine",
+        "switched",
+        "tectonic"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "science",
+      "id": "sci-wernicke-speech-decoded",
+      "headline": "Brain Area's Mysterious Role in Speech Decoded at Last",
+      "urls": [
+        "https://www.nature.com/articles/d41586-026-03800-x"
+      ],
+      "tokens": [
+        "area",
+        "brain",
+        "decoded",
+        "last",
+        "mysterious",
+        "role",
+        "speech"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "science",
+      "id": "sci-black-hole-collisions-law",
+      "headline": "Black Hole Collisions May Obey a Surprisingly Simple Law of Nature",
+      "urls": [
+        "https://www.sciencedaily.com/releases/2026/11/261126063330.htm"
+      ],
+      "tokens": [
+        "black",
+        "collisions",
+        "hole",
+        "nature",
+        "obey",
+        "simple",
+        "surprisingly"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "long_reads",
+      "id": "lr-energy-of-thought",
+      "headline": "The Energy of Thought: What Cognitive Models Keep Missing",
+      "urls": [
+        "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something"
+      ],
+      "tokens": [
+        "cognitive",
+        "energy",
+        "keep",
+        "missing",
+        "models",
+        "thought"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "long_reads",
+      "id": "lr-grandmother-was-a-seal",
+      "headline": "My Grandmother Was a Seal: Selkie Myths and Kinship With Nature",
+      "urls": [
+        "https://aeon.co/essays/do-you-have-a-selkie-or-a-seal-in-the-family"
+      ],
+      "tokens": [
+        "grandmother",
+        "kinship",
+        "myths",
+        "nature",
+        "seal",
+        "selkie"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "long_reads",
+      "id": "lr-lab-grown-meat",
+      "headline": "Lab-Grown Meat Was Supposed to Save the World. What Happened?",
+      "urls": [
+        "https://www.theguardian.com/news/audio/2026/nov/27/lab-grown-meat-was-supposed-to-save-the-world-what-happened-podcast"
+      ],
+      "tokens": [
+        "grown",
+        "happened",
+        "meat",
+        "save",
+        "supposed",
+        "world"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "long_reads",
+      "id": "lr-parenting-by-ai",
+      "headline": "At Least It Remembers: What Happens When AI Becomes a Child's Steadfast Listener",
+      "urls": [
+        "https://aeon.co/essays/what-would-parenting-by-ai-look-like"
+      ],
+      "tokens": [
+        "becomes",
+        "child",
+        "happens",
+        "least",
+        "listener",
+        "remembers",
+        "steadfast"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "history",
+      "id": "hist-swiss-bronze-age-ice",
+      "headline": "Retreating Swiss Ice Reveals Early Bronze Age Jewelry",
+      "urls": [
+        "https://archaeology.org/news/2026/11/23/early-bronze-age-jewelry-discovered-in-switzerland"
+      ],
+      "tokens": [
+        "bronze",
+        "early",
+        "jewelry",
+        "retreating",
+        "reveals",
+        "swiss"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "history",
+      "id": "hist-australia-first-nations-diet",
+      "headline": "Researchers Evaluate Dietary Variety of Australia's First Nations",
+      "urls": [
+        "https://archaeology.org/news/2026/11/25/researchers-evaluate-variety-in-diet-of-australias-first-nations"
+      ],
+      "tokens": [
+        "australia",
+        "dietary",
+        "evaluate",
+        "nations",
+        "researchers",
+        "variety"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "history",
+      "id": "hist-roman-britain-isotopes",
+      "headline": "Isotope Study Reveals Long-Distance Travel to Roman Britain's First Capital",
+      "urls": [
+        "https://archaeology.org/news/2026/11/23/study-suggests-people-traveled-long-distances-to-roman-britains-first-capital"
+      ],
+      "tokens": [
+        "britain",
+        "capital",
+        "distance",
+        "isotope",
+        "long",
+        "reveals",
+        "roman",
+        "study",
+        "travel"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "history",
+      "id": "hist-scandinavia-crusades-viking",
+      "headline": "How Scandinavian Crusades Took the Form of Viking Raids",
+      "urls": [
+        "https://www.smithsonianmag.com/history/scandinavian-countries-slowly-converted-christianity-crusades-took-form-viking-raids-180989836"
+      ],
+      "tokens": [
+        "crusades",
+        "form",
+        "raids",
+        "scandinavian",
+        "took",
+        "viking"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "featured_quote",
+      "id": "",
+      "headline": "Carl Sagan: Somewhere, something incredible is waiting to be known.",
+      "urls": [],
+      "tokens": [
+        "carl",
+        "incredible",
+        "known",
+        "sagan",
+        "something",
+        "somewhere",
+        "waiting"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "culture",
+      "id": "cult-nur-tucker-yilki-horses",
+      "headline": "Nur Tucker Captures Anatolia's Semi-Wild Yilki Horses",
+      "urls": [
+        "https://www.thisiscolossal.com/2026/11/the-untold-story-of-the-yilki-horse-nur-tucker-book"
+      ],
+      "tokens": [
+        "anatolia",
+        "captures",
+        "horses",
+        "semi",
+        "tucker",
+        "wild",
+        "yilki"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "culture",
+      "id": "cult-hoor-al-qasimi-venice-biennale",
+      "headline": "Hoor Al-Qasimi Tapped to Curate the 2028 Venice Biennale",
+      "urls": [
+        "https://news.artnet.com/art-world/hoor-al-qasimi-venice-biennale-2842478"
+      ],
+      "tokens": [
+        "biennale",
+        "curate",
+        "hoor",
+        "qasimi",
+        "tapped",
+        "venice"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "culture",
+      "id": "cult-brussels-kanal-museum",
+      "headline": "Brussels's New $252M Kanal Art Museum Opens After 12 Years",
+      "urls": [
+        "https://news.artnet.com/art-world/kanal-centre-pompidou-brussels-2841591"
+      ],
+      "tokens": [
+        "252m",
+        "brussels",
+        "kanal",
+        "museum",
+        "opens"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "culture",
+      "id": "cult-wildwood-laika-stop-motion",
+      "headline": "'Wildwood' Becomes the Longest Stop-Motion Animated Film Ever Made",
+      "urls": [
+        "https://www.smithsonianmag.com/arts-culture/wildwood-is-the-longest-stop-motion-animated-film-ever-each-frame-of-the-movie-is-a-marvel-of-handcrafted-world-building-180989742"
+      ],
+      "tokens": [
+        "animated",
+        "becomes",
+        "ever",
+        "film",
+        "longest",
+        "made",
+        "motion",
+        "stop",
+        "wildwood"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "culture",
+      "id": "cult-book-of-the-human-body",
+      "headline": "'The Book of the Human Body' Surveys 2,000 Years of Anatomical Inquiry",
+      "urls": [
+        "https://www.thisiscolossal.com/2026/11/the-book-of-the-human-body-taschen-anthology"
+      ],
+      "tokens": [
+        "anatomical",
+        "body",
+        "book",
+        "human",
+        "inquiry",
+        "surveys"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:geology",
+      "id": "geo-cenote-ik-kil",
+      "headline": "Yucatán — Cenote Ik Kil — A Collapsed Limestone Skylight Above an Aquifer",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Ik_Kil"
+      ],
+      "tokens": [
+        "above",
+        "aquifer",
+        "cenote",
+        "collapsed",
+        "limestone",
+        "skylight",
+        "yucat"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:geology",
+      "id": "geo-waitomo-caves",
+      "headline": "Waitomo — Waitomo Glowworm Caves — Bioluminescent Ceilings in Ancient Limestone",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Waitomo_Glowworm_Caves"
+      ],
+      "tokens": [
+        "ancient",
+        "bioluminescent",
+        "caves",
+        "ceilings",
+        "glowworm",
+        "limestone",
+        "waitomo"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:geology",
+      "id": "geo-reynisdrangar",
+      "headline": "Vík í Mýrdal — Reynisdrangar — Volcanic Basalt Spires Rising From Atlantic Surf",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Reynisdrangar"
+      ],
+      "tokens": [
+        "atlantic",
+        "basalt",
+        "rdal",
+        "reynisdrangar",
+        "rising",
+        "spires",
+        "surf",
+        "volcanic"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:geology",
+      "id": "geo-pamukkale",
+      "headline": "Pamukkale — Pamukkale — Calcium-Rich Thermal Springs Sculpting White Terraces",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Pamukkale"
+      ],
+      "tokens": [
+        "calcium",
+        "pamukkale",
+        "rich",
+        "sculpting",
+        "springs",
+        "terraces",
+        "thermal",
+        "white"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:geology",
+      "id": "geo-lake-baikal",
+      "headline": "Lake Baikal — Lake Baikal — Earth's Deepest Rift Holding 20% of Unfrozen Freshwater",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Lake_Baikal"
+      ],
+      "tokens": [
+        "baikal",
+        "deepest",
+        "earth",
+        "freshwater",
+        "holding",
+        "lake",
+        "rift",
+        "unfrozen"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:geology",
+      "id": "geo-dallol-danakil",
+      "headline": "Dallol — Dallol — Acidic Neon Springs in the Danakil Depression",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Dallol_%28hydrothermal_system%29"
+      ],
+      "tokens": [
+        "acidic",
+        "dallol",
+        "danakil",
+        "depression",
+        "neon",
+        "springs"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:cuisine",
+      "id": "cui-new-orleans-gumbo",
+      "headline": "New Orleans — New Orleans · Gumbo — Dark Chocolate Roux Meeting Gulf Coast Heritage",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Gumbo"
+      ],
+      "tokens": [
+        "chocolate",
+        "coast",
+        "dark",
+        "gulf",
+        "gumbo",
+        "heritage",
+        "meeting",
+        "orleans",
+        "roux"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:cuisine",
+      "id": "cui-marrakesh-tangia",
+      "headline": "Marrakesh — Marrakesh · Lamb Tangia — Slow-Braised in Hammam Furnace Ashes",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Tangia"
+      ],
+      "tokens": [
+        "ashes",
+        "braised",
+        "furnace",
+        "hammam",
+        "lamb",
+        "marrakesh",
+        "slow",
+        "tangia"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:cuisine",
+      "id": "cui-lyon-quenelles",
+      "headline": "Lyon — Lyon · Quenelles de Brochet — Whipped Pike Soufflé in Crayfish Sauce",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Quenelle"
+      ],
+      "tokens": [
+        "brochet",
+        "crayfish",
+        "lyon",
+        "pike",
+        "quenelles",
+        "sauce",
+        "souffl",
+        "whipped"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:cuisine",
+      "id": "cui-lima-ceviche",
+      "headline": "Lima — Lima · Ceviche Clásico — Cold-Cured Catch Brightened by Leche de Tigre",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Ceviche"
+      ],
+      "tokens": [
+        "brightened",
+        "catch",
+        "ceviche",
+        "cold",
+        "cured",
+        "leche",
+        "lima",
+        "sico",
+        "tigre"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "section": "around_world:cuisine",
+      "id": "cui-chengdu-mapo-tofu",
+      "headline": "Chengdu — Chengdu · Mapo Tofu — Silken Cubes in Fermented Bean & Peppercorn Oil",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Mapo_tofu"
+      ],
+      "tokens": [
+        "bean",
+        "chengdu",
+        "cubes",
+        "fermented",
+        "mapo",
+        "peppercorn",
+        "silken",
+        "tofu"
+      ]
+    },
     {
       "date": "2026-11-27",
       "section": "science",

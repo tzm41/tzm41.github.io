@@ -1,0 +1,781 @@
+{
+  "schema_version": "1.1",
+  "archive_ttl_days": 182,
+  "date": "2026-11-29",
+  "week_label": "Nov 23 – 29, 2026",
+  "generated_at": "2026-11-29T15:04:24Z",
+  "theme_title": "Signals Across Deep Time",
+  "digest": [
+    {
+      "text": "Cosmologists and computer scientists uncovered simpler underlying rules in both galaxy surveys and network routing.",
+      "points": [
+        "A **20-year galaxy survey** released final results hinting that a piece of the standard cosmological model may be missing.",
+        "Computer scientists identified **four simple network structures** responsible for routing loops, nailing down a theory of perfect resilience."
+      ],
+      "category": "Science",
+      "sentiment": "positive"
+    },
+    {
+      "text": "Geologists traced Earth's tectonic engine back 2.5 billion years while neuroscientists decoded speech processing in Wernicke's area.",
+      "points": [
+        "Ancient rock chemistry suggests **Earth's plate-tectonic engine** switched on roughly 2.5 billion years ago.",
+        "Direct brain recordings revealed **how Wernicke's area** processes spoken language, solving a decades-old neuroscience puzzle."
+      ],
+      "category": "Science",
+      "sentiment": "positive"
+    },
+    {
+      "text": "Brussels inaugurated its $252M Kanal museum as stop-motion studio Laika unveiled the longest handcrafted animated film ever made.",
+      "points": [
+        "After 12 years of development, **Brussels's $252 million Kanal museum** opened as the city's first dedicated modern and contemporary art institution.",
+        "Laika costume designer *Deborah Cook* detailed the miniature craftsmanship behind *Wildwood*, the **longest stop-motion animated film** ever produced."
+      ],
+      "category": "Culture & Arts",
+      "sentiment": "positive"
+    },
+    {
+      "text": "Retreating Alpine ice revealed Bronze Age jewelry while isotope studies mapped long-distance travel to Roman Britain's first capital.",
+      "points": [
+        "Melting glaciers in Switzerland exposed an **Early Bronze Age bronze neck ring**, adding to high-altitude archaeological finds.",
+        "Strontium and lead isotope analysis showed **people traveled vast distances** to reach Roman Britain's earliest capital."
+      ],
+      "category": "History",
+      "sentiment": "neutral"
+    },
+    {
+      "text": "Long reads examined the hidden energy costs of human thought and why lab-grown meat stalled on its promise to reshape food.",
+      "points": [
+        "Philosophers *David Colaço* and *Philipp Haueis* argued that cognitive models **overlook the metabolic energy of thought**.",
+        "A Guardian investigation traced **why cultivated meat has struggled** to scale commercially despite years of climate-tech hype."
+      ],
+      "category": "Long Reads",
+      "sentiment": "neutral"
+    }
+  ],
+  "featured_quote": {
+    "quote": "Somewhere, something incredible is waiting to be known.",
+    "author": "Carl Sagan",
+    "context": "Astronomer and science communicator on the enduring drive of scientific inquiry"
+  },
+  "science": {
+    "narrative": "This week's discoveries bridge **cosmic-scale anomalies and cellular precision**, from a 20-year galaxy survey challenging standard cosmology to new insights into **plate tectonics, speech decoding, and resilient networks**.",
+    "items": [
+      {
+        "id": "sci-galaxy-survey-cosmos",
+        "category": "Astrophysics",
+        "discipline": "Cosmology",
+        "headline": "What Makes Up the Cosmos? A 20-Year Survey Hints Something Is Missing",
+        "summary": "An era-defining **20-year galaxy survey** has released its final measurements of cosmic structure, revealing subtle tensions with the leading Lambda-CDM model of cosmology. Researchers say the **discrepancy points toward missing physics** in how dark matter or dark energy behaves over cosmic time.",
+        "takeaway": "Two decades of precision sky mapping suggest **standard cosmology may need revision**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Quanta Magazine",
+            "url": "https://www.quantamagazine.org/what-makes-up-the-cosmos-a-20-year-survey-hints-that-something-is-missing-20261116/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-network-perfect-resilience",
+        "category": "Computer Science",
+        "discipline": "Distributed Systems",
+        "headline": "Network Researchers Nail Down Theory of 'Perfect Resilience'",
+        "summary": "When links fail in a communication network, packets can get trapped in endless forwarding loops. Computer scientists proved that **just four simple network structures** cause these loops, establishing a **complete mathematical theory of perfect resilience**.",
+        "takeaway": "Identifying four loop-inducing motifs unlocks **provably resilient routing protocols**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Quanta Magazine",
+            "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-wernicke-speech-decoded",
+        "category": "Neuroscience",
+        "discipline": "Cognitive Neuroscience",
+        "headline": "Brain Area's Mysterious Role in Speech Decoded at Last",
+        "summary": "For over a century, **Wernicke's area** has been linked to understanding spoken words, yet its exact computations remained elusive. New direct brain recordings show how neural populations there **parse acoustic phonemes into structured meaning** in real time.",
+        "takeaway": "High-resolution brain recordings finally **clarify how human cortex turns sound into language**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Nature",
+            "url": "https://www.nature.com/articles/d41586-026-03800-x"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-earth-tectonics-2-5-billion",
+        "category": "Earth Science",
+        "discipline": "Geochemistry",
+        "headline": "Earth's Tectonic Engine May Have Switched On 2.5 Billion Years Ago",
+        "summary": "A chemical fingerprint preserved in ancient rocks reveals a **fundamental planetary transition** roughly 2.5 billion years ago. Geologists conclude the shift marks when **modern plate tectonics began recycling crust** at global scale.",
+        "takeaway": "Rock chemistry pins the **onset of modern plate tectonics** to the Archean-Proterozoic boundary.",
+        "reader_text": "",
+        "sentiment": "neutral",
+        "sources": [
+          {
+            "name": "ScienceDaily",
+            "url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-black-hole-collisions-law",
+        "category": "Physics",
+        "discipline": "General Relativity",
+        "headline": "Black Hole Collisions May Obey a Surprisingly Simple Law of Nature",
+        "summary": "Physicists analyzing gravitational-wave mergers uncovered a **compact governing relationship** behind black hole collisions. Rather than requiring full numerical relativity for every parameter, **key merger outcomes follow a simple scaling law**.",
+        "takeaway": "Even the universe's **most violent mergers** obey elegant underlying symmetry.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "ScienceDaily",
+            "url": "https://www.sciencedaily.com/releases/2026/11/261126063330.htm"
+          }
+        ],
+        "entities": []
+      }
+    ]
+  },
+  "culture": {
+    "narrative": "Across museums, cinema, and publishing, creators leaned into **tactile craft and long-horizon institution building**, from Brussels's new contemporary art landmark to **handcrafted stop-motion animation** and anatomical art history.",
+    "items": [
+      {
+        "id": "cult-brussels-kanal-museum",
+        "category": "Museums",
+        "discipline": "Architecture & Art",
+        "headline": "Brussels's New $252M Kanal Art Museum Opens After 12 Years",
+        "summary": "After more than a decade of planning inside a former Citroën garage, **Kanal** has opened as Brussels's first major museum dedicated to modern and contemporary art. The **$252 million cultural hub** anchors a sweeping urban revitalization along the city's canal.",
+        "takeaway": "Brussels finally gains a **flagship contemporary art institution** in a converted industrial landmark.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Artnet News",
+            "url": "https://news.artnet.com/art-world/kanal-centre-pompidou-brussels-2841591"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-wildwood-laika-stop-motion",
+        "category": "Cinema",
+        "discipline": "Animation & Design",
+        "headline": "'Wildwood' Becomes the Longest Stop-Motion Animated Film Ever Made",
+        "summary": "Costume designer *Deborah Cook* at studio Laika shared how artisans built **thousands of miniature garments** for *Wildwood*, set in Oregon's forests. Every frame showcases **painstaking physical world-building** rarely seen in an era of digital animation.",
+        "takeaway": "*Wildwood* proves **tactile, frame-by-frame craft** still pushes cinematic boundaries.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Smithsonian",
+            "url": "https://www.smithsonianmag.com/arts-culture/wildwood-is-the-longest-stop-motion-animated-film-ever-each-frame-of-the-movie-is-a-marvel-of-handcrafted-world-building-180989742/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-hoor-al-qasimi-venice-biennale",
+        "category": "Visual Arts",
+        "discipline": "Curatorial Practice",
+        "headline": "Hoor Al-Qasimi Tapped to Curate the 2028 Venice Biennale",
+        "summary": "Emirati curator *Hoor Al-Qasimi*, who recently helmed Japan's Aichi Triennial and the Biennale of Sydney, has been appointed to **lead the 2028 Venice Biennale**. Her selection signals continued momentum toward **transnational and Global South curatorial voices**.",
+        "takeaway": "The 2028 Venice Biennale will be shaped by **one of the art world's most globally connected curators**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Artnet News",
+            "url": "https://news.artnet.com/art-world/hoor-al-qasimi-venice-biennale-2842478"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-book-of-the-human-body",
+        "category": "Books & Illustration",
+        "discipline": "Art History",
+        "headline": "'The Book of the Human Body' Surveys 2,000 Years of Anatomical Inquiry",
+        "summary": "A sweeping new anthology, *The Book of the Human Body*, gathers **two millennia of anatomical drawings, woodcuts, and medical illustrations**. The volume traces how artists and physicians collaborated to **visualize the hidden architecture of human life**.",
+        "takeaway": "Anatomical illustration sits at the **crossroads of scientific discovery and visual art**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Colossal",
+            "url": "https://www.thisiscolossal.com/2026/11/the-book-of-the-human-body-taschen-anthology/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-nur-tucker-yilki-horses",
+        "category": "Photography",
+        "discipline": "Documentary Photography",
+        "headline": "Nur Tucker Captures Anatolia's Semi-Wild Yilki Horses",
+        "summary": "In her new photobook *The Untold Story of the Yilki Horse*, British-Turkish photographer *Nur Tucker* documents **semi-wild horses roaming central Anatolia**. The series preserves a **vanishing pastoral heritage** shaped by seasonal release and resilience.",
+        "takeaway": "*Nur Tucker*'s photographs illuminate **living cultural bonds between Anatolian communities and wild herds**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Colossal",
+            "url": "https://www.thisiscolossal.com/2026/11/the-untold-story-of-the-yilki-horse-nur-tucker-book/"
+          }
+        ],
+        "entities": []
+      }
+    ]
+  },
+  "history": {
+    "narrative": "Archaeology and historical scholarship this week highlighted **mobility across ancient landscapes**, from Roman Britain and medieval Scandinavia to **glacial finds in the Swiss Alps** and First Nations diets in Australia.",
+    "items": [
+      {
+        "id": "hist-roman-britain-isotopes",
+        "category": "Archaeology",
+        "discipline": "Bioarchaeology",
+        "headline": "Isotope Study Reveals Long-Distance Travel to Roman Britain's First Capital",
+        "summary": "Researchers at Durham University analyzed **strontium and lead isotopes** from burials associated with Roman Britain's earliest capital. The chemical signatures show that **individuals migrated across long distances** from beyond the local region.",
+        "takeaway": "Early Roman urban centers in Britain were **far more cosmopolitan than previously assumed**.",
+        "reader_text": "",
+        "sentiment": "neutral",
+        "sources": [
+          {
+            "name": "Archaeology",
+            "url": "https://archaeology.org/news/2026/11/23/study-suggests-people-traveled-long-distances-to-roman-britains-first-capital/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "hist-swiss-bronze-age-ice",
+        "category": "Archaeology",
+        "discipline": "Glacial Archaeology",
+        "headline": "Retreating Swiss Ice Reveals Early Bronze Age Jewelry",
+        "summary": "Melting alpine ice in Switzerland exposed a **rigid bronze neck ring** dating back to the Early Bronze Age. High-altitude finds like this demonstrate that **mountain passes were actively traversed millennia ago**.",
+        "takeaway": "Glacial melt continues to **unlock fragile prehistoric artifacts** preserved in alpine ice.",
+        "reader_text": "",
+        "sentiment": "neutral",
+        "sources": [
+          {
+            "name": "Archaeology",
+            "url": "https://archaeology.org/news/2026/11/23/early-bronze-age-jewelry-discovered-in-switzerland/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "hist-scandinavia-crusades-viking",
+        "category": "Medieval History",
+        "discipline": "European History",
+        "headline": "How Scandinavian Crusades Took the Form of Viking Raids",
+        "summary": "A new book by historian *Thomas Williams* examines how **Scandinavian kingdoms adopted Christian crusading** while retaining familiar Viking raiding tactics. The work bridges a gap between **Norse maritime culture and medieval church politics**.",
+        "takeaway": "Northern conversion **transformed Viking-style expeditions into sanctioned crusades**.",
+        "reader_text": "",
+        "sentiment": "neutral",
+        "sources": [
+          {
+            "name": "Smithsonian",
+            "url": "https://www.smithsonianmag.com/history/scandinavian-countries-slowly-converted-christianity-crusades-took-form-viking-raids-180989836/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "hist-australia-first-nations-diet",
+        "category": "Archaeology",
+        "discipline": "Environmental Archaeology",
+        "headline": "Researchers Evaluate Dietary Variety of Australia's First Nations",
+        "summary": "Led by *Tiina Manne* at the University of Queensland, researchers examined archaeological assemblages to assess **how Australia's First Nations adapted diets** across shifting environments. The findings underscore **deep ecological knowledge and resource diversity**.",
+        "takeaway": "Archaeological evidence reveals **sophisticated, varied subsistence strategies** across prehistoric Australia.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Archaeology",
+            "url": "https://archaeology.org/news/2026/11/25/researchers-evaluate-variety-in-diet-of-australias-first-nations/"
+          }
+        ],
+        "entities": []
+      }
+    ]
+  },
+  "this_week_in_history": [
+    {
+      "id": "twh-origin-of-species-1859",
+      "year": "1859",
+      "date_label": "Nov 24",
+      "title": "Darwin Publishes 'On the Origin of Species'",
+      "summary": "*Charles Darwin* published *On the Origin of Species*, introducing **natural selection** as the driving mechanism of biological evolution and transforming modern science."
+    },
+    {
+      "id": "twh-tutankhamun-tomb-1922",
+      "year": "1922",
+      "date_label": "Nov 26",
+      "title": "Howard Carter Enters Tutankhamun's Burial Chamber",
+      "summary": "British archaeologist *Howard Carter* and *George Herbert, 5th Earl of Carnarvon* peered into the **intact tomb of Pharaoh Tutankhamun** in Egypt's Valley of the Kings."
+    },
+    {
+      "id": "twh-casablanca-premiere-1942",
+      "year": "1942",
+      "date_label": "Nov 26",
+      "title": "'Casablanca' Premieres in New York City",
+      "summary": "Directed by *Michael Curtiz* and starring *Humphrey Bogart* and *Ingrid Bergman*, *Casablanca* debuted at the Hollywood Theater, becoming **one of cinema's most enduring classics**."
+    },
+    {
+      "id": "twh-nobel-will-1895",
+      "year": "1895",
+      "date_label": "Nov 27",
+      "title": "Alfred Nobel Signs Will Establishing the Nobel Prizes",
+      "summary": "Swedish chemist *Alfred Nobel* signed his final will in Paris, dedicating his fortune to **annual prizes in physics, chemistry, medicine, literature, and peace**."
+    }
+  ],
+  "around_the_world": [
+    {
+      "id": "geo-waitomo-caves",
+      "kind": "geology",
+      "place": "Waitomo",
+      "region": "New Zealand",
+      "country_code": "nz",
+      "lat": -38.2608,
+      "lon": 175.1035,
+      "feature_type": "Limestone Karst Caves",
+      "title": "Waitomo Glowworm Caves — Bioluminescent Ceilings in Ancient Limestone",
+      "fact": "Formed over **30 million years** from fossilized marine skeletons, Waitomo's subterranean limestone caverns host *Arachnocampa luminosa* glowworms that illuminate underground rivers like a starry sky.",
+      "reader_text": "",
+      "wiki_title": "Waitomo_Glowworm_Caves"
+    },
+    {
+      "id": "geo-pamukkale",
+      "kind": "geology",
+      "place": "Pamukkale",
+      "region": "Turkey",
+      "country_code": "tr",
+      "lat": 37.9204,
+      "lon": 29.1208,
+      "feature_type": "Travertine Terraces",
+      "title": "Pamukkale — Calcium-Rich Thermal Springs Sculpting White Terraces",
+      "fact": "As **geothermal waters saturated with calcium bicarbonate** spill down the hillside and degas carbon dioxide, they precipitate dazzling white travertine pools known as the 'Cotton Castle.'",
+      "reader_text": "",
+      "wiki_title": "Pamukkale"
+    },
+    {
+      "id": "geo-dallol-danakil",
+      "kind": "geology",
+      "place": "Dallol",
+      "region": "Ethiopia",
+      "country_code": "et",
+      "lat": 14.2417,
+      "lon": 40.2994,
+      "feature_type": "Hydrothermal Salt Crater",
+      "title": "Dallol — Acidic Neon Springs in the Danakil Depression",
+      "fact": "Sitting **125 meters below sea level** at a triple tectonic junction, Dallol's hyper-acidic, iron- and sulfur-rich brines paint the desert crust in **vivid yellow, green, and rust**.",
+      "reader_text": "",
+      "wiki_title": "Dallol_(hydrothermal_system)"
+    },
+    {
+      "id": "geo-lake-baikal",
+      "kind": "geology",
+      "place": "Lake Baikal",
+      "region": "Siberia, Russia",
+      "country_code": "ru",
+      "lat": 53.5587,
+      "lon": 108.165,
+      "feature_type": "Continental Rift Lake",
+      "title": "Lake Baikal — Earth's Deepest Rift Holding 20% of Unfrozen Freshwater",
+      "fact": "Carved by an active **25-million-year-old continental rift**, Lake Baikal plunges **1,642 meters deep** and contains more liquid freshwater than all five North American Great Lakes combined.",
+      "reader_text": "",
+      "wiki_title": "Lake_Baikal"
+    },
+    {
+      "id": "geo-reynisdrangar",
+      "kind": "geology",
+      "place": "Vík í Mýrdal",
+      "region": "Iceland",
+      "country_code": "is",
+      "lat": 63.4042,
+      "lon": -19.0453,
+      "feature_type": "Basalt Sea Stacks",
+      "title": "Reynisdrangar — Volcanic Basalt Spires Rising From Atlantic Surf",
+      "fact": "These jagged **66-meter basalt sea stacks** formed when volcanic lava cooled rapidly into hexagonal columns before North Atlantic waves eroded away the surrounding headland.",
+      "reader_text": "",
+      "wiki_title": "Reynisdrangar"
+    },
+    {
+      "id": "geo-cenote-ik-kil",
+      "kind": "geology",
+      "place": "Yucatán",
+      "region": "Mexico",
+      "country_code": "mx",
+      "lat": 20.6611,
+      "lon": -88.5503,
+      "feature_type": "Karst Sinkhole",
+      "title": "Cenote Ik Kil — A Collapsed Limestone Skylight Above an Aquifer",
+      "fact": "Formed when **acidic rainwater dissolved porous Yucatán limestone** until the cavern roof collapsed, Ik Kil drops 26 meters to a freshwater pool fed by a vast subterranean river network.",
+      "reader_text": "",
+      "wiki_title": "Ik_Kil"
+    },
+    {
+      "id": "cui-lyon-quenelles",
+      "kind": "cuisine",
+      "place": "Lyon",
+      "region": "France",
+      "country_code": "fr",
+      "lat": 45.764,
+      "lon": 4.8357,
+      "feature_type": "River-Fish Dumplings",
+      "title": "Lyon · Quenelles de Brochet — Whipped Pike Soufflé in Crayfish Sauce",
+      "fact": "A pillar of Lyonnaise *bouchon* cooking, **pike and panade are whipped with butter and eggs** into airy ovals, poached, and baked in a rich *Nantua* crayfish sauce until puffed.",
+      "reader_text": "",
+      "wiki_title": "Quenelle"
+    },
+    {
+      "id": "cui-lima-ceviche",
+      "kind": "cuisine",
+      "place": "Lima",
+      "region": "Peru",
+      "country_code": "pe",
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "feature_type": "Citrus-Cured Seafood",
+      "title": "Lima · Ceviche Clásico — Cold-Cured Catch Brightened by Leche de Tigre",
+      "fact": "Fresh Pacific whitefish is **cured in minutes with key lime juice**, *ají limo* chili, and red onion, creating *leche de tigre*—served alongside sweet potato and giant Andean *choclo* corn.",
+      "reader_text": "",
+      "wiki_title": "Ceviche"
+    },
+    {
+      "id": "cui-chengdu-mapo-tofu",
+      "kind": "cuisine",
+      "place": "Chengdu",
+      "region": "China",
+      "country_code": "cn",
+      "lat": 30.5728,
+      "lon": 104.0668,
+      "feature_type": "Sichuan Braised Tofu",
+      "title": "Chengdu · Mapo Tofu — Silken Cubes in Fermented Bean & Peppercorn Oil",
+      "fact": "Created in 1862 in Chengdu, **tender tofu is gently simmered** with *Pixian doubanjiang* fermented broad-bean paste, fermented black beans, minced beef, and numbing **Sichuan peppercorns**.",
+      "reader_text": "",
+      "wiki_title": "Mapo_tofu"
+    },
+    {
+      "id": "cui-marrakesh-tangia",
+      "kind": "cuisine",
+      "place": "Marrakesh",
+      "region": "Morocco",
+      "country_code": "ma",
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "feature_type": "Ember-Roasted Clay Pot",
+      "title": "Marrakesh · Lamb Tangia — Slow-Braised in Hammam Furnace Ashes",
+      "fact": "Sealed inside a **tall clay urn with preserved lemon, saffron, cumin, and smen**, lamb shank is buried for hours in the glowing embers of a neighborhood *hammam* furnace.",
+      "reader_text": "",
+      "wiki_title": "Tangia"
+    },
+    {
+      "id": "cui-new-orleans-gumbo",
+      "kind": "cuisine",
+      "place": "New Orleans",
+      "region": "United States",
+      "country_code": "us",
+      "lat": 29.9511,
+      "lon": -90.0715,
+      "feature_type": "Creole-Cajun Stew",
+      "title": "New Orleans · Gumbo — Dark Chocolate Roux Meeting Gulf Coast Heritage",
+      "fact": "Built on a **slow-stirred mahogany roux** and the aromatic 'holy trinity' of onion, celery, and bell pepper, gumbo weaves together **West African okra, Choctaw filé, and French technique**.",
+      "reader_text": "",
+      "wiki_title": "Gumbo"
+    }
+  ],
+  "long_reads": [
+    {
+      "id": "lr-energy-of-thought",
+      "topic": "Philosophy of Mind",
+      "reading_time": "12 min",
+      "headline": "The Energy of Thought: What Cognitive Models Keep Missing",
+      "summary": "Philosophers *David Colaço* and *Philipp Haueis* argue that **computational models of the brain** treat thinking as abstract information processing while ignoring its **physical metabolic cost**. Bringing energy constraints into cognitive science could reshape how we understand attention, fatigue, and neural architecture.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Aeon",
+          "url": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something"
+        }
+      ],
+      "entities": []
+    },
+    {
+      "id": "lr-grandmother-was-a-seal",
+      "topic": "Folklore & Ecology",
+      "reading_time": "10 min",
+      "headline": "My Grandmother Was a Seal: Selkie Myths and Kinship With Nature",
+      "summary": "Writer *Jordan Lee Borgman* explores why **coastal Irish families once claimed descent from selkies**—mythic seals that shed their skins on land. Beneath the folklore lies a **reckoning with ecological grief, violence, and human kinship** with marine life.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Aeon",
+          "url": "https://aeon.co/essays/do-you-have-a-selkie-or-a-seal-in-the-family"
+        }
+      ],
+      "entities": []
+    },
+    {
+      "id": "lr-parenting-by-ai",
+      "topic": "Technology & Society",
+      "reading_time": "11 min",
+      "headline": "At Least It Remembers: What Happens When AI Becomes a Child's Steadfast Listener",
+      "summary": "Clinician *Tom Wooldridge* examines a subtle risk of **AI companions in childhood**: not that bots corrupt young minds, but that they offer **frictionless consistency** absent in real human relationships. The essay asks what children lose when empathy is simulated.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Aeon",
+          "url": "https://aeon.co/essays/what-would-parenting-by-ai-look-like"
+        }
+      ],
+      "entities": []
+    },
+    {
+      "id": "lr-lab-grown-meat",
+      "topic": "Climate & Food Systems",
+      "reading_time": "15 min",
+      "headline": "Lab-Grown Meat Was Supposed to Save the World. What Happened?",
+      "summary": "Reporter *Erin Somers* investigates why **cultivated meat startups stalled** after promising to replace industrial livestock with bioreactor-grown protein. Engineering bottlenecks, **prohibitive unit economics, and regulatory headwinds** turned a climate panacea into a cautionary tale.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/news/audio/2026/nov/27/lab-grown-meat-was-supposed-to-save-the-world-what-happened-podcast"
+        }
+      ],
+      "entities": []
+    }
+  ],
+  "week_in_brief": [
+    {
+      "text": "European politics and economic data shifted as Spain held a snap election and France entered recession.",
+      "points": [
+        "Spaniards voted in a **high-stakes snap election** testing Prime Minister *Pedro Sánchez*'s coalition.",
+        "France's statistics agency confirmed a **0.2% contraction**, tipping the economy into recession."
+      ],
+      "category": "World",
+      "sentiment": "slightly_negative"
+    },
+    {
+      "text": "U.S. equities rebounded in holiday-shortened trading even as a seventh domestic bank failed this year.",
+      "points": [
+        "The **S&P 500 rose 1.6% on Friday** as volatility cooled, though 30-day trends remain negative.",
+        "Federal regulators closed **United Fidelity Bank**, the largest U.S. bank failure since 2024."
+      ],
+      "category": "Economy",
+      "sentiment": "neutral"
+    },
+    {
+      "text": "Environmental pushback halted a Google AI data center in Belgium amid broader grid constraints.",
+      "points": [
+        "Google paused construction on a **Belgian AI data center** following legal challenges over permitting."
+      ],
+      "category": "Tech",
+      "sentiment": "slightly_negative"
+    }
+  ],
+  "source_health": {
+    "science": "ok",
+    "culture": "ok",
+    "history": "ok",
+    "long_reads": "ok"
+  },
+  "entities": [
+    {
+      "mention": "Deborah Cook",
+      "type": "person",
+      "canonical_name": "Deborah Cook",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Wildwood",
+      "type": "work",
+      "canonical_name": "Wildwood (film)",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Wildwood (upcoming film)"
+    },
+    {
+      "mention": "David Colaço",
+      "type": "person",
+      "canonical_name": "David Colaço",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Philipp Haueis",
+      "type": "person",
+      "canonical_name": "Philipp Haueis",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Hoor Al-Qasimi",
+      "type": "person",
+      "canonical_name": "Hoor Al-Qasimi",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Hoor Al Qasimi"
+    },
+    {
+      "mention": "The Book of the Human Body",
+      "type": "work",
+      "canonical_name": "The Book of the Human Body",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "The Untold Story of the Yilki Horse",
+      "type": "work",
+      "canonical_name": "The Untold Story of the Yilki Horse",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Nur Tucker",
+      "type": "person",
+      "canonical_name": "Nur Tucker",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Thomas Williams",
+      "type": "person",
+      "canonical_name": "Thomas Williams (historian)",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Tiina Manne",
+      "type": "person",
+      "canonical_name": "Tiina Manne",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Charles Darwin",
+      "type": "person",
+      "canonical_name": "Charles Darwin",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Charles Darwin"
+    },
+    {
+      "mention": "On the Origin of Species",
+      "type": "work",
+      "canonical_name": "On the Origin of Species",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "On the Origin of Species"
+    },
+    {
+      "mention": "Howard Carter",
+      "type": "person",
+      "canonical_name": "Howard Carter",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Howard Carter"
+    },
+    {
+      "mention": "George Herbert, 5th Earl of Carnarvon",
+      "type": "person",
+      "canonical_name": "George Herbert, 5th Earl of Carnarvon",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "George Herbert, 5th Earl of Carnarvon"
+    },
+    {
+      "mention": "Michael Curtiz",
+      "type": "person",
+      "canonical_name": "Michael Curtiz",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Michael Curtiz"
+    },
+    {
+      "mention": "Humphrey Bogart",
+      "type": "person",
+      "canonical_name": "Humphrey Bogart",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Humphrey Bogart"
+    },
+    {
+      "mention": "Ingrid Bergman",
+      "type": "person",
+      "canonical_name": "Ingrid Bergman",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Ingrid Bergman"
+    },
+    {
+      "mention": "Casablanca",
+      "type": "work",
+      "canonical_name": "Casablanca (film)",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Casablanca (film)"
+    },
+    {
+      "mention": "Alfred Nobel",
+      "type": "person",
+      "canonical_name": "Alfred Nobel",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Alfred Nobel"
+    },
+    {
+      "mention": "Jordan Lee Borgman",
+      "type": "person",
+      "canonical_name": "Jordan Lee Borgman",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Tom Wooldridge",
+      "type": "person",
+      "canonical_name": "Tom Wooldridge",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Erin Somers",
+      "type": "person",
+      "canonical_name": "Erin Somers",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Pedro Sánchez",
+      "type": "person",
+      "canonical_name": "Pedro Sánchez",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Pedro Sánchez"
+    }
+  ]
+}

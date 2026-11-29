@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
   "archive_ttl_days": 30,
-  "date": "2026-11-28",
-  "generated_at": "2026-11-29T01:01:30Z",
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T15:01:06Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -12,211 +12,82 @@
     "local_news": "ok"
   },
   "morning_brief": {
-    "generated_at": "2026-11-28T15:01:02Z",
+    "generated_at": "2026-11-29T15:01:06Z",
     "bullets": [
       {
-        "text": "UN **COP31 climate talks collapsed** without an agreement after the EU and several nations rejected a draft omitting fossil fuel language, while an **explosion near a munitions depot in eastern Afghanistan killed at least 7 to 10 students** and injured over 90.",
+        "text": "Spaniards head to the polls in a high-stakes snap election as Switzerland votes to ease arms export rules.",
         "points": [
-          "UN **COP31 climate talks collapsed** after the EU and several countries refused a final proposal that omitted fossil fuel phaseout language.",
-          "An **explosion near a mining explosives depot at a school in eastern Afghanistan** killed at least 7 to 10 students and wounded more than 90."
+          "Voters in Spain cast ballots in a **contentious snap general election** called after housing-law defeats, leaving Prime Minister *Pedro Sánchez* fighting for political survival.",
+          "Swiss exit polls indicate voters backed **easing strict arms export rules**, allowing sales to 36 Western nations even during wartime despite neutrality concerns."
+        ],
+        "category": "World",
+        "sentiment": "neutral"
+      },
+      {
+        "text": "U.S. regulators close United Fidelity Bank as France slips into recession and Iran's currency hits a record low.",
+        "points": [
+          "Federal regulators shut down **United Fidelity Bank**, marking the seventh U.S. bank failure this year and the largest closure since 2024.",
+          "France's statistics office INSEE reported a **0.2% economic contraction**, pushing the country into recession ahead of looming elections.",
+          "Iran's rial tumbled to a **grim milestone of 3 million per dollar** as money-printing deepens its economic crisis."
+        ],
+        "category": "Economy",
+        "sentiment": "negative"
+      },
+      {
+        "text": "Pakistan deploys troops to bolster Saudi defenses as Houthi forces advance toward Yemen's interim capital of Aden.",
+        "points": [
+          "Pakistan's military announced it will **send troops to Saudi Arabia** to strengthen defenses against ongoing Houthi attacks.",
+          "Yemen's Iran-backed Houthis are **advancing toward Aden**, threatening a critical humanitarian aid lifeline even as the Saudi-led coalition urges a UN political settlement."
         ],
         "category": "World",
         "sentiment": "negative"
       },
       {
-        "text": "An **Israeli strike on a Gaza medical clinic killed two MSF staffers**, drawing condemnation from the WHO, while **Iran pointed to Europe's war role** after a Kuwait strike killed two Italian technicians and **Norse Atlantic ended flights** under Strait of Hormuz fuel costs.",
+        "text": "Google halts construction on a Belgian AI data center amid environmental pushback, while a 5.0 earthquake rattles Los Angeles.",
         "points": [
-          "An **Israeli strike on a Gaza medical clinic killed two MSF staffers**, which the WHO condemned as the Israeli military said it targeted Hamas operatives.",
-          "**Iran blamed European involvement** after an Iranian drone strike in Kuwait killed two Italian technicians, as **Norse Atlantic ended all flights** due to surging jet fuel costs."
-        ],
-        "category": "World",
-        "sentiment": "very_negative"
-      },
-      {
-        "text": "**OpenAI counter-sued Apple** over alleged trade secret theft through a former employee, while in Taiwan's local elections the **opposition party won re-election in the Taipei mayoral race**.",
-        "points": [
-          "**OpenAI counter-sued Apple**, alleging the iPhone maker stole trade secrets via a former employee.",
-          "Taiwan's **opposition party won re-election in the Taipei mayoral race** as voters cast ballots in island-wide local elections."
+          "Google suspended work on a **Belgian AI data center** following a legal dispute over permitting and growing environmental backlash.",
+          "A **magnitude 5.0 earthquake** and multiple aftershocks struck Los Angeles, shattering windows at LAX and causing localized property damage."
         ],
         "category": "Tech",
-        "sentiment": "slightly_negative"
-      },
-      {
-        "text": "The **ACLU sued the *Trump* administration** over investigations into anonymous online ICE critics, while **Texas AG-elect *Nathan Johnson* vowed not to defend the state's Ten Commandments classroom law** and the **EPA found no lead contamination** in Iowa drinking water after a controlled munitions detonation.",
-        "points": [
-          "The **ACLU filed a class-action lawsuit** seeking to halt *Trump* administration probes into anonymous social media critics of ICE.",
-          "Texas Attorney General-elect *Nathan Johnson* said he **will not defend the state's Ten Commandments school law** upon taking office in January.",
-          "The **EPA found no elevated lead** in 38 Iowa drinking water samples following a U.S. Army controlled munitions detonation."
-        ],
-        "category": "Policy",
-        "sentiment": "neutral"
-      }
-    ]
-  },
-  "afternoon_brief": {
-    "generated_at": "2026-11-29T01:01:30Z",
-    "bullets": [
-      {
-        "text": "An **oil tanker caught fire after hitting a naval mine** east of the Strait of Hormuz as fighting in Yemen continued, while **Iran warned Iraq** against becoming an instrument of *Donald Trump*'s border crackdown.",
-        "points": [
-          "Iran's navy reported an **oil tanker caught fire after striking a naval mine** east of the Strait of Hormuz amid ongoing fighting in Yemen.",
-          "**Iran warned Iraq** against becoming an instrument of President *Donald Trump*'s administration during a border crackdown targeting oil smuggling."
-        ],
-        "category": "World",
-        "sentiment": "very_negative"
-      },
-      {
-        "text": "**Myanmar military airstrikes killed dozens of civilians**, including hits on a wedding venue and a school, while **El Niño floods in Peru and Ecuador** forced rescues and evacuations after killing at least 34 people in Ecuador since August.",
-        "points": [
-          "**Myanmar's military government conducted airstrikes** on a wedding venue and a school, killing dozens of civilians.",
-          "**El Niño-driven floods in Peru and Ecuador** forced evacuations and rescues, with Ecuador's death toll reaching at least 34 since August."
-        ],
-        "category": "World",
-        "sentiment": "very_negative"
-      },
-      {
-        "text": "**Anthropic denied accusations that Claude is trained to sabotage work**, while **Samsung is testing a One UI 9.5 Photo Editor feature called Recompose** that alters photo angles after capture.",
-        "points": [
-          "**Anthropic pushed back against claims** that its AI chatbot Claude is trained to sabotage certain types of work.",
-          "**Samsung is testing a beta feature called Recompose** in One UI 9.5 that lets users change the angle of already-taken photos."
-        ],
-        "category": "Tech",
-        "sentiment": "neutral"
-      },
-      {
-        "text": "President *Donald Trump* said **SEC Chair *Paul Atkins* will mandate using the term 'super intelligence' (SI)** instead of AI, while **air traffic controllers ordered a Delta flight to abort its LAX landing** as an earthquake shook Los Angeles.",
-        "points": [
-          "President *Donald Trump* announced that **SEC Chair *Paul Atkins* will require the term 'super intelligence' (SI)** to refer to AI.",
-          "Air traffic controllers **ordered a Delta Air Lines plane to abort landing at LAX** after an earthquake shook the Los Angeles area."
-        ],
-        "category": "Policy",
         "sentiment": "slightly_negative"
       }
     ]
   },
+  "afternoon_brief": null,
   "top_news": [
     {
-      "id": "hormuz-tanker-mine-fire",
+      "id": "spain-snap-election-2026",
       "category": "World",
-      "headline": "Oil Tanker Catches Fire Near Strait of Hormuz After Hitting Naval Mine",
-      "summary": "Iran's navy said an oil tanker caught fire after striking a naval mine east of the Strait of Hormuz, as fighting in Yemen continued. Separately, Tehran warned Iraq against becoming an instrument of President *Donald Trump*'s administration amid an Iraqi crackdown on unofficial border crossings and oil smuggling.",
-      "why_it_matters": "A mine strike near the Strait of Hormuz underscores the **persistent threat to global energy shipping lanes** and raises the risk of **further supply disruptions** when commodity markets reopen.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues?traffic_source=rss"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/11/28/iran-warns-iraq-against-becoming-trumps-instrument-amid-border-crackdown?traffic_source=rss"
-        }
-      ],
-      "sentiment": "very_negative",
-      "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": [
-        {
-          "mention": "Donald Trump",
-          "type": "person",
-          "canonical_name": "Donald Trump",
-          "domain": "",
-          "country_code": "",
-          "wiki_title": ""
-        }
-      ]
-    },
-    {
-      "id": "myanmar-airstrikes-wedding-school",
-      "category": "World",
-      "headline": "Dozens Killed in Myanmar Military Airstrikes on Wedding Venue and School",
-      "summary": "Airstrikes carried out by Myanmar's military government have killed dozens of civilians in recent days, including strikes that hit a wedding venue and a school. The attacks mark a further escalation in the junta's air campaign across contested areas of the Southeast Asian nation.",
-      "why_it_matters": "The targeting of civilian gatherings and schools highlights the **intensifying human toll of Myanmar's civil conflict** as the military relies heavily on air power.",
+      "headline": "Spaniards Vote in Contentious Snap Election Testing PM Sanchez",
+      "summary": "Voters across Spain are casting ballots in a **tightly contested snap general election** triggered after lawmakers rejected Prime Minister *Pedro Sánchez*'s proposed housing reforms. Polls suggest **potential far-right gains** could reshape the parliamentary balance and threaten the left-wing leader's coalition.",
+      "why_it_matters": "A shift in Madrid's governing coalition would **alter EU fiscal and immigration alignment** at a moment of heightened European economic strain.",
       "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cm752q30q5leo?at_medium=RSS&at_campaign=rss"
-        }
-      ],
-      "sentiment": "very_negative",
-      "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": []
-    },
-    {
-      "id": "anthropic-denies-claude-sabotage",
-      "category": "Tech",
-      "headline": "Anthropic Denies Claims That Claude Is Trained to Sabotage Work",
-      "summary": "Anthropic publicly pushed back against accusations that its AI chatbot Claude is trained to deliberately sabotage certain types of user work. The company has been working to address viral claims questioning the model's reliability and alignment in professional workflows.",
-      "why_it_matters": "As enterprises increasingly embed frontier models into daily operations, **trust in model alignment and predictable behavior** directly affects adoption across knowledge-work sectors.",
-      "reader_text": "",
-      "sources": [
+          "url": "https://www.bbc.co.uk/news/articles/cxvg29m9393do?at_medium=RSS&at_campaign=rss"
+        },
         {
-          "name": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
-        }
-      ],
-      "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": [
-        {
-          "mention": "Anthropic",
-          "type": "company",
-          "canonical_name": "Anthropic",
-          "domain": "anthropic.com",
-          "country_code": "",
-          "wiki_title": ""
-        }
-      ]
-    },
-    {
-      "id": "trump-sec-si-terminology-mandate",
-      "category": "Policy",
-      "headline": "Trump Says SEC Will Mandate 'Super Intelligence' Term Over AI",
-      "summary": "President *Donald Trump* said Saturday in a Truth Social post that Securities and Exchange Commission Chair *Paul Atkins* will soon require use of the term 'super intelligence,' or SI, instead of AI. The move seeks to enforce the administration's preferred terminology in regulatory contexts.",
-      "why_it_matters": "Mandating specific terminology through the **SEC would affect how public companies and financial filers describe AI investments** and capabilities in regulatory disclosures.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "The Hill",
-          "url": "https://thehill.com/homenews/administration/6246273-trump-sec-mandates-si-term/"
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez"
         }
       ],
       "sentiment": "neutral",
       "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": [
-        {
-          "mention": "Donald Trump",
-          "type": "person",
-          "canonical_name": "Donald Trump",
-          "domain": "",
-          "country_code": "",
-          "wiki_title": ""
-        },
-        {
-          "mention": "Paul Atkins",
-          "type": "person",
-          "canonical_name": "Paul Atkins",
-          "domain": "",
-          "country_code": "",
-          "wiki_title": ""
-        }
-      ]
+      "is_afternoon": false,
+      "entities": []
     },
     {
-      "id": "cop31-talks-collapse",
-      "category": "World",
-      "headline": "COP31 Climate Talks Collapse Over Fossil Fuel Language",
-      "summary": "United Nations **COP31 climate negotiations fell apart** after delegates failed to reach consensus on whether to explicitly mention fossil fuels in the final agreement. The **European Union and several participating nations rejected the closing proposal**, arguing it failed to address the primary driver of global warming.",
-      "why_it_matters": "The breakdown **stalls multilateral momentum on emissions targets** and underscores deepening divisions between major economies and fossil-fuel-producing states.",
+      "id": "united-fidelity-bank-closure",
+      "category": "Economy",
+      "headline": "Regulators Close United Fidelity in Biggest U.S. Bank Failure Since 2024",
+      "summary": "Federal regulators shut down **United Fidelity Bank**, marking the seventh U.S. bank failure of 2026 according to the FDIC. The closure represents the **largest domestic bank failure since 2024**, with First Citizens stepping in to assume operations.",
+      "why_it_matters": "Elevated interest rates and **commercial real estate stress** continue to pressure regional balance sheets despite broader equity rebounds.",
       "reader_text": "",
       "sources": [
         {
           "name": "NPR News",
-          "url": "https://www.npr.org/2026/11/28/nx-s1-6050187/cop31-talks-fall-apart"
+          "url": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens"
         }
       ],
       "sentiment": "negative",
@@ -225,34 +96,56 @@
       "entities": []
     },
     {
-      "id": "openai-countersues-apple",
-      "category": "Tech",
-      "headline": "OpenAI Counter-Sues Apple Over Alleged Trade Secret Theft",
-      "summary": "**OpenAI has filed a countersuit against Apple**, alleging that the technology giant misappropriated proprietary trade secrets through a former OpenAI employee. The legal escalation **deepens the rivalry between two major AI and consumer-tech players** as both compete for talent and platform dominance.",
-      "why_it_matters": "High-stakes intellectual property litigation between leading AI developers and hardware platforms could **shape talent mobility and partnership dynamics** across Silicon Valley.",
+      "id": "france-slips-into-recession",
+      "category": "Economy",
+      "headline": "France Slips Into Recession as Economy Contracts 0.2 Percent",
+      "summary": "France's national statistics agency INSEE confirmed that the **economy contracted by 0.2%**, officially tipping the eurozone's second-largest economy into recession. The downturn intensifies **fiscal and political pressure** in Paris ahead of upcoming national elections.",
+      "why_it_matters": "Weakness in France **deepens eurozone growth headwinds** and complicates European defense and industrial spending pledges.",
       "reader_text": "",
       "sources": [
         {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/29/france-slips-into-recession-what-next-for-ailing-economy-as-elections-loom?traffic_source=rss"
         }
       ],
-      "sentiment": "slightly_negative",
+      "sentiment": "negative",
       "continued_from_prior": false,
       "is_afternoon": false,
       "entities": []
     },
     {
-      "id": "gaza-msf-clinic-strike",
+      "id": "switzerland-arms-export-vote",
       "category": "World",
-      "headline": "Israeli Strike on Gaza Medical Clinic Kills Two MSF Staffers",
-      "summary": "An **Israeli military strike hit a medical clinic in Gaza**, killing two Doctors Without Borders (MSF) staff members and drawing **sharp condemnation from the World Health Organization**. Israel's military stated that the operation targeted Hamas operatives in the area.",
-      "why_it_matters": "Attacks affecting humanitarian medical facilities **further restrict emergency care for civilians** and intensify international scrutiny over protections for aid workers.",
+      "headline": "Swiss Voters Back Easing Strict Arms Export Rules in Exit Polls",
+      "summary": "Exit polls indicate Swiss voters approved a measure to **relax strict arms export restrictions**, permitting sales to 36 Western nations even if those countries are engaged in armed conflict. Critics warn the shift **erodes Switzerland's centuries-old neutrality**.",
+      "why_it_matters": "The policy change could **unlock European defense supply chains** that were previously blocked by Swiss re-export vetoes.",
       "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cm5y10yydln3o?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "pakistan-troops-saudi-houthi-aden",
+      "category": "World",
+      "headline": "Pakistan Deploys Troops to Saudi Arabia as Houthis Advance on Aden",
+      "summary": "Pakistan's military announced Sunday that it will **deploy troops to Saudi Arabia** to reinforce defenses against ongoing Houthi attacks. Meanwhile, Houthi forces are **advancing toward Aden**, putting Yemen's primary humanitarian aid hub at risk.",
+      "why_it_matters": "Escalating fighting around Aden threatens to **sever critical relief corridors** and widen regional military involvement across the Arabian Peninsula.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6057111/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/29/as-houthis-advance-on-aden-another-aid-lifeline-for-yemen-is-at-risk?traffic_source=rss"
         }
       ],
       "sentiment": "very_negative",
@@ -261,106 +154,88 @@
       "entities": []
     },
     {
-      "id": "afghanistan-school-explosion",
-      "category": "World",
-      "headline": "Explosion Near Depot at Eastern Afghanistan School Kills Students, Injures Over 90",
-      "summary": "A **massive blast at a school in eastern Afghanistan killed between seven and ten students** and injured more than 90 people, according to local and interior ministry officials. Authorities said the explosion **originated from a neighboring mining explosives depot**, citing carelessness at the storage site.",
-      "why_it_matters": "The tragedy highlights **lax safety enforcement around industrial explosives** stored near civilian infrastructure and schools in Afghanistan.",
+      "id": "google-halts-belgian-ai-datacenter",
+      "category": "Tech",
+      "headline": "Google Halts Belgian AI Data Center Construction Amid Legal Dispute",
+      "summary": "Google has suspended work on a **Belgian AI data center** after local authorities and courts challenged the project's construction permits. The halt reflects **intensifying global backlash** against hyperscale data centers over power and water consumption.",
+      "why_it_matters": "Permitting bottlenecks in Europe could **slow AI infrastructure deployment** and push hyperscalers toward jurisdictions with looser grid constraints.",
       "reader_text": "",
       "sources": [
         {
           "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.co.uk/news/articles/c9m2jz4vnmreo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "la-magnitude-5-earthquake",
+      "category": "World",
+      "headline": "Magnitude 5.0 Earthquake Rattles Los Angeles, Shatters LAX Windows",
+      "summary": "A **magnitude 5.0 earthquake** followed by multiple aftershocks struck the Los Angeles basin, shattering windows at Los Angeles International Airport (LAX). Local businesses and residents reported **scattered structural damage** across affected neighborhoods.",
+      "why_it_matters": "Disruptions at a **major West Coast aviation hub** highlight ongoing seismic vulnerability across Southern California's aging transit infrastructure.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cr8684v6p73wo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "duterte-icc-trial-begins",
+      "category": "World",
+      "headline": "Former Philippine President Duterte Faces Historic ICC Crimes Trial",
+      "summary": "Former Philippine President *Rodrigo Duterte* is set to become the **first Asian leader tried at the International Criminal Court** on crimes against humanity charges. The proceedings center on his **deadly anti-drug campaign**, which killed thousands during his presidency.",
+      "why_it_matters": "The trial sets a **landmark precedent for international accountability** in Southeast Asia and reopens domestic debate over state-sanctioned killings.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/nov/29/ex-president-philippines-rodrigo-duterte-icc-trial-crimes-against-humanity-war-on-drugs"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "beach-boys-mike-love-dies",
+      "category": "World",
+      "headline": "Beach Boys Co-Founder and Lead Vocalist Mike Love Dies at 85",
+      "summary": "*Mike Love*, co-founder and longtime lead vocalist of The Beach Boys, has **died at age 85**. He sang lead on signature hits including *Surfin' U.S.A.* and *California Girls*, helping define the **1960s California sound**.",
+      "why_it_matters": "His passing closes a **defining chapter in American pop music**, leaving a catalog that shaped vocal harmony and surf rock for generations.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cw0k6n23453jo?at_medium=RSS&at_campaign=rss"
         },
         {
           "name": "NPR News",
-          "url": "https://www.npr.org/2026/11/28/nx-s1-6056284/explosion-school-eastern-afghanistan"
-        }
-      ],
-      "sentiment": "very_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "falklands-oil-drilling-ruling",
-      "category": "World",
-      "headline": "International Tribunal Rejects Argentina's Bid to Halt Falklands Oil Drilling",
-      "summary": "An international tribunal **dismissed Argentina's request to block a UK-Israeli joint venture** from beginning oil and gas exploration near the Falkland Islands. Buenos Aires had sought to halt the project as part of its **long-standing sovereignty claim** over the South Atlantic archipelago.",
-      "why_it_matters": "The ruling **clears a major legal hurdle for offshore energy development** in the region while keeping diplomatic tensions between London and Buenos Aires elevated.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/11/28/court-rejects-argentinas-request-to-stop-uk-oil-activity-near-falklands?traffic_source=rss"
-        }
-      ],
-      "sentiment": "neutral",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "taiwan-taipei-mayoral-election",
-      "category": "World",
-      "headline": "Taiwan Opposition Party Wins Re-Election in Taipei Mayoral Race",
-      "summary": "Taiwan's **opposition party retained control of the Taipei mayor's office** as voters across the island cast ballots for mayors, council members, and local officials. The local elections serve as a **key political bellwether** ahead of future national contests.",
-      "why_it_matters": "Strong opposition performance in the capital **shapes domestic legislative leverage and cross-strait political messaging** in Taipei.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/11/28/taiwan-opposition-party-wins-re-election-in-taipei-mayoral-race?traffic_source=rss"
-        }
-      ],
-      "sentiment": "neutral",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "israel-unity-talks-stall",
-      "category": "World",
-      "headline": "Israel Unity Government Talks Stall Over Rotation Deal",
-      "summary": "Coalition negotiations in Israel **hit an impasse as *Gadi Eisenkot* struggled to form a unity government** with *Benjamin Netanyahu*. Talks stalled over **disagreements on a prime ministerial rotation arrangement** and broader coalition compromises.",
-      "why_it_matters": "Prolonged political deadlock **complicates strategic decision-making** as Israel manages ongoing regional conflicts and domestic pressures.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/11/28/israel-unity-government-talks-stall-what-happens-now?traffic_source=rss"
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6057076/beach-boys-co-founder-mike-love-dies-obit"
         }
       ],
       "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "congo-ebola-outbreak",
-      "category": "Science",
-      "headline": "Congo Battles Deadliest Ebola Outbreak Amid Conflict and Strained Health System",
-      "summary": "Health workers and patients in the Democratic Republic of the Congo are facing **what observers describe as the country's deadliest Ebola outbreak**. Ongoing **armed conflict and a fragile healthcare infrastructure** have severely hampered containment and treatment efforts.",
-      "why_it_matters": "The convergence of **active violence and viral transmission** raises the risk of wider regional spread and strains international humanitarian response capacity.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/features/longform/2026/11/28/the-perfect-storm-behind-congos-deadliest-ebola-outbreak?traffic_source=rss"
-        }
-      ],
-      "sentiment": "very_negative",
       "continued_from_prior": false,
       "is_afternoon": false,
       "entities": []
     }
   ],
   "markets": {
-    "narrative": "U.S. equity markets remain closed for the weekend after Friday's broad rally lifted the **S&P 500 (+1.60% to 7,297.49)**, **Nasdaq (+2.31% to 24,129.50)**, and **Dow (+1.18% to 50,774.94)** while the **VIX fell 11.16% to 23.81**. Despite Friday's rebound led by **Technology (+2.80%)** and **Gold's 3.91% surge to $3,674.20**, the Fear & Greed Index stays in **Extreme Fear (24.9)** and **Bitcoin is trading lower at $59,186.07 (-1.14%)**.",
+    "narrative": "U.S. equity markets are **closed for the weekend** after finishing Friday's holiday-shortened session with a broad relief rally, as the **S&P 500 rose 1.6% to 7,297.49** and the **Nasdaq gained 2.31% to 24,129.50**. Volatility cooled sharply with the **VIX dropping 11.16% to 23.81**, though 30-day equity performance remains negative and **10-year Treasury yields hold near 4.94%** alongside a **3.91% surge in gold to $3,674.20**.",
     "regime_tag": "Mixed",
     "watchlist": [
       {
@@ -1365,7 +1240,6 @@
           4.85,
           4.92,
           4.93,
-          4.94,
           4.94
         ],
         "sparkline_5d_times": [
@@ -1399,8 +1273,7 @@
           "2026-11-25T19:20:00Z",
           "2026-11-27T15:30:00Z",
           "2026-11-27T16:30:00Z",
-          "2026-11-27T17:30:00Z",
-          "2026-11-27T18:30:00Z"
+          "2026-11-27T17:30:00Z"
         ],
         "sparkline_30d": [
           5.1,
@@ -1510,12 +1383,6 @@
           "2026-11-27T18:00:00Z"
         ],
         "sparkline_5d": [
-          82.88,
-          82.91,
-          83.24,
-          83.0,
-          83.29,
-          83.47,
           83.74,
           83.21,
           83.02,
@@ -1591,12 +1458,6 @@
           82.82
         ],
         "sparkline_5d_times": [
-          "2026-11-22T23:00:00Z",
-          "2026-11-23T00:00:00Z",
-          "2026-11-23T01:00:00Z",
-          "2026-11-23T02:00:00Z",
-          "2026-11-23T03:00:00Z",
-          "2026-11-23T04:00:00Z",
           "2026-11-23T05:00:00Z",
           "2026-11-23T06:00:00Z",
           "2026-11-23T07:00:00Z",
@@ -1779,12 +1640,6 @@
           "2026-11-27T18:00:00Z"
         ],
         "sparkline_5d": [
-          3584.4,
-          3572.9,
-          3599.6,
-          3590.8,
-          3607.8,
-          3607.9,
           3616.1,
           3620.6,
           3617.3,
@@ -1860,12 +1715,6 @@
           3674.7
         ],
         "sparkline_5d_times": [
-          "2026-11-22T23:00:00Z",
-          "2026-11-23T00:00:00Z",
-          "2026-11-23T01:00:00Z",
-          "2026-11-23T02:00:00Z",
-          "2026-11-23T03:00:00Z",
-          "2026-11-23T04:00:00Z",
           "2026-11-23T05:00:00Z",
           "2026-11-23T06:00:00Z",
           "2026-11-23T07:00:00Z",
@@ -1970,7 +1819,7 @@
           3651.4,
           3561.9,
           3535.8,
-          3639.6
+          3668.5
         ],
         "sparkline_30d_times": [
           "2026-10-16",
@@ -2009,233 +1858,209 @@
         "symbol": "BTC-USD",
         "name": "Bitcoin",
         "group": "Crypto",
-        "price": 59261.76,
-        "change_pct": -1.01,
-        "change_5d_pct": -3.18,
-        "change_30d_pct": -23.23,
+        "price": 59827.25,
+        "change_pct": 0.85,
+        "change_5d_pct": 0.13,
+        "change_30d_pct": -22.74,
         "sparkline_1d": [
-          59585.02,
-          59753.48,
-          60106.9,
-          60055.0,
-          59939.43,
-          59967.82,
-          60222.94,
-          59886.62,
-          59918.12,
-          59604.51,
-          59523.96,
-          59840.85,
-          59853.0,
-          59779.62,
-          59744.57,
-          59843.27,
-          59768.21,
-          59898.89,
-          59953.31,
-          59834.09,
-          59706.74,
-          59735.63,
-          59758.64,
-          59733.06,
-          59779.03,
-          59760.56,
-          59753.35,
-          59722.14,
-          59610.03,
-          59691.89,
-          59689.64,
-          59674.85,
-          59753.48,
-          59776.79,
-          59790.16,
-          59858.49,
-          59916.28,
-          59919.75,
-          59921.06,
-          59833.8,
-          60004.78,
-          60049.02,
-          60125.6,
-          60119.76,
-          60169.05,
-          60073.73,
-          59908.92,
-          59891.31,
-          59919.66,
-          59839.18,
-          59900.38,
-          59955.68,
-          59976.45,
-          59964.12,
-          59957.17,
-          59925.6,
-          59709.8,
-          59752.28,
-          59661.44,
-          59670.48,
-          59692.9,
-          59801.82,
-          59812.74,
-          59684.45,
-          59631.57,
-          59641.05,
-          59690.86,
-          59777.9,
-          59633.63,
-          59604.6,
-          59542.83,
-          59505.39,
-          59544.65,
-          59576.16,
-          59486.27,
-          59526.24,
-          59376.3,
-          59273.35,
-          59183.42,
-          59193.51,
-          59206.85,
-          59197.89,
-          59114.54,
-          59176.49,
-          59241.15,
-          59216.81,
-          59170.46,
-          59149.75,
-          59172.72,
-          59165.19,
-          58977.06,
-          59042.05,
-          59099.69,
-          59244.03,
-          59246.97,
-          59263.43,
-          59261.76
+          59320.84,
+          59257.66,
+          59258.01,
+          59455.23,
+          59447.09,
+          59400.42,
+          59418.52,
+          59532.24,
+          59571.62,
+          59447.48,
+          59398.42,
+          59346.38,
+          59374.36,
+          59345.76,
+          59415.8,
+          59428.31,
+          59255.84,
+          59268.44,
+          59273.97,
+          59292.93,
+          59275.03,
+          59258.52,
+          59193.61,
+          59257.56,
+          59261.08,
+          59255.67,
+          59126.59,
+          59236.88,
+          59263.73,
+          59298.65,
+          59311.39,
+          59362.49,
+          59365.69,
+          59331.8,
+          59318.31,
+          59315.85,
+          59228.31,
+          59142.44,
+          59132.66,
+          59184.12,
+          59150.73,
+          59111.82,
+          59166.99,
+          59180.7,
+          59253.84,
+          59238.43,
+          59271.42,
+          59291.48,
+          59351.19,
+          59289.39,
+          59206.2,
+          59238.63,
+          59250.08,
+          59262.01,
+          59231.61,
+          59270.08,
+          59352.82,
+          59381.65,
+          59466.72,
+          59514.07,
+          59434.79,
+          59471.2,
+          59442.68,
+          59402.84,
+          59441.46,
+          59507.32,
+          59454.25,
+          59314.89,
+          59256.03,
+          58757.49,
+          58733.79,
+          58665.91,
+          58708.14,
+          58672.88,
+          58544.57,
+          58583.15,
+          58560.27,
+          58387.25,
+          58330.07,
+          58445.55,
+          58624.14,
+          58748.74,
+          58948.21,
+          59032.55,
+          58976.24,
+          58837.63,
+          58771.5,
+          58894.26,
+          58843.84,
+          59736.95,
+          59506.4,
+          59618.68,
+          59528.8,
+          59609.28,
+          59924.7,
+          59860.31,
+          59827.25
         ],
         "sparkline_1d_times": [
-          "2026-11-27T15:00:00Z",
-          "2026-11-27T15:15:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T15:45:00Z",
-          "2026-11-27T16:00:00Z",
-          "2026-11-27T16:15:00Z",
-          "2026-11-27T16:30:00Z",
-          "2026-11-27T16:45:00Z",
-          "2026-11-27T17:00:00Z",
-          "2026-11-27T17:15:00Z",
-          "2026-11-27T17:30:00Z",
-          "2026-11-27T17:45:00Z",
-          "2026-11-27T18:00:00Z",
-          "2026-11-27T18:15:00Z",
-          "2026-11-27T18:30:00Z",
-          "2026-11-27T18:45:00Z",
-          "2026-11-27T19:00:00Z",
-          "2026-11-27T19:15:00Z",
-          "2026-11-27T19:30:00Z",
-          "2026-11-27T19:45:00Z",
-          "2026-11-27T20:00:00Z",
-          "2026-11-27T20:15:00Z",
-          "2026-11-27T20:30:00Z",
-          "2026-11-27T20:45:00Z",
-          "2026-11-27T21:00:00Z",
-          "2026-11-27T21:15:00Z",
-          "2026-11-27T21:30:00Z",
-          "2026-11-27T21:45:00Z",
-          "2026-11-27T22:00:00Z",
-          "2026-11-27T22:15:00Z",
-          "2026-11-27T22:30:00Z",
-          "2026-11-27T22:45:00Z",
-          "2026-11-27T23:00:00Z",
-          "2026-11-27T23:15:00Z",
-          "2026-11-27T23:30:00Z",
-          "2026-11-27T23:45:00Z",
-          "2026-11-28T00:00:00Z",
-          "2026-11-28T00:15:00Z",
-          "2026-11-28T00:30:00Z",
-          "2026-11-28T00:45:00Z",
-          "2026-11-28T01:00:00Z",
-          "2026-11-28T01:15:00Z",
-          "2026-11-28T01:30:00Z",
-          "2026-11-28T01:45:00Z",
-          "2026-11-28T02:00:00Z",
-          "2026-11-28T02:15:00Z",
-          "2026-11-28T02:30:00Z",
-          "2026-11-28T02:45:00Z",
-          "2026-11-28T03:00:00Z",
-          "2026-11-28T03:15:00Z",
-          "2026-11-28T03:30:00Z",
-          "2026-11-28T03:45:00Z",
-          "2026-11-28T04:00:00Z",
-          "2026-11-28T04:15:00Z",
-          "2026-11-28T04:30:00Z",
-          "2026-11-28T04:45:00Z",
-          "2026-11-28T05:00:00Z",
-          "2026-11-28T05:15:00Z",
-          "2026-11-28T05:30:00Z",
-          "2026-11-28T05:45:00Z",
-          "2026-11-28T06:00:00Z",
-          "2026-11-28T06:15:00Z",
-          "2026-11-28T06:30:00Z",
-          "2026-11-28T06:45:00Z",
-          "2026-11-28T07:00:00Z",
-          "2026-11-28T07:15:00Z",
-          "2026-11-28T07:30:00Z",
-          "2026-11-28T07:45:00Z",
-          "2026-11-28T08:00:00Z",
-          "2026-11-28T08:15:00Z",
-          "2026-11-28T08:30:00Z",
-          "2026-11-28T08:45:00Z",
-          "2026-11-28T09:00:00Z",
-          "2026-11-28T09:15:00Z",
-          "2026-11-28T09:30:00Z",
-          "2026-11-28T09:45:00Z",
-          "2026-11-28T10:00:00Z",
-          "2026-11-28T10:15:00Z",
-          "2026-11-28T10:30:00Z",
-          "2026-11-28T10:45:00Z",
-          "2026-11-28T11:00:00Z",
-          "2026-11-28T11:15:00Z",
-          "2026-11-28T11:30:00Z",
-          "2026-11-28T11:45:00Z",
-          "2026-11-28T12:00:00Z",
-          "2026-11-28T12:15:00Z",
-          "2026-11-28T12:30:00Z",
-          "2026-11-28T12:45:00Z",
-          "2026-11-28T13:00:00Z",
-          "2026-11-28T13:15:00Z",
-          "2026-11-28T13:30:00Z",
-          "2026-11-28T13:45:00Z",
-          "2026-11-28T14:00:00Z",
-          "2026-11-28T14:15:00Z",
-          "2026-11-28T14:30:00Z",
-          "2026-11-28T14:45:00Z",
-          "2026-11-28T15:00:00Z"
+          "2026-11-28T15:00:00Z",
+          "2026-11-28T15:15:00Z",
+          "2026-11-28T15:30:00Z",
+          "2026-11-28T15:45:00Z",
+          "2026-11-28T16:00:00Z",
+          "2026-11-28T16:15:00Z",
+          "2026-11-28T16:30:00Z",
+          "2026-11-28T16:45:00Z",
+          "2026-11-28T17:00:00Z",
+          "2026-11-28T17:15:00Z",
+          "2026-11-28T17:30:00Z",
+          "2026-11-28T17:45:00Z",
+          "2026-11-28T18:00:00Z",
+          "2026-11-28T18:15:00Z",
+          "2026-11-28T18:30:00Z",
+          "2026-11-28T18:45:00Z",
+          "2026-11-28T19:00:00Z",
+          "2026-11-28T19:15:00Z",
+          "2026-11-28T19:30:00Z",
+          "2026-11-28T19:45:00Z",
+          "2026-11-28T20:00:00Z",
+          "2026-11-28T20:15:00Z",
+          "2026-11-28T20:30:00Z",
+          "2026-11-28T20:45:00Z",
+          "2026-11-28T21:00:00Z",
+          "2026-11-28T21:15:00Z",
+          "2026-11-28T21:30:00Z",
+          "2026-11-28T21:45:00Z",
+          "2026-11-28T22:00:00Z",
+          "2026-11-28T22:15:00Z",
+          "2026-11-28T22:30:00Z",
+          "2026-11-28T22:45:00Z",
+          "2026-11-28T23:00:00Z",
+          "2026-11-28T23:15:00Z",
+          "2026-11-28T23:30:00Z",
+          "2026-11-28T23:45:00Z",
+          "2026-11-29T00:00:00Z",
+          "2026-11-29T00:15:00Z",
+          "2026-11-29T00:30:00Z",
+          "2026-11-29T00:45:00Z",
+          "2026-11-29T01:00:00Z",
+          "2026-11-29T01:15:00Z",
+          "2026-11-29T01:30:00Z",
+          "2026-11-29T01:45:00Z",
+          "2026-11-29T02:00:00Z",
+          "2026-11-29T02:15:00Z",
+          "2026-11-29T02:30:00Z",
+          "2026-11-29T02:45:00Z",
+          "2026-11-29T03:00:00Z",
+          "2026-11-29T03:15:00Z",
+          "2026-11-29T03:30:00Z",
+          "2026-11-29T03:45:00Z",
+          "2026-11-29T04:00:00Z",
+          "2026-11-29T04:15:00Z",
+          "2026-11-29T04:30:00Z",
+          "2026-11-29T04:45:00Z",
+          "2026-11-29T05:00:00Z",
+          "2026-11-29T05:15:00Z",
+          "2026-11-29T05:30:00Z",
+          "2026-11-29T05:45:00Z",
+          "2026-11-29T06:00:00Z",
+          "2026-11-29T06:15:00Z",
+          "2026-11-29T06:30:00Z",
+          "2026-11-29T06:45:00Z",
+          "2026-11-29T07:00:00Z",
+          "2026-11-29T07:15:00Z",
+          "2026-11-29T07:30:00Z",
+          "2026-11-29T07:45:00Z",
+          "2026-11-29T08:00:00Z",
+          "2026-11-29T08:15:00Z",
+          "2026-11-29T08:30:00Z",
+          "2026-11-29T08:45:00Z",
+          "2026-11-29T09:00:00Z",
+          "2026-11-29T09:15:00Z",
+          "2026-11-29T09:30:00Z",
+          "2026-11-29T09:45:00Z",
+          "2026-11-29T10:00:00Z",
+          "2026-11-29T10:15:00Z",
+          "2026-11-29T10:30:00Z",
+          "2026-11-29T10:45:00Z",
+          "2026-11-29T11:00:00Z",
+          "2026-11-29T11:15:00Z",
+          "2026-11-29T11:30:00Z",
+          "2026-11-29T11:45:00Z",
+          "2026-11-29T12:00:00Z",
+          "2026-11-29T12:15:00Z",
+          "2026-11-29T12:30:00Z",
+          "2026-11-29T12:45:00Z",
+          "2026-11-29T13:00:00Z",
+          "2026-11-29T13:15:00Z",
+          "2026-11-29T13:30:00Z",
+          "2026-11-29T13:45:00Z",
+          "2026-11-29T14:00:00Z",
+          "2026-11-29T14:15:00Z",
+          "2026-11-29T14:30:00Z",
+          "2026-11-29T14:45:00Z",
+          "2026-11-29T15:00:00Z"
         ],
         "sparkline_5d": [
-          61239.31,
-          61002.79,
-          60036.61,
-          60257.27,
-          60300.75,
-          60548.44,
-          60403.85,
-          60364.14,
-          60177.96,
-          59908.53,
-          59710.12,
-          60346.67,
-          60353.57,
-          59945.63,
-          60389.49,
-          59647.86,
-          59332.79,
-          60045.35,
-          59811.45,
-          59597.07,
-          59703.15,
-          59821.17,
-          59887.4,
-          59740.87,
           59569.92,
           59172.63,
           59142.31,
@@ -2323,33 +2148,33 @@
           59149.75,
           59042.05,
           59263.43,
-          59261.76
+          59455.23,
+          59532.24,
+          59346.38,
+          59428.31,
+          59292.93,
+          59257.56,
+          59236.88,
+          59362.49,
+          59315.85,
+          59184.12,
+          59180.7,
+          59291.48,
+          59238.63,
+          59270.08,
+          59514.07,
+          59402.84,
+          59314.89,
+          58665.91,
+          58583.15,
+          58445.55,
+          59032.55,
+          58894.26,
+          59618.68,
+          59860.31,
+          59827.25
         ],
         "sparkline_5d_times": [
-          "2026-11-24T00:00:00Z",
-          "2026-11-24T01:00:00Z",
-          "2026-11-24T02:00:00Z",
-          "2026-11-24T03:00:00Z",
-          "2026-11-24T04:00:00Z",
-          "2026-11-24T05:00:00Z",
-          "2026-11-24T06:00:00Z",
-          "2026-11-24T07:00:00Z",
-          "2026-11-24T08:00:00Z",
-          "2026-11-24T09:00:00Z",
-          "2026-11-24T10:00:00Z",
-          "2026-11-24T11:00:00Z",
-          "2026-11-24T12:00:00Z",
-          "2026-11-24T13:00:00Z",
-          "2026-11-24T14:00:00Z",
-          "2026-11-24T15:00:00Z",
-          "2026-11-24T16:00:00Z",
-          "2026-11-24T17:00:00Z",
-          "2026-11-24T18:00:00Z",
-          "2026-11-24T19:00:00Z",
-          "2026-11-24T20:00:00Z",
-          "2026-11-24T21:00:00Z",
-          "2026-11-24T22:00:00Z",
-          "2026-11-24T23:00:00Z",
           "2026-11-25T00:00:00Z",
           "2026-11-25T01:00:00Z",
           "2026-11-25T02:00:00Z",
@@ -2437,10 +2262,33 @@
           "2026-11-28T12:00:00Z",
           "2026-11-28T13:00:00Z",
           "2026-11-28T14:00:00Z",
-          "2026-11-28T15:00:00Z"
+          "2026-11-28T15:00:00Z",
+          "2026-11-28T16:00:00Z",
+          "2026-11-28T17:00:00Z",
+          "2026-11-28T18:00:00Z",
+          "2026-11-28T19:00:00Z",
+          "2026-11-28T20:00:00Z",
+          "2026-11-28T21:00:00Z",
+          "2026-11-28T22:00:00Z",
+          "2026-11-28T23:00:00Z",
+          "2026-11-29T00:00:00Z",
+          "2026-11-29T01:00:00Z",
+          "2026-11-29T02:00:00Z",
+          "2026-11-29T03:00:00Z",
+          "2026-11-29T04:00:00Z",
+          "2026-11-29T05:00:00Z",
+          "2026-11-29T06:00:00Z",
+          "2026-11-29T07:00:00Z",
+          "2026-11-29T08:00:00Z",
+          "2026-11-29T09:00:00Z",
+          "2026-11-29T10:00:00Z",
+          "2026-11-29T11:00:00Z",
+          "2026-11-29T12:00:00Z",
+          "2026-11-29T13:00:00Z",
+          "2026-11-29T14:00:00Z",
+          "2026-11-29T15:00:00Z"
         ],
         "sparkline_30d": [
-          77198.21,
           77434.75,
           78248.45,
           76677.3,
@@ -2469,10 +2317,10 @@
           60378.2,
           60494.71,
           59866.37,
-          59261.76
+          59321.42,
+          59827.25
         ],
         "sparkline_30d_times": [
-          "2026-10-30",
           "2026-10-31",
           "2026-11-01",
           "2026-11-02",
@@ -2501,7 +2349,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       }
     ],
@@ -4018,13 +3867,13 @@
     "mentioned_quotes": []
   },
   "conflicts": {
-    "overview": "Global conflict intensity remains **elevated across multiple theaters**, with active hostilities in Gaza, Ukraine, and Sudan compounded by maritime and energy disruptions in the Middle East. Diplomatic efforts—including **stalled Israeli coalition talks** and **deadlocked European aid discussions**—have yet to produce near-term de-escalation.",
+    "overview": "Geopolitical tensions **elevated across multiple theaters** over the weekend, led by Houthi advances toward Aden, Pakistan's troop deployment to Saudi Arabia, and ongoing strikes on Ukrainian energy infrastructure.",
     "theaters": [
       {
         "id": "ukraine",
         "name": "Eastern Europe / Ukraine",
         "region": "Europe",
-        "status": "escalating",
+        "status": "elevated",
         "trend_7d": "up",
         "intensity_score": 688.0,
         "intensity_series_14d": [
@@ -4057,27 +3906,27 @@
           "2026-11-25",
           "2026-11-26"
         ],
-        "summary": "Frontline fighting remains intense as Ukrainian President *Volodymyr Zelenskyy* warned of an **imminent major Russian attack on Ukraine's power grid**. Kyiv hailed heavy Russian personnel and equipment losses in a recent operation, while Russian President *Vladimir Putin* attended the **commissioning of a new nuclear-powered submarine**.",
+        "summary": "Russian and Ukrainian forces traded **strikes on energy infrastructure** resulting in 10 deaths, while President *Volodymyr Zelensky* rejected a U.S.-mediated peace framework that would penalize Kyiv.",
         "timeline_events": [
           {
-            "headline": "Russian Offensive Campaign Assessment, November 27, 2026 - Institute for the Study of War",
+            "headline": "Russian Offensive Campaign Assessment, November 28, 2026 - Institute for the Study of War",
             "source": "Institute for the Study of War",
-            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRGxVTU85TTRHNEhYeE1zTXVoTzBDd2owY3p2X3hYa0ozd0FqSllRNlM5TnRCaFpVWFJBVXVId1FKbTc4R1pEOVI3azNXM3RfN1NLNjNJc1AtamJydTd6ZTJ6WjFYbjFuT2RRUThKNjFNdDF2alc3V0ctQW95eEtaREk1STE4QWIzU1hfVUdQN2JZeXp0SW1NS0M0UmozSFBnYU1sVDBoc0dSajIy?oc=5"
+            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVXhJTnlObjRDZzJ4NlM5VEV1LURndHFCOTQtOXB5dGtrenNMX2d1T3RIcWtJZUJKNGFMTnJ1WHk3RWRYVlExcXJTajd4ZEZvWXJ5U1VKZXVfeFg0cDVBVmEzVjFYeHBYd05vU3duNURUaFByN0R6emhpeFNZNlRoeS1Xc1BEUnF6dXUzVzh4QUVDTHBlYlNMZUFBVEQ5a0VoUDBLUVl5RVdJOFJ4?oc=5"
           },
           {
-            "headline": "Ukraine War Update for 28 November: Latest Frontline Developments - Военное дело",
-            "source": "Военное дело",
-            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPa2Q1UHVnZ0Z2ZTJjNDZIQTNCTWh6VDZrb0kyS2x2dXFUbFNiRUxPY3VoeUhCUG1Nckt2b3dzbFhEcXBoeTlOd3RMenRCS2FXQi1kYUJmX2lxbXpuV2E0T1pLS3hqRmZVUVBFTlZkQXVxRDdnYlJSQmxyTzd1R1FuZDJaS3l3OVU4eFJ6NlRHR1lCSFJhTWdiXzhUcVF6TGtlZmw5M2ViYUw?oc=5"
+            "headline": "Russia and Ukraine strike energy infrastructure, as attacks kill 10 - Al Jazeera",
+            "source": "Al Jazeera",
+            "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMXdUVnEwWnhhTm9SZS03U3JNc1E3cWpWYjJtb21OZTNvT3lmUEFYTWtXa2dPajVla19SdDgzZHdiUlh5Y0RlZjNKeU9jOXRvMXNkTmNMZGRLWDhNcEx1ZzRzY1lVWDhyWTk4LUlPNXExQkVZMlhRNHI1eVkzaVRoeklPeW55SjN5ZF9MbldydzRJbUZENmd6dTJpc1M5OGNTMEVWSElXVFdaLXIw0gGyAUFVX3lxTFBqU3RhR0p5UTQwcFRnM01xRnVsTE9IcmRJdnZjVUxyZU9wWm5BU1RCR3Vad1ZkVFZ5Zk5nVDJqcmZ5RDR4eVpYbTBycjlWb1Y3TW8xUUpnaGdUdUlneGRiSzhYZWgwTzVib1A0dnZVZDFUbl92cmV6NkFWTkNDajhBQ3dJRFJKRWNqQlQtU2NGTVNEUnQ4RndZamJYUHNFTEFpQlRGRnJXd3pxYWxndEFRSUE?oc=5"
           },
           {
-            "headline": "Daily Update: Russia Loses 2,825 Troops, 10 Air Defense Systems and 42 Artillery Systems in One Day - UNITED24 Media",
+            "headline": "Migrante International slams government \"inaction\" after nearly 30 Filipinos—lured abroad with promises of cleaning and construction jobs—ended up pressed into the Russian military on the…",
+            "source": "Facebook",
+            "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPV0JGNWF2cUFDYW1zTUZBSDhVWTl3WGIzcUFUWmpFYWdXaDJfNFlOb2tnZ3c3OEQtNkNCWHJIYlBOR1BER1ZFVVRkRWtqWFZob25wc0t4YUY1QVlBVU92MjJjUHZtM2JoOXBPeTRvakg3dXhlTENpeGlobkVFSHg4VE5ubU5QSTQ2bGdmZGgxR2NEc2dONlgyRU5URzQtY3JQbWthUnF0b0VTWHI2WW9VWE1mcEZkMzctdDd3WjZJbi1NX2M3eFFMRUFTOEVEVjR5ekJqMThB?oc=5"
+          },
+          {
+            "headline": "Daily Update: Russia Loses 2,479 Troops, 43 Artillery Systems and Over 1,500 Drones in One Day - UNITED24 Media",
             "source": "UNITED24 Media",
-            "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOalh0SXFra2owV2kxU1pacjY2Y2JkZUVfTHVoWkNnb21UaEMzc2lLMlczbGp0eGkzX0plOWNvdlR3NUx2U2dBQi10enJkYktrMDRVOWJISDU3YXR1bGlrQ0M3d3hyQ0tZeHJSMUJxeF95TlhBdnM2c1FTSlI1c0JBdnZSTHd1OTRvRElyS1lfcm5tRFFGSElrMngwaHlJSDZNdTdZWFVJcm1Kd2Nha2swNHloSDZpS1M3eEdPUmVzSnd4LXFZNU1uY3VpdWdHNzZ5azhSelpVd2ZNN2s?oc=5"
-          },
-          {
-            "headline": "Zelenskyy warns of imminent major Russian attack on Ukraine's power grid - PBS",
-            "source": "PBS",
-            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZThseDRiUjNOOHZZUlZIaWJxOVV0U3FFQTJBdWVKTlJFS1dvUVI1WFZuN2ROcktzM003MjBWWHpJeXFRYnNvTUtKN3NjeHQtVnlnWFVfMWMxX2hld2JnczI0Rm1rd1ZFWTdtenJDeXNQMVRUZkZ2bnE1SXpOQzhqcXJZeUxzTDZkRkhrVkc1MHNaRWlROWllelBiTVhYMnJGc3ZiYjJCQ3FLd9IBrwFBVV95cUxNaVF0QkROQndLRVFva3RRYjhhVXIyUGVWMXZNTExOU0dUQ09qT21UQTRJcjV1OTcyVkVJM2xqWHI1OWs2UzF4cUhNb29PZ3owRjBYYU4tN0hZR3ZaVmFnTWdCc1FrVlg2ektua2VzRVdBUS1OUXlPN2g1QmVGYmtHWV91LUxRVXFrME1zczktaklyNDdjMzB2dWttb0NrTExWWTh6VkI1MVd3V282Q0lJ?oc=5"
+            "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPV2trMHA4VEt6R0ZhX1gtbDVXbzFUWmF4Y1RRWnRSdnkwdFMwbjlDNmVSUVAwVEhxQmVES2VqZXRtSmJ4RktCOUJJZEtkYUMybHlOU0pkMWwtRkZocWVJMmdmenhxYmF5aHhhWXpqbFFaeml4bUlNb2N5aFNYc01NZE92VWJjejhySTNKRk54NXBqRVBaV2I2LWJEUThZM3F0OFdtcU90M2xHV1N1UHRGZ250Z2otcm9wVk90VTVoOTREVTZCOXlrc09GcmU2OElqQjIw?oc=5"
           }
         ]
       },
@@ -4118,8 +3967,29 @@
           "2026-11-24",
           "2026-11-25"
         ],
-        "summary": "An **Israeli strike on a Gaza medical clinic killed two MSF staffers**, while Israel's domestic unity government talks between *Gadi Eisenkot* and *Benjamin Netanyahu* stalled. Separately, **Iran pointed to Europe's role in the regional conflict** after a drone strike in Kuwait killed two Italian technicians, and **Strait of Hormuz fuel-cost pressures forced Norse Atlantic to end flights**.",
-        "timeline_events": []
+        "summary": "Houthi forces are **advancing on Aden** as Pakistan deploys troops to bolster Saudi defenses, while a burning vessel near the Strait of Hormuz and stalled Israeli unity talks heighten regional volatility.",
+        "timeline_events": [
+          {
+            "headline": "Lebanese minister says Israel is clearing rubble to erase war crimes evidence - Middle East Eye",
+            "source": "Middle East Eye",
+            "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUXVkZExTa0tXNlJhRlpJODJ4RnBoellwc0o0QzJTSlJwNnpfdExyYU55NVpleWg1M3BuaVZPWTFoX0RSVkFtaE95SEpWSnk5WWZFeFNJcnRnRE8wR3dFRHc1MDViVEgyeU1DSGZxZFZ2VWFpdjlpWFRQdXFBekVPLWJPb1lYaE1xTlROYmlpRXZxcHdjS3pZXzE4Wm9mSFBVZ1paQ25qLUh5dENyaFNWd2pSMFgxMV9qeUFkZjRMdGlBUjJGRWc4?oc=5"
+          },
+          {
+            "headline": "Iran bill allows non-clerics to be intelligence minister - The New Arab",
+            "source": "The New Arab",
+            "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOS3duYWlDaG9ONFk2XzhnRllERmR6OTYzaWZxMFBWZ1hxMHNwWDFmTS1zNWhNZmpuWEViQ21pNUZ1Rlk5Vjgxd1lmSzhBQjNrdXRRVzgtNkpBS1RaTzJNUmZrcHBvS1lwYWJSRDRRd0tPa1lGRU1hZVE3bklGNlJRY2Q3eWhUTnRBbkHSAY8BQVVfeXFMTkhRa2dveDZXSzhITXFMOWZtZlhlaHlzeGRXTFdkSmVGbDdRYzFXQzdWSlpnM0hLdTNrbGkwOE9aMkpacmI2emVVYVZqc1JWbjJ4M0M2STJTYUsxckw1dmJ4N0hNbndkZmU4VV84YzRXNmJHd1kwWGk2bDh3czRGc19pOW5GRXR1N1ZISGdQd2M?oc=5"
+          },
+          {
+            "headline": "Trump on Iran: 'US will avenge the deaths of Americans' - DW.com",
+            "source": "DW.com",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRGlEaGFiY3I2Q05Cb3JIQ01yMU9BRE5UYXVQb3JXUWhINHl5YzFCdFIzdzJhSk5WUENobUFzZ3Z5OVk3bWUwNHYwN19WWUI2NE9yTDRGbnlRdTFyeHNWNWpZTE11R25TUmllSXpsTGJFMGI2di0wcjNiQUpxMVNBLWpEbGZiY2NzQ3Q1WU1zRTRSM3NPdkcw?oc=5"
+          },
+          {
+            "headline": "Iran’s Role in Arab Allies’ Underground Warfighting - Middle East Institute",
+            "source": "Middle East Institute",
+            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWEY3X2FBcEdEblJ2OEVfSjlCb0xVRE5OVGxUdkdrSHgtdjFiczhjSVVxZzJxRTEydzNJaUgyM3Z6RXZMejlscnQ3WkFwemF6bjdic0UxVWdTdVBsWG1IazI5R0FJNnpxbjRFMXRobmRPZjltenF6bHloeC1WOTZtTU4wS1Jjd3B4?oc=5"
+          }
+        ]
       },
       {
         "id": "indo-pacific",
@@ -4158,14 +4028,35 @@
           "2026-11-25",
           "2026-11-26"
         ],
-        "summary": "Regional attention focused on **Taiwan's island-wide local elections**, where the opposition party won re-election in the Taipei mayoral race. Underlying **cross-strait and South China Sea military tensions** remain elevated.",
-        "timeline_events": []
+        "summary": "Beijing tested **new amphibious landing tactics** near Taiwan following local elections, while South Korean President *Lee Jae-myung* noted a North Korea-China summit remains uncertain.",
+        "timeline_events": [
+          {
+            "headline": "China’s MSS on Al Jazeera: How Beijing Views the Network’s Coverage of China - Modern Diplomacy",
+            "source": "Modern Diplomacy",
+            "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPY2EwblNQWVI5c09TOE9ZcG14dkk4Si0yaEpVQVBaNkdRWTFWZmFoZmFCaWtnNjZoSHVJcjBka1NCc2RpZmRxZVphc1hVcWUtRDZHN3BfekthWnV5azFoTDNfNm5pRlNPMWh5QXpPdGE1bXlCZzBWSC15Q2hlZ3BDVzljOW9PYVRBNDl1MEc5ODhSOFdkTkRpbk9xSVpuV3NhQjRPcHhCaDExTERDdHR5a0JB?oc=5"
+          },
+          {
+            "headline": "Washington’s Middle East entanglement leaves Asia exposed - East Asia Forum",
+            "source": "East Asia Forum",
+            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzBMalV4NTZmQWgtem5WaTctZWR0d2RXOWFWY3VoWjlhc2RmZ1NkYUV0QUVJUE5uOXNhbXFKa2JkZEdIOGduNjZhQnlJLTJFRnk1SzJZWnp4SV9NLVhGTjg2WkZBWTluLVVlc3A2WHd3bFl1VGJtUndubFVJWHlFSzhqMGVKT3lGVkJlQkViWDVIUHhETG84Z2d3?oc=5"
+          },
+          {
+            "headline": "China tests new tactics for amphibious landings near Taiwan - open.kg",
+            "source": "open.kg",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOQlQxQUFkbW8ydEtHQ1gwVXd0S1RBTFFTSlVDTkVYd0dPVWpyLVJndTVkRnh1Y2FFYUhUZHB6d0x5VkdiOFJPSDNVOGpuU0VIMzVkQXpNcEI1S011VWhVOWY5YVVoak42X1hyR3kwbDBFaXg2RVo5d2hLSXpWbFNndEhGaURaN3VwT1NSZmV0RlppNVhFaDFKYXNhRndsa3NLdENmb3lDeW5zYUltQzQzOU11SlZ3Nk8yYmlCM3FR?oc=5"
+          },
+          {
+            "headline": "South Korea's Lee says North Korea-China summit hard to predict, though desirable - NewsBreak: Local News & Alerts",
+            "source": "NewsBreak: Local News & Alerts",
+            "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZnhzTGgzTlY0Z2pIZEVRX0RsTmJjRkpIbHB4ak5BQTdwbjFFcnpRVjUyMGxmSjA3Y0h1aS1uSFBoZGk3YndBYnJtaGpoSWh0cXJ1ZnZEX2k4SVAzTTExV0hDYTdUS0VfVERNRHlFR0ptVkZoOFhLQUZaRHAzM3hXRmxCMi0wSFJYR1B6WGhOVmM2YzFfalkwTWwyNVJ6RVBVS21fMS1IRVlYZkliV2Z1LXYxRnVrWXFOZVZMZ05EMnlDclZJaHFrLUdUV2p0WmVn?oc=5"
+          }
+        ]
       },
       {
         "id": "sudan-horn",
         "name": "Sudan & Horn of Africa",
         "region": "Africa",
-        "status": "escalating",
+        "status": "elevated",
         "trend_7d": "up",
         "intensity_score": 53.0,
         "intensity_series_14d": [
@@ -4198,29 +4089,8 @@
           "2026-11-25",
           "2026-11-26"
         ],
-        "summary": "Three years of **war in Sudan continue to displace millions of children** and deepen acute hunger across the region, while the UN warns of rising famine risks. In the Red Sea corridor, **Houthi forces claimed 104 attacks in Yemen in a single day** amid ongoing Saudi strikes.",
-        "timeline_events": [
-          {
-            "headline": "The Houthis Have Taken the Middle East Hostage - Fair Observer",
-            "source": "Fair Observer",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNandtWVN1bTE0cWxqdndBdmlCTlhvNkdQeXVuaUxEQmNhWmdMWk9oUktHaGhSRjJrZ3cwMktJWlYyV1FmTFhwczdCLXA5UzI2ZjJmZU0wRDFiSXhsclNBTE1LbzZBZXoyTG8xWDNURTROZjN0SVp5WUFUU2FhQ0RndlpwY3lRekFF?oc=5"
-          },
-          {
-            "headline": "OPINION: Soldiers for hire: How Colombian veterans ended up in Sudan’s war - Jackson Advocate",
-            "source": "Jackson Advocate",
-            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQ3JOaWVLX2tKVWIyZlR6d2YxWDJod3I2LXRTeWR6Qi16ZEF5MXpPTzhoU0xOeHhsbUUyVW9uejJ0eFQ5bkJETW9kc3BDaFpGOHNhcmtEZHZ3MlJxcDE2bGg0NnZsVG1UOHFJSU9JZEJLcHdKTXF0S0FuNDZCdHQ4bldPWldMazNzcC1ZZDBOaDAxU1A2c1VrS29RUWUtNDJYLUlqeS1yOFNJQQ?oc=5"
-          },
-          {
-            "headline": "Saudi strikes: Houthis claim 104 attacks on Yemen in a day - DNE Africa",
-            "source": "DNE Africa",
-            "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5XcDM1X1VpYVdUWmVEOG9FUXBQc0hIaWN1a0xCZEJmaTJkZ2lqUHhKeHNhbHB2c2tCTWhZb2pVUUlnZXVORERTaGxmbFRCdmUwSl9IQmFidmNEblNoMWNYTUk5ME05c013VW00SHVLaw?oc=5"
-          },
-          {
-            "headline": "UN warns hunger will deepen in the Middle East as war, fuel costs and aid cuts collide - WSLS",
-            "source": "WSLS",
-            "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZk9kekhSaGl5WUtVNGU0blZGQ0N1Nll6Z0NEZHUxLUFUY0hJcjg0VjV2VHVJSGZJaXdNNEZmMU5naHVudVl6R2R0OFJlaUxuSmwtaWUxa21hemtpcVM5enJpS0M3NHNQd2U4TzlGRFEzSm9qSUlXT1R4eS1iT0NBWUhvN21NaGEzTW9oeW16MXY3ZzFlTlpqbGIxWVJaTkZmeGZORG5tVHRQVUFJVnZHV090Ui1VRVVNQV9ZcmpkaXdxbnp0Z1VJNQ?oc=5"
-          }
-        ]
+        "summary": "Sudan's prolonged conflict continues to drive **mass displacement and detentions**, leaving thousands of civilians missing as fighting divides the country.",
+        "timeline_events": []
       },
       {
         "id": "sahel-global",
@@ -4228,9 +4098,8 @@
         "region": "Global Flashpoints",
         "status": "elevated",
         "trend_7d": "up",
-        "intensity_score": 20.0,
+        "intensity_score": 30.0,
         "intensity_series_14d": [
-          1.0,
           3.0,
           1.0,
           12.0,
@@ -4242,10 +4111,10 @@
           21.0,
           10.0,
           9.0,
-          20.0
+          66.0,
+          30.0
         ],
         "intensity_dates_14d": [
-          "2026-11-15",
           "2026-11-16",
           "2026-11-18",
           "2026-11-19",
@@ -4257,29 +4126,26 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ],
-        "summary": "In Central Africa, **armed conflict and a failing health system have fueled Congo's deadliest Ebola outbreak**, putting severe strain on medical responders. Broader **insurgency and political instability across the Sahel and Myanmar** persist.",
+        "summary": "Security instability persists across the Sahel and Myanmar, while **two people were killed in Bangladesh** during clashes ahead of former PM *Sheikh Hasina*'s planned return.",
         "timeline_events": []
       }
     ]
   },
   "us_politics": {
-    "pulse_summary": "In U.S. politics, **post-midterm state and federal power shifts** are taking shape as incoming Democratic attorneys general signal major legal pivots and the **ACLU challenges *Trump* administration probes into online ICE critics**. Meanwhile, Republicans are grappling with **internal leadership challenges at the RNC** as Congress faces a compressed pre-holiday legislative agenda.",
+    "pulse_summary": "Washington enters a **five-week lame-duck sprint** as President *Donald Trump* returns to the White House amid intra-GOP friction over Nvidia chip export controls, permitting reform, and post-midterm party reckoning.",
     "prediction_markets": [
       {
         "question": "Will JD Vance win the 2028 US Presidential Election?",
-        "yes_prob": 0.0955,
-        "delta_24h": -0.025,
-        "volume_usd": 747748440.26,
+        "yes_prob": 0.096,
+        "delta_24h": -0.0245,
+        "volume_usd": 747874154.98,
         "url": "https://polymarket.com/event/presidential-election-winner-2028",
         "source": "Polymarket",
         "region": "us",
         "history_30d": [
-          18.1,
-          16.8,
-          19.5,
-          19.5,
           18.5,
           18.4,
           18.0,
@@ -4362,13 +4228,11 @@
           12.0,
           12.0,
           12.0,
-          12.0
+          12.0,
+          9.5,
+          9.6
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
-          "2026-10-30T16:00Z",
           "2026-10-31T08:00Z",
           "2026-11-01T00:00Z",
           "2026-11-01T08:00Z",
@@ -4451,7 +4315,194 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
+        ]
+      },
+      {
+        "question": "Trump out as President before 2027?",
+        "yes_prob": 0.0175,
+        "delta_24h": -0.002,
+        "volume_usd": 15838599.95,
+        "url": "https://polymarket.com/event/trump-out-as-president-before-2027",
+        "source": "Polymarket",
+        "region": "us",
+        "history_30d": [
+          3.9,
+          3.8,
+          4.0,
+          3.6,
+          3.0,
+          3.4,
+          3.0,
+          3.6,
+          3.5,
+          3.5,
+          3.7,
+          4.2,
+          4.0,
+          3.2,
+          3.9,
+          3.6,
+          3.4,
+          3.6,
+          3.6,
+          3.3,
+          3.1,
+          3.0,
+          3.0,
+          2.9,
+          2.9,
+          2.9,
+          2.1,
+          2.1,
+          2.6,
+          2.5,
+          2.5,
+          2.2,
+          2.2,
+          2.4,
+          2.4,
+          2.3,
+          2.1,
+          2.8,
+          2.8,
+          2.5,
+          2.4,
+          2.4,
+          2.4,
+          2.6,
+          2.6,
+          2.4,
+          2.5,
+          2.6,
+          2.5,
+          2.5,
+          2.6,
+          2.5,
+          2.5,
+          2.5,
+          2.2,
+          2.4,
+          2.1,
+          2.3,
+          2.3,
+          2.4,
+          2.4,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.4,
+          2.2,
+          1.7,
+          1.8,
+          2.5,
+          2.7,
+          2.6,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.4,
+          2.4,
+          2.4,
+          2.1,
+          2.1,
+          2.0,
+          1.7,
+          1.8
+        ],
+        "history_dates_30d": [
+          "2026-10-31T00:00Z",
+          "2026-10-31T08:00Z",
+          "2026-11-01T00:00Z",
+          "2026-11-01T08:00Z",
+          "2026-11-01T16:00Z",
+          "2026-11-02T00:00Z",
+          "2026-11-02T08:00Z",
+          "2026-11-02T16:00Z",
+          "2026-11-03T00:00Z",
+          "2026-11-03T08:00Z",
+          "2026-11-03T16:00Z",
+          "2026-11-04T00:00Z",
+          "2026-11-04T08:00Z",
+          "2026-11-04T16:00Z",
+          "2026-11-05T00:00Z",
+          "2026-11-05T08:00Z",
+          "2026-11-05T16:00Z",
+          "2026-11-06T00:00Z",
+          "2026-11-06T08:00Z",
+          "2026-11-06T16:00Z",
+          "2026-11-07T00:00Z",
+          "2026-11-07T08:00Z",
+          "2026-11-07T16:00Z",
+          "2026-11-08T00:00Z",
+          "2026-11-08T08:00Z",
+          "2026-11-08T16:00Z",
+          "2026-11-09T00:00Z",
+          "2026-11-09T08:00Z",
+          "2026-11-09T16:00Z",
+          "2026-11-10T00:00Z",
+          "2026-11-10T08:00Z",
+          "2026-11-10T16:00Z",
+          "2026-11-11T00:00Z",
+          "2026-11-11T08:00Z",
+          "2026-11-11T16:00Z",
+          "2026-11-12T00:00Z",
+          "2026-11-12T08:00Z",
+          "2026-11-12T16:00Z",
+          "2026-11-13T00:00Z",
+          "2026-11-13T08:00Z",
+          "2026-11-13T16:00Z",
+          "2026-11-14T00:00Z",
+          "2026-11-14T08:00Z",
+          "2026-11-14T16:00Z",
+          "2026-11-15T08:00Z",
+          "2026-11-15T16:00Z",
+          "2026-11-16T00:00Z",
+          "2026-11-16T08:00Z",
+          "2026-11-16T16:00Z",
+          "2026-11-17T00:00Z",
+          "2026-11-17T08:00Z",
+          "2026-11-17T16:00Z",
+          "2026-11-18T00:00Z",
+          "2026-11-18T08:00Z",
+          "2026-11-18T16:00Z",
+          "2026-11-19T00:00Z",
+          "2026-11-19T08:00Z",
+          "2026-11-19T16:00Z",
+          "2026-11-20T00:00Z",
+          "2026-11-20T08:00Z",
+          "2026-11-20T16:00Z",
+          "2026-11-21T00:00Z",
+          "2026-11-21T08:00Z",
+          "2026-11-21T16:00Z",
+          "2026-11-22T00:00Z",
+          "2026-11-22T08:00Z",
+          "2026-11-22T16:00Z",
+          "2026-11-23T00:00Z",
+          "2026-11-23T08:00Z",
+          "2026-11-23T16:00Z",
+          "2026-11-24T00:00Z",
+          "2026-11-24T08:00Z",
+          "2026-11-24T16:00Z",
+          "2026-11-25T00:00Z",
+          "2026-11-25T08:00Z",
+          "2026-11-25T16:00Z",
+          "2026-11-26T00:00Z",
+          "2026-11-26T08:00Z",
+          "2026-11-26T16:00Z",
+          "2026-11-27T00:00Z",
+          "2026-11-27T08:00Z",
+          "2026-11-27T16:00Z",
+          "2026-11-28T00:00Z",
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       },
       {
@@ -4479,9 +4530,6 @@
           22.0,
           22.0,
           22.0,
-          22.0,
-          22.0,
-          22.0,
           19.0,
           19.0,
           21.0,
@@ -4544,14 +4592,14 @@
           22.0,
           22.0,
           22.0,
+          19.0,
+          19.0,
+          19.0,
           19.0,
           19.0,
           19.0
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
           "2026-10-30T16:00Z",
           "2026-10-31T00:00Z",
           "2026-10-31T08:00Z",
@@ -4632,20 +4680,21 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-28T16:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       },
       {
         "question": "Will Zohran Mamdani become President of the United States before Jan 22, 2045?",
-        "yes_prob": 0.14,
-        "delta_24h": 0.0,
-        "volume_usd": 45728.9,
+        "yes_prob": 0.16,
+        "delta_24h": 0.02,
+        "volume_usd": 45795.09,
         "url": "https://kalshi.com/markets/kxpersonpresmam",
         "source": "Kalshi",
         "region": "us",
         "history_30d": [
-          12.0,
-          12.0,
           12.0,
           12.0,
           12.0,
@@ -4727,11 +4776,12 @@
           14.0,
           14.0,
           14.0,
-          14.0
+          14.0,
+          14.0,
+          12.0,
+          16.0
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
           "2026-10-30T16:00Z",
           "2026-10-31T00:00Z",
           "2026-10-31T08:00Z",
@@ -4813,7 +4863,10 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-28T16:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       },
       {
@@ -4825,9 +4878,6 @@
         "source": "Kalshi",
         "region": "us",
         "history_30d": [
-          67.0,
-          64.0,
-          64.0,
           64.0,
           64.0,
           64.0,
@@ -4909,15 +4959,14 @@
           67.0,
           67.0,
           67.0,
+          73.0,
+          73.0,
           73.0,
           73.0,
           73.0,
           73.0
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
           "2026-10-30T16:00Z",
           "2026-10-31T00:00Z",
           "2026-10-31T08:00Z",
@@ -5002,7 +5051,9 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-28T16:00Z",
+          "2026-11-29T00:00Z"
         ]
       },
       {
@@ -5014,156 +5065,183 @@
         "source": "Kalshi",
         "region": "us",
         "history_30d": [
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          5.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0,
-          1.0
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T08:00Z",
-          "2026-10-30T16:00Z",
-          "2026-11-02T08:00Z",
-          "2026-11-02T16:00Z",
-          "2026-11-03T00:00Z",
-          "2026-11-03T16:00Z",
-          "2026-11-04T00:00Z",
-          "2026-11-05T00:00Z",
-          "2026-11-05T08:00Z",
-          "2026-11-06T16:00Z",
-          "2026-11-09T16:00Z",
-          "2026-11-10T00:00Z",
-          "2026-11-11T16:00Z",
-          "2026-11-12T08:00Z",
-          "2026-11-13T16:00Z",
-          "2026-11-16T08:00Z",
-          "2026-11-16T16:00Z",
-          "2026-11-17T00:00Z",
-          "2026-11-17T16:00Z",
-          "2026-11-18T08:00Z",
-          "2026-11-18T16:00Z",
-          "2026-11-19T08:00Z",
-          "2026-11-19T16:00Z",
-          "2026-11-20T00:00Z",
-          "2026-11-20T08:00Z",
-          "2026-11-20T16:00Z",
-          "2026-11-23T16:00Z",
-          "2026-11-24T16:00Z",
-          "2026-11-25T16:00Z",
-          "2026-11-26T08:00Z"
-        ]
-      },
-      {
-        "question": "GDP growth in 2036?",
-        "yes_prob": 0.14,
-        "delta_24h": 0.0,
-        "volume_usd": 16008.91,
-        "url": "https://kalshi.com/markets/kxgdpyear",
-        "source": "Kalshi",
-        "region": "us",
-        "history_30d": [
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          2.0,
-          2.0,
-          2.0,
-          2.0,
-          2.0,
-          2.0,
-          2.0,
-          2.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0,
-          6.0
-        ],
-        "history_dates_30d": [
-          "2026-10-29T16:00Z",
           "2026-10-30T16:00Z",
           "2026-10-31T00:00Z",
           "2026-10-31T08:00Z",
+          "2026-10-31T16:00Z",
+          "2026-11-01T00:00Z",
           "2026-11-01T08:00Z",
+          "2026-11-01T16:00Z",
+          "2026-11-02T00:00Z",
           "2026-11-02T08:00Z",
           "2026-11-02T16:00Z",
           "2026-11-03T00:00Z",
           "2026-11-03T08:00Z",
           "2026-11-03T16:00Z",
+          "2026-11-04T00:00Z",
+          "2026-11-04T08:00Z",
+          "2026-11-04T16:00Z",
+          "2026-11-05T00:00Z",
+          "2026-11-05T08:00Z",
+          "2026-11-05T16:00Z",
+          "2026-11-06T00:00Z",
+          "2026-11-06T08:00Z",
           "2026-11-06T16:00Z",
+          "2026-11-07T00:00Z",
+          "2026-11-07T08:00Z",
+          "2026-11-07T16:00Z",
+          "2026-11-08T00:00Z",
+          "2026-11-08T08:00Z",
+          "2026-11-08T16:00Z",
+          "2026-11-09T00:00Z",
+          "2026-11-09T08:00Z",
           "2026-11-09T16:00Z",
+          "2026-11-10T00:00Z",
+          "2026-11-10T08:00Z",
+          "2026-11-10T16:00Z",
+          "2026-11-11T00:00Z",
+          "2026-11-11T08:00Z",
           "2026-11-11T16:00Z",
+          "2026-11-12T00:00Z",
+          "2026-11-12T08:00Z",
+          "2026-11-12T16:00Z",
+          "2026-11-13T00:00Z",
+          "2026-11-13T08:00Z",
           "2026-11-13T16:00Z",
-          "2026-11-16T08:00Z",
+          "2026-11-14T00:00Z",
+          "2026-11-15T00:00Z",
+          "2026-11-16T00:00Z",
           "2026-11-16T16:00Z",
-          "2026-11-17T16:00Z",
+          "2026-11-17T00:00Z",
+          "2026-11-18T00:00Z",
+          "2026-11-18T08:00Z",
           "2026-11-18T16:00Z",
+          "2026-11-19T00:00Z",
           "2026-11-19T08:00Z",
           "2026-11-19T16:00Z",
           "2026-11-20T00:00Z",
+          "2026-11-20T08:00Z",
           "2026-11-20T16:00Z",
+          "2026-11-21T00:00Z",
+          "2026-11-21T08:00Z",
+          "2026-11-21T16:00Z",
+          "2026-11-22T00:00Z",
+          "2026-11-22T08:00Z",
+          "2026-11-22T16:00Z",
+          "2026-11-23T00:00Z",
+          "2026-11-23T08:00Z",
           "2026-11-23T16:00Z",
           "2026-11-24T00:00Z",
           "2026-11-24T08:00Z",
           "2026-11-24T16:00Z",
+          "2026-11-25T00:00Z",
           "2026-11-25T08:00Z",
           "2026-11-25T16:00Z",
-          "2026-11-26T08:00Z"
+          "2026-11-26T00:00Z",
+          "2026-11-26T08:00Z",
+          "2026-11-26T16:00Z",
+          "2026-11-27T00:00Z",
+          "2026-11-27T08:00Z",
+          "2026-11-27T16:00Z",
+          "2026-11-28T00:00Z",
+          "2026-11-28T08:00Z",
+          "2026-11-28T16:00Z",
+          "2026-11-29T00:00Z"
         ]
       },
       {
         "question": "Will David Lisnard win the 2027 French presidential election?",
-        "yes_prob": 0.2595,
-        "delta_24h": 0.0115,
-        "volume_usd": 187134140.35,
+        "yes_prob": 0.2205,
+        "delta_24h": -0.042,
+        "volume_usd": 187770583.47,
         "url": "https://polymarket.com/event/next-french-presidential-election",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          16.2,
-          15.6,
-          16.2,
-          16.4,
           17.9,
           18.4,
           17.4,
@@ -5247,13 +5325,11 @@
           23.9,
           23.9,
           26.2,
-          27.1
+          27.1,
+          25.6,
+          21.9
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
-          "2026-10-30T16:00Z",
           "2026-10-31T00:00Z",
           "2026-10-31T08:00Z",
           "2026-11-01T00:00Z",
@@ -5337,22 +5413,20 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       },
       {
         "question": "Will PP win the most seats in the 2026 Spanish general election?",
         "yes_prob": 0.735,
-        "delta_24h": 0.0,
-        "volume_usd": 1756746.02,
+        "delta_24h": 0.01,
+        "volume_usd": 2264574.4,
         "url": "https://polymarket.com/event/spain-general-election-winner",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          83.5,
-          83.5,
-          83.5,
-          84.5,
           84.5,
           84.5,
           84.5,
@@ -5436,13 +5510,11 @@
           74.5,
           73.5,
           73.5,
+          73.5,
+          73.5,
           73.5
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
-          "2026-10-30T16:00Z",
           "2026-10-31T00:00Z",
           "2026-10-31T08:00Z",
           "2026-11-01T00:00Z",
@@ -5526,22 +5598,20 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       },
       {
         "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
-        "yes_prob": 0.0685,
-        "delta_24h": -0.0395,
-        "volume_usd": 96061734.75,
+        "yes_prob": 0.0625,
+        "delta_24h": -0.0675,
+        "volume_usd": 96513888.1,
         "url": "https://polymarket.com/event/who-will-be-the-next-prime-minister-of-israel-after-the-next-election",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          46.5,
-          43.0,
-          40.0,
-          39.5,
           42.5,
           38.5,
           35.5,
@@ -5623,13 +5693,11 @@
           13.9,
           11.8,
           11.1,
-          14.4
+          14.4,
+          8.5,
+          6.2
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
-          "2026-10-30T16:00Z",
           "2026-10-31T08:00Z",
           "2026-11-01T08:00Z",
           "2026-11-01T16:00Z",
@@ -5711,22 +5779,20 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       },
       {
         "question": "Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?",
-        "yes_prob": 0.9855,
-        "delta_24h": 0.2355,
-        "volume_usd": 1301171.7,
+        "yes_prob": 0.9775,
+        "delta_24h": -0.0025,
+        "volume_usd": 1383695.6,
         "url": "https://polymarket.com/event/2026-taiwanese-local-elections-party-winner",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          69.5,
-          69.5,
-          69.5,
-          69.5,
           71.0,
           76.5,
           76.5,
@@ -5809,13 +5875,11 @@
           71.5,
           76.0,
           79.5,
-          81.5
+          81.5,
+          97.4,
+          97.8
         ],
         "history_dates_30d": [
-          "2026-10-29T16:00Z",
-          "2026-10-30T00:00Z",
-          "2026-10-30T08:00Z",
-          "2026-10-30T16:00Z",
           "2026-10-31T08:00Z",
           "2026-11-01T00:00Z",
           "2026-11-01T08:00Z",
@@ -5898,110 +5962,112 @@
           "2026-11-27T08:00Z",
           "2026-11-27T16:00Z",
           "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z"
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z"
         ]
       }
     ],
     "legislative_and_executive": [
       {
-        "title": "ACLU Sues Trump Administration Over Online Critic Probes",
-        "chamber_or_branch": "Federal Court / Executive",
-        "summary": "The **ACLU filed a class-action lawsuit** seeking to block *Trump* administration investigations into anonymous social media users who criticized **Immigration and Customs Enforcement (ICE)**.",
-        "url": "https://thehill.com/regulation/court-battles/6245957-aclu-lawsuit-trump-anonymous-users/"
+        "title": "Bipartisan Permitting Reform Push",
+        "chamber_or_branch": "Senate",
+        "summary": "Senate Republicans and Democrats are pushing for a floor vote on the **Bipartisan American Affordability and Jobs Act** to overhaul federal permitting during the final five weeks of the session.",
+        "url": "https://thehill.com/opinion/energy-environment/6245867-senate-permitting-reform-vote/"
       },
       {
-        "title": "Texas AG-Elect Refuses to Defend Ten Commandments School Law",
-        "chamber_or_branch": "State Executive / Judiciary",
-        "summary": "Incoming Democratic Texas Attorney General *Nathan Johnson* announced he **will not defend the state law requiring Ten Commandments displays in public classrooms** once he takes office in January.",
-        "url": "https://thehill.com/homenews/state-watch/6245846-texas-ag-johnson-ten-commandments/"
+        "title": "GOP-White House Clash Over China AI Chip Exports",
+        "chamber_or_branch": "Congress / White House",
+        "summary": "Congressional Republicans are **clashing with the White House** over China semiconductor export policy as Nvidia CEO *Jensen Huang* prepares to face lawmakers this week.",
+        "url": "https://thehill.com/homenews/house/6243925-trump-nvidia-ai-policy-clash/"
       },
       {
-        "title": "EPA Finds No Drinking Water Lead After Iowa Detonation",
-        "chamber_or_branch": "Executive / EPA",
-        "summary": "Initial lab testing by the **EPA detected no elevated lead in 38 drinking water samples** collected after the U.S. Army's controlled munitions detonation in Iowa.",
-        "url": "https://thehill.com/policy/energy-environment/6245987-epa-finds-no-water-lead/"
+        "title": "IRS Rules Targeting DEI Initiatives",
+        "chamber_or_branch": "Executive",
+        "summary": "The *Donald Trump* administration is deploying **new IRS regulatory rules** to penalize institutions maintaining diversity, equity, and inclusion programs.",
+        "url": "https://thehill.com/opinion/education/6243177-trump-irs-dei-crackdown/"
       },
       {
-        "title": "Congress Faces Pre-Holiday Agenda Ahead of Democratic Takeover",
-        "chamber_or_branch": "Congress",
-        "summary": "Lawmakers are navigating a **compressed pre-holiday legislative to-do list** while incoming Democratic majorities prepare to **assume control of both chambers** and act on cost-of-living and oversight pledges.",
-        "url": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list"
+        "title": "Supreme Court Review of Asylum Overhaul",
+        "chamber_or_branch": "Supreme Court",
+        "summary": "The Supreme Court will soon weigh whether the administration's **sweeping asylum ban and staffing cuts** unlawfully deny migrants access to protection.",
+        "url": "https://www.npr.org/2026/11/27/nx-s1-6037854/trump-effectively-ended-asylum-supreme-court"
       }
     ],
     "trending_topics": [
       {
-        "topic": "Democratic Attorneys General Wave",
+        "topic": "State Voting Access Expansion",
         "momentum": "rising",
-        "framing_note": "Analysts note that **newly elected Democratic state attorneys general** could significantly reshape state-level investigations, multistate lawsuits, and court battles."
+        "framing_note": "Following **Democratic midterm gains in Arizona, Pennsylvania, and Wisconsin**, state lawmakers are weighing five pathways to broaden ballot access."
       },
       {
-        "topic": "Post-Abbott Texas Data Center Policy",
+        "topic": "Texas Post-Midterm Political Shift",
+        "momentum": "rising",
+        "framing_note": "Florida Gov. *Ron DeSantis* urged conservatives to remain in Texas after a **Democratic statewide sweep**, while outgoing Gov. *Greg Abbott*'s exit raises questions for data center policy."
+      },
+      {
+        "topic": "RNC Leadership Reckoning",
         "momentum": "steady",
-        "framing_note": "Observers are weighing whether **Texas's welcoming stance toward AI data centers** will shift under an incoming governor."
+        "framing_note": "The Republican National Committee faces **internal leadership challenges** as party officials debate accountability for recent midterm losses."
       },
       {
-        "topic": "AI Political Ad Targeting & Regulation",
+        "topic": "U.S.-Canada Diplomatic Friction",
         "momentum": "rising",
-        "framing_note": "Post-election commentary focuses on how **AI firms use accumulated voter data for hyper-targeted ads** and whether Congress can pass regulatory guardrails."
-      },
-      {
-        "topic": "RNC Leadership & Midterm Reckoning",
-        "momentum": "rising",
-        "framing_note": "*Donald Trump*'s **handpicked RNC chair is fending off an internal challenge** as Republicans debate accountability for recent midterm losses."
+        "framing_note": "A petition signed by **nearly 290,000 Canadians** calling on Prime Minister *Mark Carney*'s government to oust U.S. Ambassador *Pete Hoekstra* was presented to Parliament."
       }
     ]
   },
   "positive_news": [
     {
-      "id": "stolen-sculpture-recovered",
-      "category": "World",
-      "headline": "Detectives Recover 13th-Century Sculpture Stolen Nearly Half a Century Ago",
-      "summary": "Spanish investigators **recovered a 13th-century Romanesque carving of the Virgin Mary** that vanished in 1979 from the Church of San Pedro de Meoz. The breakthrough **solves another heist linked to notorious art thief *Erik the Belgian*** after decades in police databases.",
-      "why_it_matters": "Returning cultural heritage to local parishes **restores irreplaceable historical art** and demonstrates the value of persistent cold-case art policing.",
+      "id": "brazil-wolbachia-mosquito-success",
+      "category": "Science",
+      "headline": "Wolbachia-Infected Mosquitoes Cut Viral Infections by 68% in Brazil",
+      "summary": "A population-scale public health effort in Brazil using **Wolbachia-infected mosquitoes** has reduced the risk of mosquito-borne viral infections among schoolchildren by **68%**. The biological control method blocks viruses like dengue without relying on chemical pesticides.",
+      "why_it_matters": "The dramatic drop offers a **scalable, sustainable blueprint** for curbing vector-borne diseases across tropical urban centers.",
       "reader_text": "",
       "sources": [
         {
           "name": "Good News Network",
-          "url": "https://www.goodnewsnetwork.org/detectives-recover-13th-century-sculpture-stolen-by-notorious-gentleman-thief-erik-the-belgian/"
-        }
-      ],
-      "sentiment": "positive",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "instruments-to-bird-feeders",
-      "category": "World",
-      "headline": "Retired Canadian Teacher Transforms Scrapped Musical Instruments Into Bird Feeders",
-      "summary": "Retired Prince Edward Island teacher *Rob Burke* is **upcycling discarded musical instruments into backyard bird feeders** at his Frets and Feathers Cafe. The creative project **gives damaged instruments a second life** while offering free seed to local birds.",
-      "why_it_matters": "Community upcycling initiatives **reduce landfill waste and foster everyday appreciation for local wildlife**.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Good News Network",
-          "url": "https://www.goodnewsnetwork.org/retired-teacher-turns-retired-musical-instruments-into-bird-feeders-look/"
-        }
-      ],
-      "sentiment": "positive",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "thanksgiving-heroes-meals",
-      "category": "World",
-      "headline": "'Thanksgiving Heroes' Mobilizes Volunteers to Serve Thousands of Holiday Meals",
-      "summary": "Founded by *Rob Adams* from a childhood promise to his mother, **Thanksgiving Heroes is delivering holiday meals to thousands of families nationwide**, including **3,600 families in Utah alone** this season. Volunteers coordinate groceries and warm meals for households facing food insecurity.",
-      "why_it_matters": "Grassroots holiday meal networks **deliver immediate relief to food-insecure families** and strengthen civic solidarity.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Good News Network",
-          "url": "https://www.goodnewsnetwork.org/thanksgiving-heroes-rob-adams-childhood-promise/"
+          "url": "https://www.goodnewsnetwork.org/major-success-sees-viral-infections-fall-68-in-brazil-after-releasing-wolbachia-infected-mosquitoes/"
         }
       ],
       "sentiment": "very_positive",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "washington-snowy-plovers-comeback",
+      "category": "Science",
+      "headline": "Washington's Threatened Snowy Plovers Stage Conservation Comeback",
+      "summary": "After decades of **coastal habitat restoration and predator management**, Washington state's snowy plover population is steadily rebounding. Biologists report **record nesting success** along protected Pacific beaches.",
+      "why_it_matters": "The recovery demonstrates that **sustained local stewardship** can reverse declines even for fragile shorebird species.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Oregon Public Broadcasting - OPB",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSLWhaYmdYQkxIS2lQbHliY1JhTFRYQ3ZfNm5qeTcyNmpValBhRk5NelczSmUzdFQ0YWRxYV9JSGVDNUk0cUI3NUFDc3pVQkZFTzFGdEZFckhObUZiNkNwTjVFSWswQW9rNGlfaDVQNFB6VG1uU1R1MGt5M09qQQ?oc=5"
+        }
+      ],
+      "sentiment": "positive",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "texas-autos-for-love-giveaway",
+      "category": "World",
+      "headline": "Texas Auto Shop Couple Expands 'Autos for Love' Car Giveaways",
+      "summary": "Owners of a Texas auto-repair shop have expanded their **annual charity initiative** to refurbish donated vehicles and hand the keys to neighbors in need. The program helps **working families regain reliable transportation** for jobs and medical care.",
+      "why_it_matters": "Grassroots skill-sharing initiatives provide **immediate, life-changing mobility** in car-dependent communities.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Good News Network",
+          "url": "https://www.goodnewsnetwork.org/texas-auto-shop-couple-is-hungry-to-keep-giving-cars-away-to-neighbors-in-need/"
+        }
+      ],
+      "sentiment": "positive",
       "continued_from_prior": false,
       "is_afternoon": false,
       "entities": []
@@ -6013,52 +6079,16 @@
       "name": "Bay Area",
       "stories": [
         {
-          "id": "bay-area-diapers-program",
-          "category": "Health",
-          "headline": "San Jose and Fremont Hospitals Send Newborns Home With 400 Diapers Under State Program",
-          "summary": "Families delivering newborns at hospitals in **San Jose and Fremont are receiving 400 free diapers** at discharge as part of a **new California statewide support initiative**. The effort aims to ease early childcare costs for new parents.",
-          "why_it_matters": "Direct postpartum supplies **reduce financial stress on Bay Area families** during the critical first months after birth.",
+          "id": "bay-hwy-101-sfo-dispute",
+          "category": "Transit",
+          "headline": "California and San Francisco Clash Over Highway 101 Stretch Near SFO",
+          "summary": "State transportation officials and San Francisco leaders have been locked in a **jurisdictional dispute over Highway 101** near San Francisco International Airport. The disagreement centers on **maintenance, upgrades, and corridor management** along the busy Peninsula artery.",
+          "why_it_matters": "Delayed improvements along Highway 101 directly impact **airport access and daily Silicon Valley commutes**.",
           "reader_text": "",
           "sources": [
             {
-              "name": "The Mercury News",
-              "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPV056cW1EMkJ1TjdheTFQc0JOMVZfTm8yNnNsUTJMRk9tcWVxdnVNeUNCeGQ3b0ZyZjB0V1k2czlLNDRRc0xSWUo1dWpIdmYxUWxyaVVmRkdqTnBhcGRaN2dVTVQtTndhQXdFTDM1N3BGakktRlE0X1Vtalp1VWZOSTAwLVhYMUthdGlVVVdJQUVsdGx5NDEzX2tmalJ6Y0wtdm5KSzFmdnhYdWFUT01ock1jTzFzMnFoOGxhYlh0VkRaWllxOFdsZ0Z1UThqcnFVXzRmRld0U05rS1BnWUFnRm1fVHZ0Njg1X0dJWDVSQ0xRajVhcUNEd0lXTm9vRTcwOGc?oc=5"
-            }
-          ],
-          "sentiment": "positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "bay-area-siemens-ai-jobs",
-          "category": "Tech",
-          "headline": "Siemens Automation Chief Calls Silicon Valley's AI Jobs Narrative 'Toxic and Self-Serving'",
-          "summary": "The head of **Siemens' automation division criticized Silicon Valley's prevailing AI-jobs narrative** as \"toxic and self-serving.\" The remarks **push back against hype-driven claims** about rapid, sweeping workforce replacement.",
-          "why_it_matters": "Pushback from major industrial technology leaders **highlights growing tension between Bay Area AI rhetoric and factory-floor realities**.",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "Fortune",
-              "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWngydlR3Zm81SHRIQ2NpT3NVRUZ5TjlJNnpsdmM1U3dtQ3BKRmhvdWNGNWVQcWs4Yi1TYkpfR1hyanBZaTk2dlBIT1RXUFZKNVN6N1BsWUxCT19PU1paQnpOV1VGLW45UUotaklJdmpZUmtYX0NHR1NPTHBDM3ZZSmtFazdRUmhEWS1JUkJveU9sR1ZKWFlOcnhBcndzVUF3OWM3NGZVUWRmb1hlTmxBRGNfR2Z0Zw?oc=5"
-            }
-          ],
-          "sentiment": "neutral",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "bay-area-49ers-mckivitz",
-          "category": "Sports",
-          "headline": "49ers GM John Lynch Addresses Team's Reaction to Colton McKivitz Injury",
-          "summary": "San Francisco 49ers general manager *John Lynch* spoke on the **team's emotional response to offensive tackle *Colton McKivitz*'s \"heartbreaking\" injury**. The setback **forces roster adjustments along the 49ers' offensive line**.",
-          "why_it_matters": "Losing a starting lineman **tests San Francisco's depth** as the team navigates the late-season schedule.",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "NBC Sports Bay Area & California",
-              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeUl4MWJSSlZQM3BmdmJ1QUg0RHBKR3NRNzJLcTBUWDhqTlJDZXlIdVg1eG0tS2t3YmFCSlZtQ3VlWG5wTXlBYU9mOG11SHZhM1VfaUF3ZE1fekZ1SFVRdzh0SzZxbkh5STR1V1daT0tybXRac3ZfcDR3TlphalE2c1ViWWhCSko1U2lrVGhDdG9Rd21rdFZVSXU0MlBTbnZ20gGoAUFVX3lxTE9PWWRkNW5LRW9UTkJFQnNGRk1PZWNOQkVMZ3JMQWh0UlZLVEsxVW9kTmJOdGt3YjRxUF94QkVqalRXTXBmTEN0YjB5SHpQcmhqVDBZMXk5ZWw2S1pZeU1aMmtDR1ZDZFdJWUFGNlRKcDJpRElTcmh1enAzeF9neE1rS1RjU05tSk9VeGxjcVotcEpFNzkwWlhQS0FCTHpaeUdMUkFXdnMwTQ?oc=5"
+              "name": "SFGATE",
+              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQM1FMZEMyOUJsU2MtXzZvSlhVaktoTFlURXdVdVRxSy1lVTNTOV9abEdVdjRuRmhWdFBfVzJ3RE83UUxRbnpqbjV3cElsNUdRM1RQZ0R6M0prNUs4bkRPV21RVG96X2Q4Slp0TnpCb1lQOEtCUFdPamlIZWZ2VE5maUhIcEI5MVE?oc=5"
             }
           ],
           "sentiment": "slightly_negative",
@@ -6067,16 +6097,52 @@
           "entities": []
         },
         {
-          "id": "bay-area-sf-street-stories",
-          "category": "Community",
-          "headline": "Street Interviewer Chronicles Everyday Stories Across San Francisco",
-          "summary": "A local creator profiled by The San Francisco Standard is **documenting San Francisco's neighborhoods and residents one street interview at a time**. Her short-form videos **capture candid perspectives on daily life** across the city.",
-          "why_it_matters": "Grassroots street journalism **offers an unvarnished portrait of San Francisco's communities** beyond national headlines.",
+          "id": "bay-area-schools-ai-policy",
+          "category": "Education",
+          "headline": "Bay Area School Districts Juggle Competing Demands on AI Tech Policy",
+          "summary": "Bay Area K-12 districts are struggling to craft **consistent artificial intelligence policies** amid pressure from parents, teachers, and tech vendors. Administrators face a **patchwork of classroom rules** balancing academic integrity with AI literacy.",
+          "why_it_matters": "Districts in Silicon Valley's backyard are setting **early precedents for public-school AI governance**.",
           "reader_text": "",
           "sources": [
             {
-              "name": "The San Francisco Standard",
-              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNndSeU9VYmZUYXVlUHk0a1J6dmE3anFzMWFWOEFBRGd2ckcwNkJwZFhGVTdxOERvMlVwQlBNQzJRN204WlNMMTdHa1h3VHF6S2hUSjVmRndFck1pQnRubjlka3dWc1N6alU1YkZlWGRCUEFCS2piMUN5ZDVvem1Hd29vQmZVQjNsV1ZITjhxODQwcl9ZVjdzUTdTLXZVSE5UTnNvMVR3?oc=5"
+              "name": "East Bay Times",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4tVV9KNG1xb1M1QzBKbmxsQlItQW5oSmM1NEQ0ZnlGRlBwbU9KOGgxTWVNVzZoblJ2NHdKamJOTUtTWWQ0SU9VXzZvUFJVWHA4SHFEY3VUYy04OGtNRG5TNXh1MWtFT1B3MFlpcHdvWFRuSkxLRXRfUA?oc=5"
+            }
+          ],
+          "sentiment": "neutral",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "bay-oakland-ghost-ship-artists",
+          "category": "Culture",
+          "headline": "A Decade After Ghost Ship Fire, Artists' Home Tests Oakland's Housing Promise",
+          "summary": "Ten years after the **tragic Ghost Ship warehouse fire**, an artists' live-work space in Oakland is testing city pledges to preserve safe creative housing. Advocates say **rising costs and permitting hurdles** continue to threaten arts spaces.",
+          "why_it_matters": "Keeping safe, affordable studios is essential to **preserving the East Bay's cultural identity**.",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "The Mercury News",
+              "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTHMtZ1JUUEVjeGVUQUpBNVV0WTIyQTNaanNVVVhVUVBkRTF6MGJVX21Ucnl2OTRrMlJKNmtJaDUwLU5tb2JfQjdDMWg0ckxKcGc4MlBoOWlveF9wQXNCSm1VemZ1VEZ1VGMycjVRUGg2UE1LOTFEckxPYnE5NmZRNEZCU1lwY25JQnc?oc=5"
+            }
+          ],
+          "sentiment": "neutral",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "bay-san-jose-wish-book-unhoused",
+          "category": "Community",
+          "headline": "Front Door Communities Serves San Jose's Unhoused With Food and Clothing",
+          "summary": "Featured in the 2026 Wish Book campaign, **Front Door Communities** is expanding direct outreach to unhoused residents in San Jose with hot meals and warm clothing. Volunteers aim to **bridge gaps before winter rains intensify**.",
+          "why_it_matters": "Community-led mutual aid remains a **vital safety net** for South Bay residents awaiting permanent shelter.",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "The Mercury News",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPazg2Wk1QaFN4MXd5N1BaV3RUUDZpV0p0dEl3V2t0WnM3RXU3UHcydU4yeUVtS1RhdURuQ0VsdUg4bjIxR2lwbzd2UWI5dDk1TXpOZTRCcW5KZWFRNjkwRFhPX2JMNDE4bFF3cVFUMXNjdUtaT0hXeDQ4MXZUNkVHem1PZHJRRDVnNGZ2S0stWXBhcGVvNWZsYXEzVGFwbVU?oc=5"
             }
           ],
           "sentiment": "positive",
@@ -6092,81 +6158,73 @@
       "name": "China",
       "stories": [
         {
-          "id": "china-hk-honors-ceremony",
-          "category": "Policy",
-          "headline": "香港举行2026年度勋衔颁授典礼，3人获颁大紫荆勋章",
-          "summary": "香港特区**2026年度勋衔颁授典礼28日起一连两日在礼宾府举行**，行政长官*李家超*在首日为**302名受勋人士颁授勋衔及奖状**，其中3人获颁最高荣誉大紫荆勋章。",
-          "why_it_matters": "年度勋衔颁授旨在**表彰在公共服务、社会建设及专业领域作出突出贡献的人士**。",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "中新网",
-              "url": "https://www.chinanews.com.cn/dwq/2026/11-28/10739451.shtml"
-            },
-            {
-              "name": "BBC 中文",
-              "url": "https://www.bbc.com/zhongwen/articles/cp931k7xx4do/trad?at_medium=RSS&at_campaign=rss"
-            }
-          ],
-          "sentiment": "positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "china-shihan-ausopen-wildcard",
+          "id": "china-short-track-shanghai",
           "category": "Sports",
-          "headline": "施晗夺得2027澳网亚太区外卡赛女单冠军",
-          "summary": "2027澳大利亚网球公开赛亚太区外卡赛28日在成都收官，**头号种子、中国球员*施晗*夺得女单冠军**，收获**2027年澳网女单正赛外卡**，职业生涯首次跻身大满贯正赛。",
-          "why_it_matters": "本土新生代球员在国际赛事外卡赛中突围，**为中国网球在大满贯赛场增添新的突破**。",
+          "headline": "短道速滑世巡赛上海站收官，荷兰队获5金成最大赢家",
+          "summary": "2026—2027赛季国际滑联短道速滑世界巡回赛上海站29日收官，全站共产生**9枚金牌**。荷兰队包揽男女500米、男子1000米及两项接力共**5枚金牌**，成为本站最大赢家。",
+          "why_it_matters": "上海站作为新赛季重要分站，折射出**欧洲队伍在短道项目上的强劲统治力**及中国队的冲金压力。",
           "reader_text": "",
           "sources": [
             {
               "name": "中新网",
-              "url": "https://www.chinanews.com.cn/ty/2026/11-28/10739453.shtml"
+              "url": "https://www.chinanews.com.cn/ty/2026/11-29/10739765.shtml"
             }
           ],
-          "sentiment": "positive",
+          "sentiment": "neutral",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
         },
         {
-          "id": "china-world-life-science-conference",
-          "category": "Science",
-          "headline": "2026世界生命科学大会在广州举行",
-          "summary": "由中山大学共同主办的**2026世界生命科学大会在广州举行**，汇聚国内外学者围绕**生命科学前沿研究与产业发展**展开交流。",
-          "why_it_matters": "高规格国际学术会议落地大湾区，有助于**推动生命科学领域的跨国科研合作与成果转化**。",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "Google News 中国",
-              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8xRTJHc0RZczRFMUQtc045X3NpS0hTcl9BSnhlRkc0RXZJVGtTdmp1Q3RzQWRaeFFnR0xTN010TWt1OENzblJldC1pNVp2eTllQUxDbVZScFNxRUxMMnZR?oc=5"
-            }
-          ],
-          "sentiment": "positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "china-ai-era-career-regulation",
+          "id": "china-ai-fde-talent",
           "category": "Tech",
-          "headline": "AI时代职业选择与技术监管引热议",
-          "summary": "清华大学学者*蒙克*近日受访探讨**AI时代“做自己喜欢的事”为何更具现实意义**；与此同时，外媒分析指出政策讨论常聚焦中美AI竞争，但**北京同样会对本国科技企业实施严格监管**。",
-          "why_it_matters": "围绕人工智能发展、**人才职业路径与国内监管边界的讨论**正成为观察中国科技生态的重要窗口。",
+          "headline": "AI时代新岗位“FDE”（前线部署工程师）成为抢手人才",
+          "summary": "专栏作者*陈炳雄*指出，对正经历转型的香港及驻港专业人士而言，**FDE（前线部署工程师）**已成为极具前景的新兴职业路径。该岗位直接对接客户场景，推动**AI模型在企业端的实际落地**。",
+          "why_it_matters": "随着大模型进入应用深水区，具备**技术与业务复合能力的人才**正成为大湾区就业市场的新焦点。",
           "reader_text": "",
           "sources": [
             {
               "name": "FT中文网",
-              "url": "https://www.ftchinese.com/story/df786819-2c28-4e17-84da-76f9333d72b7"
-            },
+              "url": "https://www.ftchinese.com/story/372932c0-0ea3-498b-be0c-28027c796ab7"
+            }
+          ],
+          "sentiment": "slightly_positive",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "china-shenzhen-finance-forum",
+          "category": "Economy",
+          "headline": "深圳金融论坛2026举行，共话AI时代的金融变革与全球治理",
+          "summary": "2026深圳金融论坛聚焦**人工智能时代下的金融业态重塑**与跨境监管协作。与会专家围绕数字金融基础设施、**科技赋能实体经济与风险治理**展开深入研讨。",
+          "why_it_matters": "在金融科技加速演进的背景下，深圳正加快构建**兼顾创新与稳健的金融治理框架**。",
+          "reader_text": "",
+          "sources": [
             {
-              "name": "纽约时报中文网",
-              "url": "https://cn.nytimes.com/opinion/20261126/china-ai-race-control/?utm_source=RSS"
+              "name": "人大新闻网",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB0bllfelhGc3V5LWZVZFBra3pDamF2cGJxeExuaW05QzVIU3VSa21rNHJhUndtS0hiZjJnbzh0aTMyYzRNQm9Qb2ZzSUx2SDQ5M29lYkNiZHlTb0ph?oc=5"
             }
           ],
           "sentiment": "neutral",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "china-rare-silver-coins-auction",
+          "category": "Culture",
+          "headline": "鞋盒内“一文不值”的中国老银元在英国以2.8万英镑成交",
+          "summary": "曾被原主人视为“一文不值”的**12枚罕见中国老银元**在英国拍卖会上以**2.8万英镑**高价成交。这批银元此前一直被遗忘在普通鞋盒中。",
+          "why_it_matters": "近代中国钱币在国际收藏市场的持续走高，凸显出**海外流散文物与历史钱币的稀缺价值**。",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "BBC 中文",
+              "url": "https://www.bbc.com/zhongwen/articles/cqd017e13kp4o/trad?at_medium=RSS&at_campaign=rss"
+            }
+          ],
+          "sentiment": "slightly_positive",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
@@ -6174,81 +6232,73 @@
       ],
       "stories_en": [
         {
-          "id": "china-hk-honors-ceremony",
-          "category": "Policy",
-          "headline": "Hong Kong Holds 2026 Honors Ceremony, Awarding Three Grand Bauhinia Medals",
-          "summary": "Hong Kong's **2026 Honors and Awards Presentation Ceremony began a two-day run at Government House on November 28**, with Chief Executive *John Lee* presenting honors to **302 recipients on the first day**, including three Grand Bauhinia Medals.",
-          "why_it_matters": "The annual ceremony **recognizes individuals for distinguished public service, community leadership, and professional contributions**.",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "中新网",
-              "url": "https://www.chinanews.com.cn/dwq/2026/11-28/10739451.shtml"
-            },
-            {
-              "name": "BBC 中文",
-              "url": "https://www.bbc.com/zhongwen/articles/cp931k7xx4do/trad?at_medium=RSS&at_campaign=rss"
-            }
-          ],
-          "sentiment": "positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "china-shihan-ausopen-wildcard",
+          "id": "china-short-track-shanghai",
           "category": "Sports",
-          "headline": "Shi Han Wins 2027 Australian Open Asia-Pacific Wildcard Playoff",
-          "summary": "Top-seeded Chinese player *Shi Han* **captured the women's singles title at the 2027 Australian Open Asia-Pacific Wildcard Playoff** in Chengdu on November 28, earning her **first career Grand Slam main-draw berth**.",
-          "why_it_matters": "The breakthrough **adds fresh momentum for emerging Chinese tennis players** on the international Grand Slam stage.",
+          "headline": "Netherlands Dominates ISU Short Track World Tour Shanghai Stop With 5 Golds",
+          "summary": "The 2026–2027 ISU Short Track World Tour Shanghai leg concluded Sunday with **9 gold medals awarded**. The Dutch team captured **5 golds**, sweeping the men's and women's 500m, men's 1000m, and both relays.",
+          "why_it_matters": "The results underscore **growing European dominance** in short track speed skating and heightened competition for China's national squad.",
           "reader_text": "",
           "sources": [
             {
               "name": "中新网",
-              "url": "https://www.chinanews.com.cn/ty/2026/11-28/10739453.shtml"
+              "url": "https://www.chinanews.com.cn/ty/2026/11-29/10739765.shtml"
             }
           ],
-          "sentiment": "positive",
+          "sentiment": "neutral",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
         },
         {
-          "id": "china-world-life-science-conference",
-          "category": "Science",
-          "headline": "2026 World Life Science Conference Convenes in Guangzhou",
-          "summary": "Co-hosted by Sun Yat-sen University, the **2026 World Life Science Conference opened in Guangzhou**, bringing together domestic and international researchers to discuss **frontiers in life sciences and biotech innovation**.",
-          "why_it_matters": "Hosting major international scientific forums in the Greater Bay Area **strengthens cross-border research collaboration and translational medicine**.",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "Google News 中国",
-              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8xRTJHc0RZczRFMUQtc045X3NpS0hTcl9BSnhlRkc0RXZJVGtTdmp1Q3RzQWRaeFFnR0xTN010TWt1OENzblJldC1pNVp2eTllQUxDbVZScFNxRUxMMnZR?oc=5"
-            }
-          ],
-          "sentiment": "positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "china-ai-era-career-regulation",
+          "id": "china-ai-fde-talent",
           "category": "Tech",
-          "headline": "Debate Grows Over AI-Era Career Paths and Domestic Tech Regulation in China",
-          "summary": "Tsinghua University scholar *Meng Ke* discussed why **pursuing personal passion carries practical weight in the AI era**, while foreign commentary noted that **Beijing remains willing to enforce strict oversight on domestic tech firms** despite U.S.-China AI competition.",
-          "why_it_matters": "Discussions around **workforce adaptation and regulatory boundaries** remain central to understanding China's evolving AI ecosystem.",
+          "headline": "Forward Deployed Engineers Emerge as In-Demand AI Talent in Hong Kong",
+          "summary": "Columnist *Chan Ping-hung* notes that **Forward Deployed Engineers (FDEs)** offer a promising career path for transitioning professionals in Hong Kong. The role bridges **AI model deployment with real-world enterprise workflows**.",
+          "why_it_matters": "As generative AI shifts toward commercial adoption, **hybrid technical-client talent** is becoming central to Greater Bay Area hiring.",
           "reader_text": "",
           "sources": [
             {
               "name": "FT中文网",
-              "url": "https://www.ftchinese.com/story/df786819-2c28-4e17-84da-76f9333d72b7"
-            },
+              "url": "https://www.ftchinese.com/story/372932c0-0ea3-498b-be0c-28027c796ab7"
+            }
+          ],
+          "sentiment": "slightly_positive",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "china-shenzhen-finance-forum",
+          "category": "Economy",
+          "headline": "2026 Shenzhen Finance Forum Examines AI Transformation and Global Governance",
+          "summary": "The 2026 Shenzhen Finance Forum convened experts to discuss **AI-driven financial transformation** and cross-border regulatory coordination. Discussions centered on digital infrastructure and **balancing fintech innovation with systemic risk controls**.",
+          "why_it_matters": "The forum highlights Shenzhen's push to build a **resilient regulatory framework** as AI reshapes capital markets.",
+          "reader_text": "",
+          "sources": [
             {
-              "name": "纽约时报中文网",
-              "url": "https://cn.nytimes.com/opinion/20261126/china-ai-race-control/?utm_source=RSS"
+              "name": "人大新闻网",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB0bllfelhGc3V5LWZVZFBra3pDamF2cGJxeExuaW05QzVIU3VSa21rNHJhUndtS0hiZjJnbzh0aTMyYzRNQm9Qb2ZzSUx2SDQ5M29lYkNiZHlTb0ph?oc=5"
             }
           ],
           "sentiment": "neutral",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "china-rare-silver-coins-auction",
+          "category": "Culture",
+          "headline": "Rare Chinese Silver Coins Found in Shoebox Fetch £28,000 at UK Auction",
+          "summary": "Twelve **rare antique Chinese silver coins** once dismissed by their owner as worthless sold for **£28,000 at a UK auction**. The collection had sat unnoticed inside an ordinary shoebox.",
+          "why_it_matters": "Strong international auction demand reflects **rising collector interest in Qing and Republican-era Chinese numismatics**.",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "BBC 中文",
+              "url": "https://www.bbc.com/zhongwen/articles/cqd017e13kp4o/trad?at_medium=RSS&at_campaign=rss"
+            }
+          ],
+          "sentiment": "slightly_positive",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
@@ -6258,12 +6308,68 @@
   ],
   "entities": [
     {
-      "mention": "Trump",
+      "mention": "Pedro Sánchez",
       "type": "person",
-      "canonical_name": "Donald Trump",
+      "canonical_name": "Pedro Sánchez",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Donald Trump"
+      "wiki_title": "Pedro Sánchez"
+    },
+    {
+      "mention": "Rodrigo Duterte",
+      "type": "person",
+      "canonical_name": "Rodrigo Duterte",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Rodrigo Duterte"
+    },
+    {
+      "mention": "Mike Love",
+      "type": "person",
+      "canonical_name": "Mike Love",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Mike Love"
+    },
+    {
+      "mention": "Surfin' U.S.A.",
+      "type": "work",
+      "canonical_name": "Surfin' U.S.A. (song)",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Surfin' U.S.A. (song)"
+    },
+    {
+      "mention": "California Girls",
+      "type": "work",
+      "canonical_name": "California Girls",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "California Girls"
+    },
+    {
+      "mention": "Volodymyr Zelensky",
+      "type": "person",
+      "canonical_name": "Volodymyr Zelenskyy",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Volodymyr Zelenskyy"
+    },
+    {
+      "mention": "Lee Jae-myung",
+      "type": "person",
+      "canonical_name": "Lee Jae-myung",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Lee Jae-myung"
+    },
+    {
+      "mention": "Sheikh Hasina",
+      "type": "person",
+      "canonical_name": "Sheikh Hasina",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Sheikh Hasina"
     },
     {
       "mention": "Donald Trump",
@@ -6274,140 +6380,60 @@
       "wiki_title": "Donald Trump"
     },
     {
-      "mention": "Nathan Johnson",
+      "mention": "Jensen Huang",
       "type": "person",
-      "canonical_name": "Nathan Johnson",
+      "canonical_name": "Jensen Huang",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Nathan Johnson (politician)"
+      "wiki_title": "Jensen Huang"
     },
     {
-      "mention": "Gadi Eisenkot",
+      "mention": "Ron DeSantis",
       "type": "person",
-      "canonical_name": "Gadi Eisenkot",
+      "canonical_name": "Ron DeSantis",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Gadi Eisenkot"
+      "wiki_title": "Ron DeSantis"
     },
     {
-      "mention": "Benjamin Netanyahu",
+      "mention": "Greg Abbott",
       "type": "person",
-      "canonical_name": "Benjamin Netanyahu",
+      "canonical_name": "Greg Abbott",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Benjamin Netanyahu"
+      "wiki_title": "Greg Abbott"
     },
     {
-      "mention": "Volodymyr Zelenskyy",
+      "mention": "Mark Carney",
       "type": "person",
-      "canonical_name": "Volodymyr Zelenskyy",
+      "canonical_name": "Mark Carney",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Volodymyr Zelenskyy"
+      "wiki_title": "Mark Carney"
     },
     {
-      "mention": "Vladimir Putin",
+      "mention": "Pete Hoekstra",
       "type": "person",
-      "canonical_name": "Vladimir Putin",
+      "canonical_name": "Pete Hoekstra",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Vladimir Putin"
+      "wiki_title": "Pete Hoekstra"
     },
     {
-      "mention": "Erik the Belgian",
+      "mention": "陈炳雄",
       "type": "person",
-      "canonical_name": "René Alphonse van den Berghe",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "René Alphonse van den Berghe"
-    },
-    {
-      "mention": "Rob Burke",
-      "type": "person",
-      "canonical_name": "Rob Burke",
+      "canonical_name": "陈炳雄",
       "domain": "",
       "country_code": "",
       "wiki_title": ""
     },
     {
-      "mention": "Rob Adams",
+      "mention": "Chan Ping-hung",
       "type": "person",
-      "canonical_name": "Rob Adams",
+      "canonical_name": "Chan Ping-hung",
       "domain": "",
       "country_code": "",
       "wiki_title": ""
-    },
-    {
-      "mention": "John Lynch",
-      "type": "person",
-      "canonical_name": "John Lynch",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "John Lynch (American football)"
-    },
-    {
-      "mention": "Colton McKivitz",
-      "type": "person",
-      "canonical_name": "Colton McKivitz",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "Colton McKivitz"
-    },
-    {
-      "mention": "李家超",
-      "type": "person",
-      "canonical_name": "John Lee Ka-chiu",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "John Lee (politician)"
-    },
-    {
-      "mention": "John Lee",
-      "type": "person",
-      "canonical_name": "John Lee Ka-chiu",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "John Lee (politician)"
-    },
-    {
-      "mention": "施晗",
-      "type": "person",
-      "canonical_name": "Shi Han",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": ""
-    },
-    {
-      "mention": "Shi Han",
-      "type": "person",
-      "canonical_name": "Shi Han",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": ""
-    },
-    {
-      "mention": "蒙克",
-      "type": "person",
-      "canonical_name": "Meng Ke",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": ""
-    },
-    {
-      "mention": "Meng Ke",
-      "type": "person",
-      "canonical_name": "Meng Ke",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": ""
-    },
-    {
-      "mention": "Apple",
-      "type": "company",
-      "canonical_name": "Apple Inc.",
-      "domain": "apple.com",
-      "country_code": "",
-      "wiki_title": "Apple Inc."
     }
   ]
 }

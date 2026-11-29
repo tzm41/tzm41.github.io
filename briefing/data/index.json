@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-11-29T01:01:30Z",
-  "latest_date": "2026-11-28",
+  "updated_at": "2026-11-29T15:06:26Z",
+  "latest_date": "2026-11-29",
   "archive_ttl_days": 30,
   "dates": [
+    "2026-11-29",
     "2026-11-28",
     "2026-11-27",
     "2026-11-26",
@@ -48,6 +49,16 @@
       "us10y": 4.94,
       "top_theater": "Eastern Europe / Ukraine",
       "conflict_index": 1367.0
+    },
+    {
+      "date": "2026-11-29",
+      "regime": "Mixed",
+      "sp500_price": 7297.49,
+      "sp500_pct": 1.6,
+      "vix": 23.81,
+      "us10y": 4.94,
+      "top_theater": "Eastern Europe / Ukraine",
+      "conflict_index": 1377.0
     }
   ]
 }

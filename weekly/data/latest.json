@@ -1,145 +1,146 @@
 {
   "schema_version": "1.1",
   "archive_ttl_days": 182,
-  "date": "2026-11-27",
-  "week_label": "Nov 21 – 27, 2026",
-  "generated_at": "2026-11-27T08:02:07Z",
-  "theme_title": "Hidden Structures & Deep Time",
+  "date": "2026-11-29",
+  "week_label": "Nov 23 – 29, 2026",
+  "generated_at": "2026-11-29T15:04:24Z",
+  "theme_title": "Signals Across Deep Time",
   "digest": [
     {
-      "text": "Mathematicians are scrutinizing **dual human- and AI-assisted proofs of the Riemann hypothesis**, while physicists expand precision experiments hunting for **ultralight dark matter**.",
+      "text": "Cosmologists and computer scientists uncovered simpler underlying rules in both galaxy surveys and network routing.",
       "points": [
-        "Mathematicians are scrutinizing **dual human- and AI-assisted proofs of the Riemann hypothesis**.",
-        "Physicists are expanding precision experiments hunting for **ultralight dark matter**."
-      ],
-      "category": "Science",
-      "sentiment": "very_positive"
-    },
-    {
-      "text": "Recordings across 43 brain regions challenge decades of textbook neuroscience by showing **most neurons act as versatile multitaskers** rather than single-purpose specialists.",
-      "points": [
-        "Recordings across 43 brain regions challenge decades of textbook neuroscience by showing **most neurons act as versatile multitaskers** rather than single-purpose specialists."
+        "A **20-year galaxy survey** released final results hinting that a piece of the standard cosmological model may be missing.",
+        "Computer scientists identified **four simple network structures** responsible for routing loops, nailing down a theory of perfect resilience."
       ],
       "category": "Science",
       "sentiment": "positive"
     },
     {
-      "text": "Museum exhibitions and digital archives highlight **the hidden craft of art and geometry** — from *M.C. Escher*'s self-taught hyperbolic worlds and *William Morris*'s textile paradox to empty antique picture frames taking center stage in Toronto.",
+      "text": "Geologists traced Earth's tectonic engine back 2.5 billion years while neuroscientists decoded speech processing in Wernicke's area.",
       "points": [
-        "Museum exhibitions and digital archives highlight *M.C. Escher*'s **self-taught hyperbolic worlds** and *William Morris*'s **textile paradox**.",
-        "Empty antique picture frames are taking center stage in a new Toronto exhibition."
+        "Ancient rock chemistry suggests **Earth's plate-tectonic engine** switched on roughly 2.5 billion years ago.",
+        "Direct brain recordings revealed **how Wernicke's area** processes spoken language, solving a decades-old neuroscience puzzle."
+      ],
+      "category": "Science",
+      "sentiment": "positive"
+    },
+    {
+      "text": "Brussels inaugurated its $252M Kanal museum as stop-motion studio Laika unveiled the longest handcrafted animated film ever made.",
+      "points": [
+        "After 12 years of development, **Brussels's $252 million Kanal museum** opened as the city's first dedicated modern and contemporary art institution.",
+        "Laika costume designer *Deborah Cook* detailed the miniature craftsmanship behind *Wildwood*, the **longest stop-motion animated film** ever produced."
       ],
       "category": "Culture & Arts",
       "sentiment": "positive"
     },
     {
-      "text": "Archaeologists uncovered **subterranean tunnels beneath Istanbul's Hagia Sophia**, nearly 100 Acheulean hand axes in Botswana's Kalahari Desert, and a Ptolemaic limestone foundation in Alexandria.",
+      "text": "Retreating Alpine ice revealed Bronze Age jewelry while isotope studies mapped long-distance travel to Roman Britain's first capital.",
       "points": [
-        "Archaeologists uncovered **subterranean tunnels beneath Istanbul's Hagia Sophia**.",
-        "Excavations revealed **nearly 100 Acheulean hand axes** in Botswana's Kalahari Desert and a **Ptolemaic limestone foundation** in Alexandria."
+        "Melting glaciers in Switzerland exposed an **Early Bronze Age bronze neck ring**, adding to high-altitude archaeological finds.",
+        "Strontium and lead isotope analysis showed **people traveled vast distances** to reach Roman Britain's earliest capital."
       ],
       "category": "History",
-      "sentiment": "positive"
+      "sentiment": "neutral"
     },
     {
-      "text": "Long-form essays trace how **deep environmental and cultural memory shapes the present** — from *Dagomar Degroot* on millennia of El Niño disruptions to architect *Lina Ghotmeh*'s \"archaeology of the future.\"",
+      "text": "Long reads examined the hidden energy costs of human thought and why lab-grown meat stalled on its promise to reshape food.",
       "points": [
-        "*Dagomar Degroot* traces **millennia of El Niño climate disruptions** shaping human history.",
-        "Architect *Lina Ghotmeh* outlines her **\"archaeology of the future\"** design philosophy."
+        "Philosophers *David Colaço* and *Philipp Haueis* argued that cognitive models **overlook the metabolic energy of thought**.",
+        "A Guardian investigation traced **why cultivated meat has struggled** to scale commercially despite years of climate-tech hype."
       ],
       "category": "Long Reads",
-      "sentiment": "slightly_positive"
+      "sentiment": "neutral"
     }
   ],
   "featured_quote": {
-    "quote": "We adore chaos because we love to produce order.",
-    "author": "M.C. Escher",
-    "context": "Dutch graphic artist whose intuitive geometry continues to inspire mathematicians and exhibitions today"
+    "quote": "Somewhere, something incredible is waiting to be known.",
+    "author": "Carl Sagan",
+    "context": "Astronomer and science communicator on the enduring drive of scientific inquiry"
   },
   "science": {
-    "narrative": "This week's scientific learnings span the extremes of scale: probing invisible cosmic fields and millennia-old mathematical mysteries while overturning long-held assumptions about how neurons and cellular DNA repair operate.",
+    "narrative": "This week's discoveries bridge **cosmic-scale anomalies and cellular precision**, from a 20-year galaxy survey challenging standard cosmology to new insights into **plate tectonics, speech decoding, and resilient networks**.",
     "items": [
       {
-        "id": "sci-riemann-proofs",
-        "category": "Mathematics",
-        "discipline": "Number Theory",
-        "headline": "Dual Human and AI Proofs of the Riemann Hypothesis Enter Rigorous Peer Scrutiny",
-        "summary": "Mathematicians worldwide are examining **two separate proposed proofs of the 167-year-old Riemann hypothesis** — one human-written and one generated with AI assistance. Because the conjecture governs the distribution of prime numbers across mathematics and cryptography, specialists emphasize that line-by-line verification will take careful, independent checking.",
-        "takeaway": "Whether confirmed or refuted, **AI-assisted formal proof search** is moving from toy benchmarks into mathematics' deepest unsolved conjectures.",
+        "id": "sci-galaxy-survey-cosmos",
+        "category": "Astrophysics",
+        "discipline": "Cosmology",
+        "headline": "What Makes Up the Cosmos? A 20-Year Survey Hints Something Is Missing",
+        "summary": "An era-defining **20-year galaxy survey** has released its final measurements of cosmic structure, revealing subtle tensions with the leading Lambda-CDM model of cosmology. Researchers say the **discrepancy points toward missing physics** in how dark matter or dark energy behaves over cosmic time.",
+        "takeaway": "Two decades of precision sky mapping suggest **standard cosmology may need revision**.",
         "reader_text": "",
-        "sentiment": "very_positive",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Quanta Magazine",
+            "url": "https://www.quantamagazine.org/what-makes-up-the-cosmos-a-20-year-survey-hints-that-something-is-missing-20261116/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-network-perfect-resilience",
+        "category": "Computer Science",
+        "discipline": "Distributed Systems",
+        "headline": "Network Researchers Nail Down Theory of 'Perfect Resilience'",
+        "summary": "When links fail in a communication network, packets can get trapped in endless forwarding loops. Computer scientists proved that **just four simple network structures** cause these loops, establishing a **complete mathematical theory of perfect resilience**.",
+        "takeaway": "Identifying four loop-inducing motifs unlocks **provably resilient routing protocols**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Quanta Magazine",
+            "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-wernicke-speech-decoded",
+        "category": "Neuroscience",
+        "discipline": "Cognitive Neuroscience",
+        "headline": "Brain Area's Mysterious Role in Speech Decoded at Last",
+        "summary": "For over a century, **Wernicke's area** has been linked to understanding spoken words, yet its exact computations remained elusive. New direct brain recordings show how neural populations there **parse acoustic phonemes into structured meaning** in real time.",
+        "takeaway": "High-resolution brain recordings finally **clarify how human cortex turns sound into language**.",
+        "reader_text": "",
+        "sentiment": "positive",
         "sources": [
           {
             "name": "Nature",
-            "url": "https://www.nature.com/articles/d41586-026-03853-y"
+            "url": "https://www.nature.com/articles/d41586-026-03800-x"
           }
         ],
         "entities": []
       },
       {
-        "id": "sci-ultralight-dark-matter",
+        "id": "sci-earth-tectonics-2-5-billion",
+        "category": "Earth Science",
+        "discipline": "Geochemistry",
+        "headline": "Earth's Tectonic Engine May Have Switched On 2.5 Billion Years Ago",
+        "summary": "A chemical fingerprint preserved in ancient rocks reveals a **fundamental planetary transition** roughly 2.5 billion years ago. Geologists conclude the shift marks when **modern plate tectonics began recycling crust** at global scale.",
+        "takeaway": "Rock chemistry pins the **onset of modern plate tectonics** to the Archean-Proterozoic boundary.",
+        "reader_text": "",
+        "sentiment": "neutral",
+        "sources": [
+          {
+            "name": "ScienceDaily",
+            "url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "sci-black-hole-collisions-law",
         "category": "Physics",
-        "discipline": "Cosmology",
-        "headline": "Novel Precision Experiments Expand the Hunt for 'Ultralight' Dark Matter",
-        "summary": "After decades of fruitless searches for heavy dark-matter particles, physicists are building **tabletop quantum sensors, atomic clocks, and resonant cavities to detect wave-like ultralight dark matter**. Rather than colliding like billiard balls, these wispy fields would gently oscillate fundamental constants and electromagnetic fields across galaxies.",
-        "takeaway": "Reframing dark matter from **rare particle collisions to continuous cosmic waves** opens a vast, previously unsearched slice of physics.",
-        "reader_text": "",
-        "sentiment": "positive",
-        "sources": [
-          {
-            "name": "Quanta Magazine",
-            "url": "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "sci-neurons-multitaskers",
-        "category": "Neuroscience",
-        "discipline": "Systems Biology",
-        "headline": "Brain-Wide Recordings Reveal Most Neurons Are Versatile Multitaskers",
-        "summary": "Analyzing neural activity across **43 regions of the mouse brain**, researchers found that while some cells remain narrowly tuned, **the majority of neurons participate flexibly across multiple sensory, motor, and cognitive tasks**. The findings challenge the classical textbook picture of cleanly segregated, single-function brain modules.",
-        "takeaway": "Intelligence in biological brains relies less on **rigid specialist circuits** and more on dynamic, overlapping coalitions of generalist cells.",
+        "discipline": "General Relativity",
+        "headline": "Black Hole Collisions May Obey a Surprisingly Simple Law of Nature",
+        "summary": "Physicists analyzing gravitational-wave mergers uncovered a **compact governing relationship** behind black hole collisions. Rather than requiring full numerical relativity for every parameter, **key merger outcomes follow a simple scaling law**.",
+        "takeaway": "Even the universe's **most violent mergers** obey elegant underlying symmetry.",
         "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "ScienceDaily",
-            "url": "https://www.sciencedaily.com/releases/2026/11/261125045302.htm"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "sci-dna-repair-editing",
-        "category": "Biology",
-        "discipline": "Molecular Genetics",
-        "headline": "How Cells' Elegant DNA Repair Machinery Makes Modern Gene Editing Possible",
-        "summary": "Every cell endures thousands of physical DNA breaks daily yet preserves genetic continuity through **an intricate suite of natural molecular repair pathways**. Rather than inventing editing from scratch, CRISPR and newer precision editors hijack these ancient cellular repair enzymes to rewrite sequences cleanly.",
-        "takeaway": "Gene editing is fundamentally **a collaboration with billions of years of evolved cellular error-correction**.",
-        "reader_text": "",
-        "sentiment": "positive",
-        "sources": [
-          {
-            "name": "Quanta Magazine",
-            "url": "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123/"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "sci-euclid-comet",
-        "category": "Space",
-        "discipline": "Planetary Astronomy",
-        "headline": "ESA's Euclid Dark-Matter Telescope Unexpectedly Spots a Distant Long-Period Comet",
-        "summary": "Built to map billions of distant galaxies and probe dark energy, **ESA's Euclid space telescope has discovered its first previously unknown comet** roughly 1.3 billion kilometers from Earth. The icy visitor travels along an elongated orbit spanning thousands of years.",
-        "takeaway": "Wide-field deep-sky surveys built for cosmology routinely unlock **serendipitous discoveries inside our own solar system**.",
-        "reader_text": "",
-        "sentiment": "positive",
-        "sources": [
-          {
-            "name": "ScienceDaily",
-            "url": "https://www.sciencedaily.com/releases/2026/11/261124055852.htm"
+            "url": "https://www.sciencedaily.com/releases/2026/11/261126063330.htm"
           }
         ],
         "entities": []
@@ -147,89 +148,89 @@
     ]
   },
   "culture": {
-    "narrative": "Across museums, craft studios, and interdisciplinary archives, this week's cultural stories celebrate how artistic mastery intersects with mathematics, astronomy, and the quiet framing devices we usually overlook.",
+    "narrative": "Across museums, cinema, and publishing, creators leaned into **tactile craft and long-horizon institution building**, from Brussels's new contemporary art landmark to **handcrafted stop-motion animation** and anatomical art history.",
     "items": [
       {
-        "id": "cult-escher-math",
-        "category": "Visual Arts",
-        "discipline": "Art & Mathematics",
-        "headline": "How M.C. Escher's Self-Taught Vision Built Bizarre Mathematical Worlds",
-        "summary": "Though *M.C. Escher* had no formal mathematical training, a new exhibition highlights how **his intuitive tessellations, impossible staircases, and hyperbolic tilings anticipated and inspired formal mathematical research**. Decades later, geometers still credit his prints with giving visual intuition to non-Euclidean space and symmetry groups.",
-        "takeaway": "Deep visual experimentation can uncover **rigorous structural truths** long before equations formalize them.",
-        "reader_text": "",
-        "sentiment": "very_positive",
-        "sources": [
-          {
-            "name": "Quanta Magazine",
-            "url": "https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "cult-ghent-altarpiece",
-        "category": "Art History",
-        "discipline": "Northern Renaissance",
-        "headline": "Zooming Inside the Ghent Altarpiece, One of the Most Detailed Paintings Ever Made",
-        "summary": "Ultra-high-resolution digital imaging allows viewers to inspect **microscopic brushwork, botanical specimens, and luminous oil glazes on the 1432 Ghent Altarpiece** at magnification impossible inside a cathedral or museum. The restoration archive reveals how *Jan van Eyck* and *Hubert van Eyck* pioneered optical realism in early oil painting.",
-        "takeaway": "Gigapixel art conservation turns centuries-old masterpieces into **living scientific and historical lenses**.",
-        "reader_text": "",
-        "sentiment": "positive",
-        "sources": [
-          {
-            "name": "Open Culture",
-            "url": "https://www.openculture.com/2026/11/behold-the-most-detailed-painting-in-history-the-ghent-altarpiece.html"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "cult-william-morris",
-        "category": "Design & Craft",
-        "discipline": "Arts & Crafts Movement",
-        "headline": "William Morris's Textiles and the Enduring Tension Between Craft and Accessibility",
-        "summary": "The 19th-century British designer *William Morris* championed beauty as a universal human right, yet **the labor-intensive handcraft required for his intricate botanical textiles priced out the very working people he hoped to reach**. Fresh curatorial re-examinations trace how that paradox still haunts sustainable design today.",
-        "takeaway": "*William Morris*'s dilemma remains central to modern design: **how to honor skilled human craft without making beauty exclusive**.",
-        "reader_text": "",
-        "sentiment": "neutral",
-        "sources": [
-          {
-            "name": "Smithsonian",
-            "url": "https://www.smithsonianmag.com/arts-culture/intricate-textile-designs-william-morris-bring-conflict-concepts-art-accessibility-180989837/"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "cult-empty-frames",
+        "id": "cult-brussels-kanal-museum",
         "category": "Museums",
-        "discipline": "Decorative Arts",
-        "headline": "Art Gallery of Ontario Displays 37 Empty Picture Frames to Spotlight Forgotten Craft",
-        "summary": "By removing the paintings altogether, a bold exhibition at the Art Gallery of Ontario in Canada puts **37 carved, gilded, and hand-joined historical frames under the gallery lights**. The show reveals how frame-makers shaped the lighting, proportion, and social meaning of European and North American art.",
-        "takeaway": "Shifting focus from the centerpiece to its border uncovers **an entire lineage of anonymous sculptural craftsmanship**.",
+        "discipline": "Architecture & Art",
+        "headline": "Brussels's New $252M Kanal Art Museum Opens After 12 Years",
+        "summary": "After more than a decade of planning inside a former Citroën garage, **Kanal** has opened as Brussels's first major museum dedicated to modern and contemporary art. The **$252 million cultural hub** anchors a sweeping urban revitalization along the city's canal.",
+        "takeaway": "Brussels finally gains a **flagship contemporary art institution** in a converted industrial landmark.",
         "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
-            "name": "Smithsonian",
-            "url": "https://www.smithsonianmag.com/history/why-are-all-37-of-the-picture-frames-in-this-exhibition-empty-the-frames-themselves-are-the-stars-of-the-show-180989860/"
+            "name": "Artnet News",
+            "url": "https://news.artnet.com/art-world/kanal-centre-pompidou-brussels-2841591"
           }
         ],
         "entities": []
       },
       {
-        "id": "cult-astronomy-art",
-        "category": "Interdisciplinary",
-        "discipline": "Art & Astronomy",
-        "headline": "Astronomers and Art Historians Team Up to Decode Celestial Clues in Classic Paintings",
-        "summary": "By cross-referencing historical star charts, eclipses, and twilight atmospheric optics against brushwork, **astronomers and art historians are pinning down exact dates, locations, and real sky events captured in famous paintings and literature** — even distinguishing painted stars from centuries of dust.",
-        "takeaway": "Great artworks double as **accidental observational records of skies and climates from centuries past**.",
+        "id": "cult-wildwood-laika-stop-motion",
+        "category": "Cinema",
+        "discipline": "Animation & Design",
+        "headline": "'Wildwood' Becomes the Longest Stop-Motion Animated Film Ever Made",
+        "summary": "Costume designer *Deborah Cook* at studio Laika shared how artisans built **thousands of miniature garments** for *Wildwood*, set in Oregon's forests. Every frame showcases **painstaking physical world-building** rarely seen in an era of digital animation.",
+        "takeaway": "*Wildwood* proves **tactile, frame-by-frame craft** still pushes cinematic boundaries.",
         "reader_text": "",
         "sentiment": "positive",
         "sources": [
           {
             "name": "Smithsonian",
-            "url": "https://www.smithsonianmag.com/arts-culture/how-astronomers-art-historians-working-together-identify-inspiration-behind-famous-works-art-180989649/"
+            "url": "https://www.smithsonianmag.com/arts-culture/wildwood-is-the-longest-stop-motion-animated-film-ever-each-frame-of-the-movie-is-a-marvel-of-handcrafted-world-building-180989742/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-hoor-al-qasimi-venice-biennale",
+        "category": "Visual Arts",
+        "discipline": "Curatorial Practice",
+        "headline": "Hoor Al-Qasimi Tapped to Curate the 2028 Venice Biennale",
+        "summary": "Emirati curator *Hoor Al-Qasimi*, who recently helmed Japan's Aichi Triennial and the Biennale of Sydney, has been appointed to **lead the 2028 Venice Biennale**. Her selection signals continued momentum toward **transnational and Global South curatorial voices**.",
+        "takeaway": "The 2028 Venice Biennale will be shaped by **one of the art world's most globally connected curators**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Artnet News",
+            "url": "https://news.artnet.com/art-world/hoor-al-qasimi-venice-biennale-2842478"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-book-of-the-human-body",
+        "category": "Books & Illustration",
+        "discipline": "Art History",
+        "headline": "'The Book of the Human Body' Surveys 2,000 Years of Anatomical Inquiry",
+        "summary": "A sweeping new anthology, *The Book of the Human Body*, gathers **two millennia of anatomical drawings, woodcuts, and medical illustrations**. The volume traces how artists and physicians collaborated to **visualize the hidden architecture of human life**.",
+        "takeaway": "Anatomical illustration sits at the **crossroads of scientific discovery and visual art**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Colossal",
+            "url": "https://www.thisiscolossal.com/2026/11/the-book-of-the-human-body-taschen-anthology/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "cult-nur-tucker-yilki-horses",
+        "category": "Photography",
+        "discipline": "Documentary Photography",
+        "headline": "Nur Tucker Captures Anatolia's Semi-Wild Yilki Horses",
+        "summary": "In her new photobook *The Untold Story of the Yilki Horse*, British-Turkish photographer *Nur Tucker* documents **semi-wild horses roaming central Anatolia**. The series preserves a **vanishing pastoral heritage** shaped by seasonal release and resilience.",
+        "takeaway": "*Nur Tucker*'s photographs illuminate **living cultural bonds between Anatolian communities and wild herds**.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Colossal",
+            "url": "https://www.thisiscolossal.com/2026/11/the-untold-story-of-the-yilki-horse-nur-tucker-book/"
           }
         ],
         "entities": []
@@ -237,72 +238,72 @@
     ]
   },
   "history": {
-    "narrative": "Excavations from Istanbul and Alexandria to Botswana's Kalahari Desert reveal physical layers of human ingenuity, while 19th-century archival satire shows how cities have always argued over their architectural heritage.",
+    "narrative": "Archaeology and historical scholarship this week highlighted **mobility across ancient landscapes**, from Roman Britain and medieval Scandinavia to **glacial finds in the Swiss Alps** and First Nations diets in Australia.",
     "items": [
       {
-        "id": "hist-hagia-sophia-tunnels",
+        "id": "hist-roman-britain-isotopes",
         "category": "Archaeology",
-        "discipline": "Byzantine Architecture",
-        "headline": "Archaeologists Clear 3,000 Tons of Debris to Reveal Tunnels Beneath Hagia Sophia",
-        "summary": "Conservation teams in Istanbul, Turkey, have removed roughly **3,000 tons of accumulated earth and rubble from subterranean passages beneath the 6th-century Hagia Sophia**. Clearing the hidden vaults helps engineers protect the monument's drainage and ventilation while shedding light on Byzantine underground construction.",
-        "takeaway": "Even the world's most studied monuments conceal **living structural networks engineered fifteen centuries ago**.",
+        "discipline": "Bioarchaeology",
+        "headline": "Isotope Study Reveals Long-Distance Travel to Roman Britain's First Capital",
+        "summary": "Researchers at Durham University analyzed **strontium and lead isotopes** from burials associated with Roman Britain's earliest capital. The chemical signatures show that **individuals migrated across long distances** from beyond the local region.",
+        "takeaway": "Early Roman urban centers in Britain were **far more cosmopolitan than previously assumed**.",
         "reader_text": "",
-        "sentiment": "positive",
+        "sentiment": "neutral",
         "sources": [
           {
             "name": "Archaeology",
-            "url": "https://archaeology.org/news/2026/11/24/tunnels-underneath-hagia-sophia-excavated/"
+            "url": "https://archaeology.org/news/2026/11/23/study-suggests-people-traveled-long-distances-to-roman-britains-first-capital/"
           }
         ],
         "entities": []
       },
       {
-        "id": "hist-kalahari-handaxes",
-        "category": "Prehistory",
-        "discipline": "Paleolithic Africa",
-        "headline": "Nearly 100 Acheulean Hand Axes Uncovered in Botswana's Kalahari Desert",
-        "summary": "Fieldwork in the Okwa Valley of Botswana has recovered **close to 100 bifacial Acheulean stone hand axes** from what is now arid Kalahari terrain. The dense assemblage points to ancient wetter phases when early human ancestors gathered and manufactured durable toolkits along seasonal waterways.",
-        "takeaway": "Today's deserts frequently preserve **the richest archives of early human adaptation across shifting ancient climates**.",
-        "reader_text": "",
-        "sentiment": "positive",
-        "sources": [
-          {
-            "name": "Archaeology",
-            "url": "https://archaeology.org/news/2026/11/25/acheulean-handaxes-found-in-kalahari-desert/"
-          }
-        ],
-        "entities": []
-      },
-      {
-        "id": "hist-alexandria-ptolemaic",
+        "id": "hist-swiss-bronze-age-ice",
         "category": "Archaeology",
-        "discipline": "Hellenistic Egypt",
-        "headline": "Ptolemaic Limestone Foundation and Subterranean Tunnel Unearthed in Alexandria",
-        "summary": "Excavations in Alexandria, Egypt, have revealed **a monumental limestone-block foundation paired with an underground tunnel dating to the Ptolemaic dynasty**. The discovery adds a fresh piece to the urban grid of the ancient Mediterranean capital founded after *Alexander the Great*.",
-        "takeaway": "Beneath modern Alexandria, Hellenistic infrastructure continues to emerge **block by block from beneath centuries of urban layering**.",
+        "discipline": "Glacial Archaeology",
+        "headline": "Retreating Swiss Ice Reveals Early Bronze Age Jewelry",
+        "summary": "Melting alpine ice in Switzerland exposed a **rigid bronze neck ring** dating back to the Early Bronze Age. High-altitude finds like this demonstrate that **mountain passes were actively traversed millennia ago**.",
+        "takeaway": "Glacial melt continues to **unlock fragile prehistoric artifacts** preserved in alpine ice.",
         "reader_text": "",
-        "sentiment": "positive",
+        "sentiment": "neutral",
         "sources": [
           {
             "name": "Archaeology",
-            "url": "https://archaeology.org/news/2026/11/25/ptolemaic-foundation-unearthed-in-alexandria/"
+            "url": "https://archaeology.org/news/2026/11/23/early-bronze-age-jewelry-discovered-in-switzerland/"
           }
         ],
         "entities": []
       },
       {
-        "id": "hist-athens-churches-1854",
-        "category": "Archives",
-        "discipline": "19th-Century Europe",
-        "headline": "Bickering Buildings: When an 1854 Athenian Newspaper Let the City's Churches Argue",
-        "summary": "In 1854, an anonymous Greek satirist published **a lively newspaper dialogue in which the churches of Athens bickered over architectural taste, foreign neoclassical influence, and national identity**. Historian *Nikos Magouliotis* revisits the text to illuminate how newly independent Greece negotiated between Byzantine memory and European modernity.",
-        "takeaway": "Historical satire often preserves **public anxieties about urban heritage far more vividly than official architectural treaties**.",
+        "id": "hist-scandinavia-crusades-viking",
+        "category": "Medieval History",
+        "discipline": "European History",
+        "headline": "How Scandinavian Crusades Took the Form of Viking Raids",
+        "summary": "A new book by historian *Thomas Williams* examines how **Scandinavian kingdoms adopted Christian crusading** while retaining familiar Viking raiding tactics. The work bridges a gap between **Norse maritime culture and medieval church politics**.",
+        "takeaway": "Northern conversion **transformed Viking-style expeditions into sanctioned crusades**.",
         "reader_text": "",
-        "sentiment": "slightly_positive",
+        "sentiment": "neutral",
         "sources": [
           {
-            "name": "Public Domain Review",
-            "url": "https://publicdomainreview.org/essay/bickering-buildings"
+            "name": "Smithsonian",
+            "url": "https://www.smithsonianmag.com/history/scandinavian-countries-slowly-converted-christianity-crusades-took-form-viking-raids-180989836/"
+          }
+        ],
+        "entities": []
+      },
+      {
+        "id": "hist-australia-first-nations-diet",
+        "category": "Archaeology",
+        "discipline": "Environmental Archaeology",
+        "headline": "Researchers Evaluate Dietary Variety of Australia's First Nations",
+        "summary": "Led by *Tiina Manne* at the University of Queensland, researchers examined archaeological assemblages to assess **how Australia's First Nations adapted diets** across shifting environments. The findings underscore **deep ecological knowledge and resource diversity**.",
+        "takeaway": "Archaeological evidence reveals **sophisticated, varied subsistence strategies** across prehistoric Australia.",
+        "reader_text": "",
+        "sentiment": "positive",
+        "sources": [
+          {
+            "name": "Archaeology",
+            "url": "https://archaeology.org/news/2026/11/25/researchers-evaluate-variety-in-diet-of-australias-first-nations/"
           }
         ],
         "entities": []
@@ -311,262 +312,247 @@
   },
   "this_week_in_history": [
     {
-      "id": "milestone-1783-first-untethered-human-flight-over-paris-a97627",
-      "year": "1783",
-      "date_label": "Nov 21",
-      "title": "First Untethered Human Flight Over Paris",
-      "summary": "*Jean-François Pilâtre de Rozier* and the *Marquis d'Arlandes* drifted five miles across Paris in a paper-and-silk Montgolfier hot-air balloon, inaugurating **the age of human aviation**."
-    },
-    {
-      "id": "milestone-1859-darwin-publishes-on-the-origin-of-species-605c30",
+      "id": "twh-origin-of-species-1859",
       "year": "1859",
       "date_label": "Nov 24",
       "title": "Darwin Publishes 'On the Origin of Species'",
-      "summary": "*Charles Darwin* released his landmark treatise on natural selection in London, selling out its initial print run and **unifying all of biology under common descent**."
+      "summary": "*Charles Darwin* published *On the Origin of Species*, introducing **natural selection** as the driving mechanism of biological evolution and transforming modern science."
     },
     {
-      "id": "milestone-1915-einstein-completes-general-relativity-47c9bd",
-      "year": "1915",
-      "date_label": "Nov 25",
-      "title": "Einstein Completes General Relativity",
-      "summary": "*Albert Einstein* presented the final field equations of general relativity to the Prussian Academy of Sciences in Berlin, reframing gravity as **the curvature of spacetime itself**."
-    },
-    {
-      "id": "milestone-1922-howard-carter-peers-into-tutankhamun-s-tomb-04245a",
+      "id": "twh-tutankhamun-tomb-1922",
       "year": "1922",
       "date_label": "Nov 26",
-      "title": "Howard Carter Peers Into Tutankhamun's Tomb",
-      "summary": "Holding a candle to a small breach in Egypt's Valley of the Kings, archaeologist *Howard Carter* answered *Lord Carnarvon*'s question with **\"Yes, wonderful things!\"** — revealing the nearly intact royal burial."
+      "title": "Howard Carter Enters Tutankhamun's Burial Chamber",
+      "summary": "British archaeologist *Howard Carter* and *George Herbert, 5th Earl of Carnarvon* peered into the **intact tomb of Pharaoh Tutankhamun** in Egypt's Valley of the Kings."
+    },
+    {
+      "id": "twh-casablanca-premiere-1942",
+      "year": "1942",
+      "date_label": "Nov 26",
+      "title": "'Casablanca' Premieres in New York City",
+      "summary": "Directed by *Michael Curtiz* and starring *Humphrey Bogart* and *Ingrid Bergman*, *Casablanca* debuted at the Hollywood Theater, becoming **one of cinema's most enduring classics**."
+    },
+    {
+      "id": "twh-nobel-will-1895",
+      "year": "1895",
+      "date_label": "Nov 27",
+      "title": "Alfred Nobel Signs Will Establishing the Nobel Prizes",
+      "summary": "Swedish chemist *Alfred Nobel* signed his final will in Paris, dedicating his fortune to **annual prizes in physics, chemistry, medicine, literature, and peace**."
     }
   ],
   "around_the_world": [
     {
-      "id": "geo-yellowstone",
+      "id": "geo-waitomo-caves",
       "kind": "geology",
-      "place": "Grand Prismatic Spring",
-      "region": "Wyoming, USA",
-      "country_code": "us",
-      "lat": 44.525,
-      "lon": -110.838,
-      "feature_type": "Hydrothermal",
-      "title": "A Supervolcano's Living Rainbow Thermometer",
-      "fact": "Fed by magma beneath the Yellowstone Caldera, Grand Prismatic Spring discharges **over 2,000 liters of near-boiling water per minute**. Its vivid rings of deep blue, emerald, orange, and crimson act as a natural thermometer formed by distinct heat-loving microbial mats arranged along the cooling temperature gradient.",
+      "place": "Waitomo",
+      "region": "New Zealand",
+      "country_code": "nz",
+      "lat": -38.2608,
+      "lon": 175.1035,
+      "feature_type": "Limestone Karst Caves",
+      "title": "Waitomo Glowworm Caves — Bioluminescent Ceilings in Ancient Limestone",
+      "fact": "Formed over **30 million years** from fossilized marine skeletons, Waitomo's subterranean limestone caverns host *Arachnocampa luminosa* glowworms that illuminate underground rivers like a starry sky.",
       "reader_text": "",
-      "wiki_title": "Grand Prismatic Spring"
+      "wiki_title": "Waitomo_Glowworm_Caves"
     },
     {
-      "id": "geo-salar-uyuni",
+      "id": "geo-pamukkale",
       "kind": "geology",
-      "place": "Salar de Uyuni",
-      "region": "Bolivia",
-      "country_code": "bo",
-      "lat": -20.134,
-      "lon": -67.489,
-      "feature_type": "Geochemistry",
-      "title": "A Salt Flat So Level Satellites Calibrate Against It",
-      "fact": "Left behind when prehistoric Lake Minchin evaporated across the Andean Altiplano, Salar de Uyuni spans **10,582 square kilometers with less than one meter of elevation variation**. Its mirror-like flatness and high reflectance make it the preferred calibration target for Earth-observing satellites.",
+      "place": "Pamukkale",
+      "region": "Turkey",
+      "country_code": "tr",
+      "lat": 37.9204,
+      "lon": 29.1208,
+      "feature_type": "Travertine Terraces",
+      "title": "Pamukkale — Calcium-Rich Thermal Springs Sculpting White Terraces",
+      "fact": "As **geothermal waters saturated with calcium bicarbonate** spill down the hillside and degas carbon dioxide, they precipitate dazzling white travertine pools known as the 'Cotton Castle.'",
       "reader_text": "",
-      "wiki_title": "Salar de Uyuni"
+      "wiki_title": "Pamukkale"
     },
     {
-      "id": "geo-giants-causeway",
+      "id": "geo-dallol-danakil",
       "kind": "geology",
-      "place": "Giant's Causeway",
-      "region": "Northern Ireland, UK",
-      "country_code": "gb",
-      "lat": 55.241,
-      "lon": -6.512,
-      "feature_type": "Volcanology",
-      "title": "40,000 Hexagonal Columns Sculpted by Cooling Physics",
-      "fact": "Roughly **60 million years ago**, thick Paleogene basalt lava flows cooled slowly and contracted uniformly, cracking into **around 40,000 interlocking hexagonal pillars**. The same fracture-energy physics that minimizes strain in drying mud carved these geometric coastal staircases.",
-      "reader_text": "",
-      "wiki_title": "Giant's Causeway"
-    },
-    {
-      "id": "geo-richat-structure",
-      "kind": "geology",
-      "place": "Richat Structure",
-      "region": "Mauritania",
-      "country_code": "mr",
-      "lat": 21.124,
-      "lon": -11.402,
-      "feature_type": "Geomorphology",
-      "title": "The 'Eye of the Sahara' Is Not an Impact Crater",
-      "fact": "Mistaken by early Gemini astronauts for a giant meteorite scar, this **40-kilometer-wide desert bullseye** is actually a deeply eroded geological dome uplifted by magma around 100 million years ago. Wind and ancient rivers selectively wore away softer sediments, leaving concentric rings of resistant quartzite standing proud.",
-      "reader_text": "",
-      "wiki_title": "Richat Structure"
-    },
-    {
-      "id": "geo-zhangye-danxia",
-      "kind": "geology",
-      "place": "Zhangye Danxia",
-      "region": "Gansu, China",
-      "country_code": "cn",
-      "lat": 38.926,
-      "lon": 100.068,
-      "feature_type": "Stratigraphy",
-      "title": "Painted Mountains Tilted Upward by the Himalayan Collision",
-      "fact": "These surreal bands of crimson, ochre, and teal accumulated over **24 million years of Cretaceous red sandstone and mineral-rich siltstone deposition**. Later, the same Indo-Eurasian tectonic collision that raised the Himalayas folded and tilted the flat strata skyward, exposing cross-sections of ancient desert basins.",
-      "reader_text": "",
-      "wiki_title": "Zhangye National Geopark"
-    },
-    {
-      "id": "geo-shark-bay",
-      "kind": "geology",
-      "place": "Hamelin Pool Stromatolites",
-      "region": "Western Australia",
-      "country_code": "au",
-      "lat": -26.4,
-      "lon": 114.21,
-      "feature_type": "Deep Time",
-      "title": "Living Rock Reefs From Earth's First Oxygen Revolution",
-      "fact": "Because Hamelin Pool is **twice as salty as ordinary seawater**, grazing marine animals cannot survive there — allowing ancient cyanobacterial colonies called stromatolites to build layered limestone mounds undisturbed. Similar microbial reefs helped **oxygenate Earth's atmosphere more than 2.4 billion years ago**.",
-      "reader_text": "",
-      "wiki_title": "Hamelin Pool Marine Nature Reserve"
-    },
-    {
-      "id": "food-oaxaca-mole",
-      "kind": "cuisine",
-      "place": "Oaxaca · Mole Negro",
-      "region": "Mexico",
-      "country_code": "mx",
-      "lat": 17.073,
-      "lon": -96.726,
-      "feature_type": "Regional Dish",
-      "title": "Thirty Toasted Ingredients Simmered Into Velvet",
-      "fact": "Known as the most complex of Oaxaca's seven traditional moles, **mole negro blends over 30 toasted chilies, charred tortillas, nuts, warm spices, and dark Mexican chocolate** into a deeply smoky sauce. Its technique bridges pre-Hispanic Mesoamerican chili pastes with ingredients carried across colonial trade routes.",
-      "reader_text": "",
-      "wiki_title": "Mole (sauce)"
-    },
-    {
-      "id": "food-naples-pizza",
-      "kind": "cuisine",
-      "place": "Naples · Pizza Napoletana",
-      "region": "Italy",
-      "country_code": "it",
-      "lat": 40.852,
-      "lon": 14.268,
-      "feature_type": "Culinary Heritage",
-      "title": "Volcanic Tomatoes and a 90-Second Wood-Fired Bake",
-      "fact": "Recognized by UNESCO as Intangible Cultural Heritage, authentic Neapolitan pizza pairs **San Marzano tomatoes grown in Mount Vesuvius's mineral-rich volcanic soil** with buffalo mozzarella and long-fermented dough. Baked at roughly **485 °C for just 60 to 90 seconds**, the crust blisters into an airy leopard-spotted rim.",
-      "reader_text": "",
-      "wiki_title": "Neapolitan pizza"
-    },
-    {
-      "id": "food-addis-injera",
-      "kind": "cuisine",
-      "place": "Addis Ababa · Injera & Wot",
+      "place": "Dallol",
       "region": "Ethiopia",
       "country_code": "et",
-      "lat": 9.032,
-      "lon": 38.747,
-      "feature_type": "Fermentation",
-      "title": "A Three-Day Sourdough Flatbread That Doubles as Plate and Utensil",
-      "fact": "Made from tiny iron-rich **teff grains native to the Ethiopian Highlands**, injera batter ferments for up to three days before hitting a clay mitad griddle to form thousands of sauce-catching bubbles. Communal platters of spiced berbere wot stews are served directly on top so diners tear and scoop together.",
+      "lat": 14.2417,
+      "lon": 40.2994,
+      "feature_type": "Hydrothermal Salt Crater",
+      "title": "Dallol — Acidic Neon Springs in the Danakil Depression",
+      "fact": "Sitting **125 meters below sea level** at a triple tectonic junction, Dallol's hyper-acidic, iron- and sulfur-rich brines paint the desert crust in **vivid yellow, green, and rust**.",
       "reader_text": "",
-      "wiki_title": "Injera"
+      "wiki_title": "Dallol_(hydrothermal_system)"
     },
     {
-      "id": "food-bangkok-tomyum",
-      "kind": "cuisine",
-      "place": "Bangkok · Tom Yum Goong",
-      "region": "Thailand",
-      "country_code": "th",
-      "lat": 13.756,
-      "lon": 100.502,
-      "feature_type": "Aromatics",
-      "title": "Aromatic Balance of Sour, Heat, Salt, and Citrus Leaf",
-      "fact": "Rather than relying on long-simmered stocks, central Thailand's signature prawn soup builds electric depth in minutes by bruising **lemongrass, galangal root, makrut lime leaves, bird's-eye chilies, and fish sauce** right before serving. The broth exemplifies Thai cuisine's pursuit of sharp sensory contrast in every spoonful.",
+      "id": "geo-lake-baikal",
+      "kind": "geology",
+      "place": "Lake Baikal",
+      "region": "Siberia, Russia",
+      "country_code": "ru",
+      "lat": 53.5587,
+      "lon": 108.165,
+      "feature_type": "Continental Rift Lake",
+      "title": "Lake Baikal — Earth's Deepest Rift Holding 20% of Unfrozen Freshwater",
+      "fact": "Carved by an active **25-million-year-old continental rift**, Lake Baikal plunges **1,642 meters deep** and contains more liquid freshwater than all five North American Great Lakes combined.",
       "reader_text": "",
-      "wiki_title": "Tom yum"
+      "wiki_title": "Lake_Baikal"
     },
     {
-      "id": "food-osaka-takoyaki",
-      "kind": "cuisine",
-      "place": "Osaka · Takoyaki",
-      "region": "Japan",
-      "country_code": "jp",
-      "lat": 34.694,
-      "lon": 135.502,
-      "feature_type": "Street Food",
-      "title": "Cast-Iron Octopus Spheres Powered by Kombu Dashi",
-      "fact": "Invented in 1935 Osaka by street vendor *Tomekichi Endo*, takoyaki turns a whisper-thin **kombu kelp and bonito dashi batter** into crisp-shelled, custardy spheres around diced octopus and pickled ginger. Skilled cooks flip each sphere mid-bake with metal picks in molded cast-iron pans before finishing with bonito flakes that dance in the steam.",
+      "id": "geo-reynisdrangar",
+      "kind": "geology",
+      "place": "Vík í Mýrdal",
+      "region": "Iceland",
+      "country_code": "is",
+      "lat": 63.4042,
+      "lon": -19.0453,
+      "feature_type": "Basalt Sea Stacks",
+      "title": "Reynisdrangar — Volcanic Basalt Spires Rising From Atlantic Surf",
+      "fact": "These jagged **66-meter basalt sea stacks** formed when volcanic lava cooled rapidly into hexagonal columns before North Atlantic waves eroded away the surrounding headland.",
       "reader_text": "",
-      "wiki_title": "Takoyaki"
+      "wiki_title": "Reynisdrangar"
+    },
+    {
+      "id": "geo-cenote-ik-kil",
+      "kind": "geology",
+      "place": "Yucatán",
+      "region": "Mexico",
+      "country_code": "mx",
+      "lat": 20.6611,
+      "lon": -88.5503,
+      "feature_type": "Karst Sinkhole",
+      "title": "Cenote Ik Kil — A Collapsed Limestone Skylight Above an Aquifer",
+      "fact": "Formed when **acidic rainwater dissolved porous Yucatán limestone** until the cavern roof collapsed, Ik Kil drops 26 meters to a freshwater pool fed by a vast subterranean river network.",
+      "reader_text": "",
+      "wiki_title": "Ik_Kil"
+    },
+    {
+      "id": "cui-lyon-quenelles",
+      "kind": "cuisine",
+      "place": "Lyon",
+      "region": "France",
+      "country_code": "fr",
+      "lat": 45.764,
+      "lon": 4.8357,
+      "feature_type": "River-Fish Dumplings",
+      "title": "Lyon · Quenelles de Brochet — Whipped Pike Soufflé in Crayfish Sauce",
+      "fact": "A pillar of Lyonnaise *bouchon* cooking, **pike and panade are whipped with butter and eggs** into airy ovals, poached, and baked in a rich *Nantua* crayfish sauce until puffed.",
+      "reader_text": "",
+      "wiki_title": "Quenelle"
+    },
+    {
+      "id": "cui-lima-ceviche",
+      "kind": "cuisine",
+      "place": "Lima",
+      "region": "Peru",
+      "country_code": "pe",
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "feature_type": "Citrus-Cured Seafood",
+      "title": "Lima · Ceviche Clásico — Cold-Cured Catch Brightened by Leche de Tigre",
+      "fact": "Fresh Pacific whitefish is **cured in minutes with key lime juice**, *ají limo* chili, and red onion, creating *leche de tigre*—served alongside sweet potato and giant Andean *choclo* corn.",
+      "reader_text": "",
+      "wiki_title": "Ceviche"
+    },
+    {
+      "id": "cui-chengdu-mapo-tofu",
+      "kind": "cuisine",
+      "place": "Chengdu",
+      "region": "China",
+      "country_code": "cn",
+      "lat": 30.5728,
+      "lon": 104.0668,
+      "feature_type": "Sichuan Braised Tofu",
+      "title": "Chengdu · Mapo Tofu — Silken Cubes in Fermented Bean & Peppercorn Oil",
+      "fact": "Created in 1862 in Chengdu, **tender tofu is gently simmered** with *Pixian doubanjiang* fermented broad-bean paste, fermented black beans, minced beef, and numbing **Sichuan peppercorns**.",
+      "reader_text": "",
+      "wiki_title": "Mapo_tofu"
+    },
+    {
+      "id": "cui-marrakesh-tangia",
+      "kind": "cuisine",
+      "place": "Marrakesh",
+      "region": "Morocco",
+      "country_code": "ma",
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "feature_type": "Ember-Roasted Clay Pot",
+      "title": "Marrakesh · Lamb Tangia — Slow-Braised in Hammam Furnace Ashes",
+      "fact": "Sealed inside a **tall clay urn with preserved lemon, saffron, cumin, and smen**, lamb shank is buried for hours in the glowing embers of a neighborhood *hammam* furnace.",
+      "reader_text": "",
+      "wiki_title": "Tangia"
+    },
+    {
+      "id": "cui-new-orleans-gumbo",
+      "kind": "cuisine",
+      "place": "New Orleans",
+      "region": "United States",
+      "country_code": "us",
+      "lat": 29.9511,
+      "lon": -90.0715,
+      "feature_type": "Creole-Cajun Stew",
+      "title": "New Orleans · Gumbo — Dark Chocolate Roux Meeting Gulf Coast Heritage",
+      "fact": "Built on a **slow-stirred mahogany roux** and the aromatic 'holy trinity' of onion, celery, and bell pepper, gumbo weaves together **West African okra, Choctaw filé, and French technique**.",
+      "reader_text": "",
+      "wiki_title": "Gumbo"
     }
   ],
   "long_reads": [
     {
-      "id": "lr-el-nino-millennia",
-      "topic": "Environmental History",
-      "reading_time": "14 min read",
-      "headline": "A Colossal Oscillation: How El Niño Has Shaped Human Civilizations for Millennia",
-      "summary": "Historian *Dagomar Degroot* traces how **Pacific El Niño swings repeatedly toppled harvests, redirected empires, and sparked social adaptation** across ancient Peru, Asia, and Europe. Looking backward offers grounded lessons for navigating an era of amplified climate volatility.",
+      "id": "lr-energy-of-thought",
+      "topic": "Philosophy of Mind",
+      "reading_time": "12 min",
+      "headline": "The Energy of Thought: What Cognitive Models Keep Missing",
+      "summary": "Philosophers *David Colaço* and *Philipp Haueis* argue that **computational models of the brain** treat thinking as abstract information processing while ignoring its **physical metabolic cost**. Bringing energy constraints into cognitive science could reshape how we understand attention, fatigue, and neural architecture.",
       "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
-          "url": "https://aeon.co/essays/what-can-we-learn-from-the-past-experience-of-el-nino"
+          "url": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something"
         }
       ],
       "entities": []
     },
     {
-      "id": "lr-lina-ghotmeh",
-      "topic": "Architecture",
-      "reading_time": "10 min watch",
-      "headline": "Lina Ghotmeh and the 'Archaeology of the Future'",
-      "summary": "Lebanese-born architect *Lina Ghotmeh* explains how **excavating a site's cultural memory, local earth, and historical scars produces buildings that heal rather than erase**. Her practice reframes contemporary architecture as a deeply rooted dialogue with place.",
+      "id": "lr-grandmother-was-a-seal",
+      "topic": "Folklore & Ecology",
+      "reading_time": "10 min",
+      "headline": "My Grandmother Was a Seal: Selkie Myths and Kinship With Nature",
+      "summary": "Writer *Jordan Lee Borgman* explores why **coastal Irish families once claimed descent from selkies**—mythic seals that shed their skins on land. Beneath the folklore lies a **reckoning with ecological grief, violence, and human kinship** with marine life.",
       "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
-          "url": "https://aeon.co/videos/a-lebanese-architects-mission-to-build-structures-that-heal"
+          "url": "https://aeon.co/essays/do-you-have-a-selkie-or-a-seal-in-the-family"
         }
       ],
       "entities": []
     },
     {
-      "id": "lr-wunderkammer",
-      "topic": "Museum History",
-      "reading_time": "9 min watch",
-      "headline": "Wunderkammer: How Cabinets of Curiosity Invented the Modern Museum",
-      "summary": "From nautilus shells and clockwork automata to narwhal tusks passed off as unicorn horns, **early modern Europe's curiosity cabinets mixed art, natural science, and wonder in a single room**. This short documentary traces how those eclectic private collections evolved into today's public museums.",
+      "id": "lr-parenting-by-ai",
+      "topic": "Technology & Society",
+      "reading_time": "11 min",
+      "headline": "At Least It Remembers: What Happens When AI Becomes a Child's Steadfast Listener",
+      "summary": "Clinician *Tom Wooldridge* examines a subtle risk of **AI companions in childhood**: not that bots corrupt young minds, but that they offer **frictionless consistency** absent in real human relationships. The essay asks what children lose when empathy is simulated.",
       "reader_text": "",
       "sources": [
         {
           "name": "Aeon",
-          "url": "https://aeon.co/videos/how-curiosity-cabinets-paved-the-way-for-modern-museums"
+          "url": "https://aeon.co/essays/what-would-parenting-by-ai-look-like"
         }
       ],
       "entities": []
     },
     {
-      "id": "lr-ancient-philosophy-map",
-      "topic": "Philosophy",
-      "reading_time": "12 min read",
-      "headline": "The Map of Ancient Philosophy: Connecting Socrates, Confucius, and the Buddha",
-      "summary": "Science communicator *Dominic Walliman* charts **how ancient Greek, Indian, and Chinese philosophical traditions emerged in parallel** and branched into ethics, metaphysics, and political thought. The visual synthesis makes centuries of cross-cultural intellectual lineage graspable at a glance.",
+      "id": "lr-lab-grown-meat",
+      "topic": "Climate & Food Systems",
+      "reading_time": "15 min",
+      "headline": "Lab-Grown Meat Was Supposed to Save the World. What Happened?",
+      "summary": "Reporter *Erin Somers* investigates why **cultivated meat startups stalled** after promising to replace industrial livestock with bioreactor-grown protein. Engineering bottlenecks, **prohibitive unit economics, and regulatory headwinds** turned a climate panacea into a cautionary tale.",
       "reader_text": "",
       "sources": [
         {
-          "name": "Open Culture",
-          "url": "https://www.openculture.com/2026/11/the-map-of-ancient-philosophy.html"
-        }
-      ],
-      "entities": []
-    },
-    {
-      "id": "lr-mental-illness-culture",
-      "topic": "Psychology & Culture",
-      "reading_time": "15 min read",
-      "headline": "Is Mental Illness Universal or Shaped by Culture?",
-      "summary": "Writer *Alexander Pereira* explores the long-running psychiatric debate over **which patterns of psychological distress transcend borders and which are sculpted by language, ritual, and community**. The essay challenges purely biomedical models with rich cross-cultural case histories.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "Aeon",
-          "url": "https://aeon.co/essays/are-mental-illnesses-universal-or-are-they-culturally-specific"
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/news/audio/2026/nov/27/lab-grown-meat-was-supposed-to-save-the-world-what-happened-podcast"
         }
       ],
       "entities": []
@@ -574,36 +560,30 @@
   ],
   "week_in_brief": [
     {
-      "text": "Europe's Hera spacecraft revealed **a stadium-sized crater on asteroid Dimorphos** left by NASA's DART planetary-defense impact test, confirming kinetic deflection physics.",
+      "text": "European politics and economic data shifted as Spain held a snap election and France entered recession.",
       "points": [
-        "Europe's Hera spacecraft revealed **a stadium-sized crater on asteroid Dimorphos** left by NASA's DART planetary-defense impact test, confirming kinetic deflection physics."
+        "Spaniards voted in a **high-stakes snap election** testing Prime Minister *Pedro Sánchez*'s coalition.",
+        "France's statistics agency confirmed a **0.2% contraction**, tipping the economy into recession."
       ],
-      "category": "Tech",
-      "sentiment": "positive"
-    },
-    {
-      "text": "Nvidia paused select AI chip shipments to Southeast Asia amid **tightening semiconductor export controls**, underscoring ongoing supply-chain realignments.",
-      "points": [
-        "Nvidia paused select AI chip shipments to Southeast Asia amid **tightening semiconductor export controls**, underscoring ongoing supply-chain realignments."
-      ],
-      "category": "Economy",
+      "category": "World",
       "sentiment": "slightly_negative"
     },
     {
-      "text": "Argentina enacted a monetary guardrail **barring its central bank from printing money to finance government spending** as part of its inflation-curbing overhaul.",
+      "text": "U.S. equities rebounded in holiday-shortened trading even as a seventh domestic bank failed this year.",
       "points": [
-        "Argentina enacted a monetary guardrail **barring its central bank from printing money to finance government spending** as part of its inflation-curbing overhaul."
+        "The **S&P 500 rose 1.6% on Friday** as volatility cooled, though 30-day trends remain negative.",
+        "Federal regulators closed **United Fidelity Bank**, the largest U.S. bank failure since 2024."
       ],
-      "category": "Policy",
+      "category": "Economy",
       "sentiment": "neutral"
     },
     {
-      "text": "Severe Thanksgiving winter storms swept across parts of the United States, **cutting power to nearly one million customers** and snarling holiday travel.",
+      "text": "Environmental pushback halted a Google AI data center in Belgium amid broader grid constraints.",
       "points": [
-        "Severe Thanksgiving winter storms swept across parts of the United States, **cutting power to nearly one million customers** and snarling holiday travel."
+        "Google paused construction on a **Belgian AI data center** following legal challenges over permitting."
       ],
-      "category": "Climate",
-      "sentiment": "negative"
+      "category": "Tech",
+      "sentiment": "slightly_negative"
     }
   ],
   "source_health": {
@@ -614,84 +594,84 @@
   },
   "entities": [
     {
-      "mention": "M.C. Escher",
+      "mention": "Deborah Cook",
       "type": "person",
-      "canonical_name": "M. C. Escher",
+      "canonical_name": "Deborah Cook",
       "domain": "",
       "country_code": "",
-      "wiki_title": "M. C. Escher"
+      "wiki_title": ""
     },
     {
-      "mention": "William Morris",
-      "type": "person",
-      "canonical_name": "William Morris",
+      "mention": "Wildwood",
+      "type": "work",
+      "canonical_name": "Wildwood (film)",
       "domain": "",
       "country_code": "",
-      "wiki_title": "William Morris"
+      "wiki_title": "Wildwood (upcoming film)"
     },
     {
-      "mention": "Dagomar Degroot",
+      "mention": "David Colaço",
       "type": "person",
-      "canonical_name": "Dagomar Degroot",
+      "canonical_name": "David Colaço",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Dagomar Degroot"
+      "wiki_title": ""
     },
     {
-      "mention": "Lina Ghotmeh",
+      "mention": "Philipp Haueis",
       "type": "person",
-      "canonical_name": "Lina Ghotmeh",
+      "canonical_name": "Philipp Haueis",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Lina Ghotmeh"
+      "wiki_title": ""
     },
     {
-      "mention": "Jan van Eyck",
+      "mention": "Hoor Al-Qasimi",
       "type": "person",
-      "canonical_name": "Jan van Eyck",
+      "canonical_name": "Hoor Al-Qasimi",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Jan van Eyck"
+      "wiki_title": "Hoor Al Qasimi"
     },
     {
-      "mention": "Hubert van Eyck",
-      "type": "person",
-      "canonical_name": "Hubert van Eyck",
+      "mention": "The Book of the Human Body",
+      "type": "work",
+      "canonical_name": "The Book of the Human Body",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Hubert van Eyck"
+      "wiki_title": ""
     },
     {
-      "mention": "Alexander the Great",
-      "type": "person",
-      "canonical_name": "Alexander the Great",
+      "mention": "The Untold Story of the Yilki Horse",
+      "type": "work",
+      "canonical_name": "The Untold Story of the Yilki Horse",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Alexander the Great"
+      "wiki_title": ""
     },
     {
-      "mention": "Nikos Magouliotis",
+      "mention": "Nur Tucker",
       "type": "person",
-      "canonical_name": "Nikos Magouliotis",
+      "canonical_name": "Nur Tucker",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Nikos Magouliotis"
+      "wiki_title": ""
     },
     {
-      "mention": "Jean-François Pilâtre de Rozier",
+      "mention": "Thomas Williams",
       "type": "person",
-      "canonical_name": "Jean-François Pilâtre de Rozier",
+      "canonical_name": "Thomas Williams (historian)",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Jean-François Pilâtre de Rozier"
+      "wiki_title": ""
     },
     {
-      "mention": "Marquis d'Arlandes",
+      "mention": "Tiina Manne",
       "type": "person",
-      "canonical_name": "François Laurent d'Arlandes",
+      "canonical_name": "Tiina Manne",
       "domain": "",
       "country_code": "",
-      "wiki_title": "François Laurent d'Arlandes"
+      "wiki_title": ""
     },
     {
       "mention": "Charles Darwin",
@@ -702,12 +682,12 @@
       "wiki_title": "Charles Darwin"
     },
     {
-      "mention": "Albert Einstein",
-      "type": "person",
-      "canonical_name": "Albert Einstein",
+      "mention": "On the Origin of Species",
+      "type": "work",
+      "canonical_name": "On the Origin of Species",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Albert Einstein"
+      "wiki_title": "On the Origin of Species"
     },
     {
       "mention": "Howard Carter",
@@ -718,7 +698,7 @@
       "wiki_title": "Howard Carter"
     },
     {
-      "mention": "Lord Carnarvon",
+      "mention": "George Herbert, 5th Earl of Carnarvon",
       "type": "person",
       "canonical_name": "George Herbert, 5th Earl of Carnarvon",
       "domain": "",
@@ -726,28 +706,76 @@
       "wiki_title": "George Herbert, 5th Earl of Carnarvon"
     },
     {
-      "mention": "Tomekichi Endo",
+      "mention": "Michael Curtiz",
       "type": "person",
-      "canonical_name": "Tomekichi Endo",
+      "canonical_name": "Michael Curtiz",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Tomekichi Endo"
+      "wiki_title": "Michael Curtiz"
     },
     {
-      "mention": "Dominic Walliman",
+      "mention": "Humphrey Bogart",
       "type": "person",
-      "canonical_name": "Dominic Walliman",
+      "canonical_name": "Humphrey Bogart",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Dominic Walliman"
+      "wiki_title": "Humphrey Bogart"
     },
     {
-      "mention": "Alexander Pereira",
+      "mention": "Ingrid Bergman",
       "type": "person",
-      "canonical_name": "Alexander Pereira",
+      "canonical_name": "Ingrid Bergman",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Alexander Pereira"
+      "wiki_title": "Ingrid Bergman"
+    },
+    {
+      "mention": "Casablanca",
+      "type": "work",
+      "canonical_name": "Casablanca (film)",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Casablanca (film)"
+    },
+    {
+      "mention": "Alfred Nobel",
+      "type": "person",
+      "canonical_name": "Alfred Nobel",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Alfred Nobel"
+    },
+    {
+      "mention": "Jordan Lee Borgman",
+      "type": "person",
+      "canonical_name": "Jordan Lee Borgman",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Tom Wooldridge",
+      "type": "person",
+      "canonical_name": "Tom Wooldridge",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Erin Somers",
+      "type": "person",
+      "canonical_name": "Erin Somers",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": ""
+    },
+    {
+      "mention": "Pedro Sánchez",
+      "type": "person",
+      "canonical_name": "Pedro Sánchez",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Pedro Sánchez"
     }
   ]
 }
