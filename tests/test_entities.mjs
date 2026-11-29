@@ -81,6 +81,26 @@ describe("Entity formatter & edition-level LLM identity overlays", () => {
     assert.ok(COMPANY_LOGOS.Anthropic === "anthropic.com");
   });
 
+  it("does not misclassify generic Title Case 'U.S. Bank Failure' as U.S. Bancorp", () => {
+    const fmt = createEntityFormatter();
+    const html = fmt.highlightSummaryHtml(
+      "Regulators Close United Fidelity in Biggest U.S. Bank Failure Since 2024"
+    );
+    assert.doesNotMatch(html, /data-company-domain="usbank\.com"/);
+    assert.match(html, /data-country-code="us"/);
+  });
+
+  it("does not tag historical 'Republican-era Chinese' with the US GOP badge", () => {
+    const fmt = createEntityFormatter();
+    const hist = fmt.highlightSummaryHtml(
+      "Rising collector interest in Qing and Republican-era Chinese numismatics."
+    );
+    assert.doesNotMatch(hist, /party-mention/);
+
+    const usPol = fmt.highlightSummaryHtml("Republican lawmakers debated the bill.");
+    assert.match(usPol, /class="party-mention gop"/);
+  });
+
   it("applies LLM entities[] overrides for person, work, and URL-decoded wiki_title", () => {
     const globalEntities = [
       {

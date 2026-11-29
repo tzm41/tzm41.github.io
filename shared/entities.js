@@ -348,6 +348,11 @@ const INDIGENOUS_INDIAN_CTX_RE =
   /\b(?:American|Native|Plains|Pueblo|Navajo|Cherokee|Sioux|Apache|Mohawk|Iroquois|Algonquin|Seminole|Lakota|Shawnee|Cheyenne|Comanche|Wampanoag)\s+Indians?\b|\bIndians?\s+(?:Tribes?|Tribal|Nations?|Reservations?|Territory|Affairs|Health Service|Country|Heritage|Boarding Schools?|Child Welfare|Gaming|Lands?)\b|\b(?:Indigenous|Native Americans?|First Nations|Bureau of Indian Affairs|Pilgrims|Thanksgiving)\b/i;
 const EU_INSTITUTION_AFTER_RE =
   /^\s+(?:Commission|Parliament|Council|Central Bank|Court of Justice|Medicines Agency|External Action|Investment Bank|Stability Mechanism|Banking Authority|Securities|Single Market|Green Deal|Defen[cs]e Fund|Competitiveness)\b/i;
+const NON_US_REPUBLICAN_AFTER_RE =
+  /^(?:-era\b|\s+(?:era|China|Chinese|Rome|Roman|Spain|Spanish|France|French|Ireland|Irish|Army|Guard)\b)/i;
+const NON_US_REPUBLICAN_BEFORE_RE =
+  /\b(?:Roman|Spanish|Irish|French|Chinese|Qing\s+and)\s+$/i;
+const NON_US_DEMOCRATIC_AFTER_RE = /^\s+(?:Republic|People's\s+Republic)\b/i;
 const PERSON_PREFIX_STRIP_RE =
   /^(?:President|Prime Minister|Attorney General|Secretary|Chairman|Mayor|Governor|Pope|King|Queen|Justice|Judge|CEO|Sen\.-elect|Sen\.|Rep\.|Gov\.|Dr\.)\s+/i;
 const NON_INDEX_DOW_AFTER_RE = /^\s+(?:Chemical|Inc\.?|Corning|DuPont|AgroSciences)\b/i;
@@ -373,6 +378,11 @@ const HEURISTIC_DISAMBIGUATORS = {
   Indian: ({ ctx }) => (INDIGENOUS_INDIAN_CTX_RE.test(ctx) ? { type: "none" } : null),
   Indians: ({ ctx }) => (INDIGENOUS_INDIAN_CTX_RE.test(ctx) ? { type: "none" } : null),
   European: ({ after }) => (EU_INSTITUTION_AFTER_RE.test(after) ? { type: "place", placeId: "eu" } : null),
+  Republican: ({ before, after }) =>
+    NON_US_REPUBLICAN_AFTER_RE.test(after) || NON_US_REPUBLICAN_BEFORE_RE.test(before)
+      ? { type: "none" }
+      : null,
+  Democratic: ({ after }) => (NON_US_DEMOCRATIC_AFTER_RE.test(after) ? { type: "none" } : null),
 };
 
 /**

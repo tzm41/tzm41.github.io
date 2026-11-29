@@ -162,10 +162,23 @@ function buildPlaceSvg(features, placeId) {
     const parentFeat = typeof meta.iso === "string" ? features.find((f) => f.id === meta.iso) : null;
     const [dotLon, dotLat] = meta.dot || [0, 0];
     if (parentFeat) {
-      const [bMinLon, bMaxLon, bMinLat, bMaxLat] = parentFeat.bbox;
+      // Frame around mainland/nearby rings only so overseas territories (e.g. French Guiana) don't skew the viewport
+      const ringDist = (r) => {
+        const [rMinLon, rMaxLon, rMinLat, rMaxLat] = computeRingsBbox([r]);
+        const dx = dotLon < rMinLon ? rMinLon - dotLon : dotLon > rMaxLon ? dotLon - rMaxLon : 0;
+        const dy = dotLat < rMinLat ? rMinLat - dotLat : dotLat > rMaxLat ? dotLat - rMaxLat : 0;
+        return Math.hypot(dx, dy);
+      };
+      let localRings = parentFeat.rings.filter((r) => ringDist(r) <= 12);
+      if (!localRings.length && parentFeat.rings.length) {
+        localRings = [parentFeat.rings.reduce((best, r) => (ringDist(r) < ringDist(best) ? r : best))];
+      }
+      const [bMinLon, bMaxLon, bMinLat, bMaxLat] = localRings.length
+        ? computeRingsBbox(localRings)
+        : parentFeat.bbox;
       const lonSpan = bMaxLon - bMinLon;
       const latSpan = bMaxLat - bMinLat;
-      // For sprawling or overseas-territory countries (Russia, France, USA, etc.), frame regionally around the city
+      // For sprawling countries (Russia, China, USA, etc.), frame regionally around the city
       if (lonSpan > 75 || latSpan > 50 || dotLon < bMinLon - 2 || dotLon > bMaxLon + 2) {
         bounds = [dotLon - 18, dotLon + 18, Math.max(-58, dotLat - 12), Math.min(78, dotLat + 12)];
       } else {
