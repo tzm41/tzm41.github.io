@@ -43,13 +43,20 @@
         "sentiment": "negative"
       },
       {
-        "text": "Google halts construction on a Belgian AI data center amid environmental pushback, while a 5.0 earthquake rattles Los Angeles.",
+        "text": "Google halts construction on a Belgian AI data center amid permitting disputes and environmental pushback.",
         "points": [
-          "Google suspended work on a **Belgian AI data center** following a legal dispute over permitting and growing environmental backlash.",
-          "A **magnitude 5.0 earthquake** and multiple aftershocks struck Los Angeles, shattering windows at LAX and causing localized property damage."
+          "Google suspended work on a **Belgian AI data center** following a legal dispute over permitting and growing environmental backlash."
         ],
         "category": "Tech",
         "sentiment": "slightly_negative"
+      },
+      {
+        "text": "A magnitude 5.0 earthquake and multiple aftershocks rattle Los Angeles, shattering windows at LAX and causing localized damage.",
+        "points": [
+          "A **magnitude 5.0 earthquake** and multiple aftershocks struck Los Angeles, shattering windows at LAX and causing localized property damage."
+        ],
+        "category": "World",
+        "sentiment": "negative"
       }
     ]
   },
