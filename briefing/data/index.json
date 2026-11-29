@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T18:54:29Z",
+  "updated_at": "2026-11-29T01:01:30Z",
   "latest_date": "2026-11-28",
   "archive_ttl_days": 30,
   "dates": [
@@ -41,7 +41,7 @@
     },
     {
       "date": "2026-11-28",
-      "regime": "Risk-On",
+      "regime": "Mixed",
       "sp500_price": 7297.49,
       "sp500_pct": 1.6,
       "vix": 23.81,

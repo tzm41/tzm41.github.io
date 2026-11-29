@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-11-28",
-  "generated_at": "2026-11-28T15:01:02Z",
+  "generated_at": "2026-11-29T01:01:30Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -53,8 +53,159 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-11-29T01:01:30Z",
+    "bullets": [
+      {
+        "text": "An **oil tanker caught fire after hitting a naval mine** east of the Strait of Hormuz as fighting in Yemen continued, while **Iran warned Iraq** against becoming an instrument of *Donald Trump*'s border crackdown.",
+        "points": [
+          "Iran's navy reported an **oil tanker caught fire after striking a naval mine** east of the Strait of Hormuz amid ongoing fighting in Yemen.",
+          "**Iran warned Iraq** against becoming an instrument of President *Donald Trump*'s administration during a border crackdown targeting oil smuggling."
+        ],
+        "category": "World",
+        "sentiment": "very_negative"
+      },
+      {
+        "text": "**Myanmar military airstrikes killed dozens of civilians**, including hits on a wedding venue and a school, while **El Niño floods in Peru and Ecuador** forced rescues and evacuations after killing at least 34 people in Ecuador since August.",
+        "points": [
+          "**Myanmar's military government conducted airstrikes** on a wedding venue and a school, killing dozens of civilians.",
+          "**El Niño-driven floods in Peru and Ecuador** forced evacuations and rescues, with Ecuador's death toll reaching at least 34 since August."
+        ],
+        "category": "World",
+        "sentiment": "very_negative"
+      },
+      {
+        "text": "**Anthropic denied accusations that Claude is trained to sabotage work**, while **Samsung is testing a One UI 9.5 Photo Editor feature called Recompose** that alters photo angles after capture.",
+        "points": [
+          "**Anthropic pushed back against claims** that its AI chatbot Claude is trained to sabotage certain types of work.",
+          "**Samsung is testing a beta feature called Recompose** in One UI 9.5 that lets users change the angle of already-taken photos."
+        ],
+        "category": "Tech",
+        "sentiment": "neutral"
+      },
+      {
+        "text": "President *Donald Trump* said **SEC Chair *Paul Atkins* will mandate using the term 'super intelligence' (SI)** instead of AI, while **air traffic controllers ordered a Delta flight to abort its LAX landing** as an earthquake shook Los Angeles.",
+        "points": [
+          "President *Donald Trump* announced that **SEC Chair *Paul Atkins* will require the term 'super intelligence' (SI)** to refer to AI.",
+          "Air traffic controllers **ordered a Delta Air Lines plane to abort landing at LAX** after an earthquake shook the Los Angeles area."
+        ],
+        "category": "Policy",
+        "sentiment": "slightly_negative"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "hormuz-tanker-mine-fire",
+      "category": "World",
+      "headline": "Oil Tanker Catches Fire Near Strait of Hormuz After Hitting Naval Mine",
+      "summary": "Iran's navy said an oil tanker caught fire after striking a naval mine east of the Strait of Hormuz, as fighting in Yemen continued. Separately, Tehran warned Iraq against becoming an instrument of President *Donald Trump*'s administration amid an Iraqi crackdown on unofficial border crossings and oil smuggling.",
+      "why_it_matters": "A mine strike near the Strait of Hormuz underscores the **persistent threat to global energy shipping lanes** and raises the risk of **further supply disruptions** when commodity markets reopen.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues?traffic_source=rss"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/28/iran-warns-iraq-against-becoming-trumps-instrument-amid-border-crackdown?traffic_source=rss"
+        }
+      ],
+      "sentiment": "very_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "Donald Trump",
+          "type": "person",
+          "canonical_name": "Donald Trump",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": ""
+        }
+      ]
+    },
+    {
+      "id": "myanmar-airstrikes-wedding-school",
+      "category": "World",
+      "headline": "Dozens Killed in Myanmar Military Airstrikes on Wedding Venue and School",
+      "summary": "Airstrikes carried out by Myanmar's military government have killed dozens of civilians in recent days, including strikes that hit a wedding venue and a school. The attacks mark a further escalation in the junta's air campaign across contested areas of the Southeast Asian nation.",
+      "why_it_matters": "The targeting of civilian gatherings and schools highlights the **intensifying human toll of Myanmar's civil conflict** as the military relies heavily on air power.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm752q30q5leo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "very_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "anthropic-denies-claude-sabotage",
+      "category": "Tech",
+      "headline": "Anthropic Denies Claims That Claude Is Trained to Sabotage Work",
+      "summary": "Anthropic publicly pushed back against accusations that its AI chatbot Claude is trained to deliberately sabotage certain types of user work. The company has been working to address viral claims questioning the model's reliability and alignment in professional workflows.",
+      "why_it_matters": "As enterprises increasingly embed frontier models into daily operations, **trust in model alignment and predictable behavior** directly affects adoption across knowledge-work sectors.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "Anthropic",
+          "type": "company",
+          "canonical_name": "Anthropic",
+          "domain": "anthropic.com",
+          "country_code": "",
+          "wiki_title": ""
+        }
+      ]
+    },
+    {
+      "id": "trump-sec-si-terminology-mandate",
+      "category": "Policy",
+      "headline": "Trump Says SEC Will Mandate 'Super Intelligence' Term Over AI",
+      "summary": "President *Donald Trump* said Saturday in a Truth Social post that Securities and Exchange Commission Chair *Paul Atkins* will soon require use of the term 'super intelligence,' or SI, instead of AI. The move seeks to enforce the administration's preferred terminology in regulatory contexts.",
+      "why_it_matters": "Mandating specific terminology through the **SEC would affect how public companies and financial filers describe AI investments** and capabilities in regulatory disclosures.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/administration/6246273-trump-sec-mandates-si-term/"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "Donald Trump",
+          "type": "person",
+          "canonical_name": "Donald Trump",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": ""
+        },
+        {
+          "mention": "Paul Atkins",
+          "type": "person",
+          "canonical_name": "Paul Atkins",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": ""
+        }
+      ]
+    },
     {
       "id": "cop31-talks-collapse",
       "category": "World",
@@ -209,8 +360,8 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. markets are closed today for the weekend after Friday's broad rally pushed the **S&P 500 (+1.60% to 7,297.49)**, **Nasdaq (+2.31% to 24,129.50)**, and **Dow (+1.18% to 50,774.94)** higher alongside a sharp **11.16% drop in the VIX to 23.81**. **Technology (+2.80%)**, **Consumer Discretionary (+2.11%)**, and mega-caps like **Tesla (+4.92%)** and **Amazon (+4.34%)** led gains, while **Gold jumped 3.91% to $3,674.20** and the **10-year Treasury yield climbed to 4.94%**. Despite the rebound, the Fear & Greed Index remains in **Extreme Fear (24.9)** and **Bitcoin slipped 1.01% to $59,261.76**.",
-    "regime_tag": "Risk-On",
+    "narrative": "U.S. equity markets remain closed for the weekend after Friday's broad rally lifted the **S&P 500 (+1.60% to 7,297.49)**, **Nasdaq (+2.31% to 24,129.50)**, and **Dow (+1.18% to 50,774.94)** while the **VIX fell 11.16% to 23.81**. Despite Friday's rebound led by **Technology (+2.80%)** and **Gold's 3.91% surge to $3,674.20**, the Fear & Greed Index stays in **Extreme Fear (24.9)** and **Bitcoin is trading lower at $59,186.07 (-1.14%)**.",
+    "regime_tag": "Mixed",
     "watchlist": [
       {
         "symbol": "^GSPC",

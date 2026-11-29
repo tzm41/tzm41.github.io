@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T15:05:48Z",
+  "updated_at": "2026-11-29T01:01:30Z",
   "window_days": 3,
   "editions": [
     "2026-11-28",
@@ -8,6 +8,22 @@
     "2026-11-25"
   ],
   "items": [
+    {
+      "date": "2026-11-28",
+      "section": "top_news",
+      "id": "trump-sec-si-terminology-mandate",
+      "headline": "Trump Says SEC Will Mandate 'Super Intelligence' Term Over AI",
+      "urls": [
+        "https://thehill.com/homenews/administration/6246273-trump-sec-mandates-si-term"
+      ],
+      "tokens": [
+        "intelligence",
+        "mandate",
+        "super",
+        "term",
+        "trump"
+      ]
+    },
     {
       "date": "2026-11-28",
       "section": "top_news",
@@ -44,6 +60,27 @@
         "sues",
         "theft",
         "trade"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "section": "top_news",
+      "id": "hormuz-tanker-mine-fire",
+      "headline": "Oil Tanker Catches Fire Near Strait of Hormuz After Hitting Naval Mine",
+      "urls": [
+        "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues",
+        "https://www.aljazeera.com/news/2026/11/28/iran-warns-iraq-against-becoming-trumps-instrument-amid-border-crackdown"
+      ],
+      "tokens": [
+        "catches",
+        "fire",
+        "hitting",
+        "hormuz",
+        "mine",
+        "naval",
+        "near",
+        "strait",
+        "tanker"
       ]
     },
     {
@@ -125,6 +162,25 @@
     {
       "date": "2026-11-28",
       "section": "top_news",
+      "id": "myanmar-airstrikes-wedding-school",
+      "headline": "Dozens Killed in Myanmar Military Airstrikes on Wedding Venue and School",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm752q30q5leo"
+      ],
+      "tokens": [
+        "airstrikes",
+        "dozens",
+        "killed",
+        "military",
+        "myanmar",
+        "school",
+        "venue",
+        "wedding"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "section": "top_news",
       "id": "congo-ebola-outbreak",
       "headline": "Congo Battles Deadliest Ebola Outbreak Amid Conflict and Strained Health System",
       "urls": [
@@ -158,6 +214,24 @@
         "fuel",
         "language",
         "talks"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "section": "top_news",
+      "id": "anthropic-denies-claude-sabotage",
+      "headline": "Anthropic Denies Claims That Claude Is Trained to Sabotage Work",
+      "urls": [
+        "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work"
+      ],
+      "tokens": [
+        "anthropic",
+        "claims",
+        "claude",
+        "denies",
+        "sabotage",
+        "trained",
+        "work"
       ]
     },
     {
