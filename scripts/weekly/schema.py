@@ -39,13 +39,21 @@ class EntityIdentity(BaseModel):
     wiki_title: str = Field(default="", description="Exact English Wikipedia article title.")
 
 
+class WeeklyDigestPoint(BaseModel):
+    text: str = Field(
+        description="Single standalone story bullet point preserving **bold** takeaways and *italic* human names."
+    )
+    category: Literal["Science", "Culture & Arts", "History", "Long Reads", "World"] = "Science"
+    sentiment: SentimentTag = "positive"
+
+
 class WeeklyDigestBullet(BaseModel):
     text: str = Field(
         description="Concise 1-2 sentence weekly synthesis bullet with **bold** key insight and *italic* person names."
     )
-    points: list[str] = Field(
+    points: list[WeeklyDigestPoint | str] = Field(
         min_length=1,
-        description="1 to 3 standalone single-story bullet points breaking down `text` (one distinct discovery/work per point, preserving **bold** takeaways and *italic* human names).",
+        description="1 to 3 standalone single-story bullet points breaking down `text` as `{text, category, sentiment}` objects (one distinct discovery/work per point, preserving **bold** takeaways and *italic* human names).",
     )
     category: Literal["Science", "Culture & Arts", "History", "Long Reads", "World"] = "Science"
     sentiment: SentimentTag = "positive"
@@ -150,11 +158,19 @@ class LongReadItem(BaseModel):
         return self
 
 
+class PulsePoint(BaseModel):
+    text: str = Field(
+        description="Single standalone world/macro bullet point preserving **bold** takeaways and *italic* human names."
+    )
+    category: Literal["World", "Economy", "Tech", "Policy", "Climate"] = "World"
+    sentiment: SentimentTag = "neutral"
+
+
 class PulseBullet(BaseModel):
     text: str
-    points: list[str] = Field(
+    points: list[PulsePoint | str] = Field(
         min_length=1,
-        description="1 to 3 standalone single-news bullet points breaking down `text` (one distinct development per point, preserving **bold** takeaways and *italic* human names).",
+        description="1 to 3 standalone single-news bullet points breaking down `text` as `{text, category, sentiment}` objects (one distinct development per point, preserving **bold** takeaways and *italic* human names).",
     )
     category: Literal["World", "Economy", "Tech", "Policy", "Climate"] = "World"
     sentiment: SentimentTag = "neutral"

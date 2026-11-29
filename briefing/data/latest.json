@@ -17,27 +17,55 @@
       {
         "text": "Spaniards head to the polls in a high-stakes snap election as Switzerland votes to ease arms export rules.",
         "points": [
-          "Voters in Spain cast ballots in a **contentious snap general election** called after housing-law defeats, leaving Prime Minister *Pedro Sánchez* fighting for political survival.",
-          "Swiss exit polls indicate voters backed **easing strict arms export rules**, allowing sales to 36 Western nations even during wartime despite neutrality concerns."
+          {
+            "text": "Voters in Spain cast ballots in a **contentious snap general election** called after housing-law defeats, leaving Prime Minister *Pedro Sánchez* fighting for political survival.",
+            "category": "World",
+            "sentiment": "neutral"
+          },
+          {
+            "text": "Swiss exit polls indicate voters backed **easing strict arms export rules**, allowing sales to 36 Western nations even during wartime despite neutrality concerns.",
+            "category": "World",
+            "sentiment": "neutral"
+          }
         ],
         "category": "World",
         "sentiment": "neutral"
       },
       {
-        "text": "U.S. regulators close United Fidelity Bank as France slips into recession and Iran's currency hits a record low.",
+        "text": "U.S. regulators close United Fidelity Bank as France slips into recession and Iran’s currency hits a record low.",
         "points": [
-          "Federal regulators shut down **United Fidelity Bank**, marking the seventh U.S. bank failure this year and the largest closure since 2024.",
-          "France's statistics office INSEE reported a **0.2% economic contraction**, pushing the country into recession ahead of looming elections.",
-          "Iran's rial tumbled to a **grim milestone of 3 million per dollar** as money-printing deepens its economic crisis."
+          {
+            "text": "Federal regulators shut down **United Fidelity Bank**, marking the seventh U.S. bank failure this year and the largest closure since 2024.",
+            "category": "Economy",
+            "sentiment": "negative"
+          },
+          {
+            "text": "France’s statistics office INSEE reported a **0.2% economic contraction**, pushing the country into recession ahead of looming elections.",
+            "category": "Economy",
+            "sentiment": "negative"
+          },
+          {
+            "text": "Iran’s rial tumbled to a **grim milestone of 3 million per dollar** as money-printing deepens its economic crisis.",
+            "category": "Economy",
+            "sentiment": "very_negative"
+          }
         ],
         "category": "Economy",
         "sentiment": "negative"
       },
       {
-        "text": "Pakistan deploys troops to bolster Saudi defenses as Houthi forces advance toward Yemen's interim capital of Aden.",
+        "text": "Pakistan deploys troops to bolster Saudi defenses as Houthi forces advance toward Yemen’s interim capital of Aden.",
         "points": [
-          "Pakistan's military announced it will **send troops to Saudi Arabia** to strengthen defenses against ongoing Houthi attacks.",
-          "Yemen's Iran-backed Houthis are **advancing toward Aden**, threatening a critical humanitarian aid lifeline even as the Saudi-led coalition urges a UN political settlement."
+          {
+            "text": "Pakistan’s military announced it will **send troops to Saudi Arabia** to strengthen defenses against ongoing Houthi attacks.",
+            "category": "World",
+            "sentiment": "slightly_negative"
+          },
+          {
+            "text": "Yemen’s Iran-backed Houthis are **advancing toward Aden**, threatening a critical humanitarian aid lifeline even as the Saudi-led coalition urges a UN political settlement.",
+            "category": "World",
+            "sentiment": "negative"
+          }
         ],
         "category": "World",
         "sentiment": "negative"
@@ -45,7 +73,11 @@
       {
         "text": "Google halts construction on a Belgian AI data center amid permitting disputes and environmental pushback.",
         "points": [
-          "Google suspended work on a **Belgian AI data center** following a legal dispute over permitting and growing environmental backlash."
+          {
+            "text": "Google suspended work on a **Belgian AI data center** following a legal dispute over permitting and growing environmental backlash.",
+            "category": "Tech",
+            "sentiment": "slightly_negative"
+          }
         ],
         "category": "Tech",
         "sentiment": "slightly_negative"
@@ -53,7 +85,11 @@
       {
         "text": "A magnitude 5.0 earthquake and multiple aftershocks rattle Los Angeles, shattering windows at LAX and causing localized damage.",
         "points": [
-          "A **magnitude 5.0 earthquake** and multiple aftershocks struck Los Angeles, shattering windows at LAX and causing localized property damage."
+          {
+            "text": "A **magnitude 5.0 earthquake** and multiple aftershocks struck Los Angeles, shattering windows at LAX and causing localized property damage.",
+            "category": "World",
+            "sentiment": "negative"
+          }
         ],
         "category": "World",
         "sentiment": "negative"

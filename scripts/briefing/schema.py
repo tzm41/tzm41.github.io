@@ -226,11 +226,19 @@ class SourceHealth(BaseModel):
     local_news: HealthStatus = "ok"
 
 
+class BriefPoint(BaseModel):
+    text: str = Field(
+        description="Single concise, self-contained news bullet point preserving **bold** key takeaways and *italic* human names."
+    )
+    category: NewsCategory = "World"
+    sentiment: StorySentiment = "neutral"
+
+
 class ExecutiveBriefItem(BaseModel):
     text: str
-    points: list[str] = Field(
+    points: list[BriefPoint | str] = Field(
         min_length=1,
-        description="1 to 3 concise, self-contained single-news bullet points breaking down `text` (one distinct news development per point, preserving **bold** key takeaways and *italic* human names). Every point in this item MUST belong to the item's `category`—never mix unrelated categories (e.g. a Tech story and a World earthquake) in the same item.",
+        description="1 to 3 concise, self-contained single-news bullet points breaking down `text` as `{text, category, sentiment}` objects (one distinct news development per point, preserving **bold** key takeaways and *italic* human names). Every point in this item MUST belong to the item's `category`.",
     )
     category: NewsCategory = "World"
     sentiment: StorySentiment = "neutral"

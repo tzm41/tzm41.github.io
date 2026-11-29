@@ -4,7 +4,7 @@
  */
 
 import { escapeHtml, safeUrl, fmtCoords } from "./utils.js";
-import { renderSourceChip, renderHashedTag, renderSentimentRing } from "./ui.js";
+import { renderSourceChip, renderHashedTag, renderSentimentRing, inferSentimentFromText } from "./ui.js";
 import { renderCountryFlagImg } from "./entities.js";
 
 const GENERIC_LOCAL_TAGS = new Set([
@@ -117,37 +117,77 @@ export function renderBriefBullets(
   } = {}
 ) {
   const isBulletMode = bulletStyle === "bullets";
-  return bullets
-    .map((item, idx) => {
-      const text = typeof item === "string" ? item : item?.text || "";
-      const points =
-        typeof item === "object" && Array.isArray(item?.points) && item.points.length
-          ? item.points
-          : [text];
-      const category =
-        typeof item === "object" && item?.category ? item.category : resolveCategory(text);
-      const sentiment = typeof item === "object" ? item?.sentiment : null;
-      const ttsId = typeof getTtsId === "function" ? getTtsId(item, idx) : "";
+  if (!isBulletMode) {
+    return bullets
+      .map((item, idx) => {
+        const text = typeof item === "string" ? item : item?.text || "";
+        const category =
+          typeof item === "object" && item?.category ? item.category : resolveCategory(text);
+        const sentiment = typeof item === "object" ? item?.sentiment : null;
+        const ttsId = typeof getTtsId === "function" ? getTtsId(item, idx) : "";
+        const ttsBtnHtml =
+          typeof getTtsButtonHtml === "function" ? getTtsButtonHtml(item, idx, ttsId) : "";
+        const ttsAttr = ttsId ? ` data-tts-id="${escapeHtml(ttsId)}"` : "";
+        return `
+          <li${ttsAttr}>
+            <span class="exec-meta">
+              ${renderHashedTag(category)}
+              ${renderSentimentRing(sentiment, useFallbackSentiment ? text : "")}
+              ${ttsBtnHtml}
+            </span>
+            <span class="exec-text">${highlightSummaryHtml(text)}</span>
+          </li>
+        `;
+      })
+      .join("");
+  }
+
+  // Bullets mode: render each standalone point with its own category tag, sentiment gauge, and TTS trigger
+  const rows = [];
+  let flatIdx = 0;
+  for (const item of bullets) {
+    const parentText = typeof item === "string" ? item : item?.text || "";
+    const parentCategory =
+      typeof item === "object" && item?.category ? item.category : resolveCategory(parentText);
+    const parentSentiment = typeof item === "object" ? item?.sentiment : null;
+    const rawPoints =
+      typeof item === "object" && Array.isArray(item?.points) && item.points.length
+        ? item.points
+        : [parentText];
+
+    for (const pt of rawPoints) {
+      const isObj = pt && typeof pt === "object";
+      const ptText = String(isObj ? pt.text || "" : pt || "").trim();
+      if (!ptText) continue;
+      const ptCategory = (isObj && pt.category) || parentCategory || resolveCategory(ptText);
+      let ptSentiment = isObj && pt.sentiment ? pt.sentiment : null;
+      if (!ptSentiment) {
+        if (rawPoints.length === 1) {
+          ptSentiment = parentSentiment;
+        } else {
+          const inferred = useFallbackSentiment ? inferSentimentFromText(ptText) : null;
+          ptSentiment = inferred && inferred !== "neutral" ? inferred : parentSentiment;
+        }
+      }
+      const ptItem = { text: ptText, category: ptCategory, sentiment: ptSentiment };
+      const ttsId = typeof getTtsId === "function" ? getTtsId(ptItem, flatIdx) : "";
       const ttsBtnHtml =
-        typeof getTtsButtonHtml === "function" ? getTtsButtonHtml(item, idx, ttsId) : "";
-      const bodyHtml = isBulletMode
-        ? `<ul class="exec-subbullets">${points
-            .map((pt) => `<li>${highlightSummaryHtml(pt)}</li>`)
-            .join("")}</ul>`
-        : `<span class="exec-text">${highlightSummaryHtml(text)}</span>`;
+        typeof getTtsButtonHtml === "function" ? getTtsButtonHtml(ptItem, flatIdx, ttsId) : "";
       const ttsAttr = ttsId ? ` data-tts-id="${escapeHtml(ttsId)}"` : "";
-      return `
+      rows.push(`
         <li${ttsAttr}>
           <span class="exec-meta">
-            ${renderHashedTag(category)}
-            ${renderSentimentRing(sentiment, useFallbackSentiment ? text : "")}
+            ${renderHashedTag(ptCategory)}
+            ${renderSentimentRing(ptSentiment, useFallbackSentiment ? ptText : "")}
             ${ttsBtnHtml}
           </span>
-          ${bodyHtml}
+          <span class="exec-text">${highlightSummaryHtml(ptText)}</span>
         </li>
-      `;
-    })
-    .join("");
+      `);
+      flatIdx += 1;
+    }
+  }
+  return rows.join("");
 }
 
 /**

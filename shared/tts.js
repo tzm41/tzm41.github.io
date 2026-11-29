@@ -164,6 +164,9 @@ export function buildReaderText(item, { kind = "auto", lang = "", bulletStyle = 
     else effectiveKind = "text";
   }
 
+  const pointTexts = Array.isArray(item.points)
+    ? item.points.map((p) => (typeof p === "string" ? p : p?.text || "")).filter(Boolean)
+    : [];
   const sample = [
     item.reader_text,
     item.headline,
@@ -171,7 +174,7 @@ export function buildReaderText(item, { kind = "auto", lang = "", bulletStyle = 
     item.summary,
     item.fact,
     item.text,
-    Array.isArray(item.points) ? item.points.join(" ") : "",
+    pointTexts.join(" "),
     item.narrative,
   ]
     .filter(Boolean)
@@ -187,8 +190,8 @@ export function buildReaderText(item, { kind = "auto", lang = "", bulletStyle = 
         : item.title || item.place || "";
   } else if (effectiveKind === "bullet") {
     const lead =
-      bulletStyle === "bullets" && Array.isArray(item.points) && item.points.length
-        ? item.points[0]
+      bulletStyle === "bullets" && pointTexts.length
+        ? pointTexts[0]
         : item.text || "";
     rawTitle = item.title || lead;
   } else if (effectiveKind === "narrative") {
@@ -206,10 +209,10 @@ export function buildReaderText(item, { kind = "auto", lang = "", bulletStyle = 
 
   let parts = [];
   if (effectiveKind === "bullet") {
-    if (bulletStyle === "bullets" && Array.isArray(item.points) && item.points.length) {
-      parts = item.points;
+    if (bulletStyle === "bullets" && pointTexts.length) {
+      parts = pointTexts;
     } else {
-      parts = [item.text || (Array.isArray(item.points) ? item.points.join(". ") : "")];
+      parts = [item.text || pointTexts.join(". ")];
     }
   } else if (effectiveKind === "geo" || effectiveKind === "around_the_world") {
     const loc = [item.place, item.region].filter(Boolean).join(", ");

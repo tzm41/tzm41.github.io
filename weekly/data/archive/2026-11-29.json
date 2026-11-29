@@ -9,17 +9,33 @@
     {
       "text": "Cosmologists and computer scientists uncovered simpler underlying rules in both galaxy surveys and network routing.",
       "points": [
-        "A **20-year galaxy survey** released final results hinting that a piece of the standard cosmological model may be missing.",
-        "Computer scientists identified **four simple network structures** responsible for routing loops, nailing down a theory of perfect resilience."
+        {
+          "text": "A **20-year galaxy survey** released final results hinting that a piece of the standard cosmological model may be missing.",
+          "category": "Science",
+          "sentiment": "slightly_positive"
+        },
+        {
+          "text": "Computer scientists identified **four simple network structures** responsible for routing loops, nailing down a theory of perfect resilience.",
+          "category": "Science",
+          "sentiment": "positive"
+        }
       ],
       "category": "Science",
       "sentiment": "positive"
     },
     {
-      "text": "Geologists traced Earth's tectonic engine back 2.5 billion years while neuroscientists decoded speech processing in Wernicke's area.",
+      "text": "Geologists traced Earth’s tectonic engine back 2.5 billion years while neuroscientists decoded speech processing in Wernicke’s area.",
       "points": [
-        "Ancient rock chemistry suggests **Earth's plate-tectonic engine** switched on roughly 2.5 billion years ago.",
-        "Direct brain recordings revealed **how Wernicke's area** processes spoken language, solving a decades-old neuroscience puzzle."
+        {
+          "text": "Ancient rock chemistry suggests **Earth’s plate-tectonic engine** switched on roughly 2.5 billion years ago.",
+          "category": "Science",
+          "sentiment": "positive"
+        },
+        {
+          "text": "Direct brain recordings revealed **how Wernicke’s area** processes spoken language, solving a decades-old neuroscience puzzle.",
+          "category": "Science",
+          "sentiment": "positive"
+        }
       ],
       "category": "Science",
       "sentiment": "positive"
@@ -27,17 +43,33 @@
     {
       "text": "Brussels inaugurated its $252M Kanal museum as stop-motion studio Laika unveiled the longest handcrafted animated film ever made.",
       "points": [
-        "After 12 years of development, **Brussels's $252 million Kanal museum** opened as the city's first dedicated modern and contemporary art institution.",
-        "Laika costume designer *Deborah Cook* detailed the miniature craftsmanship behind *Wildwood*, the **longest stop-motion animated film** ever produced."
+        {
+          "text": "After 12 years of development, **Brussels’s $252 million Kanal museum** opened as the city’s first dedicated modern and contemporary art institution.",
+          "category": "Culture & Arts",
+          "sentiment": "positive"
+        },
+        {
+          "text": "Laika costume designer *Deborah Cook* detailed the miniature craftsmanship behind *Wildwood*, the **longest stop-motion animated film** ever produced.",
+          "category": "Culture & Arts",
+          "sentiment": "positive"
+        }
       ],
       "category": "Culture & Arts",
       "sentiment": "positive"
     },
     {
-      "text": "Retreating Alpine ice revealed Bronze Age jewelry while isotope studies mapped long-distance travel to Roman Britain's first capital.",
+      "text": "Retreating Alpine ice revealed Bronze Age jewelry while isotope studies mapped long-distance travel to Roman Britain’s first capital.",
       "points": [
-        "Melting glaciers in Switzerland exposed an **Early Bronze Age bronze neck ring**, adding to high-altitude archaeological finds.",
-        "Strontium and lead isotope analysis showed **people traveled vast distances** to reach Roman Britain's earliest capital."
+        {
+          "text": "Melting glaciers in Switzerland exposed an **Early Bronze Age bronze neck ring**, adding to high-altitude archaeological finds.",
+          "category": "History",
+          "sentiment": "neutral"
+        },
+        {
+          "text": "Strontium and lead isotope analysis showed **people traveled vast distances** to reach Roman Britain’s earliest capital.",
+          "category": "History",
+          "sentiment": "slightly_positive"
+        }
       ],
       "category": "History",
       "sentiment": "neutral"
@@ -45,8 +77,16 @@
     {
       "text": "Long reads examined the hidden energy costs of human thought and why lab-grown meat stalled on its promise to reshape food.",
       "points": [
-        "Philosophers *David Colaço* and *Philipp Haueis* argued that cognitive models **overlook the metabolic energy of thought**.",
-        "A Guardian investigation traced **why cultivated meat has struggled** to scale commercially despite years of climate-tech hype."
+        {
+          "text": "Philosophers *David Colaço* and *Philipp Haueis* argued that cognitive models **overlook the metabolic energy of thought**.",
+          "category": "Long Reads",
+          "sentiment": "neutral"
+        },
+        {
+          "text": "A Guardian investigation traced **why cultivated meat has struggled** to scale commercially despite years of climate-tech hype.",
+          "category": "Long Reads",
+          "sentiment": "slightly_negative"
+        }
       ],
       "category": "Long Reads",
       "sentiment": "neutral"
@@ -562,8 +602,16 @@
     {
       "text": "European politics and economic data shifted as Spain held a snap election and France entered recession.",
       "points": [
-        "Spaniards voted in a **high-stakes snap election** testing Prime Minister *Pedro Sánchez*'s coalition.",
-        "France's statistics agency confirmed a **0.2% contraction**, tipping the economy into recession."
+        {
+          "text": "Spaniards voted in a **high-stakes snap election** testing Prime Minister *Pedro Sánchez*’s coalition.",
+          "category": "World",
+          "sentiment": "neutral"
+        },
+        {
+          "text": "France’s statistics agency confirmed a **0.2% contraction**, tipping the economy into recession.",
+          "category": "Economy",
+          "sentiment": "negative"
+        }
       ],
       "category": "World",
       "sentiment": "slightly_negative"
@@ -571,8 +619,16 @@
     {
       "text": "U.S. equities rebounded in holiday-shortened trading even as a seventh domestic bank failed this year.",
       "points": [
-        "The **S&P 500 rose 1.6% on Friday** as volatility cooled, though 30-day trends remain negative.",
-        "Federal regulators closed **United Fidelity Bank**, the largest U.S. bank failure since 2024."
+        {
+          "text": "The **S&P 500 rose 1.6% on Friday** as volatility cooled, though 30-day trends remain negative.",
+          "category": "Economy",
+          "sentiment": "slightly_positive"
+        },
+        {
+          "text": "Federal regulators closed **United Fidelity Bank**, the largest U.S. bank failure since 2024.",
+          "category": "Economy",
+          "sentiment": "negative"
+        }
       ],
       "category": "Economy",
       "sentiment": "neutral"
@@ -580,7 +636,11 @@
     {
       "text": "Environmental pushback halted a Google AI data center in Belgium amid broader grid constraints.",
       "points": [
-        "Google paused construction on a **Belgian AI data center** following legal challenges over permitting."
+        {
+          "text": "Google paused construction on a **Belgian AI data center** following legal challenges over permitting.",
+          "category": "Tech",
+          "sentiment": "slightly_negative"
+        }
       ],
       "category": "Tech",
       "sentiment": "slightly_negative"
