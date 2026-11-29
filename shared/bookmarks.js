@@ -899,7 +899,7 @@ export function bindBookmarkToggle(
             (!navigator.canShare || navigator.canShare({ files: [file] }))
           ) {
             try {
-              await navigator.share({ files: [file], title: shareTitle });
+              await navigator.share({ files: [file] });
               flashCopied();
             } catch (err) {
               if (err?.name !== "AbortError") await copyImageFallback();
