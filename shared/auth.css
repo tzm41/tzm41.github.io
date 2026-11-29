@@ -144,10 +144,10 @@
 
 .auth-popover,
 .auth-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 80;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 210;
   width: 264px;
   max-width: calc(100vw - 24px);
   background: var(--surface);

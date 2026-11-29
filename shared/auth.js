@@ -821,6 +821,40 @@ async function handleGoogleCredential(response) {
   }
 }
 
+function positionAuthDropdown(panel, anchor) {
+  if (!panel || !anchor || panel.classList.contains("hidden")) return;
+  const rect = anchor.getBoundingClientRect();
+  const pad = 12;
+  const vw = window.innerWidth || document.documentElement.clientWidth || 375;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 700;
+  const width = Math.min(264, vw - pad * 2);
+  panel.style.width = `${width}px`;
+  const left = Math.max(pad, Math.min(vw - width - pad, rect.right - width));
+  let top = rect.bottom + 8;
+  const ph = panel.offsetHeight || 160;
+  if (top + ph > vh - pad && rect.top - ph - 8 >= pad) {
+    top = rect.top - ph - 8;
+  }
+  panel.style.left = `${Math.round(left)}px`;
+  panel.style.top = `${Math.round(Math.max(pad, top))}px`;
+}
+
+function repositionOpenAuthDropdown() {
+  if (!widgetMountEl) return;
+  if (popoverOpen) {
+    positionAuthDropdown(
+      widgetMountEl.querySelector(".auth-popover"),
+      widgetMountEl.querySelector(".auth-signin-btn")
+    );
+  }
+  if (menuOpen) {
+    positionAuthDropdown(
+      widgetMountEl.querySelector(".auth-menu"),
+      widgetMountEl.querySelector(".auth-avatar-btn")
+    );
+  }
+}
+
 async function openSignInPopover() {
   if (!widgetMountEl) return;
   popoverOpen = true;
@@ -830,6 +864,7 @@ async function openSignInPopover() {
 
   pop.classList.remove("hidden");
   trigger?.setAttribute("aria-expanded", "true");
+  positionAuthDropdown(pop, trigger);
 
   const slot = pop.querySelector(".auth-gis-slot");
   const statusEl = pop.querySelector(".auth-popover-status");
@@ -953,6 +988,9 @@ function renderWidget() {
       );
     });
   }
+  if (menuOpen) {
+    repositionOpenAuthDropdown();
+  }
 }
 
 function bindWidgetListeners() {
@@ -985,7 +1023,10 @@ function bindWidgetListeners() {
       const menu = widgetMountEl.querySelector(".auth-menu");
       menu?.classList.toggle("hidden", !menuOpen);
       avatarBtn.setAttribute("aria-expanded", menuOpen ? "true" : "false");
-      if (menuOpen) updateBookmarkCountUi();
+      if (menuOpen) {
+        updateBookmarkCountUi();
+        positionAuthDropdown(menu, avatarBtn);
+      }
       return;
     }
 
@@ -1012,6 +1053,9 @@ function bindGlobalListeners() {
       closePopovers();
     }
   });
+
+  window.addEventListener("resize", repositionOpenAuthDropdown, { passive: true });
+  window.addEventListener("scroll", repositionOpenAuthDropdown, { passive: true });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
