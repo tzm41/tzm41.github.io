@@ -12,6 +12,24 @@ export const BASEMAP_STYLES = {
 
 let loaderPromise = null;
 
+export function attachCompactAttribution(map, maplibregl) {
+  const ctrl = new maplibregl.AttributionControl({ compact: true });
+  map.addControl(ctrl, "bottom-left");
+  const rewrite = () => {
+    const inner = map.getContainer()?.querySelector(".maplibregl-ctrl-attrib-inner");
+    if (!inner) return;
+    inner.querySelectorAll("a").forEach((a) => {
+      if (a.textContent?.includes("OpenStreetMap")) {
+        a.textContent = a.textContent.replace(/OpenStreetMap/g, "OSM");
+      }
+    });
+  };
+  map.on("load", rewrite);
+  map.on("styledata", rewrite);
+  map.on("sourcedata", rewrite);
+  return ctrl;
+}
+
 export function loadMapLibre() {
   if (window.maplibregl) return Promise.resolve(window.maplibregl);
   if (loaderPromise) return loaderPromise;

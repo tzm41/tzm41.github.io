@@ -8,7 +8,7 @@
  */
 
 import { escapeHtml } from "../shared/utils.js";
-import { BASEMAP_STYLES, loadMapLibre } from "./maplibre-loader.js";
+import { BASEMAP_STYLES, attachCompactAttribution, loadMapLibre } from "./maplibre-loader.js";
 
 const PRD_DEFAULT = { center: [113.58, 22.84], zoom: 9.0 };
 
@@ -375,13 +375,7 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
         attributionControl: false,
       });
 
-      map.addControl(
-        new maplibregl.AttributionControl({
-          compact: true,
-          customAttribution: "© OSM",
-        }),
-        "bottom-left"
-      );
+      attachCompactAttribution(map, maplibregl);
 
       await new Promise((resolve) => map.once("load", resolve));
       appliedMapTheme = currentTheme;

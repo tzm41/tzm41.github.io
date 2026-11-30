@@ -6,7 +6,7 @@
  */
 
 import { escapeHtml } from "../shared/utils.js";
-import { BASEMAP_STYLES, loadMapLibre } from "./maplibre-loader.js";
+import { BASEMAP_STYLES, attachCompactAttribution, loadMapLibre } from "./maplibre-loader.js";
 import { detectPreferredCenter, renderTravelShareCanvas } from "./travel-share.js";
 
 const EARTH_CIRCUMFERENCE_KM = 40075;
@@ -971,7 +971,7 @@ export function createTravelExplorer(containerEl, { onOpenImport, onJumpPrd }) {
       });
 
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-      map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+      attachCompactAttribution(map, maplibregl);
 
       await new Promise((resolve) => map.once("load", resolve));
       appliedMapTheme = currentTheme;

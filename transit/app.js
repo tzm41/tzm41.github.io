@@ -384,33 +384,66 @@ async function switchView(
       if (seq !== viewSwitchSeq) return;
 
       // Preserve the user's geographic zoom level and focal area on the schematic
-      // when zooming in from the Region Map (unless jumping to a specific station/line).
-      if (!stationId && !lineId && regionView && currentSystemData?.stations?.length) {
-        const baseZoom = currentSystemData.geo_zoom || 10.6;
-        const targetZoom = Math.min(6, Math.max(1, Math.pow(2, regionView.zoom - baseZoom)));
-        if (targetZoom > 1.08) {
-          const [rlon, rlat] = regionView.center;
-          const cosLat = Math.cos((rlat * Math.PI) / 180);
-          const ranked = [];
-          for (const st of currentSystemData.stations) {
-            if (!Array.isArray(st.geo)) continue;
-            const d = Math.hypot((st.geo[0] - rlon) * cosLat, st.geo[1] - rlat);
-            ranked.push({ st, d });
+      // by matching the exact pixel-to-schematic-unit scale of the stations currently visible on screen.
+      if (!stationId && !lineId && regionView && currentSystemData?.stations?.length && schematicApi?.svg) {
+        const visible = [];
+        const [rlon, rlat] = regionView.center;
+        const cosLat = Math.cos((rlat * Math.PI) / 180);
+        let nearest = null;
+        for (const st of currentSystemData.stations) {
+          if (!Array.isArray(st.geo)) continue;
+          const pt = regionExplorer.projectPoint(st.geo);
+          if (!pt) continue;
+          const dGeo = Math.hypot((st.geo[0] - rlon) * cosLat, st.geo[1] - rlat);
+          if (!nearest || dGeo < nearest.dGeo) nearest = { st, dGeo };
+          if (pt.x >= 0 && pt.x <= mapRect.width && pt.y >= 0 && pt.y <= mapRect.height) {
+            visible.push({ st, pt, dGeo });
           }
-          ranked.sort((a, b) => a.d - b.d);
-          if (ranked.length && ranked[0].d <= 0.25) {
-            const top = ranked.slice(0, 3).filter((r) => r.d <= ranked[0].d + 0.08);
-            let wSum = 0;
-            let cx = 0;
-            let cy = 0;
-            for (const { st, d } of top) {
-              const w = 1 / Math.max(0.002, d);
-              cx += st.x * w;
-              cy += st.y * w;
-              wSum += w;
+        }
+
+        const svgRect = schematicApi.svg.getBoundingClientRect();
+        const [, , vbW, vbH] = currentSystemData.schematic.viewBox || [0, 0, 1000, 1000];
+        const baseScale = Math.min(svgRect.width / vbW, svgRect.height / vbH);
+
+        if (visible.length >= 2 && baseScale > 0) {
+          let minPx = Infinity, maxPx = -Infinity, minPy = Infinity, maxPy = -Infinity;
+          let minSx = Infinity, maxSx = -Infinity, minSy = Infinity, maxSy = -Infinity;
+          for (const { st, pt } of visible) {
+            if (pt.x < minPx) minPx = pt.x;
+            if (pt.x > maxPx) maxPx = pt.x;
+            if (pt.y < minPy) minPy = pt.y;
+            if (pt.y > maxPy) maxPy = pt.y;
+            if (st.x < minSx) minSx = st.x;
+            if (st.x > maxSx) maxSx = st.x;
+            if (st.y < minSy) minSy = st.y;
+            if (st.y > maxSy) maxSy = st.y;
+          }
+          const pxSpan = Math.hypot(maxPx - minPx, maxPy - minPy);
+          const schSpan = Math.hypot(maxSx - minSx, maxSy - minSy);
+          if (pxSpan > 24 && schSpan > 12) {
+            const desiredScale = pxSpan / schSpan;
+            const targetZoom = Math.min(7, Math.max(1, desiredScale / baseScale));
+            if (targetZoom > 1.06) {
+              // Center on the visible stations closest to the MapLibre viewport center
+              visible.sort((a, b) => a.dGeo - b.dGeo);
+              const top = visible.slice(0, 4).filter((r) => r.dGeo <= visible[0].dGeo + 0.06);
+              let wSum = 0;
+              let cx = 0;
+              let cy = 0;
+              for (const { st, dGeo } of top) {
+                const w = 1 / Math.max(0.002, dGeo);
+                cx += st.x * w;
+                cy += st.y * w;
+                wSum += w;
+              }
+              panZoomApi?.setViewImmediate(cx / wSum, cy / wSum, targetZoom);
             }
-            panZoomApi?.setViewImmediate(cx / wSum, cy / wSum, targetZoom);
           }
+        } else if (nearest && nearest.dGeo <= 0.12) {
+          // Zoomed very tightly onto a single station
+          const baseZoom = currentSystemData.geo_zoom || 10.6;
+          const targetZoom = Math.min(7, Math.max(2.2, Math.pow(2, regionView.zoom - baseZoom + 1)));
+          panZoomApi?.setViewImmediate(nearest.st.x, nearest.st.y, targetZoom);
         }
       }
 
