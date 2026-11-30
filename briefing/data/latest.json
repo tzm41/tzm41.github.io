@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T15:01:06Z",
+  "generated_at": "2026-11-30T01:01:55Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -96,8 +96,145 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-11-30T01:01:55Z",
+    "bullets": [
+      {
+        "text": "Spanish Prime Minister *Pedro Sánchez* concedes defeat in snap general elections as the conservative People’s Party and far-right Vox celebrate victory.",
+        "points": [
+          {
+            "text": "Prime Minister *Pedro Sánchez* **conceded election defeat** after voters delivered a victory to the conservative People’s Party and far-right Vox.",
+            "category": "World",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "World",
+        "sentiment": "neutral"
+      },
+      {
+        "text": "Israel’s cabinet approves a pilot deployment of a U.S.-backed foreign force in Gaza as Iran-war talks stall and Houthi strikes hit Saudi targets.",
+        "points": [
+          {
+            "text": "Israel’s cabinet **cleared a pilot entry of the International Stabilization Force** into Gaza aimed at disarming Hamas.",
+            "category": "World",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "Iran’s foreign minister said there was **no progress in indirect U.S. talks**, while Houthi forces claimed strikes on Saudi gas facilities and Jeddah’s port.",
+            "category": "World",
+            "sentiment": "negative"
+          }
+        ],
+        "category": "World",
+        "sentiment": "slightly_negative"
+      },
+      {
+        "text": "OPEC+ fails to reach key 2027 production agreements amid internal rifts, the Iran war, and rising U.S. market share.",
+        "points": [
+          {
+            "text": "OPEC+ talks **stalled on 2027 output decisions** as member disagreements over production capacity and the Iran war threaten cohesion.",
+            "category": "Economy",
+            "sentiment": "slightly_negative"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "slightly_negative"
+      },
+      {
+        "text": "College Board discloses that hackers likely used AI tools to breach student account systems and access user names and emails.",
+        "points": [
+          {
+            "text": "The SAT administrator reported that **hackers likely used AI tools** to compromise systems used for student accounts and financial aid applications.",
+            "category": "Tech",
+            "sentiment": "negative"
+          }
+        ],
+        "category": "Tech",
+        "sentiment": "negative"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "spain-sanchez-concedes-defeat",
+      "category": "World",
+      "headline": "Spanish PM Pedro Sanchez Concedes Defeat as Right-Wing Parties Claim Victory",
+      "summary": "Spanish Prime Minister *Pedro Sánchez* has conceded defeat in Sunday’s high-stakes snap general election. Supporters of the conservative People’s Party and far-right Vox leader *Santiago Abascal* celebrated in Madrid after securing a decisive shift in power.",
+      "why_it_matters": "The outcome ends *Sánchez*’s tenure and puts Vox in a pivotal kingmaker role, signaling a sharp rightward turn in Spain’s domestic and European Union policy.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/pedro-sanchez-concedes-defeat-in-spanish-election?traffic_source=rss"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/spains-conservative-peoples-party-celebrates-election-victory?traffic_source=rss"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "israel-gaza-foreign-force-pilot",
+      "category": "World",
+      "headline": "Israeli Cabinet Approves Pilot Entry of Foreign Force in Gaza to Disarm Hamas",
+      "summary": "Israel’s cabinet on Sunday cleared the initial contingent of the U.S.-backed International Stabilization Force to enter Gaza. Officials stated the pilot deployment is intended to begin the process of disarming Hamas.",
+      "why_it_matters": "Authorizing an external stabilization force marks a concrete operational step toward post-conflict governance and security arrangements in Gaza.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/israel-approves-pilot-entry-of-foreign-force-in-gaza-for-disarming-hamas?traffic_source=rss"
+        },
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/6247491-israeli-cabinet-backs-international-forces-initial-gaza-deployment/"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "opec-plus-2027-rifts",
+      "category": "Economy",
+      "headline": "OPEC+ Fails to Make Progress on 2027 Output Decisions as Rifts Emerge",
+      "summary": "OPEC+ delegates failed to reach agreement on key 2027 production policy decisions on Sunday as internal disputes over output capacity resurfaced. The impasse unfolds alongside ongoing disruptions from the Iran war and continued market-share gains by U.S. producers.",
+      "why_it_matters": "Deadlock within OPEC+ raises the risk of uncoordinated supply shifts and heightened volatility in global crude oil markets heading into 2027.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "CNBC Top News",
+          "url": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "college-board-ai-hack",
+      "category": "Tech",
+      "headline": "College Board Says Hackers Likely Used AI Tools to Access Student Accounts",
+      "summary": "The College Board disclosed Sunday that hackers likely leveraged artificial intelligence tools to breach systems used by students to create accounts and apply for financial aid. The SAT administrator said attackers accessed names and email addresses of affected users.",
+      "why_it_matters": "The breach underscores how AI-assisted tooling is lowering the barrier for attackers to exploit education and financial-aid infrastructure.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
     {
       "id": "spain-snap-election-2026",
       "category": "World",
@@ -278,7 +415,7 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. equity markets are **closed for the weekend** after finishing Friday's holiday-shortened session with a broad relief rally, as the **S&P 500 rose 1.6% to 7,297.49** and the **Nasdaq gained 2.31% to 24,129.50**. Volatility cooled sharply with the **VIX dropping 11.16% to 23.81**, though 30-day equity performance remains negative and **10-year Treasury yields hold near 4.94%** alongside a **3.91% surge in gold to $3,674.20**.",
+    "narrative": "U.S. equity markets remain **closed for the weekend** ahead of Monday's open after Friday's relief rally lifted the **S&P 500 1.6% to 7,297.49** and the **Nasdaq 2.31% to 24,129.50**. Sentiment stays fragile with the **Fear & Greed Index at 24.9 (Extreme Fear)** and **10-year Treasury yields at 4.94%**, while **Gold climbed 1.55% to $3,695.90**, **Bitcoin rose 1.22% to $60,045.53**, and **WTI Crude held near $83.06** following stalled OPEC+ 2027 output talks.",
     "regime_tag": "Mixed",
     "watchlist": [
       {
