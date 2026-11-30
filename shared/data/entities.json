@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0",
-  "updated_at": "2026-11-29T03:06:44Z",
+  "updated_at": "2026-11-30T03:33:56Z",
   "companies": {
     "aa.com": {
       "name": "American Airlines",
@@ -209,7 +209,7 @@
         "亚马逊"
       ],
       "wiki": "Amazon_(company)",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "amd.com": {
@@ -242,7 +242,7 @@
       "aliases": [
         "Anthropic"
       ],
-      "refreshed_at": "2026-11-29T03:06:43Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -281,7 +281,7 @@
         "苹果"
       ],
       "wiki": "Apple_Inc.",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "aramco.com": {
@@ -502,7 +502,7 @@
       "name": "Bank of China (BOC)",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$253B",
+      "valuation": "~$254B",
       "leader": "Ge Haijiao (Chairman)",
       "public": true,
       "symbol": "3988.HK",
@@ -516,7 +516,7 @@
       ],
       "logo": "boc.png",
       "wiki": "Bank_of_China",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "boeing.com": {
@@ -803,7 +803,7 @@
         "花旗"
       ],
       "wiki": "Citigroup",
-      "refreshed_at": "2026-11-29T03:06:43Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "cloudflare.com": {
@@ -1048,7 +1048,7 @@
         "Delta Air Lines"
       ],
       "wiki": "Delta_Air_Lines",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "disney.com": {
@@ -1268,7 +1268,7 @@
         "谷歌"
       ],
       "wiki": "Alphabet_Inc.",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "huawei.com": {
@@ -1314,7 +1314,7 @@
       "name": "Industrial and Commercial Bank of China (ICBC)",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$348B",
+      "valuation": "~$350B",
       "leader": "Liao Lin (Chairman)",
       "public": true,
       "symbol": "1398.HK",
@@ -1326,7 +1326,7 @@
         "工行"
       ],
       "wiki": "Industrial_and_Commercial_Bank_of_China",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "intel.com": {
@@ -1340,7 +1340,7 @@
       "aliases": [
         "Intel"
       ],
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -1556,7 +1556,7 @@
         "Meta"
       ],
       "wiki": "Meta_Platforms",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "mi.com": {
@@ -1593,7 +1593,7 @@
         "Microsoft",
         "微软"
       ],
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "midjourney.com": {
@@ -1649,7 +1649,7 @@
       "name": "Morgan Stanley",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$215B",
+      "valuation": "~$267B",
       "leader": "Ted Pick (CEO)",
       "public": true,
       "symbol": "MS",
@@ -1658,7 +1658,7 @@
         "摩根士丹利"
       ],
       "wiki": "Morgan_Stanley",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "moutaichina.com": {
@@ -1757,14 +1757,14 @@
       "name": "Netflix",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$244B",
+      "valuation": "~$250B",
       "leader": "Ted Sarandos & Greg Peters (Co-CEOs)",
       "public": true,
       "symbol": "NFLX",
       "aliases": [
         "Netflix"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -1784,7 +1784,7 @@
       "aliases": [
         "News Corp"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "nintendo.com": {
@@ -1798,7 +1798,7 @@
       "aliases": [
         "Nintendo"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "¥",
@@ -1819,7 +1819,7 @@
       "aliases": [
         "Novo Nordisk"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "npr.org": {
@@ -1852,7 +1852,7 @@
         "NVIDIA",
         "英伟达"
       ],
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "nytimes.com": {
@@ -1872,7 +1872,7 @@
         "New York Times",
         "NYT"
       ],
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "openai.com": {
@@ -1891,14 +1891,14 @@
       "name": "Oracle",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$324B",
+      "valuation": "~$334B",
       "leader": "Michael D. Sicilia & Clayton M. Magouyrk (Co-CEOs)",
       "public": true,
       "symbol": "ORCL",
       "aliases": [
         "Oracle"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -1911,14 +1911,14 @@
       "name": "Palantir",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$394B",
+      "valuation": "~$415B",
       "leader": "Alex Karp (CEO)",
       "public": true,
       "symbol": "PLTR",
       "aliases": [
         "Palantir"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -1939,7 +1939,7 @@
         "Paramount"
       ],
       "wiki": "Paramount_Skydance",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "pbc.gov.cn": {
@@ -1963,7 +1963,7 @@
       "name": "PDD Holdings",
       "country": "China / Ireland",
       "country_code": "cn",
-      "valuation": "~$124B",
+      "valuation": "~$126B",
       "leader": "Chen Lei & Zhao Jiazhen (Co-CEOs)",
       "public": true,
       "symbol": "PDD",
@@ -1971,7 +1971,7 @@
         "PDD",
         "拼多多"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "perplexity.ai": {
@@ -1991,21 +1991,21 @@
       "name": "Pfizer",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$162B",
+      "valuation": "~$163B",
       "leader": "Albert Bourla (CEO)",
       "public": true,
       "symbol": "PFE",
       "aliases": [
         "Pfizer"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "pnc.com": {
       "name": "PNC Financial Services",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$78B",
+      "valuation": "~$88B",
       "leader": "Bill Demchak (CEO)",
       "public": true,
       "symbol": "PNC",
@@ -2014,7 +2014,7 @@
         "PNC Bank"
       ],
       "wiki": "PNC_Financial_Services",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "politico.com": {
@@ -2038,7 +2038,7 @@
       "name": "Postal Savings Bank of China",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$70B",
+      "valuation": "~$84B",
       "leader": "Zheng Guoyu (Chairman)",
       "public": true,
       "symbol": "1658.HK",
@@ -2050,21 +2050,21 @@
       ],
       "logo": "psbc.png",
       "wiki": "Postal_Savings_Bank_of_China",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "qantas.com": {
       "name": "Qantas",
       "country": "Australia",
       "country_code": "au",
-      "valuation": "~$9B",
+      "valuation": "~$10B",
       "leader": "Vanessa Hudson (CEO)",
       "public": true,
       "symbol": "QAN.AX",
       "aliases": [
         "Qantas"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "qatarairways.com": {
@@ -2083,14 +2083,14 @@
       "name": "Qualcomm",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$180B",
+      "valuation": "~$192B",
       "leader": "Cristiano Amon (CEO)",
       "public": true,
       "symbol": "QCOM",
       "aliases": [
         "Qualcomm"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -2116,7 +2116,7 @@
         "Reuters"
       ],
       "wiki": "Reuters",
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "roscosmos.ru": {
@@ -2157,28 +2157,28 @@
       "aliases": [
         "Ryanair"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "salesforce.com": {
       "name": "Salesforce",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$162B",
+      "valuation": "~$163B",
       "leader": "Marc R. Benioff & Parker Harris (Co-CEOs)",
       "public": true,
       "symbol": "CRM",
       "aliases": [
         "Salesforce"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "samsung.com": {
       "name": "Samsung Electronics",
       "country": "South Korea",
       "country_code": "kr",
-      "valuation": "~$840B",
+      "valuation": "~$877B",
       "leader": "Jun Young-hyun (Co-CEO)",
       "public": true,
       "symbol": "005930.KS",
@@ -2186,7 +2186,7 @@
         "Samsung",
         "三星"
       ],
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "₩",
@@ -2212,7 +2212,7 @@
       "name": "Charles Schwab",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$155B",
+      "valuation": "~$162B",
       "leader": "Rick Wurster (CEO)",
       "public": true,
       "symbol": "SCHW",
@@ -2221,7 +2221,7 @@
         "Schwab"
       ],
       "wiki": "Charles_Schwab_Corporation",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "singaporeair.com": {
@@ -2235,7 +2235,7 @@
       "aliases": [
         "Singapore Airlines"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "smics.com": {
@@ -2264,28 +2264,28 @@
       "name": "Snowflake",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$94B",
+      "valuation": "~$97B",
       "leader": "Sridhar Ramaswamy (CEO)",
       "public": true,
       "symbol": "SNOW",
       "aliases": [
         "Snowflake"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "softbank.jp": {
       "name": "SoftBank Group",
       "country": "Japan",
       "country_code": "jp",
-      "valuation": "~$110B",
+      "valuation": "~$112B",
       "leader": "Masayoshi Son (CEO)",
       "public": true,
       "symbol": "9984.T",
       "aliases": [
         "SoftBank"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "¥",
@@ -2299,14 +2299,14 @@
       "name": "Sony",
       "country": "Japan",
       "country_code": "jp",
-      "valuation": "~$167B",
+      "valuation": "~$170B",
       "leader": "Hiroki Totoki (CEO)",
       "public": true,
       "symbol": "6758.T",
       "aliases": [
         "Sony"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "¥",
@@ -2320,14 +2320,14 @@
       "name": "Southwest Airlines",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$22B",
+      "valuation": "~$23B",
       "leader": "Bob Jordan (CEO)",
       "public": true,
       "symbol": "LUV",
       "aliases": [
         "Southwest Airlines"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "space.gov.ae": {
@@ -2367,14 +2367,14 @@
       "aliases": [
         "SpaceX"
       ],
-      "refreshed_at": "2026-11-29T03:06:41Z",
+      "refreshed_at": "2026-11-30T03:33:53Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "spdb.com.cn": {
       "name": "Shanghai Pudong Development Bank",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$42B",
+      "valuation": "~$47B",
       "leader": "Zhang Weizhong (Chairman)",
       "public": true,
       "symbol": "600000.SS",
@@ -2385,21 +2385,21 @@
       ],
       "logo": "spdb.png",
       "wiki": "Shanghai_Pudong_Development_Bank",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "spotify.com": {
       "name": "Spotify",
       "country": "Sweden",
       "country_code": "se",
-      "valuation": "~$127B",
+      "valuation": "~$128B",
       "leader": "Alex Norström & Gustav Söderström (Co-CEOs)",
       "public": true,
       "symbol": "SPOT",
       "aliases": [
         "Spotify"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "ssi.inc": {
@@ -2418,7 +2418,7 @@
       "name": "State Street",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$28B",
+      "valuation": "~$45B",
       "leader": "Ron O'Hanley (CEO)",
       "public": true,
       "symbol": "STT",
@@ -2426,7 +2426,7 @@
         "State Street"
       ],
       "wiki": "State_Street_Corporation",
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "stripe.com": {
@@ -2445,7 +2445,7 @@
       "name": "Tencent",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$398B",
+      "valuation": "~$409B",
       "leader": "Ma Huateng / Pony Ma (CEO)",
       "public": true,
       "symbol": "0700.HK",
@@ -2453,7 +2453,7 @@
         "Tencent",
         "腾讯"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z",
+      "refreshed_at": "2026-11-30T03:33:56Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "HK$",
@@ -2475,7 +2475,7 @@
         "Tesla",
         "特斯拉"
       ],
-      "refreshed_at": "2026-11-29T03:06:43Z",
+      "refreshed_at": "2026-11-30T03:33:55Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "theatlantic.com": {
