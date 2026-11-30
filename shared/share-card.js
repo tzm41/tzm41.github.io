@@ -15,7 +15,8 @@ const MIN_TOTAL_H = CARD_LOGICAL_W;
 const OUTER_PAD = 20;
 const CARD_PAD_X = 24;
 const CARD_PAD_Y = 24;
-const DPR = 2;
+// Export at 3× so cards stay crisp on 3× phone displays and after messaging-app recompression
+const DPR = 3;
 const ICON_TIMEOUT_MS = 900;
 
 const CJK_CHAR_RE = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;

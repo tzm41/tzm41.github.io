@@ -96,9 +96,12 @@ export async function renderTravelShareCanvas({
 
   const W = 1600;
   const H = 1040;
-  canvas.width = W;
-  canvas.height = H;
+  // Logical 1600×1040 layout rendered at 2× backing resolution (3200×2080 PNG) for retina sharpness
+  const SCALE = 2;
+  canvas.width = W * SCALE;
+  canvas.height = H * SCALE;
   const ctx = canvas.getContext("2d");
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
 
   const palette = isDark
     ? {
