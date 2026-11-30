@@ -521,53 +521,46 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
         lat >= 21.9 &&
         lat <= 24.1;
       const buildCurvedCoords = (lon1, lat1, lon2, lat2, curvature) => {
-        const swap = lon1 > lon2 || (lon1 === lon2 && lat1 > lat2);
-        const ax = swap ? lon2 : lon1;
-        const ay = swap ? lat2 : lat1;
-        const bx = swap ? lon1 : lon2;
-        const by = swap ? lat1 : lat2;
-        const cosLat = Math.max(0.2, Math.cos((((ay + by) / 2) * Math.PI) / 180));
-        const dx = (bx - ax) * cosLat;
-        const dy = by - ay;
+        const cosLat = Math.max(0.2, Math.cos((((lat1 + lat2) / 2) * Math.PI) / 180));
+        const dx = (lon2 - lon1) * cosLat;
+        const dy = lat2 - lat1;
         const dist = Math.hypot(dx, dy);
         if (dist < 0.0005) return [[lon1, lat1], [lon2, lat2]];
-        const cx = (ax + bx) / 2 + ((-dy / dist) * dist * curvature) / cosLat;
-        const cy = (ay + by) / 2 + (dx / dist) * dist * curvature;
+        // Directed left-hand normal so reverse trips bend to the opposite side
+        const cx = (lon1 + lon2) / 2 + ((-dy / dist) * dist * curvature) / cosLat;
+        const cy = (lat1 + lat2) / 2 + (dx / dist) * dist * curvature;
         const pts = [];
         for (let i = 0; i <= 24; i++) {
           const u = i / 24;
           const inv = 1 - u;
           pts.push([
-            Math.round((inv * inv * ax + 2 * inv * u * cx + u * u * bx) * 10000) / 10000,
-            Math.round((inv * inv * ay + 2 * inv * u * cy + u * u * by) * 10000) / 10000,
+            Math.round((inv * inv * lon1 + 2 * inv * u * cx + u * u * lon2) * 10000) / 10000,
+            Math.round((inv * inv * lat1 + 2 * inv * u * cy + u * u * lat2) * 10000) / 10000,
           ]);
         }
         return pts;
       };
-      const seenPairs = new Set();
+      const dirCursor = new Map();
       const feats = [];
       for (const t of trips || []) {
         if (t.mode === "flight") continue;
         if (!inPrd(t.from_lon, t.from_lat) || !inPrd(t.to_lon, t.to_lat)) continue;
-        const k = [t.from_code, t.to_code].sort().join("::");
-        if (seenPairs.has(k)) continue;
-        seenPairs.add(k);
+        const dirKey = `${t.mode}:${t.from_code}->${t.to_code}`;
+        const k = dirCursor.get(dirKey) || 0;
+        dirCursor.set(dirKey, k + 1);
+        const base = t.mode === "ferry" ? 0.22 : 0.16;
+        const step = t.mode === "ferry" ? 0.095 : 0.085;
+        const curvature = base + (step * k) / (1 + 0.12 * k);
         feats.push({
           type: "Feature",
           properties: {
             layer: "my-rides",
-            name_en: `${t.from_name || t.from_code} ↔ ${t.to_name || t.to_code}`,
+            name_en: `${t.from_name || t.from_code} → ${t.to_name || t.to_code}`,
             name_zh: t.number || t.carrier,
           },
           geometry: {
             type: "LineString",
-            coordinates: buildCurvedCoords(
-              t.from_lon,
-              t.from_lat,
-              t.to_lon,
-              t.to_lat,
-              t.mode === "ferry" ? -0.26 : 0.22
-            ),
+            coordinates: buildCurvedCoords(t.from_lon, t.from_lat, t.to_lon, t.to_lat, curvature),
           },
         });
       }

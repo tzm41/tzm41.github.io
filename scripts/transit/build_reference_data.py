@@ -236,6 +236,31 @@ def build_airports() -> dict:
     return {"byIata": dict(sorted(by_iata.items())), "icaoToIata": dict(sorted(icao_to_iata.items()))}
 
 
+NE_LAND_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
+
+
+def build_world_land() -> list:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    land_path = CACHE_DIR / "ne_110m_land.geojson"
+    if not land_path.is_file():
+        subprocess.run(["curl", "-sSL", "--fail", NE_LAND_URL, "-o", str(land_path)], check=True)
+    raw = json.loads(land_path.read_text(encoding="utf-8"))
+    rings = []
+    for feat in raw.get("features", []):
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        polys = geom.get("coordinates", []) if gtype == "MultiPolygon" else [geom.get("coordinates", [])]
+        for poly in polys:
+            if not poly or not poly[0]:
+                continue
+            outer = [[round(pt[0], 1), round(pt[1], 1)] for pt in poly[0]]
+            # Drop Antarctica for cleaner travel map framing
+            if max(pt[1] for pt in outer) < -60:
+                continue
+            rings.append(outer)
+    return rings
+
+
 def build_stations() -> dict:
     out = {}
     for name, (lat, lon, en, cc) in sorted(RAIL_STATIONS.items()):
@@ -254,6 +279,11 @@ def main() -> None:
     stations_path = REF_DIR / "stations.json"
     stations_path.write_text(json.dumps(stations, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Wrote {stations_path.relative_to(REPO_ROOT)} ({stations_path.stat().st_size / 1024:.1f} KB) — {len(stations['byName'])} stations")
+
+    world_land = build_world_land()
+    land_out = REF_DIR / "world-land.json"
+    land_out.write_text(json.dumps(world_land, separators=(",", ":")), encoding="utf-8")
+    print(f"Wrote {land_out.relative_to(REPO_ROOT)} ({land_out.stat().st_size / 1024:.1f} KB) — {len(world_land)} rings")
 
 
 if __name__ == "__main__":

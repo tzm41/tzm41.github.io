@@ -25,7 +25,7 @@
   <script src="../shared/theme-boot.js?v=65897940"></script>
   <link rel="stylesheet" href="../shared/tokens.css?v=b0d309e9">
   <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
-  <link rel="stylesheet" href="./styles.css?v=d4c7322f">
+  <link rel="stylesheet" href="./styles.css?v=8bbd7c0d">
 </head>
 <body>
   <header class="rail-topbar">
@@ -137,6 +137,7 @@
         <div class="region-map-canvas" id="travel-map-canvas"></div>
         <div class="travel-map-toolbar">
           <button type="button" class="region-toggle-chip is-active" id="btn-travel-projection" title="Toggle 3D Globe or Flat Mercator">3D Globe</button>
+          <button type="button" class="region-toggle-chip is-active" id="btn-travel-share" title="Generate shareable travel stats &amp; flat map PNG">Share Image</button>
         </div>
         <div class="info-card-slot hidden" id="travel-info-card"></div>
       </div>
@@ -185,6 +186,59 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=1daf9478"></script>
+  <!-- Passport Stats Modal (Visited Regions / Total Cost) -->
+  <div class="import-modal-backdrop hidden" id="travel-stats-modal" role="dialog" aria-modal="true" aria-labelledby="travel-stats-title">
+    <div class="import-modal-card travel-stats-card">
+      <div class="import-modal-head">
+        <div>
+          <h2 id="travel-stats-title"></h2>
+          <p class="import-modal-sub" id="travel-stats-sub"></p>
+        </div>
+        <button type="button" class="info-close-btn" data-close-stats aria-label="Close modal">&times;</button>
+      </div>
+      <div class="travel-stats-body" id="travel-stats-body"></div>
+    </div>
+  </div>
+
+  <!-- Share Travel Image Modal -->
+  <div class="import-modal-backdrop hidden" id="travel-share-modal" role="dialog" aria-modal="true" aria-labelledby="travel-share-title">
+    <div class="import-modal-card travel-share-card">
+      <div class="import-modal-head">
+        <div>
+          <h2 id="travel-share-title">Share Travel Passport</h2>
+        </div>
+        <button type="button" class="info-close-btn" data-close-share aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="travel-share-controls">
+        <div class="travel-share-group">
+          <button type="button" class="filter-pill" data-share-theme="dark">Dark</button>
+          <button type="button" class="filter-pill" data-share-theme="light">Light</button>
+        </div>
+        <div class="travel-share-group">
+          <button type="button" class="filter-pill" data-share-center="pacific">Pacific Center</button>
+          <button type="button" class="filter-pill" data-share-center="atlantic">Atlantic Center</button>
+        </div>
+      </div>
+
+      <div class="travel-share-preview-wrap">
+        <canvas id="travel-share-canvas" class="travel-share-canvas"></canvas>
+      </div>
+
+      <div class="import-status" id="travel-share-status" aria-live="polite"></div>
+
+      <div class="import-modal-footer">
+        <div class="import-footer-left">
+          <button type="button" class="topbar-btn" data-close-share>Close</button>
+        </div>
+        <div class="import-footer-right">
+          <button type="button" class="topbar-btn" id="btn-share-copy">Copy Image</button>
+          <button type="button" class="travel-primary-btn" id="btn-share-download">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=9337c9d9"></script>
 </body>
 </html>
