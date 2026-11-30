@@ -1,13 +1,470 @@
 {
-  "updated_at": "2026-11-30T01:01:55Z",
+  "updated_at": "2026-11-30T15:05:53Z",
   "window_days": 7,
   "editions": [
+    "2026-11-30",
     "2026-11-29",
     "2026-11-28",
     "2026-11-27",
     "2026-11-26"
   ],
   "items": [
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-sanchez-resigns-as-spain-s-socialist-leader-after-election-defeat-h-a63a63",
+      "headline": "Sánchez Resigns as Spain's Socialist Leader After Election Defeat",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo",
+        "https://www.aljazeera.com/news/2026/11/30/spains-pm-sanchez-resigns-as-socialist-leader-following-election-defeat"
+      ],
+      "tokens": [
+        "defeat",
+        "election",
+        "leader",
+        "nchez",
+        "resigns",
+        "socialist",
+        "spain"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-supreme-court-weighs-state-authority-over-semi-automatic-weapons-ht-187757",
+      "headline": "Supreme Court Weighs State Authority Over Semi-Automatic Weapons",
+      "urls": [
+        "https://www.npr.org/2026/11/30/g-s1-155272/supreme-court-gun-laws"
+      ],
+      "tokens": [
+        "authority",
+        "automatic",
+        "court",
+        "semi",
+        "state",
+        "supreme",
+        "weapons",
+        "weighs"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-modi-revives-bill-to-expand-parliament-and-redraw-india-s-electoral-23eca4",
+      "headline": "Modi Revives Bill to Expand Parliament and Redraw India's Electoral Map",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o"
+      ],
+      "tokens": [
+        "bill",
+        "electoral",
+        "expand",
+        "india",
+        "modi",
+        "parliament",
+        "redraw",
+        "revives"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-kim-jong-un-to-visit-china-for-second-summit-with-xi-jinping-https-45600e",
+      "headline": "Kim Jong Un to Visit China for Second Summit With Xi Jinping",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo",
+        "https://www.npr.org/2026/11/30/g-s1-156162/china-north-korea-state-visit"
+      ],
+      "tokens": [
+        "china",
+        "jinping",
+        "jong",
+        "second",
+        "summit",
+        "visit"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-israel-clears-foreign-stabilisation-force-for-gaza-amid-ceasefire-s-b11bb5",
+      "headline": "Israel Clears Foreign 'Stabilisation' Force for Gaza Amid Ceasefire Strains",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/11/30/israel-clears-stabilisation-force-to-enter-gaza-what-happens-next"
+      ],
+      "tokens": [
+        "ceasefire",
+        "clears",
+        "force",
+        "foreign",
+        "gaza",
+        "israel",
+        "stabilisation",
+        "strains"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-ghana-limits-bank-withdrawals-after-cyberattack-disrupts-financial-dd8ded",
+      "headline": "Ghana Limits Bank Withdrawals After Cyberattack Disrupts Financial System",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckj05e7gzq6go"
+      ],
+      "tokens": [
+        "bank",
+        "cyberattack",
+        "disrupts",
+        "financial",
+        "ghana",
+        "limits",
+        "system",
+        "withdrawals"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-french-court-rejects-sarkozy-s-appeal-in-libya-financing-case-https-09bd66",
+      "headline": "French Court Rejects Sarkozy's Appeal in Libya Financing Case",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/11/30/french-court-rejects-sarkozys-appeal-in-libya-financing-case"
+      ],
+      "tokens": [
+        "appeal",
+        "case",
+        "court",
+        "financing",
+        "french",
+        "libya",
+        "rejects",
+        "sarkozy"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-amazon-launches-ai-native-quick-office-suite-to-rival-microsoft-and-2308f7",
+      "headline": "Amazon Launches AI-Native Quick Office Suite to Rival Microsoft and Google",
+      "urls": [
+        "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
+        "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google"
+      ],
+      "tokens": [
+        "amazon",
+        "google",
+        "launches",
+        "microsoft",
+        "native",
+        "office",
+        "quick",
+        "rival",
+        "suite"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "positive_news",
+      "id": "story-sba-launches-flood-recovery-assistance-for-melbourne-small-business-b0e2ae",
+      "headline": "SBA Launches Flood Recovery Assistance for Melbourne Small Businesses",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTWhBUUZnMEpGU0V5MjF3a2h0NHgxSTB5dzRaak1nc1NMTGxEMlg3cFV5T2lsOC01NEEyNFhESnpPQ21xV3VEcXJCby1QQUdUZjdjQ1plTWdoTC10TE1GWFFJQ2ZNYmFNZno4dTRTR05KV3V5ZUdzYUJ1VEN5a3dIRXhHbWtNS1FvaVoyazF5cmRjUUE5RXlFVjROdG9DVVJuemFtOS1iS0F5U1NGMHZEc0ln"
+      ],
+      "tokens": [
+        "assistance",
+        "businesses",
+        "flood",
+        "launches",
+        "melbourne",
+        "recovery",
+        "small"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "positive_news",
+      "id": "story-princess-kate-middleton-shares-what-inspired-her-through-cancer-rec-a8dae5",
+      "headline": "Princess *Kate Middleton* Shares What Inspired Her Through Cancer Recovery",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxNREh1d1NFaWE3dThXTUthTVNrclZWRWFpSWduSVZEbHNWQnZ1dU02VlBlRmtxVHlyc1RoYy04cDNJbEd6eFd0d2Vpb0syM1QyZEFoTTNmVXRJckpDZmFOc3JwdzhEYnQ5UDJHYXJiZzhaV19fWHZ1TkVNSldTb0t1VHhiUlhSOG9CZVBISklKWE9BMDFEUW1pZDFIX1Blajdqeng5Wk9R"
+      ],
+      "tokens": [
+        "cancer",
+        "inspired",
+        "kate",
+        "middleton",
+        "princess",
+        "recovery",
+        "shares"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "positive_news",
+      "id": "story-documentary-mission-joy-highlights-friendship-between-dalai-lama-an-1432bd",
+      "headline": "Documentary *Mission: JOY* Highlights Friendship Between Dalai Lama and Desmond Tutu",
+      "urls": [
+        "https://www.goodnewsnetwork.org/mission-joy-perfect-friendship-film-key-to-happiness"
+      ],
+      "tokens": [
+        "dalai",
+        "desmond",
+        "documentary",
+        "friendship",
+        "highlights",
+        "lama",
+        "mission",
+        "tutu"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-123-6-https-www-ftchinese-com-story-cd92887c-2ac2-4734-bf14-d6e08c1-79c30d",
+      "headline": "芯德半导体上市12天遭长电先进索偿3.6亿元",
+      "urls": [
+        "https://www.ftchinese.com/story/cd92887c-2ac2-4734-bf14-d6e08c121b22"
+      ],
+      "tokens": [
+        "上市",
+        "亿元",
+        "体上",
+        "先进",
+        "半导",
+        "天遭",
+        "导体",
+        "德半",
+        "电先",
+        "索偿",
+        "芯德",
+        "进索",
+        "遭长",
+        "长电"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-2028-https-www-bbc-com-zhongwen-articles-c69vw1degvg1o-trad-at-medi-e039b7",
+      "headline": "台湾“返核”公投高票通过 牵动2028大选格局",
+      "urls": [
+        "https://www.bbc.com/zhongwen/articles/c69vw1degvg1o/trad"
+      ],
+      "tokens": [
+        "公投",
+        "台湾",
+        "大选",
+        "投高",
+        "格局",
+        "牵动",
+        "票通",
+        "返核",
+        "选格",
+        "通过",
+        "高票"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-ai-https-www-ftchinese-com-story-56cbcd8a-1f32-41d2-bfa4-6a78cf31e6-551078",
+      "headline": "全球AI资产迎来重定价：市场回归现金流锚点",
+      "urls": [
+        "https://www.ftchinese.com/story/56cbcd8a-1f32-41d2-bfa4-6a78cf31e63a"
+      ],
+      "tokens": [
+        "产迎",
+        "全球",
+        "回归",
+        "场回",
+        "定价",
+        "市场",
+        "归现",
+        "来重",
+        "流锚",
+        "现金",
+        "资产",
+        "迎来",
+        "重定",
+        "金流",
+        "锚点"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-5337-https-news-google-com-rss-articles-cbmizkfvx3lxte84qnk1euh1c3b-90ec3a",
+      "headline": "中国科技期刊总数达5337种 发展态势稳步向好",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiZkFVX3lxTE84Qnk1eUh1c3BueWRGazU4bi11WWhUV041LVpQZDRZeE1HcXhKTFV6TzJNbUY4UXZEOVBVbnAzempKUUk4bkdVSS1kUUhEbG9Qd3RmMEp0THRQMEVabGZHTHhZeUVfZw"
+      ],
+      "tokens": [
+        "中国",
+        "刊总",
+        "势稳",
+        "发展",
+        "向好",
+        "国科",
+        "展态",
+        "态势",
+        "总数",
+        "技期",
+        "数达",
+        "期刊",
+        "步向",
+        "科技",
+        "稳步"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-123-6-https-www-ftchinese-com-story-cd92887c-2ac2-4734-bf14-d6e08c1-79c30d",
+      "headline": "Xinde Semiconductor Sued for 360M Yuan by Former Employer 12 Days After IPO",
+      "urls": [
+        "https://www.ftchinese.com/story/cd92887c-2ac2-4734-bf14-d6e08c121b22"
+      ],
+      "tokens": [
+        "360m",
+        "days",
+        "employer",
+        "former",
+        "semiconductor",
+        "sued",
+        "xinde",
+        "yuan"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-2028-https-www-bbc-com-zhongwen-articles-c69vw1degvg1o-trad-at-medi-e039b7",
+      "headline": "Taiwan Nuclear Referendum Passes by Wide Margin, Shaping 2028 Race",
+      "urls": [
+        "https://www.bbc.com/zhongwen/articles/c69vw1degvg1o/trad"
+      ],
+      "tokens": [
+        "margin",
+        "nuclear",
+        "passes",
+        "race",
+        "referendum",
+        "shaping",
+        "taiwan",
+        "wide"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-ai-https-www-ftchinese-com-story-56cbcd8a-1f32-41d2-bfa4-6a78cf31e6-551078",
+      "headline": "Global AI Assets Reprice as Markets Pivot From Narrative to Cash Flow",
+      "urls": [
+        "https://www.ftchinese.com/story/56cbcd8a-1f32-41d2-bfa4-6a78cf31e63a"
+      ],
+      "tokens": [
+        "assets",
+        "cash",
+        "flow",
+        "global",
+        "markets",
+        "narrative",
+        "pivot",
+        "reprice"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:china",
+      "id": "story-5337-https-news-google-com-rss-articles-cbmizkfvx3lxte84qnk1euh1c3b-90ec3a",
+      "headline": "China's Sci-Tech Journals Reach 5,337 Titles With Steady Growth",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiZkFVX3lxTE84Qnk1eUh1c3BueWRGazU4bi11WWhUV041LVpQZDRZeE1HcXhKTFV6TzJNbUY4UXZEOVBVbnAzempKUUk4bkdVSS1kUUhEbG9Qd3RmMEp0THRQMEVabGZHTHhZeUVfZw"
+      ],
+      "tokens": [
+        "china",
+        "growth",
+        "journals",
+        "reach",
+        "steady",
+        "tech",
+        "titles"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:bay-area",
+      "id": "story-san-jose-earthquakes-face-houston-dynamo-in-playoff-decider-https-n-91b584",
+      "headline": "San Jose Earthquakes Face Houston Dynamo in Playoff Decider",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMivAFBVV95cUxPelJPOG54TkZRWUFxdWdGQm5XOG9paG1EUzFOREVmMU9xR1RFd0VSM3I5UGlCTnFfbmE0ajNTZ0JzWWpJT283Tl9mWkY0cmdISlN5NEtRakhYczBDVHZnaG4xaXo3by1lUVlYMG9NWm56VFBxYVBwdllPX3RoQ3Rmb250TjBSYm1WeEV4OVZJeVRfMVQxQWFBSmF6emFpclVmSWRab3gtY19KMnNlaEJnQkg5WDNOY05vbEFBTQ"
+      ],
+      "tokens": [
+        "decider",
+        "dynamo",
+        "earthquakes",
+        "face",
+        "houston",
+        "jose",
+        "playoff"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:bay-area",
+      "id": "story-san-francisco-officials-seek-affordability-measures-amid-ai-boom-ht-636840",
+      "headline": "San Francisco Officials Seek Affordability Measures Amid AI Boom",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcjY2U2pSaWFFUXZDckwzQm1fX2JHTVc0SzRSVE13YWt0VGVxbDBManROckQzYTZNQ0xnZk81ak14N3l5SmxkMWtTTGh1MzFWV05GN2xNRWtCcmtwYUgyQ3lObDdUbm1QLWIxbFM5VXBnVlhwRGs3ZXJoeFZ0cWpzMzd4MUdkbU9tS0l0Y1ZIY2NkaFllVU9VUmpHVmg3NUFRM1MtT0ZMWHFzMGQwQXpZWDNqZGhCaFg5bmNDa1lBX24tS2ktME02ag"
+      ],
+      "tokens": [
+        "affordability",
+        "boom",
+        "francisco",
+        "measures",
+        "officials",
+        "seek"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:bay-area",
+      "id": "story-oakland-market-spotlights-black-owned-small-businesses-on-peak-reta-087405",
+      "headline": "Oakland Market Spotlights Black-Owned Small Businesses on Peak Retail Weekend",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSkJXT3RWb09TYmpjdG1PZ1JEajRWTC1GVkJ4RDA1YS1ITzZvTHhhaTZxNFRTXzFkd1NYRGdzeERjQmFVeXNxUllpbmdDdzhjZ1Vaa2hTQnRBNXBtN2t4MGFtdW5TeDJPdmpJNWpyNmxPdHNKekNpQmZPVUVfZnJxWVpqY3VSLVN1VDl2S0pIMDI2UmJOaEU4NFczTFduOUdBY1FZRHgtODc1V1R3bXZZUlhXZl9lcGVNS2VLaVJva3Q3Tk5rcjBJS09kUlVvcE9hbTJmVnBiWXJiYWJacWl1NzJhVEQ"
+      ],
+      "tokens": [
+        "black",
+        "businesses",
+        "market",
+        "oakland",
+        "owned",
+        "peak",
+        "retail",
+        "small",
+        "spotlights",
+        "weekend"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "local:bay-area",
+      "id": "story-bay-area-schools-juggle-competing-demands-on-ai-tech-policy-https-n-7fbf12",
+      "headline": "Bay Area Schools Juggle Competing Demands on AI Tech Policy",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTE85VkY3bS1YVGxFakVubWtxdGhNWjZFVmI2M0kyakRxUmpSeEhDTGZqc2Y3N0c1WER5MEtUazBqUG5fU3dzeUZzbVlCTWxOSGM4bVRvTTVBMnM0Vk1TeFdxbWoyV2FNem9aOTcxeE1Id1dEV3JYWlNF"
+      ],
+      "tokens": [
+        "area",
+        "competing",
+        "demands",
+        "juggle",
+        "policy",
+        "schools",
+        "tech"
+      ]
+    },
     {
       "date": "2026-11-29",
       "section": "top_news",
