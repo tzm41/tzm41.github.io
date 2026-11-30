@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://colintan.dev https://accounts.google.com https://cdn.jsdelivr.net https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com https://a.basemaps.cartocdn.com https://b.basemaps.cartocdn.com https://c.basemaps.cartocdn.com https://d.basemaps.cartocdn.com; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Transit Explorer — colintan.dev</title>
+  <meta name="description" content="Interactive Transit Explorer: curated metro &amp; high-speed rail maps for the Pearl River Delta plus a private signed-in travel logbook for flights, rail, and ferries.">
+  <!-- og:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="colintan.dev">
+  <meta property="og:title" content="Transit Explorer — colintan.dev">
+  <meta property="og:description" content="Interactive metro schematics, geographic rail maps, and private personal travel visualization.">
+  <meta property="og:url" content="https://colintan.dev/transit/">
+  <meta property="og:image" content="https://colintan.dev/og-home.png?v=2">
+  <!-- og:end -->
+  <meta name="theme-color" content="#faf8f5">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <script src="../shared/theme-boot.js?v=65897940"></script>
+  <link rel="stylesheet" href="../shared/tokens.css?v=b0d309e9">
+  <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
+  <link rel="stylesheet" href="./styles.css?v=d4c7322f">
+</head>
+<body>
+  <header class="rail-topbar">
+    <div class="topbar-left">
+      <a href="/" class="rail-home-link" title="Back to colintan.dev">&larr; colintan.dev</a>
+      <h1 class="rail-brand">Transit Explorer</h1>
+    </div>
+
+    <div class="topbar-center">
+      <div class="mode-segmented" id="mode-tabs" role="tablist" aria-label="Explorer view">
+        <button type="button" class="mode-btn active" data-view="system">Systems</button>
+        <button type="button" class="mode-btn" data-view="region">PRD Region</button>
+        <button type="button" class="mode-btn hidden" id="btn-tab-travel" data-view="travel">My Travel</button>
+      </div>
+      <div class="system-switcher" id="system-switcher" role="group" aria-label="Rail systems"></div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="topbar-btn mobile-sheet-btn" id="btn-mobile-sheet" aria-label="Toggle explorer list">Lines</button>
+      <button type="button" class="topbar-btn" id="btn-rail-theme" title="Cycle theme">Auto</button>
+      <div id="auth-mount" class="auth-mount transit-auth-mount"></div>
+    </div>
+  </header>
+
+  <main class="rail-main">
+    <!-- View 1: System Explorer (default) -->
+    <section class="rail-view view-system" id="view-system" aria-label="System Explorer">
+      <aside class="system-sidebar" id="system-sidebar">
+        <div class="sys-summary" id="sys-summary"></div>
+
+        <div class="sys-controls">
+          <div class="sys-list-tabs" id="sys-list-tabs" role="tablist">
+            <button type="button" class="list-tab-btn active" data-list-tab="lines">Lines</button>
+            <button type="button" class="list-tab-btn" data-list-tab="stations">Stations</button>
+          </div>
+
+          <input
+            type="search"
+            class="sys-search"
+            id="sys-search"
+            placeholder="Search lines or stations (EN / 中文)…"
+            autocomplete="off"
+          >
+
+          <div class="sys-filter-row hidden" id="sys-station-filters">
+            <button type="button" class="filter-pill active" data-st-filter="all">All</button>
+            <button type="button" class="filter-pill" data-st-filter="interchange">Interchanges</button>
+            <button type="button" class="filter-pill" data-st-filter="hub">Cross-System Hubs</button>
+          </div>
+        </div>
+
+        <div class="sys-list-body" id="sys-list-body"></div>
+        <div class="sys-footer" id="sys-attribution"></div>
+      </aside>
+
+      <div class="schematic-stage" id="schematic-stage" aria-label="Curated interactive schematic diagram">
+        <div class="zoom-out-hint" id="zoom-out-hint" aria-live="polite">
+          <span>Keep zooming out for PRD Region Map</span>
+          <div class="zoom-out-bar"><div class="zoom-out-bar-fill" id="zoom-out-hint-fill"></div></div>
+        </div>
+
+        <div class="schematic-mount" id="schematic-mount"></div>
+        <div class="info-card-slot hidden" id="system-info-card"></div>
+
+        <div class="map-controls">
+          <button type="button" class="map-ctrl-btn map-ctrl-btn--wide" id="btn-zoom-region" title="Zoom out to Pearl River Delta geographic map">PRD Map &uarr;</button>
+          <button type="button" class="map-ctrl-btn" id="btn-zoom-in" title="Zoom in">+</button>
+          <button type="button" class="map-ctrl-btn" id="btn-zoom-out" title="Zoom out">&minus;</button>
+          <button type="button" class="map-ctrl-btn" id="btn-zoom-reset" title="Reset view">&#8634;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Region Explorer (Pearl River Delta Geographic Map) -->
+    <section class="rail-view view-region hidden" id="view-region" aria-label="Pearl River Delta Region Explorer">
+      <div class="region-map-canvas" id="region-map-canvas"></div>
+      <div class="region-toolbar">
+        <div class="region-layer-toggles" id="region-layer-toggles"></div>
+      </div>
+      <div class="info-card-slot hidden" id="region-info-card"></div>
+      <button type="button" class="region-city-prompt hidden" id="region-city-prompt"></button>
+    </section>
+
+    <!-- View 3: Private My Travel Globe & Logbook (Signed-in only) -->
+    <section class="rail-view view-travel hidden" id="view-travel" aria-label="My Travel Explorer">
+      <aside class="system-sidebar travel-sidebar" id="travel-sidebar">
+        <div class="sys-summary" id="travel-kpis"></div>
+
+        <div class="sys-controls">
+          <div class="travel-actions-row">
+            <button type="button" class="travel-import-trigger" id="btn-open-import">+ Import / Manage CSV</button>
+          </div>
+          <div class="travel-pills-row" id="travel-modes"></div>
+          <div class="travel-pills-row travel-years-row" id="travel-years"></div>
+          <input
+            type="search"
+            class="sys-search"
+            id="travel-search"
+            placeholder="Search flights, airports, trains, aircraft…"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="sys-list-body" id="travel-list"></div>
+        <div class="sys-footer">Private to your signed-in Google account &middot; Synced via /user/travel</div>
+      </aside>
+
+      <div class="travel-map-stage">
+        <div class="region-map-canvas" id="travel-map-canvas"></div>
+        <div class="travel-map-toolbar">
+          <button type="button" class="region-toggle-chip is-active" id="btn-travel-projection" title="Toggle 3D Globe or Flat Mercator">3D Globe</button>
+        </div>
+        <div class="info-card-slot hidden" id="travel-info-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Format CSV Import Modal -->
+  <div class="import-modal-backdrop hidden" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="import-modal-card">
+      <div class="import-modal-head">
+        <div>
+          <h2 id="import-modal-title">Import Travel CSV</h2>
+          <p class="import-modal-sub">Supports <strong>Flighty</strong>, <strong>eTicket Flights</strong>, and <strong>eTicket Trains &amp; Ferries</strong> exports.</p>
+        </div>
+        <button type="button" class="info-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="import-dropzone" id="import-dropzone" tabindex="0">
+        <input type="file" id="import-file-input" accept=".csv,text/csv" multiple class="hidden">
+        <div class="import-drop-title">Drop one or more <code>.csv</code> files here, or click to browse</div>
+        <div class="import-drop-hint">Formats are auto-detected &amp; deduplicated cleanly across Flighty + eTicket</div>
+      </div>
+
+      <label class="import-checkbox-row">
+        <input type="checkbox" id="import-include-excluded">
+        <span>Include canceled / refunded trips</span>
+      </label>
+
+      <div class="import-privacy-note">
+        <strong>Privacy guaranteed:</strong> PNRs, passenger names, e-ticket numbers, and ticket barcodes are stripped locally in your browser before saving to your private account.
+      </div>
+
+      <div class="import-preview hidden" id="import-preview"></div>
+      <div class="import-status" id="import-status" aria-live="polite"></div>
+
+      <div class="import-modal-footer">
+        <div class="import-footer-left">
+          <button type="button" class="topbar-btn" id="btn-travel-export">Export JSON</button>
+          <button type="button" class="topbar-btn topbar-btn--danger" id="btn-travel-clear">Clear All</button>
+        </div>
+        <div class="import-footer-right">
+          <button type="button" class="topbar-btn" data-close-modal>Cancel</button>
+          <button type="button" class="travel-primary-btn" id="btn-import-save" disabled>Merge &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=1daf9478"></script>
+</body>
+</html>

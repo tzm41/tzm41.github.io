@@ -1,0 +1,82 @@
+{
+  "region": {
+    "id": "prd",
+    "name_en": "Pearl River Delta",
+    "name_zh": "珠江三角洲 / 粤港澳大湾区",
+    "center": [
+      113.55,
+      22.88
+    ],
+    "zoom": 8.6,
+    "bounds": [
+      [
+        112.4,
+        22.05
+      ],
+      [
+        114.72,
+        23.98
+      ]
+    ]
+  },
+  "default_system": "gz-foshan",
+  "systems": [
+    {
+      "id": "gz-foshan",
+      "name_en": "Guangzhou–Foshan Metro",
+      "name_zh": "广佛地铁与广东城际",
+      "short_en": "GZ–Foshan",
+      "type": "metro",
+      "operator": "Guangzhou Metro · FMetro · Guangdong Intercity",
+      "stats": {
+        "lines": 26,
+        "stations": 507,
+        "length_km": 845.0,
+        "opened": 1997
+      },
+      "geo_center": [
+        113.2644,
+        23.1291
+      ],
+      "geo_zoom": 10.6
+    },
+    {
+      "id": "shenzhen",
+      "name_en": "Shenzhen Metro",
+      "name_zh": "深圳地铁",
+      "short_en": "Shenzhen",
+      "type": "metro",
+      "operator": "Shenzhen Metro Group · MTR (Shenzhen)",
+      "stats": {
+        "lines": 16,
+        "stations": 364,
+        "length_km": 595.1,
+        "opened": 2004
+      },
+      "geo_center": [
+        114.0579,
+        22.585
+      ],
+      "geo_zoom": 10.9
+    },
+    {
+      "id": "hong-kong",
+      "name_en": "Hong Kong MTR",
+      "name_zh": "香港港鐵",
+      "short_en": "Hong Kong",
+      "type": "metro",
+      "operator": "MTR Corporation",
+      "stats": {
+        "lines": 12,
+        "stations": 100,
+        "length_km": 240.6,
+        "opened": 1979
+      },
+      "geo_center": [
+        114.145,
+        22.335
+      ],
+      "geo_zoom": 11.1
+    }
+  ]
+}

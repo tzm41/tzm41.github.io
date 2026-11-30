@@ -54,6 +54,8 @@ let gisInitialized = false;
 
 let widgetMountEl = null;
 let widgetBookmarksHref = "/bookmarks/";
+let widgetShowBookmarksLink = true;
+let widgetSignInHint = "Syncs bookmarks & preferences across your devices.";
 let onPreferencesAppliedCb = null;
 let onAuthChangeCb = null;
 let globalEventsBound = false;
@@ -901,7 +903,7 @@ async function openSignInPopover() {
       width: 240,
     });
     if (statusEl) {
-      statusEl.textContent = "Syncs bookmarks & preferences across your devices.";
+      statusEl.textContent = widgetSignInHint;
       statusEl.classList.remove("is-error");
     }
   } catch (err) {
@@ -939,7 +941,7 @@ function renderWidget() {
         <div class="auth-popover${popoverOpen ? "" : " hidden"}" role="dialog" aria-label="Sign in with Google">
           <p class="auth-popover-title">Sign in to sync</p>
           <div class="auth-gis-slot"></div>
-          <p class="auth-popover-status">Syncs bookmarks &amp; preferences across your devices.</p>
+          <p class="auth-popover-status">${escapeHtml(widgetSignInHint)}</p>
         </div>
       </div>
     `;
@@ -965,10 +967,14 @@ function renderWidget() {
           <div class="auth-menu-name">${escapeHtml(user.name || user.email || "Signed in")}</div>
           <div class="auth-sync-status ${statusCls}"><span class="auth-sync-dot" aria-hidden="true"></span><span>${escapeHtml(statusText)}</span></div>
         </div>
-        <a class="auth-menu-item" role="menuitem" href="${safeInternalHref(widgetBookmarksHref)}">
+        ${
+          widgetShowBookmarksLink
+            ? `<a class="auth-menu-item" role="menuitem" href="${safeInternalHref(widgetBookmarksHref)}">
           <span>Bookmarks</span>
           <span class="auth-menu-count">${count}</span>
-        </a>
+        </a>`
+            : ""
+        }
         <button type="button" class="auth-menu-item auth-signout-btn" role="menuitem">
           <span>Sign out</span>
         </button>
@@ -1091,6 +1097,30 @@ function bindGlobalListeners() {
   });
 }
 
+/**
+ * Authenticated fetch helper for per-user APIs (e.g., /user/travel) reusing
+ * the active Bearer session JWT, sliding refresh headers, and 401 cleanup.
+ */
+export async function authorizedFetch(path, options = {}) {
+  if (!isSignedIn()) {
+    throw new Error("Not signed in");
+  }
+  const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+  const headers = new Headers(options.headers || {});
+  headers.set("Authorization", `Bearer ${session.token}`);
+  const resp = await fetch(url, {
+    ...options,
+    headers,
+    cache: "no-store",
+  });
+  if (resp.status === 401) {
+    clearSessionOnly({ notify: true });
+    return resp;
+  }
+  captureRefreshedToken(resp);
+  return resp;
+}
+
 /* ---------- Public Init ---------- */
 
 export function initAuth({
@@ -1098,9 +1128,13 @@ export function initAuth({
   onPreferencesApplied = null,
   onAuthChange = null,
   bookmarksHref = "/bookmarks/",
+  showBookmarksLink = true,
+  signInHint = "Syncs bookmarks & preferences across your devices.",
 } = {}) {
   widgetMountEl = mountEl || null;
   widgetBookmarksHref = bookmarksHref || "/bookmarks/";
+  widgetShowBookmarksLink = showBookmarksLink !== false;
+  widgetSignInHint = signInHint || "Syncs bookmarks & preferences across your devices.";
   onPreferencesAppliedCb = typeof onPreferencesApplied === "function" ? onPreferencesApplied : null;
   onAuthChangeCb = typeof onAuthChange === "function" ? onAuthChange : null;
 

@@ -33,6 +33,7 @@ HTML_FILES = (
     "briefing/index.html",
     "weekly/index.html",
     "bookmarks/index.html",
+    "transit/index.html",
 )
 SW_FILE = "sw.js"
 
