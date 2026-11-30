@@ -211,9 +211,15 @@ export function attachSvgPanZoom(
   viewportEl.addEventListener("wheel", onWheel, { passive: false });
 
   return {
-    reset() {
+    reset({ immediate = false } = {}) {
       resetZoomOutEnergy();
-      animateTo({ x: origX, y: origY, w: origW, h: origH }, 280);
+      if (immediate) {
+        stopAnim();
+        state = { x: origX, y: origY, w: origW, h: origH };
+        apply();
+      } else {
+        animateTo({ x: origX, y: origY, w: origW, h: origH }, 280);
+      }
     },
     zoomBy(factor) {
       const rect = svgEl.getBoundingClientRect();

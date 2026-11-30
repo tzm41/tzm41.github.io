@@ -206,6 +206,15 @@ body {
   display: grid;
 }
 
+.morph-transition-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
 /* ---------- System Explorer ---------- */
 .view-system {
   grid-template-columns: 332px minmax(0, 1fr);
@@ -522,42 +531,94 @@ body {
 
 .map-controls {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: 10px;
+  bottom: 10px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  z-index: 8;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 9;
+}
+
+.map-ctrl-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.map-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .map-ctrl-group {
+  box-shadow: var(--shadow-sm);
 }
 
 .map-ctrl-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--rail-popover-bg);
+  width: 29px;
+  height: 29px;
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+}
+
+.map-ctrl-group--stack .map-ctrl-btn + .map-ctrl-btn {
+  border-top: 1px solid var(--border);
 }
 
 .map-ctrl-btn:hover {
+  background: var(--surface-subtle);
+}
+
+.map-ctrl-action {
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .map-ctrl-action {
+  box-shadow: var(--shadow-sm);
+}
+
+.map-ctrl-action:hover {
+  background: var(--surface-subtle);
   border-color: var(--border-strong);
 }
 
-.map-ctrl-btn--wide {
-  width: auto;
-  padding: 0 10px;
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  gap: 5px;
+.map-ctrl-action--accent {
+  color: var(--rail-accent);
+  border-color: color-mix(in srgb, var(--rail-accent) 45%, transparent);
+}
+
+.map-ctrl-action--accent:hover {
+  border-color: var(--rail-accent);
 }
 
 /* Zoom-Out Gesture Hint Pill */

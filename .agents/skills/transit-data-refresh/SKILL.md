@@ -53,14 +53,14 @@ If nothing relevant changed, tell the user and stop.
 
 ### 3. Re-download and rebuild the schematics
 ```bash
-rm -f scripts/transit/.cache/{guangzhou,shenzhen,hongkong}.json
+rm -f scripts/transit/.cache/{guangzhou,shenzhen,hongkong,osm_stations}.json
 python3 -m scripts.transit.build_systems
 ```
-The script prints `lines` and `stations` counts per system. Compare them to the current baselines:
+The script prints `lines`, `stations`, and `[geocode]` match counts per system (attaching WGS-84 coordinates to `stations[].geo` and `schematic.nodeGeo` for the schematic ↔ geographic morph transition). Compare them to the current baselines:
 
 | System | Lines | Stations |
 | :--- | :--- | :--- |
-| gz-foshan | 26 | 507 |
+| gz-foshan | 26 | 506 |
 | shenzhen | 16 | 364 |
 | hong-kong | 12 | 100 |
 

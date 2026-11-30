@@ -15,6 +15,7 @@ import { createTravelExplorer } from "./travel-explorer.js";
 import { createTravelStore } from "./travel-store.js";
 import { createTravelImportModal } from "./travel-import-modal.js";
 import { renderLineInfoCard, renderStationInfoCard, hideInfoCard } from "./info-card.js";
+import { createMorphController, prefersReducedMotion } from "./morph-transition.js";
 
 const modeTabsEl = document.getElementById("mode-tabs");
 const travelTabBtn = document.getElementById("btn-tab-travel");
@@ -25,6 +26,7 @@ const authMountEl = document.getElementById("auth-mount");
 const systemViewEl = document.getElementById("view-system");
 const regionViewEl = document.getElementById("view-region");
 const travelViewEl = document.getElementById("view-travel");
+const railMainEl = document.querySelector(".rail-main");
 const sidebarEl = document.getElementById("system-sidebar");
 const mobileSheetBtn = document.getElementById("btn-mobile-sheet");
 
@@ -99,6 +101,22 @@ function syncUrl() {
 
 /* ---------- Explorers & Private Travel Store ---------- */
 const travelStore = createTravelStore();
+const morphCtrl = createMorphController(railMainEl);
+let viewSwitchSeq = 0;
+let wheelAbsorbUntil = 0;
+
+// Absorb leftover trackpad/mouse wheel inertia during morph & briefly after zoom-out handoff
+// so the final scroll ticks don't keep zooming MapLibre out past the PRD overview.
+railMainEl.addEventListener(
+  "wheel",
+  (e) => {
+    if (performance.now() < wheelAbsorbUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  },
+  { capture: true, passive: false }
+);
 
 const systemExplorer = createSystemExplorer(sidebarEl, {
   onSelectLine(lineId) {
@@ -250,16 +268,17 @@ async function mountSystem(systemId, { initialLine = null, initialStation = null
 
   panZoomApi = attachSvgPanZoom(stageEl, schematicApi.svg, {
     onZoomOutProgress: updateZoomOutHint,
-    onZoomOutTrigger() {
+    async onZoomOutTrigger() {
       if (isTransitioning || currentView !== "system") return;
       isTransitioning = true;
+      wheelAbsorbUntil = performance.now() + 1400;
       updateZoomOutHint(0);
-      stageEl.classList.add("is-zooming-out");
-      setTimeout(async () => {
+      try {
         await switchView("region", { easeOutFromSystem: currentSystemData });
-        stageEl.classList.remove("is-zooming-out");
+      } finally {
+        wheelAbsorbUntil = Math.max(wheelAbsorbUntil, performance.now() + 450);
         isTransitioning = false;
-      }, 240);
+      }
     },
   });
 
@@ -281,6 +300,10 @@ async function switchView(
   if (nextView === "travel" && !isSignedIn()) {
     nextView = "system";
   }
+  const prevView = currentView;
+  const seq = ++viewSwitchSeq;
+  morphCtrl.cancel();
+
   currentView = nextView;
   modeTabsEl.querySelectorAll("[data-view]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === nextView);
@@ -289,6 +312,105 @@ async function switchView(
   mobileSheetBtn.classList.toggle("hidden", nextView === "region");
   mobileSheetBtn.textContent = nextView === "travel" ? "Logbook" : "Lines";
 
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const allowMorph = !prefersReducedMotion();
+
+  // Morph Case 1: System Schematic -> PRD Region Geographic Map
+  if (
+    allowMorph &&
+    prevView === "system" &&
+    nextView === "region" &&
+    currentSystemData?.schematic?.nodeGeo &&
+    schematicApi?.svg
+  ) {
+    sidebarEl.classList.remove("is-open");
+    travelViewEl.classList.add("hidden");
+    // Un-hide region view at opacity 0 so MapLibre can measure full dimensions and project accurately
+    regionViewEl.style.opacity = "0";
+    regionViewEl.classList.remove("hidden");
+
+    const targetCenter = center || currentSystemData.geo_center;
+    const targetZoom =
+      typeof zoom === "number"
+        ? zoom
+        : currentSystemData.geo_zoom || 10.6;
+
+    try {
+      await regionExplorer.prepareForMorph({ center: targetCenter, zoom: targetZoom });
+    } catch {
+      // Fallback to normal switch if MapLibre fails to init
+    }
+    if (seq !== viewSwitchSeq) return;
+
+    const morphed = await morphCtrl.run({
+      direction: "to-region",
+      systemData: currentSystemData,
+      svgEl: schematicApi.svg,
+      projectGeo: regionExplorer.projectPoint,
+      mapRect: regionExplorer.getMapRect(),
+      systemViewEl,
+      regionViewEl,
+      isDark,
+    });
+    if (seq !== viewSwitchSeq) return;
+
+    systemViewEl.classList.add("hidden");
+    regionViewEl.classList.remove("hidden");
+    regionViewEl.style.opacity = "";
+
+    if (!morphed) {
+      await regionExplorer.show({ center: targetCenter, zoom: targetZoom });
+    }
+    syncUrl();
+    return;
+  }
+
+  // Morph Case 2: PRD Region Geographic Map -> System Schematic
+  if (allowMorph && prevView === "region" && nextView === "system") {
+    const mapRect = regionExplorer.getMapRect();
+    if (mapRect?.width) {
+      travelViewEl.classList.add("hidden");
+      const targetSys = systemId || currentSystemId;
+      // Un-hide system view at opacity 0 so SVG mounts with accurate final layout geometry
+      systemViewEl.style.opacity = "0";
+      systemViewEl.classList.remove("hidden");
+
+      if (targetSys !== currentSystemId || !currentSystemData) {
+        await mountSystem(targetSys);
+      } else {
+        panZoomApi?.reset({ immediate: true });
+      }
+      if (seq !== viewSwitchSeq) return;
+
+      if (currentSystemData?.schematic?.nodeGeo && schematicApi?.svg) {
+        await morphCtrl.run({
+          direction: "to-system",
+          systemData: currentSystemData,
+          svgEl: schematicApi.svg,
+          projectGeo: regionExplorer.projectPoint,
+          mapRect,
+          systemViewEl,
+          regionViewEl,
+          isDark,
+        });
+        if (seq !== viewSwitchSeq) return;
+      }
+
+      regionViewEl.classList.add("hidden");
+      systemViewEl.classList.remove("hidden");
+      systemViewEl.style.opacity = "";
+
+      if (stationId) {
+        selectStation(stationId, { focus: true });
+      } else if (lineId) {
+        selectLine(lineId, { focus: true });
+      }
+      syncUrl();
+      return;
+    }
+  }
+
+  // Standard instant switch (initial boot, Travel tab, or reduced-motion)
   systemViewEl.classList.toggle("hidden", nextView !== "system");
   regionViewEl.classList.toggle("hidden", nextView !== "region");
   travelViewEl.classList.toggle("hidden", nextView !== "travel");
