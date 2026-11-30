@@ -284,9 +284,8 @@ function getPriorSessionBadge(times, tf, state) {
   const lastDt = new Date(lastRaw);
   if (Number.isNaN(lastDt.getTime())) return null;
   const lastEt = NY_DATE_FMT.format(lastDt);
-  const refEt = state?.viewingLatest
-    ? NY_DATE_FMT.format(new Date())
-    : String(state?.briefing?.date || "").slice(0, 10);
+  const editionDate = String(state?.briefing?.date || "").slice(0, 10);
+  const refEt = editionDate || NY_DATE_FMT.format(new Date());
   if (!refEt || lastEt >= refEt) return null;
   const diffDays = Math.round((Date.parse(`${refEt}T00:00:00Z`) - Date.parse(`${lastEt}T00:00:00Z`)) / 86400000);
   const shortDate = lastDt.toLocaleDateString(undefined, {
@@ -296,7 +295,7 @@ function getPriorSessionBadge(times, tf, state) {
   });
   return {
     label: `-${diffDays}D`,
-    title: `Market closed today · showing ${shortDate} session`,
+    title: `Prior session · showing ${shortDate} data`,
   };
 }
 

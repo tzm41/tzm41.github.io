@@ -105,15 +105,15 @@ def _build_synthesis_instructions(target_date: str, week_label: str) -> str:
         f"You are editing the Sunday Weekly Briefing for {week_label} (edition date {target_date}). "
         "Unlike the Daily Briefing, this publication prioritizes enduring intellectual curiosity: "
         "scientific breakthroughs, mathematical & natural discoveries, visual arts, architecture, literature, "
-        "music, cultural essays, archaeology, and deep historical context. Keep stocks, geopolitics, and "
-        "partisan politics minimal and confined strictly to the compact optional 'week_in_brief' section (3-4 bullets).\n\n"
+        "music, cultural essays, archaeology, and deep historical context. Avoid stocks, geopolitics, and "
+        "partisan politics.\n\n"
         "Editorial rules:\n"
         "1. Ground EVERY item in science, culture, history, and long_reads strictly in the fetched articles in this bundle. "
         "Copy source URLs verbatim—never fabricate URLs or sources.\n"
         "2. Avoid repeating any story, place, dish, or quote listed in recently_shown_3_editions (items featured in the last 3 weekly editions).\n"
         "3. Use **double asterisks** around the single most illuminating takeaway/finding in each bullet or summary, "
         "and *single asterisks* around human names (scientists, artists, historians, authors, leaders) and named creative/titled works (books, films, games, albums, artworks, missions), giving every distinct italic mention one top-level `entities` entry {mention, type: person|work, canonical_name, wiki_title}. "
-        "For every item in 'digest' and 'week_in_brief', populate the required 'points' array with 1-3 standalone single-story bullet lines.\n"
+        "For every item in 'digest', populate the required 'points' array with 1-3 standalone `{text, category, sentiment}` bullet objects.\n"
         "4. Populate 'this_week_in_history' with 4 genuine, well-verified historical, scientific, or artistic anniversaries "
         f"that occurred during the calendar dates covered by {week_label}.\n"
         "5. Populate 'around_the_world' with 10-11 geographically well-spaced entries across all continents: "
@@ -191,7 +191,6 @@ def apply_synthesis(raw_path_str: str, synthesis_path_str: str, dry_run: bool = 
         this_week_in_history=synthesis.this_week_in_history,
         around_the_world=synthesis.around_the_world,
         long_reads=synthesis.long_reads,
-        week_in_brief=synthesis.week_in_brief,
         source_health=health,
         entities=synthesis.entities,
     )

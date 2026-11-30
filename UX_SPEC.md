@@ -53,7 +53,7 @@ Consolidated UX, visual, interaction, and architectural requirements across the 
   - Cards shared from `/bookmarks/` automatically resolve and display their original edition date.
 - **Sharable Surfaces:**
   - **Daily Briefing:** Top News, Positive News, Local News (EN & 中文), Morning Brief, Afternoon Brief, Conflict Trackers, US Politics Pulse (Prediction Markets, Legislative & Executive Tracker, Trending Topics), and **Expanded Stock Cards only** (collapsed stock tiles are not sharable).
-  - **Weekly Briefing:** Sunday Digest, Quote of the Week, Science/Culture/History cards, This Week in History milestones, Around the World popover/docked cards, Long Reads, and Week in Brief.
+  - **Weekly Briefing:** Sunday Digest, Quote of the Week, Science/Culture/History cards, This Week in History milestones, Around the World popover/docked cards, and Long Reads.
   - **Titlebar Page Share (`#btn-share-page`):**
     - Link shares the dated edition URL (`/briefing/?date=...` or `/weekly/?date=...`).
     - **Daily Image:** Renders **Overview (2×2 KPI strip) & Morning/Afternoon Brief** only.
@@ -65,7 +65,7 @@ Consolidated UX, visual, interaction, and architectural requirements across the 
 ## 4. Text-to-Speech Reader Mode (`shared/tts-loader.js`, `shared/tts.js`)
 - Opt-in via **Customize Sections → Show Listen** (`show_listen` preference).
 - `shared/tts.js` is deferred behind the lightweight `shared/tts-loader.js` facade until enabled or triggered.
-- Supports section-level queues (Briefs, Digest, Top News, Science, Culture, History, Long Reads, Local News, Positive News, Week in Brief) and per-card/per-bullet play buttons, with floating playback bar (play/pause, skip, speed, voice selection, and English/Chinese language routing for Local News).
+- Supports section-level queues (Briefs, Digest, Top News, Science, Culture, History, Long Reads, Local News, Positive News) and per-card/per-bullet play buttons, with floating playback bar (play/pause, skip, speed, voice selection, and English/Chinese language routing for Local News).
 
 ---
 
@@ -134,8 +134,6 @@ Consolidated UX, visual, interaction, and architectural requirements across the 
   - Desktop floating hovercard / mobile docked card displaying country flag, place & region (no raw lat/long), fun fact/dish summary, Wikipedia link, bookmark, TTS, and Share; hovercard stays open while interacting with the Share popover.
 - **Long Reads & Essays (`#longreads`, collapsed by default):**
   - Curated deep-dive essays with reading-time tags, bookmarks, TTS, and Share.
-- **Week in Brief (`#pulse`, collapsed by default):**
-  - Lightweight macro/world recap bullets with TTS and Share.
 
 ---
 

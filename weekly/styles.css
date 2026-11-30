@@ -81,11 +81,177 @@
   justify-content: flex-end;
 }
 
-/* This Week in History timeline */
+/* This Week in History — Central Chronological Timeline + Dashed Connectors */
 .history-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.history-connectors-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.history-connector-line {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  transition: stroke 0.16s ease, stroke-width 0.16s ease, opacity 0.16s ease;
+}
+
+.history-connector-line.is-highlighted {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.history-connector-anchor {
+  fill: var(--border-strong);
+  transition: fill 0.16s ease;
+}
+
+.history-connector-anchor.is-highlighted {
+  fill: var(--accent);
+}
+
+.history-cards-row {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
+}
+
+.history-axis-band {
+  position: relative;
+  z-index: 3;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.history-axis-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+}
+
+.history-axis-buffer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 11%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--border-strong) 100%);
+}
+
+.history-axis-line {
+  position: absolute;
+  left: 11%;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.history-dot-node {
+  position: absolute;
+  left: var(--dot-pos);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.history-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1.5px var(--accent);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.history-dot-node:hover .history-dot,
+.history-dot-node:focus-visible .history-dot,
+.history-dot-node.is-highlighted .history-dot {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 0 1.5px var(--accent);
+}
+
+.history-dot-year {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg);
+  padding: 0 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.16s ease;
+}
+
+.history-dot-node.label-below .history-dot-year {
+  top: calc(50% + 9px);
+}
+
+.history-dot-node.label-above .history-dot-year {
+  bottom: calc(50% + 9px);
+}
+
+.history-dot-node.is-highlighted .history-dot-year,
+.history-dot-node:hover .history-dot-year {
+  color: var(--accent);
+}
+
+.history-today-node {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(0, -50%);
+  display: flex;
+  align-items: center;
+  z-index: 4;
+}
+
+.history-today-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1.5px var(--ink-muted);
+}
+
+.history-today-label {
+  position: absolute;
+  right: 0;
+  top: calc(50% + 10px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .history-milestone {
@@ -97,6 +263,12 @@
   border-radius: var(--radius);
   padding: 13px 15px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.history-milestone.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
 }
 
 .milestone-year-col {
@@ -146,12 +318,6 @@
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--ink-secondary);
-}
-
-/* Week in Brief panel */
-.pulse-panel {
-  border-top-width: 1px;
-  border-top-color: var(--border);
 }
 
 /* ==========================================================================
@@ -534,7 +700,76 @@
 
 @media (max-width: 780px) {
   .history-timeline {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+
+  .history-axis-band {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    height: auto;
+    min-height: 100%;
+    padding: 0;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .history-axis-track {
+    width: 2px;
+    height: 100%;
+  }
+
+  .history-axis-buffer {
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 8%;
+    background: linear-gradient(180deg, transparent 0%, var(--border-strong) 100%);
+  }
+
+  .history-axis-line {
+    left: 0;
+    right: auto;
+    top: 8%;
+    bottom: 14px;
+    width: 2px;
+    height: auto;
+  }
+
+  .history-dot-node {
+    left: 50%;
+    top: var(--dot-pos);
+  }
+
+  .history-dot-year {
+    display: none;
+  }
+
+  .history-today-node {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: 10px;
+    transform: translateX(-50%);
+  }
+
+  .history-today-label {
+    right: auto;
+    left: 50%;
+    top: calc(100% + 4px);
+    transform: translateX(-50%);
+    font-size: 9px;
+  }
+
+  .history-cards-row {
+    display: contents;
+  }
+
+  .history-milestone {
+    grid-column: 2;
+    grid-row: var(--m-order);
   }
 }
 

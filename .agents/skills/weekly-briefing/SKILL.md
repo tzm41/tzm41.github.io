@@ -7,7 +7,7 @@ description: Fetch live science, culture, arts, history, and long-read RSS data 
 
 Use this skill every Sunday morning (or on demand) to generate and publish the Weekly Briefing at `https://colintan.dev/weekly/`.
 
-Unlike the Daily Briefing, the Weekly Briefing focuses on **scientific breakthroughs, cultural & artistic learnings, archaeology & deep history, and long-form essays**, keeping stocks, conflicts, and partisan politics minimal and confined to the compact optional `Week in Brief` section.
+Unlike the Daily Briefing, the Weekly Briefing focuses on **scientific breakthroughs, cultural & artistic learnings, archaeology & deep history, and long-form essays**, avoiding stocks, conflicts, and partisan politics.
 
 ## Execution Steps
 
@@ -36,7 +36,6 @@ Read `/tmp/raw_weekly.json`, inspect the `instructions`, `synthesis_schema`, and
 - `this_week_in_history`: **4** well-verified historical, scientific, or artistic anniversaries falling within `week_label` (`{year, date_label, title, summary}`).
 - `around_the_world`: **10–11** geographically well-spaced pins across all continents: **6** geological fun facts (`kind: "geology"`) and **4–5** iconic regional dishes/cuisines (`kind: "cuisine"`), each with accurate decimal `lat`/`lon`, `country_code`, `feature_type`, `title`, `fact`, and `wiki_title` (avoiding any places/dishes in `recently_shown_3_editions`).
 - `long_reads`: **4–5** curated essays (`{id, topic, reading_time, headline, summary, sources}`).
-- `week_in_brief`: **3–4** concise macro/world recap bullets (`{text, points, category, sentiment}` with required `points` array of 1–3 `{text, category, sentiment}` objects), keeping markets/politics light.
 
 **Formatting & Grounding Rules:**
 - Every story in `science`, `culture`, `history`, and `long_reads` must be grounded in `/tmp/raw_weekly.json` with **verbatim source URLs**.

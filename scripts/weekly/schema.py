@@ -198,7 +198,6 @@ class WeeklySynthesis(BaseModel):
         description="10-11 geographically diverse pins across all inhabited continents: 6 geological fun facts (kind='geology') and 4-5 iconic regional dishes/cuisines (kind='cuisine') with accurate lat/lon coordinates.",
     )
     long_reads: list[LongReadItem] = Field(description="4-5 curated long-form essays or deep dives worth lingering over.")
-    week_in_brief: list[PulseBullet] = Field(description="3-4 concise bullets recapping major world/macro developments from the past week, keeping politics/markets light.")
     entities: list[EntityIdentity] = Field(
         default_factory=list,
         description="Edition-wide semantically disambiguated entity identities for ambiguous acronyms, homonyms, or scientific/cultural terms (e.g., CMB -> cosmic microwave background with type='none'; Apple the fruit -> type='none').",
@@ -220,7 +219,7 @@ class WeeklyBriefing(BaseModel):
     this_week_in_history: list[HistoryMilestone]
     around_the_world: list[GeoFact] = Field(default_factory=list)
     long_reads: list[LongReadItem]
-    week_in_brief: list[PulseBullet]
+    week_in_brief: list[PulseBullet] = Field(default_factory=list)
     source_health: WeeklySourceHealth
     entities: list[EntityIdentity] = Field(default_factory=list)
 

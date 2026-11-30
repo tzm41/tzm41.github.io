@@ -127,8 +127,6 @@ const els = {
   worldMapMobileSlot: document.getElementById("world-map-mobile-slot"),
   worldMapLegend: document.getElementById("world-map-legend"),
   longreadsGrid: document.getElementById("longreads-grid"),
-  pulsePanel: document.getElementById("week-in-brief-panel"),
-  pulseList: document.getElementById("pulse-list"),
   sourceHealth: document.getElementById("source-health"),
 };
 
@@ -183,9 +181,6 @@ function collectEditionTexts(ed) {
   }
   for (const lr of ed.long_reads || []) {
     texts.push(lr.headline || "", lr.summary || "");
-  }
-  for (const p of ed.week_in_brief || []) {
-    texts.push(typeof p === "string" ? p : p?.text || "");
   }
   return texts;
 }
@@ -326,9 +321,80 @@ function renderLearningSection(secData, narrativeEl, gridEl, emptyMsg, sectionNa
   gridEl.innerHTML = items.map((item) => renderLearningCard(item, sectionName)).join("");
 }
 
+function parseMilestoneYear(raw) {
+  const s = String(raw ?? "").trim();
+  const m = s.match(/(-?\d{1,4})/);
+  if (!m) return null;
+  let num = Number(m[1]);
+  if (/\b(?:BCE|BC)\b/i.test(s) && num > 0) num = -num;
+  return Number.isFinite(num) ? num : null;
+}
+
+let historyConnectorObserver = null;
+
+function drawHistoryTimelineConnectors() {
+  const container = els.historyTimeline;
+  if (!container) return;
+  const svg = container.querySelector(".history-connectors-svg");
+  if (!svg) return;
+  const cRect = container.getBoundingClientRect();
+  if (!cRect.width || !cRect.height) {
+    svg.innerHTML = "";
+    return;
+  }
+
+  svg.setAttribute("viewBox", `0 0 ${cRect.width.toFixed(1)} ${cRect.height.toFixed(1)}`);
+  const isVertical = window.matchMedia?.("(max-width: 780px)").matches;
+  const paths = [];
+
+  container.querySelectorAll(".history-dot-node[data-milestone-idx]").forEach((dotNode) => {
+    const idx = dotNode.dataset.milestoneIdx;
+    const card = container.querySelector(`.history-milestone[data-milestone-idx="${idx}"]`);
+    const dotEl = dotNode.querySelector(".history-dot");
+    if (!card || !dotEl) return;
+
+    const dRect = dotEl.getBoundingClientRect();
+    const kRect = card.getBoundingClientRect();
+    if (!dRect.width || !kRect.width) return;
+
+    const dx = dRect.left + dRect.width / 2 - cRect.left;
+    const dy = dRect.top + dRect.height / 2 - cRect.top;
+    const cardLeft = kRect.left - cRect.left;
+    const cardRight = kRect.right - cRect.left;
+    const cardTop = kRect.top - cRect.top;
+    const cardBottom = kRect.bottom - cRect.top;
+
+    if (isVertical) {
+      const startX = dx + dRect.width / 2 + 2;
+      const endX = cardLeft;
+      const endY = Math.max(cardTop + 18, Math.min(cardBottom - 18, dy));
+      const midX = (startX + endX) / 2;
+      paths.push(
+        `<path class="history-connector-line" data-milestone-idx="${idx}" d="M${startX.toFixed(1)},${dy.toFixed(1)} C${midX.toFixed(1)},${dy.toFixed(1)} ${midX.toFixed(1)},${endY.toFixed(1)} ${endX.toFixed(1)},${endY.toFixed(1)}"/>` +
+        `<circle class="history-connector-anchor" data-milestone-idx="${idx}" cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="2.5"/>`
+      );
+      return;
+    }
+
+    const isTop = card.dataset.row === "top";
+    const startY = isTop ? dy - dRect.height / 2 - 2 : dy + dRect.height / 2 + 2;
+    const endY = isTop ? cardBottom : cardTop;
+    const padX = Math.min(34, (cardRight - cardLeft) * 0.25);
+    const endX = Math.max(cardLeft + padX, Math.min(cardRight - padX, dx));
+    const midY = (startY + endY) / 2;
+
+    paths.push(
+      `<path class="history-connector-line" data-milestone-idx="${idx}" d="M${dx.toFixed(1)},${startY.toFixed(1)} C${dx.toFixed(1)},${midY.toFixed(1)} ${endX.toFixed(1)},${midY.toFixed(1)} ${endX.toFixed(1)},${endY.toFixed(1)}"/>` +
+      `<circle class="history-connector-anchor" data-milestone-idx="${idx}" cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="2.5"/>`
+    );
+  });
+
+  svg.innerHTML = paths.join("");
+}
+
 function renderHistoryMilestones(ed) {
-  const milestones = ed.this_week_in_history || [];
-  if (!milestones.length) {
+  const rawMilestones = ed.this_week_in_history || [];
+  if (!rawMilestones.length) {
     els.milestonesBlock.classList.add("hidden");
     els.historyTimeline.innerHTML = "";
     return;
@@ -337,18 +403,61 @@ function renderHistoryMilestones(ed) {
   if (ed.week_label) {
     els.milestonesNote.textContent = `Anniversaries for ${ed.week_label}`;
   }
-  els.historyTimeline.innerHTML = milestones
-    .map((m, idx) => {
-      const cardId = m.id || makeShareSlug(`${m.year || idx + 1}-${m.title || ""}`, "milestone");
-      const shareHtml = renderShareButton({
-        edition: "weekly",
-        date: ed.date,
-        id: cardId,
-        title: m.title ? `${m.year} — ${m.title}` : "This Week in History",
-        extraClass: "share-btn-solo",
-      });
-      return `
-      <article class="history-milestone" data-card-id="${escapeHtml(cardId)}">
+
+  const todayYear = Number(String(ed.date || "").slice(0, 4)) || new Date().getFullYear();
+  const sorted = rawMilestones
+    .map((m, origIdx) => ({
+      m,
+      origIdx,
+      numYear: parseMilestoneYear(m.year),
+    }))
+    .sort((a, b) => {
+      if (a.numYear !== null && b.numYear !== null) return a.numYear - b.numYear;
+      return a.origIdx - b.origIdx;
+    });
+
+  // Compute timeline axis positions (left buffer before earliest year, ending at Today)
+  const validYears = sorted.map((s) => s.numYear).filter((n) => n !== null);
+  const minYear = validYears.length ? Math.min(...validYears) : todayYear - 100;
+  const rawSpan = Math.max(10, todayYear - minYear);
+  const leftBuffer = Math.max(8, rawSpan * 0.16);
+  const axisStart = minYear - leftBuffer;
+  const axisSpan = Math.max(1, todayYear - axisStart);
+
+  // Map years into [10%, 90%] so there's breathing room on the left buffer and before the Today endpoint
+  const rawPcts = sorted.map((s, idx) => {
+    if (s.numYear === null) {
+      return 16 + (sorted.length > 1 ? (idx / (sorted.length - 1)) * 68 : 34);
+    }
+    const frac = (s.numYear - axisStart) / axisSpan;
+    return Math.max(10, Math.min(88, frac * 94));
+  });
+
+  // Ensure adjacent dots never overlap visually
+  const minGap = 9;
+  for (let i = 1; i < rawPcts.length; i++) {
+    if (rawPcts[i] - rawPcts[i - 1] < minGap) {
+      rawPcts[i] = Math.min(89, rawPcts[i - 1] + minGap);
+    }
+  }
+  for (let i = rawPcts.length - 2; i >= 0; i--) {
+    if (rawPcts[i + 1] - rawPcts[i] < minGap) {
+      rawPcts[i] = Math.max(9, rawPcts[i + 1] - minGap);
+    }
+  }
+
+  const renderCard = (entry, idx, row) => {
+    const { m } = entry;
+    const cardId = m.id || makeShareSlug(`${m.year || idx + 1}-${m.title || ""}`, "milestone");
+    const shareHtml = renderShareButton({
+      edition: "weekly",
+      date: ed.date,
+      id: cardId,
+      title: m.title ? `${m.year} — ${m.title}` : "This Week in History",
+      extraClass: "share-btn-solo",
+    });
+    return `
+      <article class="history-milestone" data-card-id="${escapeHtml(cardId)}" data-milestone-idx="${idx}" data-row="${row}" style="--m-order: ${idx + 1};">
         ${shareHtml}
         <div class="milestone-year-col">
           <span class="milestone-year">${escapeHtml(String(m.year ?? ""))}</span>
@@ -360,8 +469,74 @@ function renderHistoryMilestones(ed) {
         </div>
       </article>
     `;
+  };
+
+  // Alternate top/bottom so chronological dots never produce crossing connector lines
+  const topCards = [];
+  const bottomCards = [];
+  sorted.forEach((entry, idx) => {
+    if (idx % 2 === 0) topCards.push(renderCard(entry, idx, "top"));
+    else bottomCards.push(renderCard(entry, idx, "bottom"));
+  });
+
+  const dotsHtml = sorted
+    .map((entry, idx) => {
+      const pct = rawPcts[idx].toFixed(2);
+      const labelPos = idx % 2 === 0 ? "below" : "above";
+      return `
+        <button type="button" class="history-dot-node label-${labelPos}" data-milestone-idx="${idx}" style="--dot-pos: ${pct}%;" aria-label="${escapeHtml(String(entry.m.year ?? ""))}: ${escapeHtml(entry.m.title || "")}" title="${escapeHtml(String(entry.m.year ?? ""))} — ${escapeHtml(entry.m.title || "")}">
+          <span class="history-dot" aria-hidden="true"></span>
+          <span class="history-dot-year">${escapeHtml(String(entry.m.year ?? ""))}</span>
+        </button>
+      `;
     })
     .join("");
+
+  els.historyTimeline.innerHTML = `
+    <svg class="history-connectors-svg" aria-hidden="true"></svg>
+    <div class="history-cards-row history-cards-top">${topCards.join("")}</div>
+    <div class="history-axis-band" aria-label="Chronological timeline of anniversaries">
+      <div class="history-axis-track">
+        <span class="history-axis-buffer" aria-hidden="true"></span>
+        <span class="history-axis-line" aria-hidden="true"></span>
+        ${dotsHtml}
+        <div class="history-today-node" title="Today (${todayYear})">
+          <span class="history-today-dot" aria-hidden="true"></span>
+          <span class="history-today-label">Today</span>
+        </div>
+      </div>
+    </div>
+    <div class="history-cards-row history-cards-bottom">${bottomCards.join("")}</div>
+  `;
+
+  // Interactive hover/focus highlight linking dot, dashed connector, and card
+  const setActive = (idx) => {
+    els.historyTimeline.querySelectorAll("[data-milestone-idx]").forEach((el) => {
+      el.classList.toggle("is-highlighted", idx !== null && el.dataset.milestoneIdx === String(idx));
+    });
+  };
+  els.historyTimeline.querySelectorAll(".history-milestone, .history-dot-node").forEach((el) => {
+    el.addEventListener("pointerenter", () => setActive(el.dataset.milestoneIdx));
+    el.addEventListener("pointerleave", () => setActive(null));
+    el.addEventListener("focusin", () => setActive(el.dataset.milestoneIdx));
+    el.addEventListener("focusout", () => setActive(null));
+  });
+  els.historyTimeline.querySelectorAll(".history-dot-node").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = els.historyTimeline.querySelector(`.history-milestone[data-milestone-idx="${btn.dataset.milestoneIdx}"]`);
+      card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      setActive(btn.dataset.milestoneIdx);
+    });
+  });
+
+  if (historyConnectorObserver) historyConnectorObserver.disconnect();
+  if (typeof ResizeObserver !== "undefined") {
+    historyConnectorObserver = new ResizeObserver(() => {
+      window.requestAnimationFrame(drawHistoryTimelineConnectors);
+    });
+    historyConnectorObserver.observe(els.historyTimeline);
+  }
+  window.requestAnimationFrame(drawHistoryTimelineConnectors);
 }
 
 /* ---------- Around the World — Interactive Geological Map ---------- */
@@ -790,18 +965,6 @@ function renderLongReads(ed) {
     .join("");
 }
 
-function renderWeekInBrief(ed) {
-  const items = ed.week_in_brief || [];
-  if (!items.length) {
-    ttsRegistry.clearSection("week_in_brief");
-    els.pulseList.innerHTML = `<li class="empty-state">No macro recap available for this week.</li>`;
-    ensurePanelShareButton(els.pulsePanel, { date: ed.date, id: "week-in-brief", title: "Week in Brief", enabled: false });
-    return;
-  }
-  els.pulseList.innerHTML = renderBriefBullets(items, "week_in_brief");
-  ensurePanelShareButton(els.pulsePanel, { date: ed.date, id: "week-in-brief", title: "Week in Brief", enabled: true });
-}
-
 function renderSourceHealth(health = {}) {
   renderSourceHealthStrip(els.sourceHealth, [
     ["Science", health.science],
@@ -827,7 +990,6 @@ function renderEdition(ed) {
   renderHistoryMilestones(ed);
   renderAroundTheWorld(ed);
   renderLongReads(ed);
-  renderWeekInBrief(ed);
   renderSourceHealth(ed.source_health);
 
   archiveNav.updateControls();
@@ -841,8 +1003,6 @@ function renderEdition(ed) {
       };
       if (cardId === "sunday-digest" || cardId === "featured-quote") {
         expand("overview-body", "btn-toggle-overview");
-      } else if (cardId === "week-in-brief") {
-        expand("pulse-body", "btn-toggle-pulse");
       } else if (
         cardId.startsWith("milestone-") ||
         (ed.this_week_in_history || []).some((m) => m?.id === cardId)
@@ -933,7 +1093,6 @@ async function bootstrap() {
   const setHistoryOpen = collapsibles.wireCollapsible("btn-toggle-history", "history-body", "#history");
   const setWorldOpen = collapsibles.wireCollapsible("btn-toggle-world", "around-world-body", "#around-world");
   const setLongreadsOpen = collapsibles.wireCollapsible("btn-toggle-longreads", "longreads-body", "#longreads");
-  const setPulseOpen = collapsibles.wireCollapsible("btn-toggle-pulse", "pulse-body", "#pulse");
 
   const sectionSettings = initSectionSettings({
     prefKey: "weekly_sections",
@@ -948,10 +1107,9 @@ async function bootstrap() {
     onBriefStyleChange: (nextStyle) => {
       state.briefStyle = nextStyle === "bullets" ? "bullets" : "regular";
       setPreference("brief_style", state.briefStyle);
-      stopTtsIfSection("digest", "week_in_brief");
+      stopTtsIfSection("digest");
       if (state.edition) {
         renderDigest(state.edition);
-        renderWeekInBrief(state.edition);
       }
     },
     getShowListen: () => state.showListen,
@@ -967,7 +1125,6 @@ async function bootstrap() {
       { id: "history", label: "History & Archaeology", defaultCollapsed: false, setOpen: setHistoryOpen },
       { id: "around-world", label: "Around the World", defaultCollapsed: false, setOpen: setWorldOpen },
       { id: "longreads", label: "Long Reads & Essays", defaultCollapsed: true, setOpen: setLongreadsOpen },
-      { id: "pulse", label: "Week in Brief", defaultCollapsed: true, setOpen: setPulseOpen },
     ],
   });
   sectionSettingsRef = sectionSettings;
@@ -982,7 +1139,6 @@ async function bootstrap() {
       else if (secId === "culture") setCultureOpen?.(true);
       else if (secId === "history") setHistoryOpen?.(true);
       else if (secId === "long_reads") setLongreadsOpen?.(true);
-      else if (secId === "week_in_brief") setPulseOpen?.(true);
     },
   });
 
@@ -1010,10 +1166,9 @@ async function bootstrap() {
       ) {
         state.briefStyle = prefs.brief_style;
         sectionSettings.syncBriefStyle(state.briefStyle);
-        stopTtsIfSection("digest", "week_in_brief");
+        stopTtsIfSection("digest");
         if (state.edition) {
           renderDigest(state.edition);
-          renderWeekInBrief(state.edition);
         }
       }
       if (typeof prefs.show_listen === "boolean" && prefs.show_listen !== state.showListen) {
