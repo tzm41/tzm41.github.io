@@ -1,4 +1,4 @@
-"""Compile normalized, compact Pearl River Delta system JSON datasets for /rail/.
+"""Compile normalized, compact Pearl River Delta system JSON datasets for /transit/.
 
 Reads cached `railmapgen/rmp-gallery` JSON graphs (GPL-3.0) for Hong Kong, Guangzhou-Foshan,
 and Shenzhen, strips static legend boxes & unused editor metadata (>70% size reduction),
@@ -6,14 +6,14 @@ enriches lines & cross-system hubs with curated metadata, and generates the cust
 schematic for Pearl River Delta High-Speed & Intercity Rail.
 
 Outputs:
-  - rail/data/index.json
-  - rail/data/systems/hong-kong.json
-  - rail/data/systems/gz-foshan.json
-  - rail/data/systems/shenzhen.json
-  - rail/data/systems/prd-hsr.json
+  - transit/data/index.json
+  - transit/data/systems/hong-kong.json
+  - transit/data/systems/gz-foshan.json
+  - transit/data/systems/shenzhen.json
+  - transit/data/systems/prd-hsr.json
 
 Usage:
-  python3 -m scripts.rail.build_systems
+  python3 -m scripts.transit.build_systems
 """
 
 from __future__ import annotations

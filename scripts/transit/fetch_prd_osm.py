@@ -1,6 +1,6 @@
 """Fetch and simplify Pearl River Delta geographic rail data from OpenStreetMap Overpass API.
 
-Outputs `rail/data/region-prd.json` (compact WGS-84 GeoJSON FeatureCollection) with layers:
+Outputs `transit/data/region-prd.json` (compact WGS-84 GeoJSON FeatureCollection) with layers:
   - hsr            : High-Speed Rail trunks (highspeed=yes)
   - intercity      : Pearl River Delta / Guangdong Intercity rail
   - metro-gz-foshan: Guangzhou & Foshan Metro geographic tracks
@@ -9,7 +9,7 @@ Outputs `rail/data/region-prd.json` (compact WGS-84 GeoJSON FeatureCollection) w
   - conventional   : Selected mainline conventional passenger rail
 
 Usage:
-  python3 -m scripts.rail.fetch_prd_osm
+  python3 -m scripts.transit.fetch_prd_osm
 """
 
 from __future__ import annotations
