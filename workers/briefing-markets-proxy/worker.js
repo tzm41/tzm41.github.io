@@ -33,6 +33,11 @@ import {
   handlePutUserState,
   readJsonBody,
 } from "./user_state.js";
+import {
+  handleDeleteUserTravel,
+  handleGetUserTravel,
+  handlePutUserTravel,
+} from "./user_travel.js";
 
 const AUTH_ALLOWED_ORIGINS = new Set([
   "https://colintan.dev",
@@ -193,7 +198,7 @@ export function isAllowedAuthOrigin(origin, env) {
 export function authCorsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const headers = {
-    "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization, If-None-Match",
     "Access-Control-Expose-Headers": "ETag, Retry-After, X-Refreshed-Token",
     "Access-Control-Max-Age": "86400",
@@ -735,6 +740,26 @@ async function handleAuthAndUserRoutes(request, env, url) {
         return await handleGetUserState(request, env, session, refreshed, cors);
       }
       return await handlePutUserState(request, env, session, refreshed, cors);
+    }
+
+    if (path === "/user/travel") {
+      if (method !== "GET" && method !== "PUT" && method !== "DELETE") {
+        return authJsonResponse({ error: "method_not_allowed" }, 405, request, env);
+      }
+      const token = extractBearerToken(request);
+      if (!token) {
+        return authJsonResponse({ error: "unauthorized", message: "Missing Bearer token." }, 401, request, env);
+      }
+      const session = await verifySessionToken(token, env);
+      const refreshed = await maybeRefreshSession(session, env);
+      const cors = authCorsHeaders(request, env);
+      if (method === "GET") {
+        return await handleGetUserTravel(request, env, session, refreshed, cors);
+      }
+      if (method === "DELETE") {
+        return await handleDeleteUserTravel(request, env, session, refreshed, cors);
+      }
+      return await handlePutUserTravel(request, env, session, refreshed, cors);
     }
 
     return authJsonResponse({ error: "not_found" }, 404, request, env);
