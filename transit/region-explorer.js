@@ -43,7 +43,7 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
   let initPromise = null;
   const visibleLayers = new Set(LAYER_CONFIG.map((l) => l.id));
   let prdUserRidesGeo = { type: "FeatureCollection", features: [] };
-  let showMyRides = true;
+  let showMyRides = false;
 
   function renderLayerToggles() {
     const isDark = currentTheme === "dark";
@@ -378,7 +378,7 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
       map.addControl(
         new maplibregl.AttributionControl({
           compact: true,
-          customAttribution: "© OpenStreetMap contributors",
+          customAttribution: "© OSM",
         }),
         "bottom-left"
       );
@@ -515,6 +515,11 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
     projectPoint(lonLat) {
       if (!map || !Array.isArray(lonLat)) return null;
       return map.project(lonLat);
+    },
+    getView() {
+      if (!map) return null;
+      const c = map.getCenter();
+      return { center: [c.lng, c.lat], zoom: map.getZoom() };
     },
     getMapRect() {
       return mapEl.getBoundingClientRect();

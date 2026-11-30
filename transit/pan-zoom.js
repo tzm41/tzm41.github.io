@@ -232,6 +232,15 @@ export function attachSvgPanZoom(
       const h = origH / z;
       animateTo({ x: cx - w / 2, y: cy - h / 2, w, h }, 340);
     },
+    setViewImmediate(cx, cy, targetZoom = 1) {
+      resetZoomOutEnergy();
+      stopAnim();
+      const z = Math.min(maxScale, Math.max(1, targetZoom));
+      const w = origW / z;
+      const h = origH / z;
+      state = { x: cx - w / 2, y: cy - h / 2, w, h };
+      apply();
+    },
     focusBox(bx, by, bw, bh) {
       resetZoomOutEnergy();
       const pad = Math.max(bw, bh) * 0.25 + 60;
