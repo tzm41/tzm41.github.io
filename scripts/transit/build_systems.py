@@ -19,9 +19,12 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+
+from scripts.transit.fetch_prd_osm import overpass_query
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = Path(__file__).resolve().parent / ".cache"
@@ -213,6 +216,299 @@ def ensure_rmp_file(rmp_name: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# Bounding boxes (west, south, east, north) for scoping OSM station matches per system
+SYSTEM_GEO_BBOX: dict[str, tuple[float, float, float, float]] = {
+    "hong-kong": (113.82, 22.15, 114.42, 22.56),
+    "shenzhen": (113.72, 22.44, 114.55, 22.86),
+    "gz-foshan": (112.35, 22.50, 114.68, 23.98),
+}
+
+# Verified WGS-84 coordinates for a few major stations whose OSM representation is a relation/building
+# rather than a single railway=station node
+STATION_GEO_OVERRIDES: dict[str, dict[str, tuple[float, float]]] = {
+    "hong-kong": {
+        "香港": (114.1582, 22.2850),
+        "葵芳": (114.1279, 22.3570),
+        "鑽石山": (114.2016, 22.3400),
+    },
+    "shenzhen": {
+        "落马洲": (114.0659, 22.5145),
+        "福田口岸": (114.0659, 22.5145),
+    },
+}
+
+_OSM_STATIONS_CACHE: list[dict] | None = None
+
+
+def ensure_osm_stations() -> list[dict]:
+    """Load cached Pearl River Delta OSM station/halt elements, fetching via Overpass if absent."""
+    global _OSM_STATIONS_CACHE
+    if _OSM_STATIONS_CACHE is not None:
+        return _OSM_STATIONS_CACHE
+
+    query = """[out:json][timeout:60];
+(
+  node["railway"~"^(station|halt|tram_stop)$"](22.12,112.35,23.98,114.68);
+  way["railway"~"^(station|halt)$"](22.12,112.35,23.98,114.68);
+  node["public_transport"="station"]["station"~"^(subway|light_rail|monorail|tram|train)$"](22.12,112.35,23.98,114.68);
+);
+out center tags;"""
+    data = overpass_query(query, "osm_stations.json", force=False)
+    _OSM_STATIONS_CACHE = data.get("elements", [])
+    return _OSM_STATIONS_CACHE
+
+
+def _norm_zh(s: str, strip_parens: bool = False) -> str:
+    if not s:
+        return ""
+    if strip_parens:
+        s = re.sub(r"[\(（][^)）]*[\)）]", "", s)
+    s = re.sub(r"[\s\(\)（）·•\-_/\\]+", "", s)
+    s = re.sub(r"(地铁站|地鐵站|轻轨站|輕鐵站|火车站|火車站|高铁站|高鐵站|城际站|城際站|站)$", "", s)
+    return s
+
+
+def _norm_en(s: str, strip_parens: bool = False) -> str:
+    if not s:
+        return ""
+    s = s.lower()
+    if strip_parens:
+        s = re.sub(r"\([^)]*\)", "", s)
+    s = re.sub(r"\b(station|mtr|metro|railway|rail|stop|tram|light rail)\b", "", s)
+    s = re.sub(r"[^a-z0-9]+", "", s)
+    return s
+
+
+def _fit_affine(samples: list[tuple[float, float, float, float]]) -> tuple[tuple[float, float, float], tuple[float, float, float]] | None:
+    """Fit least-squares 2D affine model (x, y) -> (lon, lat) from (x, y, lon, lat) samples."""
+    if len(samples) < 4:
+        return None
+    # Normal equations for A * c = b where row is [x, y, 1]
+    sxx = sxy = sx = syy = sy = n = 0.0
+    b_lon = [0.0, 0.0, 0.0]
+    b_lat = [0.0, 0.0, 0.0]
+    for x, y, lon, lat in samples:
+        sxx += x * x
+        sxy += x * y
+        sx += x
+        syy += y * y
+        sy += y
+        n += 1.0
+        b_lon[0] += x * lon
+        b_lon[1] += y * lon
+        b_lon[2] += lon
+        b_lat[0] += x * lat
+        b_lat[1] += y * lat
+        b_lat[2] += lat
+
+    def solve3(mat: list[list[float]], rhs: list[float]) -> tuple[float, float, float] | None:
+        m = [row[:] + [rhs[i]] for i, row in enumerate(mat)]
+        for col in range(3):
+            piv = max(range(col, 3), key=lambda r: abs(m[r][col]))
+            if abs(m[piv][col]) < 1e-12:
+                return None
+            m[col], m[piv] = m[piv], m[col]
+            div = m[col][col]
+            for j in range(col, 4):
+                m[col][j] /= div
+            for r in range(3):
+                if r != col:
+                    factor = m[r][col]
+                    for j in range(col, 4):
+                        m[r][j] -= factor * m[col][j]
+        return (m[0][3], m[1][3], m[2][3])
+
+    A = [[sxx, sxy, sx], [sxy, syy, sy], [sx, sy, n]]
+    c_lon = solve3(A, b_lon)
+    c_lat = solve3(A, b_lat)
+    if not c_lon or not c_lat:
+        return None
+    return (c_lon, c_lat)
+
+
+def geocode_system_nodes(
+    sys_id: str,
+    compact_nodes: list,
+    compact_edges: list,
+    stations: list[dict],
+) -> list[list[float] | None]:
+    """Attach WGS-84 [lon, lat] to every station and interpolate virtual bend nodes for morphing."""
+    bbox = SYSTEM_GEO_BBOX.get(sys_id)
+    if not bbox:
+        return [None] * len(compact_nodes)
+
+    w, s, e, n = bbox
+    osm_elements = ensure_osm_stations()
+    overrides = STATION_GEO_OVERRIDES.get(sys_id, {})
+
+    by_zh: dict[str, list[dict]] = defaultdict(list)
+    by_en: dict[str, list[dict]] = defaultdict(list)
+    for el in osm_elements:
+        lon = el.get("lon") if "lon" in el else (el.get("center") or {}).get("lon")
+        lat = el.get("lat") if "lat" in el else (el.get("center") or {}).get("lat")
+        if lon is None or lat is None or not (w <= lon <= e and s <= lat <= n):
+            continue
+        tags = el.get("tags") or {}
+        is_tram = tags.get("railway") == "tram_stop" or tags.get("station") == "tram"
+        pt = {"lon": float(lon), "lat": float(lat), "is_tram": is_tram}
+        seen_zh: set[str] = set()
+        seen_en: set[str] = set()
+        for k in ("name", "name:zh", "name:zh-Hans", "name:zh-Hant", "name:yue", "alt_name", "official_name", "short_name"):
+            val = tags.get(k, "")
+            if not val:
+                continue
+            for part in re.split(r"[;/|]", val):
+                for strip_p in (False, True):
+                    nz = _norm_zh(part, strip_parens=strip_p)
+                    if nz and nz not in seen_zh and any("\u4e00" <= ch <= "\u9fff" for ch in nz):
+                        seen_zh.add(nz)
+                        by_zh[nz].append(pt)
+        for k in ("name:en", "int_name", "name", "alt_name:en"):
+            val = tags.get(k, "")
+            if not val:
+                continue
+            for part in re.split(r"[;/|]", val):
+                for strip_p in (False, True):
+                    ne = _norm_en(part, strip_parens=strip_p)
+                    if ne and ne not in seen_en:
+                        seen_en.add(ne)
+                        by_en[ne].append(pt)
+
+    st_by_id = {st["id"]: st for st in stations}
+
+    def lookup_candidates(zh: str, en: str) -> list[dict]:
+        for strip_p in (False, True):
+            nz = _norm_zh(zh, strip_parens=strip_p)
+            if nz and nz in by_zh:
+                return by_zh[nz]
+        for strip_p in (False, True):
+            ne = _norm_en(en, strip_parens=strip_p)
+            if ne and ne in by_en:
+                return by_en[ne]
+        return []
+
+    # Pass 1: collect unambiguous anchors to fit affine (x, y) -> (lon, lat)
+    affine_samples: list[tuple[float, float, float, float]] = []
+    node_candidates: dict[int, list[dict]] = {}
+    pinned: dict[int, tuple[float, float]] = {}
+
+    for idx, node in enumerate(compact_nodes):
+        if node[2] != 1 or not node[3]:
+            continue
+        x, y = float(node[0]), float(node[1])
+        st_id, zh, en, line_list = node[3][0], node[3][1], node[3][2], node[3][3]
+        st_obj = st_by_id.get(st_id)
+        if st_obj and st_obj.get("geo"):
+            lon, lat = float(st_obj["geo"][0]), float(st_obj["geo"][1])
+            pinned[idx] = (lon, lat)
+            affine_samples.append((x, y, lon, lat))
+            continue
+        ov = overrides.get(_norm_zh(zh)) or overrides.get(_norm_zh(zh, strip_parens=True))
+        if ov:
+            pinned[idx] = ov
+            affine_samples.append((x, y, ov[0], ov[1]))
+            continue
+        cands = lookup_candidates(zh, en)
+        if not cands:
+            continue
+        node_candidates[idx] = cands
+        # Check if all candidates are tightly clustered (< ~0.01 deg ~ 1 km)
+        lons = [c["lon"] for c in cands]
+        lats = [c["lat"] for c in cands]
+        if max(lons) - min(lons) < 0.015 and max(lats) - min(lats) < 0.015:
+            mlon = sum(lons) / len(lons)
+            mlat = sum(lats) / len(lats)
+            pinned[idx] = (mlon, mlat)
+            affine_samples.append((x, y, mlon, mlat))
+
+    affine = _fit_affine(affine_samples)
+
+    def predict(x: float, y: float) -> tuple[float, float] | None:
+        if not affine:
+            return None
+        (a, b, c), (d, e_c, f) = affine
+        return (a * x + b * y + c, d * x + e_c * y + f)
+
+    # Pass 2: disambiguate remaining multi-candidate stations using affine prediction + rail type
+    for idx, cands in node_candidates.items():
+        if idx in pinned:
+            continue
+        node = compact_nodes[idx]
+        x, y = float(node[0]), float(node[1])
+        line_list = node[3][3] if node[3] else []
+        is_tram_station = bool(line_list) and all(lid.startswith("th") or lid.startswith("tnh") or lid == "lrl" for lid in line_list)
+        pred = predict(x, y)
+        if pred:
+            plon, plat = pred
+            best = min(
+                cands,
+                key=lambda c: ((c["lon"] - plon) ** 2 + (c["lat"] - plat) ** 2)
+                + (0.002 if (c["is_tram"] != is_tram_station) else 0.0),
+            )
+            pinned[idx] = (best["lon"], best["lat"])
+        else:
+            pinned[idx] = (cands[0]["lon"], cands[0]["lat"])
+
+    # Pass 3: harmonic relaxation on rail + transfer graph for virtual bend nodes & unmatched stations
+    adj: dict[int, set[int]] = defaultdict(set)
+    rail_nodes: set[int] = set()
+    for edge in compact_edges:
+        si, ti, _, st_code = edge[0], edge[1], edge[2], edge[3]
+        if st_code == "r":
+            continue
+        adj[si].add(ti)
+        adj[ti].add(si)
+        rail_nodes.add(si)
+        rail_nodes.add(ti)
+
+    coords: dict[int, tuple[float, float]] = dict(pinned)
+    unpinned_rail = [idx for idx in rail_nodes if idx not in pinned]
+
+    # Seed unpinned nodes with affine prediction before relaxation so convergence is fast & clean
+    for idx in unpinned_rail:
+        pred = predict(float(compact_nodes[idx][0]), float(compact_nodes[idx][1]))
+        if pred:
+            coords[idx] = pred
+
+    for _ in range(120):
+        max_delta = 0.0
+        for idx in unpinned_rail:
+            nbrs = [coords[nb] for nb in adj[idx] if nb in coords]
+            if not nbrs:
+                continue
+            nl = sum(p[0] for p in nbrs) / len(nbrs)
+            na = sum(p[1] for p in nbrs) / len(nbrs)
+            old = coords.get(idx)
+            if old:
+                delta = abs(nl - old[0]) + abs(na - old[1])
+                if delta > max_delta:
+                    max_delta = delta
+            coords[idx] = (nl, na)
+        if max_delta < 1e-6:
+            break
+
+    # Populate station.geo and parallel schematic.nodeGeo
+    node_geo: list[list[float] | None] = [None] * len(compact_nodes)
+    for idx, (lon, lat) in coords.items():
+        node_geo[idx] = [round(lon, 5), round(lat, 5)]
+
+    # Ensure every station node (even isolated ones) has a geo point via affine fallback
+    for idx, node in enumerate(compact_nodes):
+        if node[2] == 1 and node[3]:
+            if node_geo[idx] is None:
+                pred = predict(float(node[0]), float(node[1]))
+                if pred:
+                    node_geo[idx] = [round(pred[0], 5), round(pred[1], 5)]
+            st_obj = st_by_id.get(node[3][0])
+            if st_obj and node_geo[idx] is not None:
+                st_obj["geo"] = node_geo[idx]
+
+    matched_st = sum(1 for idx in pinned if compact_nodes[idx][2] == 1)
+    total_st = len(stations)
+    print(f"  [geocode] {sys_id}: {matched_st}/{total_st} stations matched directly, {len(unpinned_rail)} bend/infill nodes interpolated")
+    return node_geo
+
+
 def is_in_static_legend(sys_id: str, x: float, y: float) -> bool:
     if sys_id == "hong-kong":
         return x < -120 and y > 335
@@ -387,7 +683,7 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
     # Pre-index small/medium text nodes so unnamed station nodes (whose labels were
     # placed as separate text elements to dodge dense tracks, e.g. Lo Wu, Shenzhen North)
     # inherit their exact Chinese/English names automatically.
-    SKIP_LABEL_TEXTS = {"停止对外服务", "Service Suspended", "暂停服务", "未开通", "地铁", "Metro"}
+    SKIP_LABEL_TEXTS = {"停止对外服务", "Service Suspended", "暂停服务", "未开通", "地铁", "Metro", "(", ")", "（", "）", "[", "]"}
     text_candidates = []
     for idx_n, n in enumerate(kept_nodes):
         a = n["attributes"]
@@ -580,6 +876,8 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
         round(max_y - min_y + pad * 2, 1),
     ]
 
+    node_geo = geocode_system_nodes(sys_id, compact_nodes, compact_edges, stations)
+
     overview = SYSTEM_OVERVIEW[sys_id]
     return {
         **overview,
@@ -595,6 +893,7 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
         "schematic": {
             "viewBox": vb,
             "nodes": compact_nodes,
+            "nodeGeo": node_geo,
             "edges": compact_edges,
         },
     }

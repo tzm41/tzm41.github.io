@@ -25,7 +25,7 @@
   <script src="../shared/theme-boot.js?v=65897940"></script>
   <link rel="stylesheet" href="../shared/tokens.css?v=b0d309e9">
   <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
-  <link rel="stylesheet" href="./styles.css?v=8bbd7c0d">
+  <link rel="stylesheet" href="./styles.css?v=068013a7">
 </head>
 <body>
   <header class="rail-topbar">
@@ -91,10 +91,16 @@
         <div class="info-card-slot hidden" id="system-info-card"></div>
 
         <div class="map-controls">
-          <button type="button" class="map-ctrl-btn map-ctrl-btn--wide" id="btn-zoom-region" title="Zoom out to Pearl River Delta geographic map">PRD Map &uarr;</button>
-          <button type="button" class="map-ctrl-btn" id="btn-zoom-in" title="Zoom in">+</button>
-          <button type="button" class="map-ctrl-btn" id="btn-zoom-out" title="Zoom out">&minus;</button>
-          <button type="button" class="map-ctrl-btn" id="btn-zoom-reset" title="Reset view">&#8634;</button>
+          <button type="button" class="map-ctrl-action" id="btn-zoom-region" title="Switch to Pearl River Delta geographic map">PRD Map &uarr;</button>
+          <div class="map-ctrl-row">
+            <div class="map-ctrl-group">
+              <button type="button" class="map-ctrl-btn" id="btn-zoom-reset" title="Reset view" aria-label="Reset view">&#8634;</button>
+            </div>
+            <div class="map-ctrl-group map-ctrl-group--stack">
+              <button type="button" class="map-ctrl-btn" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+              <button type="button" class="map-ctrl-btn" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -106,7 +112,18 @@
         <div class="region-layer-toggles" id="region-layer-toggles"></div>
       </div>
       <div class="info-card-slot hidden" id="region-info-card"></div>
-      <button type="button" class="region-city-prompt hidden" id="region-city-prompt"></button>
+      <div class="map-controls">
+        <button type="button" class="map-ctrl-action map-ctrl-action--accent hidden" id="region-city-prompt"></button>
+        <div class="map-ctrl-row">
+          <div class="map-ctrl-group">
+            <button type="button" class="map-ctrl-btn" id="btn-region-reset" title="Reset to PRD overview" aria-label="Reset to PRD overview">&#8634;</button>
+          </div>
+          <div class="map-ctrl-group map-ctrl-group--stack">
+            <button type="button" class="map-ctrl-btn" id="btn-region-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" class="map-ctrl-btn" id="btn-region-zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- View 3: Private My Travel Globe & Logbook (Signed-in only) -->
@@ -239,6 +256,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=b1d30d20"></script>
+  <script type="module" src="./app.js?v=09cb53a9"></script>
 </body>
 </html>

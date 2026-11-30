@@ -33,6 +33,16 @@ describe("Transit Explorer PRD data integrity", () => {
       assert.ok(Array.isArray(sys.schematic.viewBox) && sys.schematic.viewBox.length === 4);
 
       const stationSet = new Set(sys.stations.map((s) => s.id));
+      assert.ok(
+        Array.isArray(sys.schematic.nodeGeo) && sys.schematic.nodeGeo.length === sys.schematic.nodes.length,
+        `${id} schematic.nodeGeo must align 1:1 with schematic.nodes`
+      );
+      for (const st of sys.stations) {
+        assert.ok(
+          Array.isArray(st.geo) && st.geo.length === 2 && st.geo[0] >= 112 && st.geo[0] <= 115 && st.geo[1] >= 22 && st.geo[1] <= 24.5,
+          `${id}/${st.id} (${st.name_en}) missing or out-of-range WGS-84 geo`
+        );
+      }
       for (const line of sys.lines) {
         assert.match(line.color, /^#[0-9a-fA-F]{6}$/, `${id}/${line.id} invalid hex color ${line.color}`);
         assert.ok(line.name_en && line.name_en.trim(), `${id}/${line.id} missing name_en`);

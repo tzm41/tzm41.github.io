@@ -10,7 +10,7 @@
 import { escapeHtml } from "../shared/utils.js";
 import { BASEMAP_STYLES, loadMapLibre } from "./maplibre-loader.js";
 
-const PRD_DEFAULT = { center: [113.52, 22.86], zoom: 8.2 };
+const PRD_DEFAULT = { center: [113.58, 22.84], zoom: 9.0 };
 
 const LAYER_CONFIG = [
   { id: "hsr", label: "High-Speed Rail", colorLight: "#c43e2f", colorDark: "#ef6b57", system: null },
@@ -22,9 +22,9 @@ const LAYER_CONFIG = [
 ];
 
 const CITY_ZONES = [
-  { id: "gz-foshan", label: "Open GZ–Foshan Schematic", bounds: [112.85, 22.85, 113.68, 23.48], minZoom: 10.1 },
-  { id: "shenzhen", label: "Open Shenzhen Schematic", bounds: [113.76, 22.46, 114.48, 22.82], minZoom: 10.3 },
-  { id: "hong-kong", label: "Open Hong Kong Schematic", bounds: [113.83, 22.16, 114.38, 22.52], minZoom: 10.4 },
+  { id: "gz-foshan", label: "GZ–Foshan Schematic", bounds: [112.85, 22.85, 113.68, 23.48], minZoom: 9.8 },
+  { id: "shenzhen", label: "Shenzhen Schematic", bounds: [113.76, 22.46, 114.48, 22.82], minZoom: 10.1 },
+  { id: "hong-kong", label: "Hong Kong Schematic", bounds: [113.83, 22.16, 114.38, 22.52], minZoom: 10.2 },
 ];
 
 export function createRegionExplorer(containerEl, { onOpenSystem }) {
@@ -32,6 +32,9 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
   const togglesEl = containerEl.querySelector("#region-layer-toggles");
   const cardEl = containerEl.querySelector("#region-info-card");
   const cityPromptEl = containerEl.querySelector("#region-city-prompt");
+  const zoomInBtn = containerEl.querySelector("#btn-region-zoom-in");
+  const zoomOutBtn = containerEl.querySelector("#btn-region-zoom-out");
+  const resetBtn = containerEl.querySelector("#btn-region-reset");
 
   let map = null;
   let geoData = null;
@@ -372,7 +375,6 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
         attributionControl: false,
       });
 
-      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
       map.addControl(
         new maplibregl.AttributionControl({
           compact: true,
@@ -459,6 +461,17 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
     if (sid) onOpenSystem?.(sid, null);
   });
 
+  zoomInBtn?.addEventListener("click", () => map?.zoomIn({ duration: 240 }));
+  zoomOutBtn?.addEventListener("click", () => map?.zoomOut({ duration: 240 }));
+  resetBtn?.addEventListener("click", () => {
+    map?.easeTo({
+      center: PRD_DEFAULT.center,
+      zoom: PRD_DEFAULT.zoom,
+      duration: 500,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
+  });
+
   function applyMapStyleForTheme() {
     if (!map || appliedMapTheme === currentTheme) return;
     appliedMapTheme = currentTheme;
@@ -474,6 +487,37 @@ export function createRegionExplorer(containerEl, { onOpenSystem }) {
     preload() {
       // Soft preload MapLibre + GeoJSON when idle so zoom-out transition feels instant
       return ensureInit().catch(() => {});
+    },
+    async prepareForMorph({ center = null, zoom = null } = {}) {
+      await ensureInit();
+      map.resize();
+      if (appliedMapTheme !== currentTheme) {
+        applyMapStyleForTheme();
+      } else if (map.isStyleLoaded() && !map.getSource("prd-rail")) {
+        addRailLayersToMap();
+      }
+      map.jumpTo({
+        center: center || PRD_DEFAULT.center,
+        zoom: typeof zoom === "number" ? zoom : PRD_DEFAULT.zoom,
+      });
+      updateCitySchematicPrompt();
+      return true;
+    },
+    easeToOverview(duration = 680) {
+      if (!map) return;
+      map.easeTo({
+        center: PRD_DEFAULT.center,
+        zoom: PRD_DEFAULT.zoom,
+        duration,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+      });
+    },
+    projectPoint(lonLat) {
+      if (!map || !Array.isArray(lonLat)) return null;
+      return map.project(lonLat);
+    },
+    getMapRect() {
+      return mapEl.getBoundingClientRect();
     },
     async show({ center = null, zoom = null, easeOutFromSystem = null } = {}) {
       await ensureInit();

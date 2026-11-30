@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "v-1dbca926";
+const SW_VERSION = "v-8bc4c61c";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
@@ -29,7 +29,7 @@ const PRECACHE_URLS = [
   "/briefing/styles.css?v=a01291bb",
   "/weekly/styles.css?v=65f4410c",
   "/bookmarks/styles.css?v=0e266c50",
-  "/transit/styles.css?v=8bbd7c0d",
+  "/transit/styles.css?v=068013a7",
 ];
 
 const BYPASS_PATH_RE = /^\/(?:auth|user|markets|s)(?:\/|$)/;
