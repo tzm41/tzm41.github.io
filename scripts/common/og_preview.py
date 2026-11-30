@@ -376,7 +376,26 @@ def generate_static_site_ogs() -> None:
         url=f"{SITE_ORIGIN}/bookmarks/",
         image_url=f"{SITE_ORIGIN}/bookmarks/og-bookmarks.png?v=2",
     )
-    print("[og_preview] Updated static Home & Bookmarks OG cards & meta")
+
+    transit_html = _build_card_html(
+        date_label="Pearl River Delta",
+        title="Transit Explorer",
+        accent="#2559a8",
+        items=[
+            "Interactive metro schematics — GZ–Foshan, Shenzhen & Hong Kong MTR",
+            "PRD Geographic Rail Map — HSR, intercity & metro lines with smooth morphing",
+            "Private My Travel — 3D globe & passport logbook for flights, rail & ferries",
+        ],
+    )
+    _render_html_to_png(transit_html, REPO_ROOT / "transit" / "og-transit.png")
+    update_html_og_tags(
+        REPO_ROOT / "transit" / "index.html",
+        title="Transit Explorer — colintan.dev",
+        description="Interactive metro schematics, Pearl River Delta geographic rail map, and private personal travel visualization.",
+        url=f"{SITE_ORIGIN}/transit/",
+        image_url=f"{SITE_ORIGIN}/transit/og-transit.png?v=1",
+    )
+    print("[og_preview] Updated static Home, Bookmarks & Transit OG cards & meta")
 
 
 if __name__ == "__main__":

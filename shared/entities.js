@@ -357,6 +357,63 @@ const PERSON_PREFIX_STRIP_RE =
   /^(?:President|Prime Minister|Attorney General|Secretary|Chairman|Mayor|Governor|Pope|King|Queen|Justice|Judge|CEO|Sen\.-elect|Sen\.|Rep\.|Gov\.|Dr\.)\s+/i;
 const NON_INDEX_DOW_AFTER_RE = /^\s+(?:Chemical|Inc\.?|Corning|DuPont|AgroSciences)\b/i;
 
+const CITY_PLACE_KINDS = new Set([
+  "world_city",
+  "us_city",
+  "ca_city",
+  "ca_prov_city",
+  "cn_city",
+  "gd_city",
+]);
+const PARENT_REGION_KINDS = new Set(["us_state", "ca_province", "cn_province"]);
+const US_STATE_ABBR_AFTER_RE =
+  /^,\s+(?:A[LKSZR]|C[AOT]|D[CE]|F[LM]|G[AU]|HI|I[ADLN]|K[SY]|LA|M[ADEHINOPST]|N[CDEHJMVY]|O[HKR]|P[ARW]|RI|S[CD]|T[NX]|UT|V[AIT]|W[AIVY])(?:\b|(?=[.,;:\s)\]]|$))/;
+
+function hasMismatchedCityQualifierAt(text, endPos, place) {
+  const after = text.slice(endPos);
+  if (place.flagCode !== "us" && US_STATE_ABBR_AFTER_RE.test(after)) {
+    return true;
+  }
+  const commaMatch = /^,\s+/.exec(after);
+  if (commaMatch) {
+    const nextPos = endPos + commaMatch[0].length;
+    const nextHit = longestMatchAt(text, nextPos, BASE_ENTITY_TRIE);
+    const nextPlaceId = nextHit ? PLACE_ALIASES[nextHit.key] : null;
+    const nextPlace = nextPlaceId ? PLACE_META[nextPlaceId] : null;
+    if (nextPlace && nextPlace.flagCode && nextPlace.flagCode !== place.flagCode) {
+      if (PARENT_REGION_KINDS.has(nextPlace.kind)) return true;
+      if (nextPlace.kind === "country") {
+        const afterNext = text.slice(nextPos + nextHit.len);
+        if (!/^\s*(?:,|\band\b)/i.test(afterNext)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function isMismatchedCityQualifier(placeId, token, segment, matchEnd, fullText) {
+  const place = PLACE_META[placeId];
+  if (!place || !CITY_PLACE_KINDS.has(place.kind)) return false;
+  if (hasMismatchedCityQualifierAt(segment, matchEnd, place)) return true;
+  if (fullText && fullText !== segment) {
+    const isAscii = /^[\x00-\x7F]+$/.test(token);
+    const needLeft = isAscii && ASCII_WORD_CHAR_RE.test(token[0]);
+    const needRight = isAscii && ASCII_WORD_CHAR_RE.test(token[token.length - 1]);
+    let pos = fullText.indexOf(token);
+    while (pos !== -1) {
+      const end = pos + token.length;
+      if (
+        isWordBoundaryOk(fullText, pos, end, needLeft, needRight) &&
+        hasMismatchedCityQualifierAt(fullText, end, place)
+      ) {
+        return true;
+      }
+      pos = fullText.indexOf(token, end);
+    }
+  }
+  return false;
+}
+
 /**
  * Minimal Tier-2 safety net for legacy/untagged archives and high-collision short acronyms.
  * All other semantic disambiguation is delegated to Tier-1 LLM-assigned `entities[]`.
@@ -535,6 +592,9 @@ export function createEntityFormatter({
           domain = COMPANY_LOGOS[token];
           placeId = PLACE_ALIASES[token];
           party = US_PARTY_TAGS[token];
+          if (placeId && isMismatchedCityQualifier(placeId, token, segment, idx + token.length, fullText)) {
+            placeId = undefined;
+          }
         }
       }
 
@@ -684,7 +744,7 @@ export function createEntityFormatter({
     const seen = new Set();
     const runOpts = {
       _prepared: true,
-      _fullText: raw.replace(/\*\*/g, ""),
+      _fullText: opts._fullText || raw.replace(/\*\*/g, ""),
       ...resolveEntityContext(opts),
     };
     EXPLICIT_BOLD_RE.lastIndex = 0;

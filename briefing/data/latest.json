@@ -5434,7 +5434,13 @@
       "sentiment": "positive",
       "continued_from_prior": false,
       "is_afternoon": false,
-      "entities": []
+      "entities": [
+        {
+          "mention": "Melbourne",
+          "type": "none",
+          "canonical_name": "Melbourne, Florida"
+        }
+      ]
     },
     {
       "id": "story-princess-kate-middleton-shares-what-inspired-her-through-cancer-rec-a8dae5",

@@ -284,7 +284,10 @@ export function renderDailyStoryCard(
   const rightSlot =
     metaRightHtml || (toggleBtn ? `<div class="news-meta-actions">${toggleBtn}</div>` : "");
   const sourcesHtml = (story.sources || []).map(renderSourceChip).join("");
-  const entityOpts = story.entities?.length ? { entities: story.entities } : {};
+  const storyFullText = `${story.headline || ""} ${story.summary || ""} ${story.why_it_matters || ""}`.replace(/\*\*/g, "");
+  const entityOpts = story.entities?.length
+    ? { entities: story.entities, _fullText: storyFullText }
+    : { _fullText: storyFullText };
   const calloutHtml = story.why_it_matters
     ? `<div class="why-box"><strong>Why it matters:</strong> ${formatter.highlightSummaryHtml(story.why_it_matters, entityOpts)}</div>`
     : "";
@@ -325,7 +328,10 @@ export function renderWeeklyStoryCard(
     innerOnly = false,
   } = {}
 ) {
-  const entityOpts = item.entities?.length ? { entities: item.entities } : {};
+  const itemFullText = `${item.headline || ""} ${item.summary || ""} ${item.takeaway || ""}`.replace(/\*\*/g, "");
+  const entityOpts = item.entities?.length
+    ? { entities: item.entities, _fullText: itemFullText }
+    : { _fullText: itemFullText };
   const isLongRead = section === "long_reads";
   const headlineUrl = safeUrl(item.sources?.[0]?.url);
   const headlineText = formatter.formatEntitiesInPlain(item.headline, new Set(), false, entityOpts);

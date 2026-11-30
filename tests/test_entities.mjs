@@ -149,6 +149,46 @@ describe("Entity formatter & edition-level LLM identity overlays", () => {
     const accentEl = { dataset: { wikiTitle: "Darwin Núñez" } };
     assert.equal(buildEntityWikiUrl(accentEl), "https://en.wikipedia.org/wiki/Darwin_N%C3%BA%C3%B1ez");
   });
+
+  it("does not mis-tag foreign cities when qualified by a different country's state or province", () => {
+    const fmt = createEntityFormatter();
+
+    const melbourneFl = fmt.highlightSummaryHtml(
+      "Flood recovery assistance for residents in Melbourne, Florida."
+    );
+    assert.doesNotMatch(melbourneFl, /data-country-code="city-melbourne"/);
+    assert.match(melbourneFl, /data-country-code="us-12"/);
+
+    const melbourneAbbr = fmt.highlightSummaryHtml("Disaster loans in Melbourne, FL.");
+    assert.doesNotMatch(melbourneAbbr, /data-country-code="city-melbourne"/);
+
+    const headlineWithStoryCtx = fmt.formatEntitiesInPlain(
+      "SBA Launches Flood Recovery Assistance for Melbourne Small Businesses",
+      new Set(),
+      false,
+      {
+        _fullText:
+          "SBA Launches Flood Recovery Assistance for Melbourne Small Businesses The SBA announced assistance in Melbourne, Florida.",
+      }
+    );
+    assert.doesNotMatch(headlineWithStoryCtx, /data-country-code="city-melbourne"/);
+
+    const parisTx = fmt.highlightSummaryHtml("A storm hit Paris, Texas overnight.");
+    assert.doesNotMatch(parisTx, /data-country-code="city-paris"/);
+    assert.match(parisTx, /data-country-code="us-48"/);
+
+    const londonOn = fmt.highlightSummaryHtml("Transit upgrades in London, Ontario.");
+    assert.doesNotMatch(londonOn, /data-country-code="city-london"/);
+    assert.match(londonOn, /data-country-code="can-on"/);
+
+    const melbourneAu = fmt.highlightSummaryHtml("Concerts in Melbourne, Australia drew crowds.");
+    assert.match(melbourneAu, /data-country-code="city-melbourne"/);
+    assert.match(melbourneAu, /data-country-code="au"/);
+
+    const cityList = fmt.highlightSummaryHtml("Flights between Melbourne, Tokyo, and Singapore.");
+    assert.match(cityList, /data-country-code="city-melbourne"/);
+    assert.match(cityList, /data-country-code="city-tokyo"/);
+  });
 });
 
 describe("Share-card CORS-safe icon URL rewriting", () => {
