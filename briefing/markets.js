@@ -860,9 +860,15 @@ export function createMarketsController({
         tip.innerHTML = timeText
           ? `<span class="spark-tip-time">${escapeHtml(timeText)}</span> ${escapeHtml(valText)}`
           : escapeHtml(valText);
-        const pctLeft = Math.max(18, Math.min(82, (ptX / w) * 100));
-        tip.style.left = `${pctLeft.toFixed(1)}%`;
         tip.classList.remove("hidden");
+        const tipW = tip.offsetWidth;
+        const half = tipW / 2;
+        const rawX = (ptX / w) * rect.width;
+        const clampedX =
+          tipW >= rect.width
+            ? rect.width / 2
+            : Math.max(half, Math.min(rect.width - half, rawX));
+        tip.style.left = `${clampedX.toFixed(1)}px`;
       }
       wrap.classList.add("hovering");
     };
