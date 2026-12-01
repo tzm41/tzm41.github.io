@@ -278,7 +278,7 @@ export function renderDailyStoryCard(
     ? `<span class="continued-pill" title="Substantially similar to a story from yesterday">From yesterday</span>`
     : "";
   const toggleBtn = continued
-    ? `<button type="button" class="card-toggle-btn" aria-expanded="false">Expand &#9662;</button>`
+    ? `<button type="button" class="card-toggle-btn" aria-expanded="false">More &#9662;</button>`
     : "";
 
   const rightSlot =

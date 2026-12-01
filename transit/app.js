@@ -85,16 +85,31 @@ function applyTheme(pref, { persist = false } = {}) {
 /* ---------- URL Sync ---------- */
 function syncUrl() {
   const url = new URL(location.href);
-  url.searchParams.set("view", currentView);
-  if (currentView === "system") {
-    url.searchParams.set("system", currentSystemId);
-    if (selectedLineId) url.searchParams.set("line", selectedLineId);
-    else url.searchParams.delete("line");
-    if (selectedStationId) url.searchParams.set("station", selectedStationId);
-    else url.searchParams.delete("station");
-  } else {
+  const defaultSys = indexData?.default_system || "gz-foshan";
+  const isDefaultState =
+    currentView === "system" &&
+    currentSystemId === defaultSys &&
+    !selectedLineId &&
+    !selectedStationId;
+
+  if (isDefaultState) {
+    url.searchParams.delete("view");
+    url.searchParams.delete("system");
     url.searchParams.delete("line");
     url.searchParams.delete("station");
+  } else {
+    url.searchParams.set("view", currentView);
+    if (currentView === "system") {
+      url.searchParams.set("system", currentSystemId);
+      if (selectedLineId) url.searchParams.set("line", selectedLineId);
+      else url.searchParams.delete("line");
+      if (selectedStationId) url.searchParams.set("station", selectedStationId);
+      else url.searchParams.delete("station");
+    } else {
+      url.searchParams.delete("system");
+      url.searchParams.delete("line");
+      url.searchParams.delete("station");
+    }
   }
   history.replaceState(null, "", url);
 }

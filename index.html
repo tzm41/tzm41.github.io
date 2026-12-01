@@ -75,7 +75,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px max(20px, env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+      padding: 24px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px));
+    }
+
+    .site-footer {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px max(20px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
     }
 
     .hub-stack {
@@ -291,6 +315,10 @@
       </div>
     </div>
   </main>
+
+  <footer class="site-footer" aria-label="Additional tools">
+    <a class="footer-link" href="/transit/">Transit Explorer &rarr;</a>
+  </footer>
 
   <script type="module" src="./home.js?v=c28aaedf"></script>
 </body>

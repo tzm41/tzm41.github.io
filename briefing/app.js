@@ -577,6 +577,104 @@ function renderNewsCard(story, badgeLabel, continued, showEditionTag = false, bo
   });
 }
 
+const COLLAPSED_STACK_SIZE = 3;
+
+function getGridColumnCount(gridEl) {
+  if (!gridEl || gridEl.offsetParent === null) return 0;
+  const tracks = getComputedStyle(gridEl).gridTemplateColumns;
+  if (!tracks || tracks === "none") return 1;
+  return Math.max(1, tracks.trim().split(/\s+/).length);
+}
+
+/**
+ * Pack collapsed ("From yesterday") cards into `.news-stack` wrappers ONLY for
+ * open slots in a row that also contains a full-height fresh card. Any collapsed
+ * cards on a row with no full-height card stay as direct grid items so they flow
+ * across separate columns on desktop.
+ */
+function layoutCollapsedStacks(gridEl, force = false) {
+  const cols = getGridColumnCount(gridEl);
+  if (!cols) return;
+  if (!force && gridEl.dataset.packedCols === String(cols)) return;
+  gridEl.dataset.packedCols = String(cols);
+
+  const cards = [];
+  for (const child of [...gridEl.children]) {
+    if (child.classList.contains("news-stack")) {
+      cards.push(...child.querySelectorAll(":scope > article.news-card"));
+    } else if (child.matches("article.news-card")) {
+      cards.push(child);
+    }
+  }
+  if (!cards.length) return;
+
+  const fresh = [];
+  const collapsed = [];
+  for (const card of cards) {
+    if (card.querySelector(".continued-pill")) {
+      collapsed.push(card);
+    } else {
+      fresh.push(card);
+    }
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const card of fresh) frag.appendChild(card);
+
+  const remainder = fresh.length % cols;
+  const openSlots = remainder > 0 ? cols - remainder : 0;
+
+  if (cols > 1 && openSlots > 0 && collapsed.length > openSlots) {
+    const packCount = Math.min(collapsed.length, openSlots * COLLAPSED_STACK_SIZE);
+    let cursor = 0;
+    for (let slot = 0; slot < openSlots; slot += 1) {
+      const remainingSlots = openSlots - slot;
+      const take = Math.ceil((packCount - cursor) / remainingSlots);
+      const slice = collapsed.slice(cursor, cursor + take);
+      cursor += take;
+      if (slice.length > 1) {
+        const stack = document.createElement("div");
+        stack.className = "news-stack";
+        for (const c of slice) stack.appendChild(c);
+        frag.appendChild(stack);
+      } else if (slice.length === 1) {
+        frag.appendChild(slice[0]);
+      }
+    }
+    for (let i = cursor; i < collapsed.length; i += 1) {
+      frag.appendChild(collapsed[i]);
+    }
+  } else {
+    for (const card of collapsed) frag.appendChild(card);
+  }
+
+  gridEl.replaceChildren(frag);
+}
+
+const newsGridResizeObserver =
+  typeof ResizeObserver === "function"
+    ? new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          layoutCollapsedStacks(entry.target);
+        }
+      })
+    : null;
+
+/**
+ * Render story cards with "From yesterday" (collapsed) cards sorted last.
+ */
+function renderStoryGrid(stories, renderOne, isContinued) {
+  const fresh = [];
+  const continued = [];
+  for (const story of stories) {
+    (isContinued(story) ? continued : fresh).push(story);
+  }
+  return (
+    fresh.map((s) => renderOne(s, false)).join("") +
+    continued.map((s) => renderOne(s, true)).join("")
+  );
+}
+
 function renderNews(stories = []) {
   ttsRegistry.clearSection("top_news");
   const filtered =
@@ -590,14 +688,16 @@ function renderNews(stories = []) {
   }
 
   const priorTop = state.priorBriefing?.top_news || [];
-  els.newsGrid.innerHTML = filtered
-    .map((story) =>
-      renderNewsCard(story, story.category, isContinuedFromPrior(story, priorTop), true, {
+  els.newsGrid.innerHTML = renderStoryGrid(
+    filtered,
+    (story, continued) =>
+      renderNewsCard(story, story.category, continued, true, {
         section: "top_news",
         badge: story.category || "News",
-      })
-    )
-    .join("");
+      }),
+    (story) => isContinuedFromPrior(story, priorTop)
+  );
+  layoutCollapsedStacks(els.newsGrid, true);
 }
 
 function renderConflicts(conflicts = {}) {
@@ -937,20 +1037,23 @@ function renderLocalNews(regions = []) {
   if (!stories.length) {
     els.localNewsGrid.innerHTML = `<div class="empty-state">No local news stories available for ${escapeHtml(activeRegion.name)} in this edition.</div>`;
   } else {
-    els.localNewsGrid.innerHTML = stories
-      .map((story) => {
+    els.localNewsGrid.innerHTML = renderStoryGrid(
+      stories,
+      (story, continued) => {
         const tag = resolveLocalStoryTag(story);
-        return renderNewsCard(story, tag, isContinuedFromPrior(story, priorLocal), false, {
+        return renderNewsCard(story, tag, continued, false, {
           section: "local_news",
           region: activeRegion.id,
           lang: useEn ? "en" : "native",
           badge: tag,
         });
-      })
-      .join("");
+      },
+      (story) => isContinuedFromPrior(story, priorLocal)
+    );
   }
 
   setLocalExpanded(state.localExpanded);
+  if (state.localExpanded) layoutCollapsedStacks(els.localNewsGrid, true);
 }
 
 function renderAll(briefing) {
@@ -1126,6 +1229,10 @@ async function bootstrap() {
 
   initScrollSpy();
   initSparklineHover();
+  if (newsGridResizeObserver) {
+    if (els.newsGrid) newsGridResizeObserver.observe(els.newsGrid);
+    if (els.localNewsGrid) newsGridResizeObserver.observe(els.localNewsGrid);
+  }
   initEntityOverlays({
     getCompanyFacts: () => state.companyFacts,
     getCountryLeaders: () => state.countryLeaders,
@@ -1247,7 +1354,7 @@ async function bootstrap() {
     if (!card) return;
     const collapsed = card.classList.toggle("is-collapsed");
     btn.setAttribute("aria-expanded", String(!collapsed));
-    btn.innerHTML = collapsed ? "Expand &#9662;" : "Collapse &#9652;";
+    btn.innerHTML = collapsed ? "More &#9662;" : "Less &#9652;";
   });
 
   // News category filters (click active filter again to reset to All)

@@ -101,7 +101,7 @@ Consolidated UX, visual, interaction, and architectural requirements across the 
 - **Top News (`#news`):**
   - Category filter pills (`World`, `Economy`, `Tech`, `Policy`, `Science`, no `All` button — clicking the active filter resets to all).
   - `Morning` / `Afternoon` edition badges.
-  - Stories substantially similar to yesterday's edition (evaluated via Latin words + CJK character bigrams, ignoring bare 4-digit years) load collapsed with a `From yesterday` pill and `Expand ▾` button.
+  - Stories substantially similar to yesterday's edition (evaluated via Latin words + CJK character bigrams, ignoring bare 4-digit years) load collapsed with a `From yesterday` pill and a fixed-width `More ▾` / `Less ▴` toggle (equal widths so the badge row never re-wraps on expand). Collapsed cards keep the exact padding of regular cards (tag row and headline align), are sorted after all fresh stories, and on desktop only stack into `.news-stack` cells (up to 3 per cell) when sharing a row with a full-height card; otherwise they flow across separate columns. Same behavior applies to Local News.
 - **Stock Market Trends (`#markets`, collapsed by default):**
   - Freshness dot beside live market timestamp: Green (`< 45m`), Amber (`45m–3h`), Red (`> 3h`); live updates served exclusively via first-party Cloudflare Worker (`/markets`) + static `markets_live.json` (no untrusted public CORS relays).
   - **Fear & Greed Index:** Compact bar gauge (`FEAR & GREED`, `Prev Close`, `1W Ago`, `1M Ago`).
