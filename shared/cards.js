@@ -383,6 +383,39 @@ export function renderWeeklyStoryCard(
  * Render Around the World (Geology / Cuisine) discovery card.
  * Supports both Weekly map popover/mobile (`variant: "popover"`) and Bookmarks card (`variant: "card"`).
  */
+/**
+ * Build a maps URL that opens the coordinate in the OS default maps app when
+ * supported (Apple Maps on iOS/iPadOS/macOS, `geo:` intent on Android) and
+ * falls back to Google Maps on other desktop/web platforms.
+ */
+export function buildMapsUrl(
+  lat,
+  lon,
+  label = "",
+  ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : ""
+) {
+  const latNum = Number(lat);
+  const lonNum = Number(lon);
+  if (!Number.isFinite(latNum) || !Number.isFinite(lonNum)) {
+    return "https://www.google.com/maps";
+  }
+  const latStr = latNum.toFixed(5).replace(/\.?0+$/, "");
+  const lonStr = lonNum.toFixed(5).replace(/\.?0+$/, "");
+  const cleanLabel = String(label || "").trim();
+
+  if (/Android/i.test(ua)) {
+    const q = cleanLabel
+      ? `${latStr},${lonStr}(${encodeURIComponent(cleanLabel)})`
+      : `${latStr},${lonStr}`;
+    return `geo:${latStr},${lonStr}?q=${q}`;
+  }
+  if (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)) {
+    const q = encodeURIComponent(cleanLabel || `${latStr},${lonStr}`);
+    return `https://maps.apple.com/?ll=${latStr},${lonStr}&q=${q}`;
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${latStr},${lonStr}`;
+}
+
 export function renderAroundTheWorldCard(
   item,
   {
@@ -427,7 +460,9 @@ export function renderAroundTheWorldCard(
       ${item.region ? `<span>&middot; ${escapeHtml(item.region)}</span>` : ""}
     </div>
   `;
-  const coordsPillHtml = `<span class="geo-fact-coords"><svg class="geo-pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>${escapeHtml(coords)}</span>`;
+  const mapsUrl = buildMapsUrl(Number(item.lat ?? 0), Number(item.lon ?? 0), item.place || item.title || "");
+  const mapsExternalAttrs = mapsUrl.startsWith("https://") ? ` target="_blank" rel="noopener noreferrer"` : "";
+  const coordsPillHtml = `<a class="geo-fact-coords" href="${escapeHtml(mapsUrl)}"${mapsExternalAttrs} title="Open ${escapeHtml(coords)} in Maps" aria-label="Open ${escapeHtml(item.place || coords)} (${escapeHtml(coords)}) in Maps"><svg class="geo-pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>${escapeHtml(coords)}</a>`;
 
   if (variant === "popover") {
     const wikiHtml = wikiUrl

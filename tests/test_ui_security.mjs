@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { escapeHtml, safeUrl, sanitizeHttpUrl } from "../shared/utils.js";
 import { lookupSourceBias, renderSourceChip } from "../shared/ui.js";
+import { buildMapsUrl } from "../shared/cards.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -115,5 +116,26 @@ describe("CSP & repository security hygiene", () => {
     const gitignore = fs.readFileSync(path.join(REPO_ROOT, ".gitignore"), "utf8");
     assert.match(gitignore, /^\.wrangler\/$/m);
     assert.match(gitignore, /^workers\/\*\*\/\.wrangler\/$/m);
+  });
+});
+
+describe("Around the World maps coordinate URLs", () => {
+  it("targets Apple Maps on iOS/macOS, geo: intent on Android, and Google Maps fallback elsewhere", () => {
+    assert.equal(
+      buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"),
+      "https://maps.apple.com/?ll=35.6762,139.6503&q=Tokyo"
+    );
+    assert.equal(
+      buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"),
+      "https://maps.apple.com/?ll=35.6762,139.6503&q=Tokyo"
+    );
+    assert.equal(
+      buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (Linux; Android 15; Pixel 9)"),
+      "geo:35.6762,139.6503?q=35.6762,139.6503(Tokyo)"
+    );
+    assert.equal(
+      buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"),
+      "https://www.google.com/maps/search/?api=1&query=35.6762,139.6503"
+    );
   });
 });
