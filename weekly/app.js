@@ -917,6 +917,9 @@ function bindWorldMapEvents() {
     if (next === worldKindFilter) return;
     applyWorldKindFilter(next, { rerender: true });
     setPreference("world_kind_filter", worldKindFilter);
+    if (window.matchMedia?.("(max-width: 780px)")?.matches) {
+      document.getElementById("around-world")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
 }
 

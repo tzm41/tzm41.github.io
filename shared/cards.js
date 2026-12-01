@@ -393,7 +393,7 @@ export function buildMapsUrl(
   lon,
   label = "",
   ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "",
-  zoom = 9,
+  zoom = 11,
   maxTouchPoints = typeof navigator !== "undefined" ? navigator.maxTouchPoints || 0 : 0
 ) {
   const latNum = Number(lat);
@@ -404,7 +404,7 @@ export function buildMapsUrl(
   const latStr = latNum.toFixed(5).replace(/\.?0+$/, "");
   const lonStr = lonNum.toFixed(5).replace(/\.?0+$/, "");
   const cleanLabel = String(label || "").trim();
-  const z = Number.isFinite(Number(zoom)) ? Math.max(2, Math.min(22, Math.round(Number(zoom)))) : 9;
+  const z = Number.isFinite(Number(zoom)) ? Math.max(2, Math.min(22, Math.round(Number(zoom)))) : 11;
 
   if (/Android/i.test(ua)) {
     const q = cleanLabel
