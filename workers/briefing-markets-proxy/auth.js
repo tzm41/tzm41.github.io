@@ -407,9 +407,26 @@ export async function verifyGoogleIdToken(idToken, env, options = {}) {
 
   return {
     sub: payload.sub,
+    email: typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "",
     name: sanitizeName(payload.name),
     picture: sanitizePicture(payload.picture),
   };
+}
+
+/**
+ * Check whether a verified Google account email is listed in the Worker secret
+ * `FAMILY_TREE_EMAILS` (comma-separated, case-insensitive). Never leaks emails.
+ */
+export function isFamilyEmail(email, env) {
+  if (typeof email !== "string" || !email.trim()) return false;
+  const raw = env?.FAMILY_TREE_EMAILS;
+  if (typeof raw !== "string" || !raw.trim()) return false;
+  const target = email.trim().toLowerCase();
+  const allowed = raw
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return allowed.includes(target);
 }
 
 async function getHmacKey(env) {
@@ -440,7 +457,7 @@ function getSessionVersion(env) {
 /**
  * Mint a zero-PII HS256 session JWT (no email stored).
  */
-export async function mintSessionToken({ uid, name = "", picture = "", orig_iat }, env, nowSec) {
+export async function mintSessionToken({ uid, name = "", picture = "", family = false, orig_iat }, env, nowSec) {
   if (typeof uid !== "string" || !UID_RE.test(uid)) {
     throw new AuthError(500, "invalid_uid", "Invalid uid format.");
   }
@@ -460,6 +477,7 @@ export async function mintSessionToken({ uid, name = "", picture = "", orig_iat 
     exp,
     name: sanitizeName(name),
     picture: sanitizePicture(picture),
+    ...(family ? { family: true } : {}),
   };
 
   const headerB64 = base64UrlEncodeBytes(textEncoder.encode(JSON.stringify(header)));
@@ -524,6 +542,7 @@ export async function verifySessionToken(token, env, nowSec) {
     exp: payload.exp,
     name: sanitizeName(payload.name),
     picture: sanitizePicture(payload.picture),
+    family: Boolean(payload.family),
   };
 }
 
@@ -543,6 +562,7 @@ export async function maybeRefreshSession(session, env, nowSec) {
         uid: session.uid,
         name: session.name,
         picture: session.picture,
+        family: Boolean(session.family),
         orig_iat: session.orig_iat,
       },
       env,

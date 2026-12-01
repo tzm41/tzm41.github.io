@@ -21,6 +21,7 @@ import {
   AuthError,
   deriveUid,
   extractBearerToken,
+  isFamilyEmail,
   maybeRefreshSession,
   mintSessionToken,
   verifyGoogleIdToken,
@@ -678,8 +679,9 @@ async function handleAuthAndUserRoutes(request, env, url) {
         }
       }
 
+      const family = isFamilyEmail(verified.email, env);
       const minted = await mintSessionToken(
-        { uid, name: verified.name, picture: verified.picture },
+        { uid, name: verified.name, picture: verified.picture, family },
         env
       );
       return authJsonResponse(
@@ -690,6 +692,7 @@ async function handleAuthAndUserRoutes(request, env, url) {
             uid,
             name: minted.payload.name,
             picture: minted.payload.picture,
+            ...(family ? { family: true } : {}),
           },
         },
         200,
@@ -715,6 +718,7 @@ async function handleAuthAndUserRoutes(request, env, url) {
             uid: session.uid,
             name: session.name,
             picture: session.picture,
+            ...(session.family ? { family: true } : {}),
           },
           expires_at: refreshed ? refreshed.exp : session.exp,
         },

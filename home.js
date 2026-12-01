@@ -5,7 +5,7 @@
 
 import { syncThemeColorMeta } from "./shared/utils.js";
 import { bindBookmarkCountBadge } from "./shared/bookmarks.js";
-import { initAuth, setPreference } from "./shared/auth.js";
+import { getUser, initAuth, setPreference } from "./shared/auth.js";
 import { initPwa } from "./shared/pwa.js";
 
 const switcher = document.getElementById("theme-switcher");
@@ -57,12 +57,23 @@ media?.addEventListener?.("change", () => {
 bindBookmarkCountBadge(countEl, { format: (n) => String(n) });
 initPwa();
 
+const familyTreeLink = document.getElementById("family-tree-link");
+
+function syncFamilyTreeLink(user) {
+  familyTreeLink?.classList.toggle("hidden", !user?.family);
+}
+
 initAuth({
   mountEl: document.getElementById("auth-mount"),
   bookmarksHref: "/bookmarks/",
+  onAuthChange(user) {
+    syncFamilyTreeLink(user);
+  },
   onPreferencesApplied(prefs) {
     if (prefs?.theme && ["system", "light", "dark"].includes(prefs.theme)) {
       applyHomeTheme(prefs.theme, { persist: true });
     }
   },
 });
+
+syncFamilyTreeLink(getUser());
