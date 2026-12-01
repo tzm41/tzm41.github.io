@@ -385,14 +385,16 @@ export function renderWeeklyStoryCard(
  */
 /**
  * Build a maps URL that opens the coordinate in the OS default maps app when
- * supported (Apple Maps on iOS/iPadOS/macOS, `geo:` intent on Android) and
- * falls back to Google Maps on other desktop/web platforms.
+ * supported (`maps://` on macOS desktop, Universal Link `maps.apple.com` on
+ * iOS/iPadOS, `geo:` intent on Android) and falls back to Google Maps elsewhere.
  */
 export function buildMapsUrl(
   lat,
   lon,
   label = "",
-  ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : ""
+  ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "",
+  zoom = 9,
+  maxTouchPoints = typeof navigator !== "undefined" ? navigator.maxTouchPoints || 0 : 0
 ) {
   const latNum = Number(lat);
   const lonNum = Number(lon);
@@ -402,16 +404,22 @@ export function buildMapsUrl(
   const latStr = latNum.toFixed(5).replace(/\.?0+$/, "");
   const lonStr = lonNum.toFixed(5).replace(/\.?0+$/, "");
   const cleanLabel = String(label || "").trim();
+  const z = Number.isFinite(Number(zoom)) ? Math.max(2, Math.min(22, Math.round(Number(zoom)))) : 9;
 
   if (/Android/i.test(ua)) {
     const q = cleanLabel
       ? `${latStr},${lonStr}(${encodeURIComponent(cleanLabel)})`
       : `${latStr},${lonStr}`;
-    return `geo:${latStr},${lonStr}?q=${q}`;
+    return `geo:${latStr},${lonStr}?z=${z}&q=${q}`;
   }
-  if (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)) {
+  const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && maxTouchPoints > 1);
+  if (isIos) {
     const q = encodeURIComponent(cleanLabel || `${latStr},${lonStr}`);
-    return `https://maps.apple.com/?ll=${latStr},${lonStr}&q=${q}`;
+    return `https://maps.apple.com/?ll=${latStr},${lonStr}&q=${q}&z=${z}`;
+  }
+  if (/Macintosh|Mac OS X/i.test(ua)) {
+    const q = encodeURIComponent(cleanLabel || `${latStr},${lonStr}`);
+    return `maps://?ll=${latStr},${lonStr}&q=${q}&z=${z}`;
   }
   return `https://www.google.com/maps/search/?api=1&query=${latStr},${lonStr}`;
 }
