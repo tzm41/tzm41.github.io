@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T15:05:53Z",
+  "updated_at": "2026-12-01T01:01:42Z",
   "window_days": 7,
   "editions": [
     "2026-11-30",
@@ -9,6 +9,25 @@
     "2026-11-26"
   ],
   "items": [
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-u-s-warns-companies-of-significant-deterioration-in-china-s-investm-9bbd7f",
+      "headline": "U.S. Warns Companies of 'Significant Deterioration' in China's Investment Climate",
+      "urls": [
+        "https://www.aljazeera.com/economy/2026/11/30/us-warns-of-significant-deterioration-in-chinas-investment-climate",
+        "https://thehill.com/homenews/administration/6249989-us-warns-companies-china-risk"
+      ],
+      "tokens": [
+        "china",
+        "climate",
+        "companies",
+        "deterioration",
+        "investment",
+        "significant",
+        "warns"
+      ]
+    },
     {
       "date": "2026-11-30",
       "section": "top_news",
@@ -69,6 +88,28 @@
     {
       "date": "2026-11-30",
       "section": "top_news",
+      "id": "story-lebanon-arrests-former-syrian-general-wanted-over-chemical-attacks-886049",
+      "headline": "Lebanon Arrests Former Syrian General Wanted Over Chemical Attacks and Austin Tice",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cmly74nvjglzo",
+        "https://www.npr.org/2026/11/30/nx-s1-6058220/syria-general-hassan-arrest-austin-tice"
+      ],
+      "tokens": [
+        "arrests",
+        "attacks",
+        "austin",
+        "chemical",
+        "former",
+        "general",
+        "lebanon",
+        "syrian",
+        "tice",
+        "wanted"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
       "id": "story-kim-jong-un-to-visit-china-for-second-summit-with-xi-jinping-https-45600e",
       "headline": "Kim Jong Un to Visit China for Second Summit With Xi Jinping",
       "urls": [
@@ -101,6 +142,26 @@
         "israel",
         "stabilisation",
         "strains"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-houthis-claim-drone-strike-on-private-gas-facility-in-southern-saud-4274b0",
+      "headline": "Houthis Claim Drone Strike on Private Gas Facility in Southern Saudi Arabia",
+      "urls": [
+        "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack"
+      ],
+      "tokens": [
+        "arabia",
+        "claim",
+        "drone",
+        "facility",
+        "houthis",
+        "private",
+        "saudi",
+        "southern",
+        "strike"
       ]
     },
     {
@@ -139,6 +200,26 @@
         "libya",
         "rejects",
         "sarkozy"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "section": "top_news",
+      "id": "story-anthropic-clarifies-ai-has-not-broken-encryption-after-cryptic-pape-6f6b69",
+      "headline": "Anthropic Clarifies AI Has Not Broken Encryption After Cryptic Paper Sparks Alarm",
+      "urls": [
+        "https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption",
+        "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
+      ],
+      "tokens": [
+        "alarm",
+        "anthropic",
+        "broken",
+        "clarifies",
+        "cryptic",
+        "encryption",
+        "paper",
+        "sparks"
       ]
     },
     {

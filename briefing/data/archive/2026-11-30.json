@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T15:01:10Z",
+  "generated_at": "2026-12-01T01:01:41Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -84,8 +84,154 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-12-01T01:01:41Z",
+    "bullets": [
+      {
+        "text": "Anthropic clarifies its AI **has not broken current encryption standards** after a cryptic researcher post sparked cybersecurity alarm.",
+        "points": [
+          {
+            "text": "Anthropic researchers reported a **theoretical lattice-encryption attack** that experts say poses no immediate public risk, after engineer *Steve Weis* posted a link to a \"Cryptography Incident Review Group\" site.",
+            "category": "Tech",
+            "sentiment": "slightly_negative"
+          }
+        ],
+        "category": "Tech",
+        "sentiment": "slightly_negative"
+      },
+      {
+        "text": "Lebanon arrests former Syrian general *Bassam al-Hassan*, while Yemen's Houthis claim a drone strike on a Saudi gas facility.",
+        "points": [
+          {
+            "text": "Lebanese authorities **arrested former Syrian general *Bassam al-Hassan***, a senior adviser to ousted President *Bashar al-Assad* wanted for chemical weapons attacks and the kidnapping of U.S. journalist *Austin Tice*.",
+            "category": "World",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "Yemen's Houthis **claimed a drone attack** that struck a private gas facility in southern Saudi Arabia.",
+            "category": "World",
+            "sentiment": "negative"
+          }
+        ],
+        "category": "World",
+        "sentiment": "neutral"
+      },
+      {
+        "text": "The Trump administration warns U.S. firms of **deteriorating business risks in China**, while a federal judge halts *Nidal Hasan*'s execution.",
+        "points": [
+          {
+            "text": "A joint U.S. government advisory warned of a **\"significant deterioration\" in China's investment climate**, citing recent decrees from Beijing's State Council.",
+            "category": "Policy",
+            "sentiment": "slightly_negative"
+          },
+          {
+            "text": "A U.S. judge **temporarily halted the military execution** of Fort Hood shooter *Nidal Hasan*, which President *Donald Trump* had approved in October.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "Policy",
+        "sentiment": "slightly_negative"
+      },
+      {
+        "text": "U.S. equities **extended gains into the close**, with the Nasdaq up 1.45% and all 11 S&P sectors finishing green as volatility eased.",
+        "points": [
+          {
+            "text": "The **Nasdaq climbed 1.45% to 24,479.21** and the **S&P 500 rose 0.65% to 7,344.73**, led by Alphabet (+7.18%) and Tesla (+3.02%) while the VIX fell **7.77% to 21.96**.",
+            "category": "Economy",
+            "sentiment": "positive"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "positive"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "story-anthropic-clarifies-ai-has-not-broken-encryption-after-cryptic-pape-6f6b69",
+      "category": "Tech",
+      "headline": "Anthropic Clarifies AI Has Not Broken Encryption After Cryptic Paper Sparks Alarm",
+      "summary": "Anthropic clarified on Monday that its AI systems have not broken current encryption standards after software engineer *Steve Weis* posted a cryptic link to a \"Cryptography Incident Review Group\" site listing researchers from Stanford, MIT, and IBM Research. While the company identified a **theoretical method to crack advanced lattice-based encryption**, cybersecurity experts emphasized the finding poses **no immediate risk to the public** and may never be practically usable.",
+      "why_it_matters": "The episode highlights how even theoretical AI-assisted cryptanalysis can trigger rapid market and security anxiety before practical exploitability is established.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-lebanon-arrests-former-syrian-general-wanted-over-chemical-attacks-886049",
+      "category": "World",
+      "headline": "Lebanon Arrests Former Syrian General Wanted Over Chemical Attacks and Austin Tice",
+      "summary": "Lebanese authorities arrested *Bassam al-Hassan*, a former Syrian general who oversaw Syria's chemical weapons program and served as a senior adviser to ousted President *Bashar al-Assad*. *Hassan* is wanted for **crimes against humanity** and is allegedly linked to the 2012 kidnapping of missing American journalist *Austin Tice*.",
+      "why_it_matters": "The arrest marks a rare breakthrough in pursuing senior Assad-era officials and could yield new intelligence on *Tice*'s fate and Syria's chemical weapons network.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/11/30/nx-s1-6058220/syria-general-hassan-arrest-austin-tice"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-u-s-warns-companies-of-significant-deterioration-in-china-s-investm-9bbd7f",
+      "category": "Policy",
+      "headline": "U.S. Warns Companies of 'Significant Deterioration' in China's Investment Climate",
+      "summary": "The Trump administration issued a joint advisory on Monday warning U.S. businesses of a **\"significant deterioration\" in China's operating and investment environment**. Involving the State Department and Department of Homeland Security, the advisory cites a series of recent decrees from China's State Council that heighten legal and compliance risks for foreign firms.",
+      "why_it_matters": "Formal government risk advisories raise compliance costs and accelerate supply-chain diversification away from China for U.S. multinationals.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/11/30/us-warns-of-significant-deterioration-in-chinas-investment-climate?traffic_source=rss"
+        },
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/administration/6249989-us-warns-companies-china-risk/"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-houthis-claim-drone-strike-on-private-gas-facility-in-southern-saud-4274b0",
+      "category": "World",
+      "headline": "Houthis Claim Drone Strike on Private Gas Facility in Southern Saudi Arabia",
+      "summary": "Yemen's Houthi movement claimed responsibility on Monday for a **drone attack that struck a private gas facility** in southern Saudi Arabia. The strike comes amid escalating regional hostilities tied to the broader Iran conflict and renewed cross-border security threats.",
+      "why_it_matters": "Renewed strikes on Saudi energy infrastructure risk widening regional conflict and adding geopolitical risk premiums to Gulf energy supplies.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack?traffic_source=rss"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
     {
       "id": "story-amazon-launches-ai-native-quick-office-suite-to-rival-microsoft-and-2308f7",
       "category": "Tech",
@@ -244,8 +390,8 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. equities opened higher on Monday, with the **Nasdaq gaining 0.76% to 24,312.84** and the **S&P 500 rising 0.42% to 7,328.35**, while the **VIX declined 3.11% to 23.07**. Energy (+1.25%) and Technology (+1.04%) led sector gains—buoyed by Alphabet (+2.75%), Tesla (+1.78%), and Amazon (+1.11%) even as Nvidia dipped 1.24%—while Consumer Staples (-1.23%) lagged, the **10-year Treasury yield held elevated at 4.95%**, WTI crude rose 1.05% to **$83.95**, Bitcoin slid 1.62% to **$58,988.53**, and the Fear & Greed Index remained in **Fear at 31.7**.",
-    "regime_tag": "Mixed",
+    "narrative": "U.S. stocks closed broadly higher on Monday, with the **Nasdaq advancing 1.45% to 24,479.21** and the **S&P 500 gaining 0.65% to 7,344.73** while the **VIX dropped 7.77% to 21.96**. All 11 S&P sectors finished in positive territory—led by Technology (+2.80%) and Consumer Discretionary (+2.11%) alongside surges in Alphabet (+7.18%), Tesla (+3.02%), and Amazon (+2.17%)—even as the **10-year Treasury yield stayed elevated at 4.92%**, WTI crude slipped 0.64% to **$82.55**, Bitcoin dipped 1.05% to **$59,328.58**, and the Fear & Greed Index remained in **Fear at 29.1**.",
+    "regime_tag": "Risk-On",
     "watchlist": [
       {
         "symbol": "^GSPC",
@@ -5438,7 +5584,10 @@
         {
           "mention": "Melbourne",
           "type": "none",
-          "canonical_name": "Melbourne, Florida"
+          "canonical_name": "Melbourne, Florida",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": ""
         }
       ]
     },
