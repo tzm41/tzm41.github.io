@@ -123,11 +123,11 @@ describe("Around the World maps coordinate URLs", () => {
   it("targets Apple Maps Universal Link on iOS/iPadOS, maps:// on macOS, geo: on Android, and Google Maps elsewhere", () => {
     assert.equal(
       buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", 9, 5),
-      "https://maps.apple.com/?ll=35.6762,139.6503&q=Tokyo&z=9"
+      "https://maps.apple.com/?ll=35.6762,139.6503&z=9"
     );
     assert.equal(
       buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 9, 5),
-      "https://maps.apple.com/?ll=35.6762,139.6503&q=Tokyo&z=9"
+      "https://maps.apple.com/?ll=35.6762,139.6503&z=9"
     );
     assert.equal(
       buildMapsUrl(35.6762, 139.6503, "Tokyo", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 9, 0),

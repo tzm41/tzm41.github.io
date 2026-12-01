@@ -414,8 +414,7 @@ export function buildMapsUrl(
   }
   const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && maxTouchPoints > 1);
   if (isIos) {
-    const q = encodeURIComponent(cleanLabel || `${latStr},${lonStr}`);
-    return `https://maps.apple.com/?ll=${latStr},${lonStr}&q=${q}&z=${z}`;
+    return `https://maps.apple.com/?ll=${latStr},${lonStr}&z=${z}`;
   }
   if (/Macintosh|Mac OS X/i.test(ua)) {
     const q = encodeURIComponent(cleanLabel || `${latStr},${lonStr}`);
