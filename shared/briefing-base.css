@@ -1845,8 +1845,24 @@ h3 {
 }
 
 .geo-fact-coords {
-  font-size: 10.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
   color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.geo-pin-ico {
+  width: 10.5px;
+  height: 10.5px;
+  flex-shrink: 0;
   opacity: 0.85;
 }
 

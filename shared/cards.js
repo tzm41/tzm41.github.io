@@ -425,9 +425,9 @@ export function renderAroundTheWorldCard(
       ${flagHtml}
       <span class="geo-fact-place">${escapeHtml(item.place)}</span>
       ${item.region ? `<span>&middot; ${escapeHtml(item.region)}</span>` : ""}
-      <span class="geo-fact-coords">(${escapeHtml(coords)})</span>
     </div>
   `;
+  const coordsPillHtml = `<span class="geo-fact-coords"><svg class="geo-pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>${escapeHtml(coords)}</span>`;
 
   if (variant === "popover") {
     const wikiHtml = wikiUrl
@@ -446,6 +446,7 @@ export function renderAroundTheWorldCard(
         <div class="geo-fact-tags">
           <span class="geo-kind-badge is-${kind}">${kindLabel}</span>
         </div>
+        ${coordsPillHtml}
         ${ttsHtml || wikiHtml ? `<div class="geo-fact-foot-actions">${ttsHtml}${wikiHtml}</div>` : ""}
       </div>
     `;
@@ -460,9 +461,7 @@ export function renderAroundTheWorldCard(
     subheaderHtml: `${locRowHtml}${mediaHtml}`,
     headlineHtml: formatter.formatEntitiesInPlain(item.title),
     summaryHtml: `<p class="news-summary">${formatter.highlightSummaryHtml(item.fact)}</p>`,
-    sourcesHtml: wikiUrl
-      ? `<a class="geo-fact-wiki" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia &nearr;</a>`
-      : "",
+    sourcesHtml: `${coordsPillHtml}${wikiUrl ? `<a class="geo-fact-wiki" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer">Wikipedia &nearr;</a>` : ""}`,
     ttsHtml,
     footerHtml,
   });

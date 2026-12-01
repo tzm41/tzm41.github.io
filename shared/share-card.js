@@ -715,6 +715,9 @@ function extractStandardCardContent(cardEl) {
     }
   }
 
+  const coordsEl = cardEl.querySelector(".geo-fact-coords");
+  const coordsText = coordsEl ? coordsEl.textContent.replace(/\s+/g, " ").trim() : "";
+
   const hideWorldImages =
     typeof document !== "undefined" &&
     document.documentElement?.classList?.contains("hide-world-images");
@@ -727,6 +730,7 @@ function extractStandardCardContent(cardEl) {
   return {
     badgeText,
     badgeTone,
+    coordsText,
     mediaSrc,
     titleTokens,
     bodyTokens,
@@ -735,6 +739,45 @@ function extractStandardCardContent(cardEl) {
     sourceText: sourceNames.slice(0, 3).join(" · "),
     editionDate: getEditionDateText(cardEl),
   };
+}
+
+function drawCoordsPill(ctx, x, y, text, palette) {
+  ctx.save();
+  ctx.font = `500 10.5px ${FONT_MONO}`;
+  const textW = ctx.measureText(text).width;
+  const padX = 7;
+  const iconW = 10;
+  const gap = 4;
+  const pillW = padX * 2 + iconW + gap + textW;
+  const pillH = 20;
+
+  drawRoundedRect(ctx, x, y, pillW, pillH, 4);
+  ctx.fillStyle = palette.calloutBg;
+  ctx.fill();
+  ctx.strokeStyle = palette.border;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Crisp vector map-pin icon
+  const cx = x + padX + iconW / 2;
+  const cy = y + pillH / 2 - 1;
+  ctx.strokeStyle = palette.inkMuted;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(cx, cy - 1.5, 3.2, Math.PI * 0.85, Math.PI * 2.15, false);
+  ctx.lineTo(cx, cy + 5);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy - 1.5, 1.1, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = palette.inkMuted;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x + padX + iconW + gap, y + pillH / 2 + 0.5);
+  ctx.restore();
+  return pillH;
 }
 
 function drawCoverImage(ctx, img, x, y, w, h, r, borderColor) {
@@ -806,6 +849,8 @@ async function renderStandardCard(cardEl, palette) {
     calloutH = calloutLines.length * calloutSpec.lineHeight + calloutPadY * 2 - 4;
     middleH += calloutH + 16;
   }
+  const hasCoords = Boolean(content.coordsText);
+  if (hasCoords) middleH += 20 + 12;
   const footerH = 30;
   const naturalCardH = CARD_PAD_Y + topRowH + middleH + footerH + CARD_PAD_Y - 6;
   const minCardH = MIN_TOTAL_H - OUTER_PAD * 2;
@@ -847,6 +892,10 @@ async function renderStandardCard(cardEl, palette) {
     ctx.fill();
     drawLines(ctx, calloutLines, leftX + calloutPadX + 3, y + calloutPadY - 1, calloutSpec, iconMap, palette);
     y += calloutH + 16;
+  }
+  if (hasCoords) {
+    const pillH = drawCoordsPill(ctx, leftX, y, content.coordsText, palette);
+    y += pillH + 12;
   }
 
   const footerTopY = OUTER_PAD + cardH - (footerH + CARD_PAD_Y - 6);
