@@ -19,21 +19,32 @@ export const FALLBACK_HIGHLIGHT_RE =
 export const EXPLICIT_ITALIC_RE = /(?<!\*)\*([^*\n]+)\*(?!\*)/g;
 
 const NON_PERSON_TITLE_WORD =
-  "(?:Reinstatement|Leadership|Resignation|Nomination|Election|Administration|Succession|Investigation|Hearing|Policy|Orders?|Return|Ouster|Exit|Role|Office|Vote|Race|Campaign|Debate|Summit|Visit|Meeting|Statement|Scrutiny|Backlash|Reversal|Power|Term|Authority|Pardon|Veto|Cabinet|Approval|Polls?|Rules?|Ruling|Blocks?|Blocked|Strikes?|Struck|Signs?|Signed|Vetoes?|Vetoed|Faces?|Facing|Warns?|Warned|Urges?|Urged|Calls?|Called|Backs?|Backed|Rejects?|Rejected|Approves?|Approved|Dismisses?|Dismissed|Halts?|Halted|Upholds?|Upheld|Overturns?|Overturned|Allows?|Allowed|Bars?|Barred|Finds?|Found|Says?|Said|Tells?|Told|Slams?|Praises?|Meets?|Met|Visits?|Plans?|Seeks?|Pushes?|Moves?|Drops?|Opens?|Closes?|Ends?|Starts?|Launches?|Announces?|Unveils?|Proposes?|Defends?|Criticizes?|Accuses?|Targets?|Threatens?|Promises?|Vows?|Pledges?|Cites?|Names?|Picks?|Taps?|Fires?|Hires?|Quits?|Resigns?|Steps?|Takes?|Gives?|Gets?|Makes?|Sets?|Holds?|Wins?|Loses?|Leads?|Trails?|Violates?|Violated|Sues?|Sued|Indicts?|Indicted|Charges?|Charged|Decision|Verdict|Court|Panel|Bench|Bill|Act|Law|Plan|Deal|Talks|Move|Push|Bid|Case|Trial|Suit|Probe|Report|Review|Speech|Address|Remarks|Briefing|Press|News|Media|Team|Staff|Aides?|Allies|Critics|Supporters|Opponents|Rivals|Voters|Lawmakers|Senators|Democrats|Republicans|Officials|Leaders|Ministers|Justices|Judges|Federal|State|Local|National|Global|Foreign|Domestic|New|Top|Former|Acting|Interim|Chief|Senior|Junior|High|Supreme|Appeals|District|Circuit|Over|Under|With|Without|From|Into|Onto|Against|After|Before|During|Amid|Among|Between|Through|About|Around|Near|Behind|Beyond|Towards?|For|And|But|Or|Nor|Not|No|To|In|On|At|By|Of|As|Is|Are|Was|Were|Be|Been|Has|Have|Had|Will|Would|Could|Should|May|Might|Must|Can|That|This|Who|Whom|Whose|Which|What|When|Where|Why|How)\\b";
+  "(?:Reinstatement|Leadership|Resignation|Nomination|Election|Administration|Succession|Investigation|Hearing|Policy|Orders?|Ordered|Return|Returns?|Returned|Ouster|Exit|Role|Office|Vote|Race|Campaign|Debate|Summit|Visit|Visits?|Meeting|Statement|Scrutiny|Backlash|Reversal|Power|Term|Authority|Pardon|Pardons?|Pardoned|Veto|Cabinet|Approval|Polls?|Rules?|Ruling|Blocks?|Blocked|Strikes?|Struck|Signs?|Signed|Vetoes?|Vetoed|Faces?|Faced|Facing|Warns?|Warned|Urges?|Urged|Calls?|Called|Backs?|Backed|Rejects?|Rejected|Approves?|Approved|Dismisses?|Dismissed|Halts?|Halted|Upholds?|Upheld|Overturns?|Overturned|Allows?|Allowed|Bars?|Barred|Finds?|Found|Says?|Said|Tells?|Told|Slams?|Praises?|Meets?|Met|Plans?|Seeks?|Pushes?|Moves?|Drops?|Opens?|Closes?|Ends?|Starts?|Launches?|Announces?|Unveils?|Proposes?|Defends?|Criticizes?|Accuses?|Targets?|Threatens?|Promises?|Vows?|Pledges?|Cites?|Names?|Picks?|Taps?|Fires?|Hires?|Quits?|Resigns?|Steps?|Takes?|Gives?|Gets?|Makes?|Sets?|Holds?|Wins?|Loses?|Leads?|Trails?|Violates?|Violated|Sues?|Sued|Indicts?|Indicted|Charges?|Charged|Denies?|Denied|Testifies|Testified|Confirms?|Confirmed|Admits?|Admitted|Claims?|Claimed|Reveals?|Revealed|Refuses?|Refused|Declines?|Declined|Agrees?|Agreed|Reaches?|Reached|Passes?|Passed|Passing|Reports?|Reported|Posts?|Posted|Weighs?|Considers?|Prepares?|Aims?|Tries?|Tried|Wants?|Needs?|Hopes?|Fears?|Shows?|Joins?|Joined|Leaves?|Left|Appears?|Appeared|Bans?|Banned|Lifts?|Lifted|Extends?|Extended|Expands?|Expanded|Raises?|Raised|Lowers?|Lowered|Cuts?|Hikes?|Hiked|Buys?|Bought|Sells?|Sold|Sentences?|Sentenced|Blames?|Blamed|Condemns?|Condemned|Offers?|Offered|Asks?|Asked|Explains?|Insists?|Argues?|Suggests?|Signals?|Pulls?|Fights?|Beats?|Misses?|Rises?|Falls?|Surges?|Tumbles?|Plunges?|Jumps?|Soars?|Decision|Verdict|Court|Panel|Bench|Bill|Act|Law|Plan|Deal|Talks|Move|Push|Bid|Case|Trial|Suit|Probe|Report|Review|Speech|Address|Remarks|Briefing|Press|News|Media|Team|Staff|Aides?|Allies|Critics|Supporters|Opponents|Rivals|Voters|Lawmakers|Senators|Democrats|Republicans|Officials|Leaders|Ministers|Justices|Judges|Federal|State|Local|National|Global|Foreign|Domestic|New|Top|Former|Acting|Interim|Chief|Senior|Junior|High|Supreme|Appeals|District|Circuit|Over|Under|With|Without|From|Into|Onto|Against|After|Before|During|Amid|Among|Between|Through|About|Around|Near|Behind|Beyond|Towards?|For|And|But|Or|Nor|Not|No|To|In|On|At|By|Of|As|Is|Are|Was|Were|Be|Been|Has|Have|Had|Will|Would|Could|Should|May|Might|Must|Can|That|This|Who|Whom|Whose|Which|What|When|Where|Why|How)\\b";
 
 export const BASE_PERSON_NAMES = [];
 
-const PERSON_NAME_WORD = `(?!${NON_PERSON_TITLE_WORD})[A-ZÀ-Ý][a-zà-ÿ'-]+`;
-const PERSON_TITLE_PREFIX_PATTERN = `(?:President|Prime Minister|Pope|Sen\\.-elect|Sen\\.|Rep\\.|Gov\\.|Dr\\.)\\s+${PERSON_NAME_WORD}(?:\\s+${PERSON_NAME_WORD}){0,2}|(?:Attorney General|Secretary|Chairman|Mayor|Governor|Justice|Judge|CEO)\\s+${PERSON_NAME_WORD}\\s+${PERSON_NAME_WORD}(?:\\s+${PERSON_NAME_WORD})?`;
+const PERSON_NAME_WORD = `(?!${NON_PERSON_TITLE_WORD})[A-ZÀ-Ý][a-zà-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*`;
+const PERSON_TITLE_PREFIX_PATTERN = `(?<=\\b(?:President|Prime Minister|Pope|Sen\\.-elect|Sen\\.|Rep\\.|Gov\\.|Dr\\.)\\s+)${PERSON_NAME_WORD}(?:\\s+${PERSON_NAME_WORD}){0,2}|(?<=\\b(?:Attorney General|Secretary|Chairman|Mayor|Governor|Justice|Judge|CEO)\\s+)${PERSON_NAME_WORD}\\s+${PERSON_NAME_WORD}(?:\\s+${PERSON_NAME_WORD})?`;
+
+function isTitleCaseText(text) {
+  const words = String(text || "").match(/[A-Za-zÀ-ÿ]{4,}/g);
+  if (!words || words.length < 4) return false;
+  let titled = 0;
+  for (const w of words) {
+    if (/^[A-ZÀ-Ý]/.test(w)) titled += 1;
+  }
+  return titled / words.length >= 0.65;
+}
 
 export function compilePersonNameRegex(names) {
   const unique = [...new Set(names.filter(Boolean))].sort((a, b) => b.length - a.length);
-  if (!unique.length) return new RegExp(`(${PERSON_TITLE_PREFIX_PATTERN})`, "g");
+  const heuristicGroup = `(?<heuristic>${PERSON_TITLE_PREFIX_PATTERN})`;
+  if (!unique.length) return new RegExp(heuristicGroup, "g");
   const parts = unique.map((n) => {
     const esc = escapeRegex(n);
     return /^[\x00-\x7F\u00C0-\u024F]+$/.test(n) ? `\\b${esc}\\b` : esc;
   });
-  return new RegExp(`(${PERSON_TITLE_PREFIX_PATTERN}|${parts.join("|")})`, "g");
+  return new RegExp(`(?<known>${parts.join("|")})|${heuristicGroup}`, "g");
 }
 
 export let DEFAULT_PERSON_NAME_RE = compilePersonNameRegex(BASE_PERSON_NAMES);
@@ -680,9 +691,11 @@ export function createEntityFormatter({
 
     const personRe = getPersonRe() || DEFAULT_PERSON_NAME_RE;
     personRe.lastIndex = 0;
+    const isTitleCase = isTitleCaseText(segment);
     let out = "";
     let last = 0;
     for (const m of segment.matchAll(personRe)) {
+      if (isTitleCase && m.groups?.heuristic && !m.groups?.known) continue;
       const idx = m.index ?? 0;
       const explicit = entityMap?.get(m[0]);
       if (explicit && explicit.type !== "person") continue;

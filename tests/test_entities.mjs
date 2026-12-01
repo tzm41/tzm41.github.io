@@ -189,6 +189,29 @@ describe("Entity formatter & edition-level LLM identity overlays", () => {
     assert.match(cityList, /data-country-code="city-melbourne"/);
     assert.match(cityList, /data-country-code="city-tokyo"/);
   });
+
+  it("keeps honorific titles upright and avoids false person italics in Title Case headlines", () => {
+    const fmt = createEntityFormatter();
+    const jensen = fmt.highlightSummaryHtml(
+      "Nvidia CEO Jensen Huang Denies Passing Sensitive Info to Alleged Chinese Spy"
+    );
+    assert.match(
+      jensen,
+      /CEO <em class="person-mention"[^>]*data-wiki-title="Jensen Huang"[^>]*>Jensen Huang<\/em> Denies/
+    );
+    assert.doesNotMatch(jensen, /CEO Jensen Huang/);
+    assert.doesNotMatch(jensen, /Jensen Huang Denies/);
+
+    const judge = fmt.highlightSummaryHtml(
+      "U.S. Judge Pauses Planned Firing-Squad Execution of Fort Hood Attacker"
+    );
+    assert.doesNotMatch(judge, /person-mention/);
+
+    const anthropic = fmt.highlightSummaryHtml(
+      "Anthropic CEO Delays Model Training and Urges AI Guardrails as Shares Top $100"
+    );
+    assert.doesNotMatch(anthropic, /person-mention/);
+  });
 });
 
 describe("Share-card CORS-safe icon URL rewriting", () => {
