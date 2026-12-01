@@ -394,16 +394,31 @@ export function renderAroundTheWorldCard(
     ttsHtml = "",
     footerHtml = "",
     innerOnly = true,
+    imageAspect = null,
   } = {}
 ) {
-  const kind = item.kind === "cuisine" ? "cuisine" : "geology";
-  const kindLabel = kind === "cuisine" ? "Cuisine" : "Geology";
+  const kind = item.kind === "cuisine" ? "cuisine" : item.kind === "art" ? "art" : "geology";
+  const kindLabel = kind === "cuisine" ? "Cuisine" : kind === "art" ? "Art" : "Geology";
   const flagHtml = item.country_code ? renderCountryFlagImg(item.country_code.toLowerCase()) : "";
   const coords = fmtCoords(Number(item.lat ?? 0), Number(item.lon ?? 0));
   const wikiTitle = item.wiki_title || item.place || "";
   const wikiUrl = wikiTitle
     ? `https://en.wikipedia.org/wiki/${encodeURIComponent(String(wikiTitle).replace(/ /g, "_"))}`
     : "";
+  const rawImg = String(item.image_url || "").trim();
+  const safeImg = /^https:\/\//i.test(rawImg) ? safeUrl(rawImg) : "#";
+  const aspectStyle =
+    Number.isFinite(imageAspect) && imageAspect >= 1
+      ? ` style="aspect-ratio: ${Math.min(2.4, imageAspect).toFixed(3)}"`
+      : "";
+  const imgAttrs =
+    variant === "popover"
+      ? `decoding="sync" referrerpolicy="no-referrer"`
+      : `loading="lazy" decoding="async" referrerpolicy="no-referrer"`;
+  const mediaHtml =
+    safeImg !== "#"
+      ? `<div class="geo-fact-media"${aspectStyle}><img src="${safeImg}" alt="${escapeHtml(item.title || item.place || "")}" ${imgAttrs} /></div>`
+      : "";
 
   const locRowHtml = `
     <div class="geo-fact-loc-row">
@@ -424,12 +439,12 @@ export function renderAroundTheWorldCard(
         ${locRowHtml}
         ${showClose ? `<div class="geo-fact-head-actions"><button type="button" class="geo-fact-close" aria-label="Close card">&times;</button></div>` : ""}
       </div>
+      ${mediaHtml}
       <h4 class="geo-fact-title">${formatter.formatEntitiesInPlain(item.title)}</h4>
       <p class="geo-fact-body">${formatter.highlightSummaryHtml(item.fact)}</p>
       <div class="geo-fact-foot">
         <div class="geo-fact-tags">
           <span class="geo-kind-badge is-${kind}">${kindLabel}</span>
-          ${renderHashedTag(item.feature_type || kindLabel)}
         </div>
         ${ttsHtml || wikiHtml ? `<div class="geo-fact-foot-actions">${ttsHtml}${wikiHtml}</div>` : ""}
       </div>
@@ -442,7 +457,7 @@ export function renderAroundTheWorldCard(
     bookmarkHtml,
     headerHtml,
     badgeLabel: kindLabel,
-    subheaderHtml: locRowHtml,
+    subheaderHtml: `${locRowHtml}${mediaHtml}`,
     headlineHtml: formatter.formatEntitiesInPlain(item.title),
     summaryHtml: `<p class="news-summary">${formatter.highlightSummaryHtml(item.fact)}</p>`,
     sourcesHtml: wikiUrl

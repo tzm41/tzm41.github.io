@@ -20,6 +20,7 @@ import {
   showToast,
   syncButtonGroup,
   renderSourceHealth as renderSourceHealthStrip,
+  initGeoMediaLightbox,
 } from "../shared/ui.js";
 import {
   DEFAULT_PERSON_NAME_RE,
@@ -237,6 +238,7 @@ function renderDigest(ed) {
   }
   els.digestList.innerHTML = renderBriefBullets(bullets, "digest");
   ensurePanelShareButton(els.digestPanel, { date: ed.date, id: "sunday-digest", title: "Sunday Digest", enabled: true });
+  tts.syncUi();
 }
 
 function renderFeaturedQuote(ed) {
@@ -319,6 +321,7 @@ function renderLearningSection(secData, narrativeEl, gridEl, emptyMsg, sectionNa
     return;
   }
   gridEl.innerHTML = items.map((item) => renderLearningCard(item, sectionName)).join("");
+  tts.syncUi();
 }
 
 function parseMilestoneYear(raw) {
@@ -446,6 +449,7 @@ function renderHistoryMilestones(ed) {
     }
   }
 
+  ttsRegistry.clearSection("week_in_history");
   const renderCard = (entry, idx, row) => {
     const { m } = entry;
     const cardId = m.id || makeShareSlug(`${m.year || idx + 1}-${m.title || ""}`, "milestone");
@@ -456,6 +460,17 @@ function renderHistoryMilestones(ed) {
       title: m.title ? `${m.year} — ${m.title}` : "This Week in History",
       extraClass: "share-btn-solo",
     });
+    const ttsId = `week_in_history:${cardId}`;
+    const built = buildReaderText(
+      { headline: m.year ? `${m.year}, ${m.title || ""}` : m.title || "", summary: m.summary || "" },
+      { kind: "story" }
+    );
+    if (built.text) {
+      ttsRegistry.register("week_in_history", ttsId, built);
+    }
+    const ttsHtml = built.text
+      ? renderTtsCardButton(ttsId, { title: m.title || built.title, variant: "inline" })
+      : "";
     return `
       <article class="history-milestone" data-card-id="${escapeHtml(cardId)}" data-milestone-idx="${idx}" data-row="${row}" style="--m-order: ${idx + 1};">
         ${shareHtml}
@@ -464,7 +479,10 @@ function renderHistoryMilestones(ed) {
           ${m.date_label ? `<span class="milestone-date">${escapeHtml(m.date_label)}</span>` : ""}
         </div>
         <div class="milestone-body">
-          <h4 class="milestone-title">${formatEntitiesInPlain(m.title)}</h4>
+          <div class="milestone-head">
+            <h4 class="milestone-title">${formatEntitiesInPlain(m.title)}</h4>
+            ${ttsHtml}
+          </div>
           <p class="milestone-summary">${highlightSummaryHtml(m.summary)}</p>
         </div>
       </article>
@@ -537,6 +555,7 @@ function renderHistoryMilestones(ed) {
     historyConnectorObserver.observe(els.historyTimeline);
   }
   window.requestAnimationFrame(drawHistoryTimelineConnectors);
+  tts.syncUi();
 }
 
 /* ---------- Around the World — Interactive Geological Map ---------- */
@@ -606,17 +625,37 @@ let worldMapSvgReady = false;
 let worldMapEventsBound = false;
 let activeGeoId = null;
 let pinnedGeoId = null;
+let renderedPopoverId = null;
 let geoHideTimer = null;
 let currentGeoItems = [];
 let worldKindFilter = "all";
+const geoImageCache = new Map(); // url -> { img, ratio }
+
+function preloadGeoImages(items) {
+  if (document.documentElement.classList.contains("hide-world-images")) return;
+  for (const item of items || []) {
+    const url = String(item?.image_url || "").trim();
+    if (!url || geoImageCache.has(url)) continue;
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    const entry = { img, ratio: null };
+    img.addEventListener("load", () => {
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        entry.ratio = Math.max(1, img.naturalWidth / img.naturalHeight);
+      }
+    });
+    img.src = url;
+    geoImageCache.set(url, entry);
+  }
+}
 
 function itemGeoKind(item) {
-  return item?.kind === "cuisine" ? "cuisine" : "geology";
+  return item?.kind === "cuisine" ? "cuisine" : item?.kind === "art" ? "art" : "geology";
 }
 
 function buildGeoCardHtml(item, showClose = true) {
   const kind = itemGeoKind(item);
-  const kindLabel = kind === "cuisine" ? "Cuisine" : "Geology";
+  const kindLabel = kind === "cuisine" ? "Cuisine" : kind === "art" ? "Art" : "Geology";
   const wikiTitle = item.wiki_title || item.place || "";
   const wikiUrl = wikiTitle
     ? `https://en.wikipedia.org/wiki/${encodeURIComponent(String(wikiTitle).replace(/ /g, "_"))}`
@@ -639,13 +678,15 @@ function buildGeoCardHtml(item, showClose = true) {
   if (built.text) {
     ttsRegistry.register("around_the_world", ttsId, built);
   }
-  const ttsHtml = built.text ? renderTtsCardButton(ttsId, { title: built.title, variant: "card" }) : "";
+  const ttsHtml = built.text ? renderTtsCardButton(ttsId, { title: built.title, variant: "inline" }) : "";
+  const cachedRatio = item.image_url ? geoImageCache.get(item.image_url)?.ratio ?? null : null;
   return renderAroundTheWorldCard(item, {
     variant: "popover",
     formatter: entityFormatter,
     bookmarkHtml,
     ttsHtml,
     showClose,
+    imageAspect: cachedRatio,
   });
 }
 
@@ -678,42 +719,70 @@ function showGeoCard(item, { pin = false } = {}) {
   if (pin) pinnedGeoId = item.id;
   setGeoActiveState(item.id);
 
-  // Desktop floating popover
-  const isCuisine = itemGeoKind(item) === "cuisine";
-  els.worldMapPopover.classList.toggle("is-cuisine", isCuisine);
-  els.worldMapPopover.innerHTML = buildGeoCardHtml(item, true);
+  // Desktop floating popover (skip innerHTML rebuild when re-hovering the same pin to eliminate flicker)
+  const kind = itemGeoKind(item);
+  const sameRendered = renderedPopoverId === item.id && els.worldMapPopover.childElementCount > 0;
+  els.worldMapPopover.classList.toggle("is-cuisine", kind === "cuisine");
+  els.worldMapPopover.classList.toggle("is-art", kind === "art");
+  if (!sameRendered) {
+    els.worldMapPopover.innerHTML = buildGeoCardHtml(item, true);
+    renderedPopoverId = item.id;
+  }
   els.worldMapPopover.classList.remove("hidden");
 
-  // Position cleanly inside the map stage
-  const stageW = els.worldMapStage.clientWidth || WORLD_MAP_W;
-  const stageH = els.worldMapStage.clientHeight || WORLD_MAP_H;
-  const [px, py] = projectWorld(Number(item.lon ?? 0), Number(item.lat ?? 0));
-  const pinX = (px / WORLD_MAP_W) * stageW;
-  const pinY = (py / WORLD_MAP_H) * stageH;
-  const cardW = els.worldMapPopover.offsetWidth || 320;
-  const cardH = els.worldMapPopover.offsetHeight || 190;
-  const margin = 10;
+  // Position cleanly inside the map stage (and update aspect-ratio + position once image loads)
+  const positionPopover = () => {
+    const stageW = els.worldMapStage.clientWidth || WORLD_MAP_W;
+    const stageH = els.worldMapStage.clientHeight || WORLD_MAP_H;
+    const [px, py] = projectWorld(Number(item.lon ?? 0), Number(item.lat ?? 0));
+    const pinX = (px / WORLD_MAP_W) * stageW;
+    const pinY = (py / WORLD_MAP_H) * stageH;
+    const cardW = els.worldMapPopover.offsetWidth || 320;
+    const cardH = els.worldMapPopover.offsetHeight || 220;
+    const margin = 10;
 
-  let left = pinX > stageW * 0.52 ? pinX - cardW - 18 : pinX + 18;
-  left = Math.max(margin, Math.min(stageW - cardW - margin, left));
+    let left = pinX > stageW * 0.52 ? pinX - cardW - 18 : pinX + 18;
+    left = Math.max(margin, Math.min(stageW - cardW - margin, left));
 
-  let top = pinY > stageH * 0.56 ? pinY - cardH - 14 : pinY + 14;
-  top = Math.max(margin, Math.min(stageH - cardH - margin, top));
+    let top = pinY > stageH * 0.56 ? pinY - cardH - 14 : pinY + 14;
+    top = Math.max(margin, Math.min(stageH - cardH - margin, top));
 
-  els.worldMapPopover.style.left = `${Math.round(left)}px`;
-  els.worldMapPopover.style.top = `${Math.round(top)}px`;
+    els.worldMapPopover.style.left = `${Math.round(left)}px`;
+    els.worldMapPopover.style.top = `${Math.round(top)}px`;
+  };
+  positionPopover();
+  const popImg = els.worldMapPopover.querySelector(".geo-fact-media img");
+  if (popImg && !popImg.complete) {
+    popImg.addEventListener("load", positionPopover, { once: true });
+  }
 
   // Mobile docked card below map
   if (els.worldMapMobileSlot) {
-    els.worldMapMobileSlot.classList.toggle("is-cuisine", isCuisine);
-    els.worldMapMobileSlot.innerHTML = buildGeoCardHtml(item, true);
+    els.worldMapMobileSlot.classList.toggle("is-cuisine", kind === "cuisine");
+    els.worldMapMobileSlot.classList.toggle("is-art", kind === "art");
+    if (!sameRendered || els.worldMapMobileSlot.childElementCount === 0) {
+      els.worldMapMobileSlot.innerHTML = buildGeoCardHtml(item, true);
+    }
     els.worldMapMobileSlot.classList.remove("hidden");
   }
+  tts.syncUi();
 }
 
 function bindWorldMapEvents() {
   if (worldMapEventsBound) return;
   worldMapEventsBound = true;
+
+  // Hide cover image wrapper cleanly if an external thumbnail fails to load (CSP-safe)
+  els.worldMapCard?.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (img?.tagName === "IMG") {
+        img.closest(".geo-fact-media")?.remove();
+      }
+    },
+    true
+  );
 
   const scheduleHide = () => {
     if (pinnedGeoId) return;
@@ -845,7 +914,7 @@ function bindWorldMapEvents() {
 }
 
 function applyWorldKindFilter(kind, { rerender = true } = {}) {
-  const valid = ["all", "geology", "cuisine"].includes(kind) ? kind : "all";
+  const valid = ["all", "geology", "cuisine", "art"].includes(kind) ? kind : "all";
   worldKindFilter = valid;
   syncButtonGroup(els.worldKindFilter, (b) => b.dataset.kind === worldKindFilter, "aria-pressed");
   if (rerender && currentGeoItems.length) {
@@ -906,7 +975,9 @@ function renderWorldPinsAndLegend() {
 function renderAroundTheWorld(ed) {
   const items = ed.around_the_world || [];
   currentGeoItems = items;
+  renderedPopoverId = null;
   hideGeoCard(true);
+  preloadGeoImages(items);
 
   if (!items.length) {
     els.aroundWorldSection?.classList.add("hidden");
@@ -963,6 +1034,7 @@ function renderLongReads(ed) {
       });
     })
     .join("");
+  tts.syncUi();
 }
 
 function renderSourceHealth(health = {}) {
@@ -1066,8 +1138,11 @@ async function bootstrap() {
   initMasthead({ currentPage: "weekly" });
   initPwa();
   initTts();
+  initGeoMediaLightbox();
   state.showListen = Boolean(initialPrefs?.show_listen);
   setTtsEnabled(state.showListen);
+  state.showWorldImages = initialPrefs?.show_world_images !== false;
+  document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
   els.navBookmarksCount = document.getElementById("nav-bookmarks-count");
   const themeCtrl = initTheme(els.themeToggle, (_resolved, pref) => {
     setPreference("theme", pref);
@@ -1118,6 +1193,12 @@ async function bootstrap() {
       setPreference("show_listen", state.showListen);
       setTtsEnabled(state.showListen);
     },
+    getShowWorldImages: () => state.showWorldImages,
+    onShowWorldImagesChange: (nextOn) => {
+      state.showWorldImages = Boolean(nextOn);
+      setPreference("show_world_images", state.showWorldImages);
+      document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
+    },
     sections: [
       { id: "overview", label: "Sunday Digest", defaultCollapsed: false, setOpen: setOverviewOpen },
       { id: "science", label: "Science & Discovery", defaultCollapsed: false, setOpen: setScienceOpen },
@@ -1155,7 +1236,7 @@ async function bootstrap() {
       }
       if (
         prefs.world_kind_filter &&
-        ["all", "geology", "cuisine"].includes(prefs.world_kind_filter) &&
+        ["all", "geology", "cuisine", "art"].includes(prefs.world_kind_filter) &&
         prefs.world_kind_filter !== worldKindFilter
       ) {
         applyWorldKindFilter(prefs.world_kind_filter, { rerender: true });
@@ -1175,6 +1256,11 @@ async function bootstrap() {
         state.showListen = prefs.show_listen;
         sectionSettings.syncShowListen(state.showListen);
         setTtsEnabled(state.showListen);
+      }
+      if (typeof prefs.show_world_images === "boolean" && prefs.show_world_images !== state.showWorldImages) {
+        state.showWorldImages = prefs.show_world_images;
+        sectionSettings.syncShowWorldImages(state.showWorldImages);
+        document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
       }
     },
   });

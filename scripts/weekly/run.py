@@ -5,9 +5,13 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
+
+import httpx
 
 from ..common.entity_store import finalize_edition_entities
 from .config import ARCHIVE_DIR, DATA_DIR, INDEX_PATH, LATEST_PATH, MAX_ARCHIVE_WEEKS
@@ -116,9 +120,10 @@ def _build_synthesis_instructions(target_date: str, week_label: str) -> str:
         "For every item in 'digest', populate the required 'points' array with 1-3 standalone `{text, category, sentiment}` bullet objects.\n"
         "4. Populate 'this_week_in_history' with 4 genuine, well-verified historical, scientific, or artistic anniversaries "
         f"that occurred during the calendar dates covered by {week_label}.\n"
-        "5. Populate 'around_the_world' with 10-11 geographically well-spaced entries across all continents: "
-        "6 surprising geological fun facts (kind='geology') and 4-5 iconic regional dishes/culinary traditions (kind='cuisine'), "
-        "each with accurate decimal lat/lon coordinates, ISO 2-letter country_code, wiki_title, and no places/dishes listed in recently_shown_3_editions.\n"
+        "5. Populate 'around_the_world' with 12-14 geographically well-spaced entries across all continents: "
+        "4-5 surprising geological fun facts (kind='geology'), 4 iconic regional dishes/culinary traditions (kind='cuisine'), "
+        "and 4 notable art or music pieces/traditions (kind='art' — iconic paintings, sculptures, architecture, compositions, or regional musical genres), "
+        "each with accurate decimal lat/lon coordinates, ISO 2-letter country_code, exact English wiki_title, and no places/dishes/works listed in recently_shown_3_editions.\n"
         "6. Populate 'featured_quote' with a real, accurately attributed quote from a scientist, artist, historian, or writer "
         "that resonates with this week's theme_title.\n"
         "7. Output raw JSON conforming strictly to synthesis_schema."
@@ -172,6 +177,64 @@ async def fetch_only(out_path_str: str, date_str: str | None = None) -> None:
     print(f"[weekly] Wrote raw bundle to {out_path}")
 
 
+WIKI_SUMMARY_URL = "https://en.wikipedia.org/api/rest_v1/page/summary/{title}"
+WIKI_THUMB_SIZE_RE = re.compile(r"/(\d+)px-")
+
+
+async def _fetch_wiki_thumbnail(client: httpx.AsyncClient, wiki_title: str) -> str:
+    title = str(wiki_title or "").strip().replace(" ", "_")
+    if not title:
+        return ""
+    try:
+        resp = await client.get(WIKI_SUMMARY_URL.format(title=quote(title, safe="()_'-")))
+        if resp.status_code != 200:
+            return ""
+        data = resp.json()
+        thumb = ((data.get("thumbnail") or {}).get("source") or "").split("?")[0].strip()
+        if not thumb or not thumb.startswith("https://"):
+            return ""
+        # Skip SVG/icon placeholders (e.g. map pins or coats of arms)
+        if ".svg" in thumb.lower():
+            return ""
+        # Upgrade to Wikimedia's standard 960px (or 500px) thumbnail bucket for crisp Retina & share cards
+        orig_w = int((data.get("originalimage") or {}).get("width") or 0)
+        if WIKI_THUMB_SIZE_RE.search(thumb):
+            for target_w in (960, 500):
+                if orig_w and orig_w < target_w:
+                    continue
+                candidate = WIKI_THUMB_SIZE_RE.sub(f"/{target_w}px-", thumb, count=1)
+                if candidate == thumb:
+                    break
+                head = await client.head(candidate)
+                if head.status_code == 200:
+                    return candidate
+        return thumb
+    except Exception:
+        return ""
+
+
+async def _enrich_around_the_world_images_async(items: list[Any]) -> int:
+    targets = [it for it in items if not getattr(it, "image_url", "") and getattr(it, "wiki_title", "")]
+    if not targets:
+        return 0
+    headers = {"User-Agent": "ColinTanWeeklyBriefing/1.0 (https://colintan.dev/weekly/)"}
+    async with httpx.AsyncClient(headers=headers, timeout=12.0, follow_redirects=True) as client:
+        urls = await asyncio.gather(*[_fetch_wiki_thumbnail(client, it.wiki_title) for it in targets])
+    enriched = 0
+    for it, url in zip(targets, urls):
+        if url:
+            it.image_url = url
+            enriched += 1
+    return enriched
+
+
+def enrich_around_the_world_images(items: list[Any]) -> int:
+    """Populate `image_url` on Around the World items from Wikipedia REST summary thumbnails."""
+    if not items:
+        return 0
+    return asyncio.run(_enrich_around_the_world_images_async(items))
+
+
 def apply_synthesis(raw_path_str: str, synthesis_path_str: str, dry_run: bool = False) -> WeeklyBriefing:
     raw_bundle = json.loads(Path(raw_path_str).read_text(encoding="utf-8"))
     synth_raw = json.loads(Path(synthesis_path_str).read_text(encoding="utf-8"))
@@ -194,6 +257,9 @@ def apply_synthesis(raw_path_str: str, synthesis_path_str: str, dry_run: bool = 
         source_health=health,
         entities=synthesis.entities,
     )
+    enriched = enrich_around_the_world_images(briefing.around_the_world)
+    if enriched:
+        print(f"[weekly] Enriched {enriched}/{len(briefing.around_the_world)} Around the World thumbnails.")
     finalize_edition_entities(briefing, EntityIdentity, label=f"weekly {briefing.date}")
 
     if dry_run:

@@ -352,7 +352,8 @@
       "title": "A Supervolcano's Living Rainbow Thermometer",
       "fact": "Fed by magma beneath the Yellowstone Caldera, Grand Prismatic Spring discharges **over 2,000 liters of near-boiling water per minute**. Its vivid rings of deep blue, emerald, orange, and crimson act as a natural thermometer formed by distinct heat-loving microbial mats arranged along the cooling temperature gradient.",
       "reader_text": "",
-      "wiki_title": "Grand Prismatic Spring"
+      "wiki_title": "Grand Prismatic Spring",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Aerial_image_of_Grand_Prismatic_Spring_%28view_from_the_south%29.jpg/960px-Aerial_image_of_Grand_Prismatic_Spring_%28view_from_the_south%29.jpg"
     },
     {
       "id": "geo-salar-uyuni",
@@ -366,7 +367,8 @@
       "title": "A Salt Flat So Level Satellites Calibrate Against It",
       "fact": "Left behind when prehistoric Lake Minchin evaporated across the Andean Altiplano, Salar de Uyuni spans **10,582 square kilometers with less than one meter of elevation variation**. Its mirror-like flatness and high reflectance make it the preferred calibration target for Earth-observing satellites.",
       "reader_text": "",
-      "wiki_title": "Salar de Uyuni"
+      "wiki_title": "Salar de Uyuni",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Salar_Uyuni_au01.jpg/500px-Salar_Uyuni_au01.jpg"
     },
     {
       "id": "geo-giants-causeway",
@@ -380,7 +382,8 @@
       "title": "40,000 Hexagonal Columns Sculpted by Cooling Physics",
       "fact": "Roughly **60 million years ago**, thick Paleogene basalt lava flows cooled slowly and contracted uniformly, cracking into **around 40,000 interlocking hexagonal pillars**. The same fracture-energy physics that minimizes strain in drying mud carved these geometric coastal staircases.",
       "reader_text": "",
-      "wiki_title": "Giant's Causeway"
+      "wiki_title": "Giant's Causeway",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Causeway-code_poet-4.jpg/960px-Causeway-code_poet-4.jpg"
     },
     {
       "id": "geo-richat-structure",
@@ -394,7 +397,8 @@
       "title": "The 'Eye of the Sahara' Is Not an Impact Crater",
       "fact": "Mistaken by early Gemini astronauts for a giant meteorite scar, this **40-kilometer-wide desert bullseye** is actually a deeply eroded geological dome uplifted by magma around 100 million years ago. Wind and ancient rivers selectively wore away softer sediments, leaving concentric rings of resistant quartzite standing proud.",
       "reader_text": "",
-      "wiki_title": "Richat Structure"
+      "wiki_title": "Richat Structure",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Richat_Structure_ISS030-E-12516.jpg/960px-Richat_Structure_ISS030-E-12516.jpg"
     },
     {
       "id": "geo-zhangye-danxia",
@@ -408,7 +412,8 @@
       "title": "Painted Mountains Tilted Upward by the Himalayan Collision",
       "fact": "These surreal bands of crimson, ochre, and teal accumulated over **24 million years of Cretaceous red sandstone and mineral-rich siltstone deposition**. Later, the same Indo-Eurasian tectonic collision that raised the Himalayas folded and tilted the flat strata skyward, exposing cross-sections of ancient desert basins.",
       "reader_text": "",
-      "wiki_title": "Zhangye National Geopark"
+      "wiki_title": "Zhangye National Geopark",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Zhangye_National_Geopark_5.jpg/960px-Zhangye_National_Geopark_5.jpg"
     },
     {
       "id": "geo-shark-bay",
@@ -422,7 +427,8 @@
       "title": "Living Rock Reefs From Earth's First Oxygen Revolution",
       "fact": "Because Hamelin Pool is **twice as salty as ordinary seawater**, grazing marine animals cannot survive there — allowing ancient cyanobacterial colonies called stromatolites to build layered limestone mounds undisturbed. Similar microbial reefs helped **oxygenate Earth's atmosphere more than 2.4 billion years ago**.",
       "reader_text": "",
-      "wiki_title": "Hamelin Pool Marine Nature Reserve"
+      "wiki_title": "Hamelin Pool Marine Nature Reserve",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Stromatolites_in_Sharkbay.jpg/960px-Stromatolites_in_Sharkbay.jpg"
     },
     {
       "id": "food-oaxaca-mole",
@@ -436,7 +442,8 @@
       "title": "Thirty Toasted Ingredients Simmered Into Velvet",
       "fact": "Known as the most complex of Oaxaca's seven traditional moles, **mole negro blends over 30 toasted chilies, charred tortillas, nuts, warm spices, and dark Mexican chocolate** into a deeply smoky sauce. Its technique bridges pre-Hispanic Mesoamerican chili pastes with ingredients carried across colonial trade routes.",
       "reader_text": "",
-      "wiki_title": "Mole (sauce)"
+      "wiki_title": "Mole (sauce)",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/ChickRedMole.JPG/960px-ChickRedMole.JPG"
     },
     {
       "id": "food-naples-pizza",
@@ -450,7 +457,8 @@
       "title": "Volcanic Tomatoes and a 90-Second Wood-Fired Bake",
       "fact": "Recognized by UNESCO as Intangible Cultural Heritage, authentic Neapolitan pizza pairs **San Marzano tomatoes grown in Mount Vesuvius's mineral-rich volcanic soil** with buffalo mozzarella and long-fermented dough. Baked at roughly **485 °C for just 60 to 90 seconds**, the crust blisters into an airy leopard-spotted rim.",
       "reader_text": "",
-      "wiki_title": "Neapolitan pizza"
+      "wiki_title": "Neapolitan pizza",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg/960px-Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg"
     },
     {
       "id": "food-addis-injera",
@@ -464,7 +472,8 @@
       "title": "A Three-Day Sourdough Flatbread That Doubles as Plate and Utensil",
       "fact": "Made from tiny iron-rich **teff grains native to the Ethiopian Highlands**, injera batter ferments for up to three days before hitting a clay mitad griddle to form thousands of sauce-catching bubbles. Communal platters of spiced berbere wot stews are served directly on top so diners tear and scoop together.",
       "reader_text": "",
-      "wiki_title": "Injera"
+      "wiki_title": "Injera",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Injera_with_eight_kinds_of_stew.jpg/960px-Injera_with_eight_kinds_of_stew.jpg"
     },
     {
       "id": "food-bangkok-tomyum",
@@ -478,7 +487,8 @@
       "title": "Aromatic Balance of Sour, Heat, Salt, and Citrus Leaf",
       "fact": "Rather than relying on long-simmered stocks, central Thailand's signature prawn soup builds electric depth in minutes by bruising **lemongrass, galangal root, makrut lime leaves, bird's-eye chilies, and fish sauce** right before serving. The broth exemplifies Thai cuisine's pursuit of sharp sensory contrast in every spoonful.",
       "reader_text": "",
-      "wiki_title": "Tom yum"
+      "wiki_title": "Tom yum",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tom_yam_kung_maenam.jpg/960px-Tom_yam_kung_maenam.jpg"
     },
     {
       "id": "food-osaka-takoyaki",
@@ -492,7 +502,8 @@
       "title": "Cast-Iron Octopus Spheres Powered by Kombu Dashi",
       "fact": "Invented in 1935 Osaka by street vendor *Tomekichi Endo*, takoyaki turns a whisper-thin **kombu kelp and bonito dashi batter** into crisp-shelled, custardy spheres around diced octopus and pickled ginger. Skilled cooks flip each sphere mid-bake with metal picks in molded cast-iron pans before finishing with bonito flakes that dance in the steam.",
       "reader_text": "",
-      "wiki_title": "Takoyaki"
+      "wiki_title": "Takoyaki",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg/960px-%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg"
     }
   ],
   "long_reads": [

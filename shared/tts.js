@@ -579,7 +579,7 @@ function loadSavedRate(storage) {
   return 1.0;
 }
 
-export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}) {
+export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile, cancelDelayMs } = {}) {
   const getSynth = () =>
     synth !== undefined
       ? synth
@@ -602,6 +602,10 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
       : null;
 
   const mobileFlag = typeof isMobile === "boolean" ? isMobile : detectMobileEnv();
+  // Real browser speechSynthesis.cancel() is async in Chromium/Safari; deferring
+  // the next speak() briefly prevents the cancel from killing the new utterance.
+  const effectiveCancelDelayMs =
+    typeof cancelDelayMs === "number" ? Math.max(0, cancelDelayMs) : synth === undefined ? 80 : 0;
 
   let status = "idle"; // "idle" | "playing" | "paused"
   let queue = [];
@@ -611,7 +615,17 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
   let rate = loadSavedRate(storageObj);
   let sessionId = 0;
   let currentUtterance = null;
+  let speakTimer = null;
+  let lastCancelAt = 0;
+  let autoAdvanced = false;
   const listeners = new Set();
+
+  const clearSpeakTimer = () => {
+    if (speakTimer !== null) {
+      clearTimeout(speakTimer);
+      speakTimer = null;
+    }
+  };
 
   const getState = () => {
     const item = queueIndex >= 0 && queueIndex < queue.length ? queue[queueIndex] : null;
@@ -624,6 +638,7 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
       chunkIndex,
       chunkCount: item ? item.chunks.length : 0,
       currentId: item ? item.id : null,
+      autoAdvanced,
       currentItem: item
         ? { id: item.id, title: item.title, lang: item.lang, sectionId: item.sectionId }
         : null,
@@ -642,12 +657,14 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
   };
 
   const resetToIdle = () => {
+    clearSpeakTimer();
     currentUtterance = null;
     status = "idle";
     queue = [];
     queueIndex = -1;
     chunkIndex = 0;
     sectionId = null;
+    autoAdvanced = false;
     emit();
   };
 
@@ -686,7 +703,39 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
     };
   };
 
-  const speakCurrentChunk = (expectedSession) => {
+  const cancelSynth = (s, force = false) => {
+    try {
+      if (s && (force || s.speaking || s.pending || s.paused)) {
+        s.cancel?.();
+        lastCancelAt = Date.now();
+        return true;
+      }
+    } catch {
+      // Ignore cancel errors
+    }
+    return false;
+  };
+
+  const scheduleSpeak = (expectedSession, retryCount = 0, extraDelayMs = 0) => {
+    clearSpeakTimer();
+    const elapsed = lastCancelAt > 0 ? Date.now() - lastCancelAt : effectiveCancelDelayMs;
+    const cancelWait =
+      effectiveCancelDelayMs > 0 && lastCancelAt > 0
+        ? Math.max(0, effectiveCancelDelayMs - elapsed)
+        : 0;
+    const delay = Math.max(cancelWait, extraDelayMs);
+    if (delay > 0) {
+      speakTimer = setTimeout(() => {
+        speakTimer = null;
+        if (sessionId !== expectedSession || status !== "playing") return;
+        speakCurrentChunk(expectedSession, retryCount);
+      }, delay);
+      return true;
+    }
+    return speakCurrentChunk(expectedSession, retryCount);
+  };
+
+  const speakCurrentChunk = (expectedSession, retryCount = 0) => {
     const item = queue[queueIndex];
     const chunkText = item?.chunks?.[chunkIndex];
     if (!item || !chunkText) {
@@ -716,52 +765,54 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
       }
       if (chunkIndex + 1 < curItem.chunks.length) {
         chunkIndex += 1;
+        autoAdvanced = false;
         emit();
-        speakCurrentChunk(expectedSession);
+        speakCurrentChunk(expectedSession, 0);
       } else if (queueIndex + 1 < queue.length) {
         queueIndex += 1;
         chunkIndex = 0;
+        autoAdvanced = true;
         emit();
-        speakCurrentChunk(expectedSession);
+        speakCurrentChunk(expectedSession, 0);
       } else {
         resetToIdle();
       }
     };
 
     utt.onerror = (ev) => {
-      if (sessionId !== expectedSession) return;
+      if (sessionId !== expectedSession || status !== "playing") return;
       const code = String(ev?.error || "").toLowerCase();
-      if (code === "interrupted" || code === "canceled") return;
+      if ((code === "interrupted" || code === "canceled") && retryCount < 1) {
+        const retryDelay = effectiveCancelDelayMs > 0 ? 120 : 0;
+        scheduleSpeak(expectedSession, retryCount + 1, retryDelay);
+        return;
+      }
       resetToIdle();
     };
 
-    s.speak(utt);
+    try {
+      if (s.paused && typeof s.resume === "function") {
+        s.resume();
+      }
+      s.speak(utt);
+    } catch {
+      resetToIdle();
+      return false;
+    }
     return true;
   };
 
-  const cancelIfActive = (s) => {
-    try {
-      if (s && (s.speaking || s.pending)) {
-        s.cancel?.();
-      }
-    } catch {
-      // Ignore cancel errors
-    }
-  };
-
   const stop = () => {
+    clearSpeakTimer();
     sessionId += 1;
     currentUtterance = null;
-    try {
-      getSynth()?.cancel?.();
-    } catch {
-      // Ignore cancel errors
-    }
+    cancelSynth(getSynth(), true);
     status = "idle";
     queue = [];
     queueIndex = -1;
     chunkIndex = 0;
     sectionId = null;
+    autoAdvanced = false;
     emit();
   };
 
@@ -775,30 +826,31 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
       return false;
     }
 
+    clearSpeakTimer();
+    const wasPlaying = status === "playing";
     sessionId += 1;
     const expected = sessionId;
     currentUtterance = null;
-    cancelIfActive(getSynth());
+    cancelSynth(getSynth(), wasPlaying);
 
     queue = prepared;
     sectionId = nextSectionId;
     queueIndex = Math.max(0, Math.min(prepared.length - 1, Number(startIndex) || 0));
     chunkIndex = 0;
     status = "playing";
+    autoAdvanced = false;
     emit();
-    return speakCurrentChunk(expected);
+    return scheduleSpeak(expected, 0);
   };
 
   const pause = () => {
     if (status !== "playing") return false;
+    clearSpeakTimer();
     sessionId += 1;
     currentUtterance = null;
     status = "paused";
-    try {
-      getSynth()?.cancel?.();
-    } catch {
-      // Ignore cancel errors
-    }
+    autoAdvanced = false;
+    cancelSynth(getSynth(), true);
     emit();
     return true;
   };
@@ -809,13 +861,15 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
       resetToIdle();
       return false;
     }
+    clearSpeakTimer();
     sessionId += 1;
     const expected = sessionId;
     currentUtterance = null;
-    cancelIfActive(getSynth());
+    cancelSynth(getSynth(), false);
     status = "playing";
+    autoAdvanced = false;
     emit();
-    return speakCurrentChunk(expected);
+    return scheduleSpeak(expected, 0);
   };
 
   const togglePlayPause = () => {
@@ -849,19 +903,18 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
       stop();
       return false;
     }
+    clearSpeakTimer();
+    const wasPlaying = status === "playing";
     sessionId += 1;
     const expected = sessionId;
     currentUtterance = null;
-    try {
-      getSynth()?.cancel?.();
-    } catch {
-      // Ignore cancel errors
-    }
+    cancelSynth(getSynth(), wasPlaying);
     queueIndex += 1;
     chunkIndex = 0;
+    autoAdvanced = true;
     emit();
     if (status === "playing") {
-      return speakCurrentChunk(expected);
+      return scheduleSpeak(expected, 0);
     }
     return true;
   };
@@ -873,16 +926,14 @@ export function createTtsEngine({ synth, UtteranceCtor, storage, isMobile } = {}
     writeJsonStorage(RATE_STORAGE_KEY, rate, storageObj);
 
     if (status === "playing") {
+      clearSpeakTimer();
       sessionId += 1;
       const expected = sessionId;
       currentUtterance = null;
-      try {
-        getSynth()?.cancel?.();
-      } catch {
-        // Ignore cancel errors
-      }
+      cancelSynth(getSynth(), true);
+      autoAdvanced = false;
       emit();
-      speakCurrentChunk(expected);
+      scheduleSpeak(expected, 0);
     } else {
       emit();
     }
@@ -1126,7 +1177,9 @@ function syncTtsDom(snap = tts.getState()) {
     });
 
     document.querySelectorAll(`.tts-btn[data-tts-id="${esc}"]`).forEach((btn) => {
-      const host = btn.closest(".news-card, .positive-card, .geo-fact-popover, .geo-mobile-card, li");
+      const host = btn.closest(
+        ".news-card, .positive-card, .geo-fact-popover, .geo-mobile-card, .conflict-card, .policy-card, .topic-card, .history-milestone, li"
+      );
       if (host) {
         host.classList.add("is-speaking");
         if (!primaryTarget) primaryTarget = host;
@@ -1136,6 +1189,7 @@ function syncTtsDom(snap = tts.getState()) {
     if (
       primaryTarget &&
       isPlaying &&
+      snap.autoAdvanced &&
       snap.currentId !== lastHighlightedId &&
       typeof window !== "undefined" &&
       typeof primaryTarget.getBoundingClientRect === "function"
@@ -1151,6 +1205,12 @@ function syncTtsDom(snap = tts.getState()) {
     lastHighlightedId = null;
   }
 }
+
+export function syncTtsUi() {
+  if (ttsUiInitialized) syncTtsDom();
+}
+
+tts.syncUi = syncTtsUi;
 
 export function initTts() {
   if (typeof window === "undefined" || typeof document === "undefined") return;

@@ -926,6 +926,21 @@
   margin-bottom: 6px;
 }
 
+.policy-head-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conflict-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .policy-title {
   display: block;
   width: 100%;
@@ -971,6 +986,13 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 4px;
+}
+
+.topic-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .topic-name {

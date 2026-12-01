@@ -76,6 +76,8 @@ export function initSectionSettings({
   onBriefStyleChange = null,
   getShowListen = null,
   onShowListenChange = null,
+  getShowWorldImages = null,
+  onShowWorldImagesChange = null,
   sortConfig = null,
   actionRows = [],
   areAllExpanded = null,
@@ -147,6 +149,16 @@ export function initSectionSettings({
     const cur = Boolean(enabledVal);
     modalEl.querySelectorAll("[data-ss-show-listen]").forEach((btn) => {
       const active = (btn.dataset.ssShowListen === "on") === cur;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  const syncShowWorldImagesUi = (enabledVal) => {
+    if (!modalEl) return;
+    const cur = enabledVal !== false;
+    modalEl.querySelectorAll("[data-ss-show-world-images]").forEach((btn) => {
+      const active = (btn.dataset.ssShowWorldImages === "on") === cur;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
@@ -285,6 +297,22 @@ export function initSectionSettings({
           </div>
         `
         : "";
+    const curWorldImages = typeof getShowWorldImages === "function" ? getShowWorldImages() !== false : true;
+    const showWorldImagesHtml =
+      typeof getShowWorldImages === "function" && typeof onShowWorldImagesChange === "function"
+        ? `
+          <div class="ss-pref-row">
+            <div class="ss-pref-meta">
+              <span class="ss-pref-label">Around the World images</span>
+              <span class="ss-pref-hint">Show cover photos on map cards</span>
+            </div>
+            <div class="ss-seg">
+              <button type="button" class="ss-seg-btn${!curWorldImages ? " active" : ""}" data-ss-show-world-images="off" aria-pressed="${!curWorldImages}">Off</button>
+              <button type="button" class="ss-seg-btn${curWorldImages ? " active" : ""}" data-ss-show-world-images="on" aria-pressed="${curWorldImages}">On</button>
+            </div>
+          </div>
+        `
+        : "";
     const sortHtml =
       sortConfig && Array.isArray(sortConfig.options) && sortConfig.options.length
         ? `
@@ -324,6 +352,7 @@ export function initSectionSettings({
         ${sortHtml}
         ${briefStyleHtml}
         ${showListenHtml}
+        ${showWorldImagesHtml}
         ${actionsSlotHtml}
         ${listHeadHtml}
         ${listHtml}
@@ -383,6 +412,13 @@ export function initSectionSettings({
         onShowListenChange(nextOn);
         return;
       }
+      const worldImgBtn = e.target.closest("[data-ss-show-world-images]");
+      if (worldImgBtn && typeof onShowWorldImagesChange === "function") {
+        const nextOn = worldImgBtn.dataset.ssShowWorldImages === "on";
+        syncShowWorldImagesUi(nextOn);
+        onShowWorldImagesChange(nextOn);
+        return;
+      }
       if (e.target.closest("[data-ss-reset]")) {
         if (sections.length) {
           current = normalizeSectionLayout(null, sections);
@@ -400,6 +436,10 @@ export function initSectionSettings({
         if (typeof onShowListenChange === "function") {
           syncShowListenUi(false);
           onShowListenChange(false);
+        }
+        if (typeof onShowWorldImagesChange === "function") {
+          syncShowWorldImagesUi(true);
+          onShowWorldImagesChange(true);
         }
         return;
       }
@@ -536,6 +576,9 @@ export function initSectionSettings({
     if (typeof getShowListen === "function") {
       syncShowListenUi(getShowListen());
     }
+    if (typeof getShowWorldImages === "function") {
+      syncShowWorldImagesUi(getShowWorldImages());
+    }
     if (sortConfig && typeof sortConfig.getValue === "function") {
       syncSortUi(sortConfig.getValue());
     }
@@ -587,6 +630,7 @@ export function initSectionSettings({
     setSectionCollapsed,
     syncBriefStyle: syncBriefStyleUi,
     syncShowListen: syncShowListenUi,
+    syncShowWorldImages: syncShowWorldImagesUi,
     syncSort: syncSortUi,
     syncExpandAll: syncExpandAllUi,
     getLayout: () => ({

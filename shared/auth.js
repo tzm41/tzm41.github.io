@@ -38,6 +38,7 @@ const PREF_SUBKEYS = [
   "world_kind_filter",
   "brief_style",
   "show_listen",
+  "show_world_images",
   "daily_sections",
   "weekly_sections",
 ];
@@ -174,6 +175,7 @@ export function getLocalPreferences() {
     world_kind_filter: blob.world_kind_filter ?? null,
     brief_style: blob.brief_style ?? "regular",
     show_listen: blob.show_listen === true,
+    show_world_images: blob.show_world_images !== false,
     daily_sections: blob.daily_sections ?? null,
     weekly_sections: blob.weekly_sections ?? null,
     updated_at: Number.isFinite(Number(blob.updated_at)) ? Math.floor(Number(blob.updated_at)) : 0,
@@ -197,6 +199,10 @@ function persistLocalPreferencesRaw(prefs) {
         typeof prefs.show_listen === "boolean"
           ? prefs.show_listen
           : Boolean(existing.show_listen === true),
+      show_world_images:
+        typeof prefs.show_world_images === "boolean"
+          ? prefs.show_world_images
+          : existing.show_world_images !== false,
       daily_sections: prefs.daily_sections !== undefined ? prefs.daily_sections : (existing.daily_sections ?? null),
       weekly_sections: prefs.weekly_sections !== undefined ? prefs.weekly_sections : (existing.weekly_sections ?? null),
       updated_at: Number.isFinite(Number(prefs.updated_at))

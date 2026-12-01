@@ -14,6 +14,7 @@ let ttsMod = null;
 let ttsModPromise = null;
 let initRequested = false;
 let enabledState = false;
+let pendingActionSeq = 0;
 
 function isTtsSupportedSync() {
   return (
@@ -68,32 +69,56 @@ export const tts = {
   getState() {
     return ttsMod
       ? ttsMod.tts.getState()
-      : { state: "idle", activeId: null, sectionId: null, rate: 1, title: "" };
+      : {
+          status: "idle",
+          rate: 1,
+          sectionId: null,
+          queueIndex: -1,
+          queueLength: 0,
+          chunkIndex: 0,
+          chunkCount: 0,
+          currentId: null,
+          autoAdvanced: false,
+          currentItem: null,
+        };
+  },
+  syncUi() {
+    if (ttsMod) ttsMod.syncTtsUi?.();
   },
   stop() {
+    pendingActionSeq += 1;
     if (ttsMod) ttsMod.tts.stop();
   },
   pause() {
+    pendingActionSeq += 1;
     if (ttsMod) ttsMod.tts.pause();
   },
   resume() {
+    pendingActionSeq += 1;
     if (ttsMod) ttsMod.tts.resume();
   },
   toggleItem(item) {
+    const seq = ++pendingActionSeq;
     if (ttsMod) return ttsMod.tts.toggleItem(materializeEntry(ttsMod, item));
-    return loadTtsModule().then((mod) => mod.tts.toggleItem(materializeEntry(mod, item)));
+    return loadTtsModule().then((mod) => {
+      if (seq !== pendingActionSeq) return false;
+      return mod.tts.toggleItem(materializeEntry(mod, item));
+    });
   },
   toggleSection(secId, items) {
+    const seq = ++pendingActionSeq;
     if (ttsMod) {
       return ttsMod.tts.toggleSection(secId, (items || []).map((it) => materializeEntry(ttsMod, it)));
     }
-    return loadTtsModule().then((mod) =>
-      mod.tts.toggleSection(secId, (items || []).map((it) => materializeEntry(mod, it)))
-    );
+    return loadTtsModule().then((mod) => {
+      if (seq !== pendingActionSeq) return false;
+      return mod.tts.toggleSection(secId, (items || []).map((it) => materializeEntry(mod, it)));
+    });
   },
 };
 
 function hasSpeakableContent(item) {
+  if (typeof item === "string") return Boolean(item.trim());
   if (!item || typeof item !== "object") return false;
   return Boolean(
     item.reader_text ||
@@ -127,9 +152,24 @@ function materializeEntry(mod, entry) {
 export function buildReaderText(item, opts = {}) {
   if (ttsMod) return ttsMod.buildReaderText(item, opts);
   if (!hasSpeakableContent(item)) return { text: "", title: "", lang: opts?.lang || "en-US" };
-  const title = cleanPlainTitle(
-    item.headline || item.title || item.place || opts?.title || ""
-  );
+  let rawTitle = "";
+  if (typeof item === "string") {
+    rawTitle = item.slice(0, 72);
+  } else {
+    const firstPt = Array.isArray(item.points) && item.points.length
+      ? typeof item.points[0] === "string"
+        ? item.points[0]
+        : item.points[0]?.text || ""
+      : "";
+    rawTitle =
+      item.headline ||
+      item.title ||
+      item.place ||
+      (opts?.bulletStyle === "bullets" && firstPt ? firstPt : item.text || firstPt) ||
+      opts?.title ||
+      "";
+  }
+  const title = cleanPlainTitle(rawTitle);
   return {
     text: "__lazy__",
     title,

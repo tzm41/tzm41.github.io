@@ -8,7 +8,7 @@
  */
 
 import { escapeHtml, safeUrl, fmtShortDate, fetchJson } from "../shared/utils.js";
-import { initTheme, initMasthead, renderSourceChip, syncButtonGroup, showToast } from "../shared/ui.js";
+import { initTheme, initMasthead, renderSourceChip, syncButtonGroup, showToast, initGeoMediaLightbox } from "../shared/ui.js";
 import {
   initEntityOverlays,
   loadSharedEntityData,
@@ -143,8 +143,9 @@ function sectionDisplayLabel(record, extracted = null) {
 function getBookmarkType(entry) {
   const { record, extracted } = entry;
   if (record.section === "around_the_world") {
-    const kind = (extracted?.item?.kind || record.kind) === "cuisine" ? "cuisine" : "geology";
-    return kind === "cuisine" ? "Cuisine" : "Geology";
+    const rawKind = extracted?.item?.kind || record.kind;
+    const kind = rawKind === "cuisine" ? "cuisine" : rawKind === "art" ? "art" : "geology";
+    return kind === "cuisine" ? "Cuisine" : kind === "art" ? "Art" : "Geology";
   }
   if (record.edition === "daily") {
     if (record.section === "local_news") {
@@ -394,7 +395,7 @@ function buildRichCardHtml(entry) {
       ? { id: key, title: built.title, text: built.text, lang: built.lang, sectionId: "bookmarks" }
       : null;
     const ttsHtml = entry.ttsItem
-      ? renderTtsCardButton(key, { title: entry.ttsItem.title, variant: "card" })
+      ? renderTtsCardButton(key, { title: entry.ttsItem.title, variant: "inline" })
       : "";
     return renderAroundTheWorldCard(item, {
       variant: "card",
@@ -419,7 +420,8 @@ function applyCardClasses(el, entry) {
     classes.push("news-card");
   }
   if (record.section === "around_the_world" && ttl.status !== "expired") {
-    const kind = (extracted?.item?.kind || record.kind) === "cuisine" ? "cuisine" : "geology";
+    const rawKind = extracted?.item?.kind || record.kind;
+    const kind = rawKind === "cuisine" ? "cuisine" : rawKind === "art" ? "art" : "geology";
     classes.push("bm-geo-card", `is-${kind}`);
   }
   if (ttl.status === "expired") {
@@ -648,6 +650,7 @@ function updateBookmarksTtsButton() {
   if (!els.btnTtsBookmarks) return;
   const playable = getVisiblePlayableBookmarks();
   els.btnTtsBookmarks.classList.toggle("hidden", playable.length === 0);
+  tts.syncUi();
 }
 
 function renderLists() {
@@ -1033,8 +1036,12 @@ async function bootstrap() {
   initMasthead({ currentPage: "bookmarks" });
   initPwa();
   initTts();
-  state.showListen = Boolean(getLocalPreferences()?.show_listen);
+  initGeoMediaLightbox();
+  const initialPrefs = getLocalPreferences();
+  state.showListen = Boolean(initialPrefs?.show_listen);
   setTtsEnabled(state.showListen);
+  state.showWorldImages = initialPrefs?.show_world_images !== false;
+  document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
   const themeCtrl = initTheme(els.themeToggle, (_resolved, pref) => {
     setPreference("theme", pref);
   });
@@ -1066,6 +1073,12 @@ async function bootstrap() {
       state.showListen = Boolean(nextOn);
       setPreference("show_listen", state.showListen);
       setTtsEnabled(state.showListen);
+    },
+    getShowWorldImages: () => state.showWorldImages,
+    onShowWorldImagesChange: (nextOn) => {
+      state.showWorldImages = Boolean(nextOn);
+      setPreference("show_world_images", state.showWorldImages);
+      document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
     },
     actionRows: [
       {
@@ -1131,6 +1144,11 @@ async function bootstrap() {
         state.showListen = prefs.show_listen;
         sectionSettings.syncShowListen(state.showListen);
         setTtsEnabled(state.showListen);
+      }
+      if (typeof prefs?.show_world_images === "boolean") {
+        state.showWorldImages = prefs.show_world_images;
+        sectionSettings.syncShowWorldImages(state.showWorldImages);
+        document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
       }
     },
     onAuthChange: () => renderFooterSyncIndicator(),

@@ -304,6 +304,13 @@
   flex: 1;
 }
 
+.milestone-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .milestone-title {
   margin: 0 0 4px;
   font-family: var(--font-serif);
@@ -454,12 +461,36 @@
   background: var(--accent);
 }
 
+.geo-pin.is-art .geo-pin-core {
+  background: var(--art-pin);
+  border-radius: 3px;
+}
+
+.geo-pin.is-art .geo-pin-halo {
+  background: var(--art-pin-ring);
+}
+
+.geo-pin.is-art:hover .geo-pin-core,
+.geo-pin.is-art:focus-visible .geo-pin-core,
+.geo-pin.is-art.is-active .geo-pin-core {
+  transform: scale(1.28);
+  background: var(--accent);
+}
+
 .geo-fact-popover.is-cuisine {
   border-top-color: var(--cuisine-pin);
 }
 
+.geo-fact-popover.is-art {
+  border-top-color: var(--art-pin);
+}
+
 .geo-mobile-card.is-cuisine {
   border-left-color: var(--cuisine-pin);
+}
+
+.geo-mobile-card.is-art {
+  border-left-color: var(--art-pin);
 }
 
 .geo-fact-tags {
@@ -486,10 +517,20 @@
   color: var(--cuisine-pin);
 }
 
+.geo-kind-badge.is-art {
+  background: var(--art-pin-ring);
+  color: var(--art-pin);
+}
+
 .geo-chip-dot.is-cuisine {
   background: var(--cuisine-pin);
   border-radius: 1.5px;
   transform: rotate(45deg);
+}
+
+.geo-chip-dot.is-art {
+  background: var(--art-pin);
+  border-radius: 1.5px;
 }
 
 .geo-pin:hover,

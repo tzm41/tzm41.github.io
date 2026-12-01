@@ -110,27 +110,28 @@ class HistoryMilestone(BaseModel):
 
 class GeoFact(BaseModel):
     id: str = ""
-    kind: Literal["geology", "cuisine"] = Field(
+    kind: Literal["geology", "cuisine", "art"] = Field(
         default="geology",
-        description="Pin type: 'geology' for geological wonders or 'cuisine' for iconic regional dishes/culinary traditions.",
+        description="Pin type: 'geology' for geological wonders, 'cuisine' for iconic regional dishes/culinary traditions, or 'art' for notable artworks, architecture, and musical works/traditions.",
     )
-    place: str = Field(description="Name of the geological landmark, city, or dish origin, e.g. 'Danakil Depression' or 'Oaxaca'.")
-    region: str = Field(description="Country or region label, e.g. 'Ethiopia' or 'Mexico'.")
+    place: str = Field(description="Name of the geological landmark, city, or cultural origin, e.g. 'Danakil Depression', 'Oaxaca', or 'Kanagawa'.")
+    region: str = Field(description="Country or region label, e.g. 'Ethiopia', 'Mexico', or 'Japan'.")
     country_code: str = Field(default="", description="Optional 2-letter lowercase ISO country code for flag display, e.g. 'et', 'au', 'mx'.")
     lat: float = Field(description="Latitude in decimal degrees (-60 to 82).")
     lon: float = Field(description="Longitude in decimal degrees (-180 to 180).")
-    feature_type: str = Field(description="Short discipline tag: e.g. Tectonics, Volcanology, Karst, Deep Time (for geology) or Regional Dish, Street Food, Fermentation, Pastry, Culinary Heritage (for cuisine).")
-    title: str = Field(description="Punchy 4-9 word title capturing the geological wonder or iconic dish.")
-    fact: str = Field(description="2-3 engaging sentences explaining the geological fun fact or culinary history/technique, using **bold** for the key mechanism, ingredients, or number.")
+    feature_type: str = Field(default="", description="Short discipline tag: e.g. Tectonics, Volcanology (geology), Regional Dish, Street Food (cuisine), or Painting, Architecture, Traditional Music (art).")
+    title: str = Field(description="Punchy 4-9 word title capturing the geological wonder, iconic dish, or art/music work.")
+    fact: str = Field(description="2-3 engaging sentences explaining the geological fun fact, culinary history/technique, or artistic/musical story, using **bold** for the key mechanism, ingredients, or detail.")
     reader_text: str = Field(
         default="",
         description="Optional clean spoken/reader prose (plain text without markdown or parenthetical ticker syntax) for TTS playback.",
     )
     wiki_title: str = Field(default="", description="Optional exact English Wikipedia article title for further reading.")
+    image_url: str = Field(default="", description="Optional Wikimedia/Wikipedia cover image URL populated at publish time.")
 
     @model_validator(mode="after")
     def _ensure_id(self) -> GeoFact:
-        prefix = "food" if self.kind == "cuisine" else "geo"
+        prefix = "food" if self.kind == "cuisine" else "art" if self.kind == "art" else "geo"
         self.id = ensure_card_id(self.id, prefix, self.place, self.title)
         return self
 

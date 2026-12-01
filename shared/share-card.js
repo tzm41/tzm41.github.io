@@ -715,9 +715,19 @@ function extractStandardCardContent(cardEl) {
     }
   }
 
+  const hideWorldImages =
+    typeof document !== "undefined" &&
+    document.documentElement?.classList?.contains("hide-world-images");
+  const mediaImgEl = hideWorldImages ? null : cardEl.querySelector(".geo-fact-media img");
+  const mediaSrc =
+    mediaImgEl && mediaImgEl.style?.display !== "none"
+      ? toCorsSafeIconUrl(mediaImgEl.getAttribute("src") || mediaImgEl.src)
+      : "";
+
   return {
     badgeText,
     badgeTone,
+    mediaSrc,
     titleTokens,
     bodyTokens,
     calloutTokens,
@@ -727,13 +737,42 @@ function extractStandardCardContent(cardEl) {
   };
 }
 
+function drawCoverImage(ctx, img, x, y, w, h, r, borderColor) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const scale = Math.max(w / iw, h / ih);
+  const sw = w / scale;
+  const sh = h / scale;
+  const sx = (iw - sw) / 2;
+  const sy = (ih - sh) / 2;
+
+  ctx.save();
+  drawRoundedRect(ctx, x, y, w, h, r);
+  ctx.clip();
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+
+  if (borderColor) {
+    ctx.save();
+    drawRoundedRect(ctx, x, y, w, h, r);
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
 async function renderStandardCard(cardEl, palette) {
   const content = extractStandardCardContent(cardEl);
-  const iconMap = await preloadIcons([
-    content.titleTokens,
-    content.bodyTokens,
-    content.calloutTokens,
-    content.sourceFlagSrc ? [{ type: "icon", kind: "flag", src: content.sourceFlagSrc }] : [],
+  const [iconMap, mediaImg] = await Promise.all([
+    preloadIcons([
+      content.titleTokens,
+      content.bodyTokens,
+      content.calloutTokens,
+      content.sourceFlagSrc ? [{ type: "icon", kind: "flag", src: content.sourceFlagSrc }] : [],
+    ]),
+    content.mediaSrc ? loadCorsImage(content.mediaSrc) : Promise.resolve(null),
   ]);
 
   const cardW = CARD_LOGICAL_W - OUTER_PAD * 2;
@@ -752,7 +791,14 @@ async function renderStandardCard(cardEl, palette) {
     : [];
 
   const topRowH = Boolean(content.badgeText || content.editionDate) ? 28 : 0;
+  const mediaIw = mediaImg ? mediaImg.naturalWidth || mediaImg.width || 0 : 0;
+  const mediaIh = mediaImg ? mediaImg.naturalHeight || mediaImg.height || 0 : 0;
+  const hasMedia = Boolean(mediaIw && mediaIh);
+  const mediaH = hasMedia
+    ? Math.max(120, Math.min(innerW, Math.round(innerW * (mediaIh / mediaIw))))
+    : 0;
   let middleH = 0;
+  if (hasMedia) middleH += mediaH + 14;
   if (titleLines.length) middleH += titleLines.length * titleSpec.lineHeight + 12;
   if (bodyLines.length) middleH += bodyLines.length * bodySpec.lineHeight + 14;
   let calloutH = 0;
@@ -780,6 +826,11 @@ async function renderStandardCard(cardEl, palette) {
   }
 
   y += Math.round(extraSpace * 0.45);
+
+  if (hasMedia) {
+    drawCoverImage(ctx, mediaImg, leftX, y, innerW, mediaH, 8, palette.border);
+    y += mediaH + 14;
+  }
 
   if (titleLines.length) {
     y = drawLines(ctx, titleLines, leftX, y, titleSpec, iconMap, palette) + 12;

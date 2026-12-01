@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "v-d00b2f01";
+const SW_VERSION = "v-e6627a74";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
@@ -22,12 +22,12 @@ const PRECACHE_URLS = [
   "/briefing/icon-192.png",
   "/briefing/icon-512.png",
   "/briefing/icon-512-maskable.png",
-  "/shared/tokens.css?v=b0d309e9",
+  "/shared/tokens.css?v=755cb100",
   "/shared/auth.css?v=fccad5b2",
-  "/shared/briefing-base.css?v=dfdf93ea",
+  "/shared/briefing-base.css?v=d403b01c",
   "/shared/theme-boot.js?v=65897940",
-  "/briefing/styles.css?v=a01291bb",
-  "/weekly/styles.css?v=65f4410c",
+  "/briefing/styles.css?v=eda95074",
+  "/weekly/styles.css?v=5aa336c3",
   "/bookmarks/styles.css?v=0e266c50",
   "/transit/styles.css?v=01c22bb9",
 ];

@@ -812,3 +812,82 @@ export function initSourceBiasPopover() {
 
   window.addEventListener("scroll", hide, { passive: true });
 }
+
+/**
+ * Delegated lightbox viewer for `.geo-fact-media img` clicks, showing the image
+ * in its original aspect ratio with caption and keyboard/backdrop dismiss.
+ */
+export function initGeoMediaLightbox() {
+  if (typeof document === "undefined") return;
+  let overlay = null;
+
+  const close = () => {
+    if (!overlay) return;
+    overlay.classList.add("hidden");
+  };
+
+  const ensureOverlay = () => {
+    if (overlay) return overlay;
+    overlay = document.createElement("div");
+    overlay.className = "geo-lightbox hidden";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Image preview");
+    overlay.innerHTML = `
+      <div class="geo-lightbox-dialog">
+        <button type="button" class="geo-lightbox-close" aria-label="Close image">&times;</button>
+        <img class="geo-lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+        <div class="geo-lightbox-caption"></div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target.closest(".geo-lightbox-close")) {
+        close();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden")) {
+        close();
+      }
+    });
+    return overlay;
+  };
+
+  document.addEventListener(
+    "load",
+    (e) => {
+      const img = e.target;
+      if (img?.tagName !== "IMG") return;
+      const media = img.closest?.(".geo-fact-media");
+      if (!media || !img.naturalWidth || !img.naturalHeight) return;
+      const ratio = Math.min(2.4, Math.max(1, img.naturalWidth / img.naturalHeight));
+      media.style.aspectRatio = ratio.toFixed(3);
+    },
+    true
+  );
+
+  document.addEventListener("click", (e) => {
+    const media = e.target?.closest?.(".geo-fact-media");
+    if (!media) return;
+    const img = media.querySelector("img");
+    const src = img?.getAttribute("src") || "";
+    if (!src) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    const lb = ensureOverlay();
+    const lbImg = lb.querySelector(".geo-lightbox-img");
+    const lbCap = lb.querySelector(".geo-lightbox-caption");
+    const alt = img.getAttribute("alt") || "";
+    if (lbImg) {
+      lbImg.src = src;
+      lbImg.alt = alt;
+    }
+    if (lbCap) {
+      lbCap.textContent = alt;
+      lbCap.classList.toggle("hidden", !alt);
+    }
+    lb.classList.remove("hidden");
+  });
+}

@@ -34,7 +34,7 @@ Read `/tmp/raw_weekly.json`, inspect the `instructions`, `synthesis_schema`, and
 - `culture`: `{narrative, items}` with **4–5** grounded art, architecture, literature, film, music, or cultural stories.
 - `history`: `{narrative, items}` with **3–4** grounded archaeology, archival, or deep-history stories.
 - `this_week_in_history`: **4** well-verified historical, scientific, or artistic anniversaries falling within `week_label` (`{year, date_label, title, summary}`).
-- `around_the_world`: **10–11** geographically well-spaced pins across all continents: **6** geological fun facts (`kind: "geology"`) and **4–5** iconic regional dishes/cuisines (`kind: "cuisine"`), each with accurate decimal `lat`/`lon`, `country_code`, `feature_type`, `title`, `fact`, and `wiki_title` (avoiding any places/dishes in `recently_shown_3_editions`).
+- `around_the_world`: **12–14** geographically well-spaced pins across all continents: **4–5** geological fun facts (`kind: "geology"`), **4** iconic regional dishes/cuisines (`kind: "cuisine"`), and **4** notable art or music pieces/traditions (`kind: "art"` — iconic artworks, architecture, compositions, or regional musical genres), each with accurate decimal `lat`/`lon`, `country_code`, `feature_type`, `title`, `fact`, and exact English `wiki_title` (avoiding any places/dishes/works in `recently_shown_3_editions`; `image_url` is auto-populated from Wikipedia at publish time).
 - `long_reads`: **4–5** curated essays (`{id, topic, reading_time, headline, summary, sources}`).
 
 **Formatting & Grounding Rules:**

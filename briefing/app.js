@@ -483,6 +483,7 @@ function renderExecutiveBrief(briefing) {
       ensurePanelShareButton(els.afternoonPanel, { date: briefing.date, id: "afternoon-brief", title: "Afternoon Brief", enabled: false });
     }
   }
+  tts.syncUi();
 }
 
 const SIMILAR_STOPWORDS = new Set([
@@ -698,9 +699,11 @@ function renderNews(stories = []) {
     (story) => isContinuedFromPrior(story, priorTop)
   );
   layoutCollapsedStacks(els.newsGrid, true);
+  tts.syncUi();
 }
 
 function renderConflicts(conflicts = {}) {
+  ttsRegistry.clearSection("conflicts");
   els.conflictsOverview.innerHTML = highlightSummaryHtml(conflicts.overview || "");
   const theaters = conflicts.theaters || [];
   if (!theaters.length) {
@@ -721,6 +724,14 @@ function renderConflicts(conflicts = {}) {
         title: t.name || "Conflict Tracker",
         extraClass: "share-btn-solo",
       });
+      const ttsId = `conflicts:${cardId}`;
+      const built = buildReaderText({ headline: t.name, summary: t.summary }, { kind: "story" });
+      if (built.text) {
+        ttsRegistry.register("conflicts", ttsId, built);
+      }
+      const ttsHtml = built.text
+        ? renderTtsCardButton(ttsId, { title: built.title || t.name, variant: "inline" })
+        : "";
       const sparkColor =
         t.status === "escalating"
           ? "var(--neg)"
@@ -747,7 +758,10 @@ function renderConflicts(conflicts = {}) {
               <span class="conflict-region">${escapeHtml(t.region)}</span>
               <h3>${formatEntitiesInPlain(t.name)}</h3>
             </div>
-            <span class="status-badge ${escapeHtml(t.status)}">${escapeHtml(t.status)}</span>
+            <div class="conflict-head-right">
+              <span class="status-badge ${escapeHtml(t.status)}">${escapeHtml(t.status)}</span>
+              ${ttsHtml}
+            </div>
           </div>
 
           <div class="intensity-row">
@@ -768,6 +782,7 @@ function renderConflicts(conflicts = {}) {
       `;
     })
     .join("");
+  tts.syncUi();
 }
 
 const NON_US_PREDICTION_RE =
@@ -874,6 +889,7 @@ function renderPolitics(politics = {}) {
     }
   }
 
+  ttsRegistry.clearSection("politics");
   const editionDate = state.currentDate || state.briefing?.date || "";
   const policies = politics.legislative_and_executive || [];
   if (!policies.length) {
@@ -889,11 +905,22 @@ function renderPolitics(politics = {}) {
           title: p.title || "Politics Update",
           extraClass: "share-btn-solo",
         });
+        const ttsId = `politics:policy:${cardId}`;
+        const built = buildReaderText({ headline: p.title, summary: p.summary }, { kind: "story" });
+        if (built.text) {
+          ttsRegistry.register("politics", ttsId, built);
+        }
+        const ttsHtml = built.text
+          ? renderTtsCardButton(ttsId, { title: built.title || p.title, variant: "inline" })
+          : "";
         return `
           <article class="policy-card" data-card-id="${escapeHtml(cardId)}">
             ${shareHtml}
             <div class="policy-head">
-              <span class="branch-tag">${escapeHtml(p.chamber_or_branch)}</span>
+              <div class="policy-head-top">
+                <span class="branch-tag">${escapeHtml(p.chamber_or_branch)}</span>
+                ${ttsHtml}
+              </div>
               <a class="policy-title" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">${formatEntitiesInPlain(p.title)}</a>
             </div>
             <p class="policy-summary">${highlightSummaryHtml(p.summary)}</p>
@@ -917,12 +944,23 @@ function renderPolitics(politics = {}) {
           title: t.topic || "Politics Pulse",
           extraClass: "share-btn-solo",
         });
+        const ttsId = `politics:topic:${cardId}`;
+        const built = buildReaderText({ headline: t.topic, summary: t.framing_note }, { kind: "story" });
+        if (built.text) {
+          ttsRegistry.register("politics", ttsId, built);
+        }
+        const ttsHtml = built.text
+          ? renderTtsCardButton(ttsId, { title: built.title || t.topic, variant: "inline" })
+          : "";
         return `
           <article class="topic-card" data-card-id="${escapeHtml(cardId)}">
             ${shareHtml}
             <div class="topic-top">
               <span class="topic-name">${formatEntitiesInPlain(t.topic)}</span>
-              <span class="momentum-pill ${escapeHtml(t.momentum)}">${escapeHtml(t.momentum)}</span>
+              <div class="topic-top-right">
+                <span class="momentum-pill ${escapeHtml(t.momentum)}">${escapeHtml(t.momentum)}</span>
+                ${ttsHtml}
+              </div>
             </div>
             <p class="topic-note">${highlightSummaryHtml(t.framing_note)}</p>
           </article>
@@ -930,6 +968,7 @@ function renderPolitics(politics = {}) {
       })
       .join("");
   }
+  tts.syncUi();
 }
 
 function renderPositiveNews(positiveNews) {
@@ -975,6 +1014,7 @@ function renderPositiveNews(positiveNews) {
     .join("");
 
   els.positiveNewsSlot.innerHTML = `<div class="positive-grid${stories.length === 1 ? " is-single" : ""}">${cardsHtml}</div>`;
+  tts.syncUi();
 }
 
 let syncExpandAllButton = () => {};
@@ -1054,6 +1094,7 @@ function renderLocalNews(regions = []) {
 
   setLocalExpanded(state.localExpanded);
   if (state.localExpanded) layoutCollapsedStacks(els.localNewsGrid, true);
+  tts.syncUi();
 }
 
 function renderAll(briefing) {

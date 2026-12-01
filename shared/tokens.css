@@ -21,6 +21,8 @@
   --geo-pin-ring: rgba(166, 58, 43, 0.18);
   --cuisine-pin: #c47d14;
   --cuisine-pin-ring: rgba(196, 125, 20, 0.2);
+  --art-pin: #7c3aed;
+  --art-pin-ring: rgba(124, 58, 237, 0.16);
 
   --pos: #157347;
   --pos-soft: rgba(21, 115, 71, 0.11);
@@ -73,6 +75,8 @@
   --geo-pin-ring: rgba(224, 109, 83, 0.24);
   --cuisine-pin: #f0b354;
   --cuisine-pin-ring: rgba(240, 179, 84, 0.24);
+  --art-pin: #a78bfa;
+  --art-pin-ring: rgba(167, 139, 250, 0.24);
 
   --pos: #34c38f;
   --pos-soft: rgba(52, 195, 143, 0.14);
