@@ -137,6 +137,8 @@ export function attachSvgPanZoom(
 
   function onPointerDown(e) {
     if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (e.target.closest?.(".map-controls, .info-card-slot")) return;
+    if (e.pointerType === "mouse") e.preventDefault();
     stopAnim();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
