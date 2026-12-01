@@ -200,6 +200,7 @@ export function attachSvgPanZoom(
   }
 
   function onWheel(e) {
+    if (e.target.closest?.(".map-controls, .info-card-slot")) return;
     e.preventDefault();
     const intensity = Math.min(1.28, 1 + Math.min(Math.abs(e.deltaY), 120) / 520);
     const factor = e.deltaY < 0 ? intensity : 1 / intensity;

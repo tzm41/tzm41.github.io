@@ -69,7 +69,7 @@ export function renderLineInfoCard(container, systemData, line, { onSelectStatio
                  .map(
                    (st) => `
                    <button type="button" class="station-jump-chip${st.transfers?.length ? " is-hub" : ""}" data-jump-station="${escapeHtml(st.id)}">
-                     <span>${escapeHtml(st.name_en)}</span>
+                     <span${st.name_zh && st.name_zh !== st.name_en ? ' class="chip-en"' : ""}>${escapeHtml(st.name_en)}</span>
                      ${st.name_zh && st.name_zh !== st.name_en ? `<span class="chip-zh">${escapeHtml(st.name_zh)}</span>` : ""}
                    </button>`
                  )

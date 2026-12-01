@@ -127,7 +127,7 @@ SYSTEM_OVERVIEW = {
         "length_km": 845.0,
         "geo_center": [113.2644, 23.1291],
         "geo_zoom": 10.6,
-        "attribution": "Schematic topology adapted from railmapgen/rmp-gallery (GPL-3.0).",
+        "attribution": "rmp-gallery data updated on 2026-07-31",
     },
     "shenzhen": {
         "id": "shenzhen",
@@ -140,7 +140,7 @@ SYSTEM_OVERVIEW = {
         "length_km": 595.1,
         "geo_center": [114.0579, 22.5850],
         "geo_zoom": 10.9,
-        "attribution": "Schematic topology adapted from railmapgen/rmp-gallery (GPL-3.0).",
+        "attribution": "rmp-gallery data updated on 2026-06-29",
     },
     "hong-kong": {
         "id": "hong-kong",
@@ -153,7 +153,7 @@ SYSTEM_OVERVIEW = {
         "length_km": 240.6,
         "geo_center": [114.1450, 22.3350],
         "geo_zoom": 11.1,
-        "attribution": "Schematic topology adapted from railmapgen/rmp-gallery (GPL-3.0).",
+        "attribution": "rmp-gallery data updated on 2024-05-18",
     },
     "gd-intercity": {
         "id": "gd-intercity",
@@ -564,21 +564,131 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
         ntype = a.get("type", "virtual")
         if ntype in ("image", "master", "london-arrow"):
             continue
+        # Snap displaced intersection stations to their exact line crossing
+        if sys_id == "gz-foshan":
+            if n["key"] == "stn_ok5AHQ_NZM":  # Chebei: Line 4 (x=285) x Line 13 (y=55)
+                a["x"], a["y"] = 285.0, 55.0
+            elif n["key"] == "stn_-3ksaMGIGj":  # Chen Clan Academy: Line 8 (x=-735) x Line 1 (y=105)
+                a["x"], a["y"] = -735.0, 105.0
+            elif n["key"] == "stn_6Gwp2cTliz":  # Ouzhuang: Line 6 (x+y=-335) x Line 5 (y=15)
+                a["x"], a["y"] = -350.0, 15.0
+            elif n["key"] == "stn_HP46Dvzzsm":  # Shahe: Line 6 (x+y=-335) x Line 11 (y=-60)
+                a["x"], a["y"] = -275.0, -60.0
+            elif n["key"] == "stn_JzELH1Cql-":  # HEMC South: Line 12 (y-x=191.2) x Line 7 (x+y=895)
+                a["x"], a["y"] = 351.9, 543.1
+            elif n["key"] == "stn_Z_99dO_KBe":  # Hanxi Changlong: Line 3 (y-x=710) x Line 7 (y=621.6)
+                a["x"], a["y"] = -88.4, 621.6
+            elif n["key"] == "stn_Sz60J4IGVT":  # Nancun Wanbo: Line 18 (y-x=530) x Line 7 (y=621.6)
+                a["x"], a["y"] = 91.6, 621.6
+            elif n["key"] == "stn_CePIkVI_Ow":  # Chisha: Line 11 (x+y=425) x Line 12 (y=355)
+                a["x"], a["y"] = 70.0, 355.0
+            elif n["key"] == "stn_Uu9iH2oCyF":  # Yuzhu: Line 13 (y-x=-295) x Line 5 (y=155)
+                a["x"], a["y"] = 450.0, 155.0
+            elif n["key"] == "stn_B4JpXeSXcf":  # Guangzhou East: snap to Line 3 (x=-150) x Line 11 (y=-60)
+                a["x"], a["y"] = -150.0, -60.0
+            elif n["key"] == "stn_JxPdnuD096":  # Wuyangcun: snap to Line 5 (y=155) x Line 10 (x+y=-135)
+                a["x"], a["y"] = -290.0, 155.0
+            elif n["key"] == "stn_yoBD7mLfYi":  # Cultural Park: snap to Line 6 (y=220) x Line 8 (y-x=870)
+                a["x"], a["y"] = -650.0, 220.0
+            elif n["key"] == "stn_npL9nw9TJM":  # Haizhu Square: snap to Line 6 (y=220) x Line 2 (y-x=750)
+                a["x"], a["y"] = -530.0, 220.0
+            elif n["key"] == "stn_-xSvEcF72g":  # Haibang: snap to Line 3 (y=683) x Line 4 (y-x=170)
+                a["x"], a["y"] = 513.0, 683.0
+            elif n["key"] == "stn_Ah59zdNbxH":  # Panyu Square: snap to Line 3 (y=683) x Line 18 (y-x=530)
+                a["x"], a["y"] = 153.0, 683.0
+            elif n["key"] == "stn_MDB_bzL20d":  # Pazhou: snap to Line 8 (y=290) x Line 11 (x+y=425)
+                a["x"], a["y"] = 135.0, 290.0
+            elif n["key"] == "stn_vChm3FOteS":  # Fangcun: snap to Line 1 (x=-760) x Line 11 (y-x=1075)
+                a["x"], a["y"] = -760.0, 315.0
+            elif n["key"] == "misc_node_YkwAMjofcP":  # Line 22 bend south of Fangcun: keep vertical shaft + 45° bend
+                a["x"], a["y"] = -820.0, 380.0
+            elif n["key"] == "stn_IUqd4mcnlQ":  # Xilang: snap to Guangfo (y=435) x Line 22 (y-x=1205.5)
+                a["x"], a["y"] = -770.5, 435.0
+            elif n["key"] == "stn_iQ8VDrwUkp":  # Julong: snap to Line 8 (x=-735) x Line 12 (y=-194)
+                a["x"], a["y"] = -735.0, -194.0
+            elif n["key"] == "stn_aCySd9fBG9":  # Yantang: snap to Line 3 (x=-150) x Line 6 (y=-100)
+                a["x"], a["y"] = -150.0, -100.0
+            elif n["key"] == "stn_pBE687APug":  # Tiyu Xilu: snap to Line 3 (x=-150) x Line 1 (y=61)
+                a["x"], a["y"] = -150.0, 61.0
+            elif n["key"] == "stn_TuWf7zn6ek":  # Zhujiang New Town: snap to Line 3 (x=-150) x Line 5 (y=155)
+                a["x"], a["y"] = -150.0, 155.0
+            elif n["key"] == "stn__dMImEHLt_":  # Dongxiaonan: snap to Line 2 (x=-435) x Line 10 (y=450)
+                a["x"], a["y"] = -435.0, 450.0
+            elif n["key"] == "stn_3baT5Uo5nM":  # Nanzhou: snap to Line 2 (x=-435) x Guangfo (y=490)
+                a["x"], a["y"] = -435.0, 490.0
+            elif n["key"] == "stn_nR3BRVpkYJ":  # Gongyuanqian: snap to Line 2 (x=-620) x Line 1 (y=105)
+                a["x"], a["y"] = -620.0, 105.0
+            elif n["key"] == "stn_2pw5xzTaIq":  # Changgang: snap to Line 2 (x=-435) x Line 8 (y=345)
+                a["x"], a["y"] = -435.0, 345.0
+            elif n["key"] == "stn_L8_-_8fygk":  # Dongping: snap to Foshan Line 3 (x=-915) x Guangfo (y=790)
+                a["x"], a["y"] = -915.0, 790.0
+            elif n["key"] == "stn_LXb1bx8_Fo":  # Chebeinan: snap to Line 4 (x=285) x Line 5 (y=155)
+                a["x"], a["y"] = 285.0, 155.0
+            elif n["key"] == "stn_zGMatHAfZh":  # Xiangxue Tram: center directly above Xiangxue Metro (725, -135)
+                a["x"], a["y"] = 725.0, -145.0
+            elif n["key"] == "stn_exHDoc-E9j":  # Luogang Children's Palace: nudge left to clear Xiangxue Tram label
+                a["x"] = 674.0
         node_idx_by_key[n["key"]] = len(kept_nodes)
         node_by_key[n["key"]] = n
         kept_nodes.append(n)
 
+    if sys_id == "gz-foshan":
+        v_node = {"key": "misc_node_l1_gze_bend", "attributes": {"type": "virtual", "x": -100.0, "y": -49.0}}
+        node_idx_by_key[v_node["key"]] = len(kept_nodes)
+        node_by_key[v_node["key"]] = v_node
+        kept_nodes.append(v_node)
+
     # Second pass: compile compact edges and infer station -> line membership
+    # Redirect unnamed tram/APM terminus stubs directly onto their real station nodes
+    EDGE_NODE_REDIRECTS: dict[str, dict[str, str]] = {
+        "gz-foshan": {
+            "stn_FF5Gi753Ce": "stn_zGMatHAfZh",  # THP2 -> Xiangxue Subway Station (unified with THP1)
+            "stn_TXWHeFePu1": "stn_d4DJZXxiy0",  # APM north terminus -> Linhexi
+            "stn_9FKkTB8us9": "stn_c3R6pBNnAj",  # APM south terminus -> Canton Tower
+        },
+    }
+    redirects = EDGE_NODE_REDIRECTS.get(sys_id, {})
+
+    # Pre-count parallel track edges between the same unordered node pair so we can preserve
+    # compact parallel separation while stripping oversized gzmtr-int-2024 box offsets.
+    pair_track_counts: dict[tuple[str, str], int] = defaultdict(int)
+    node_edge_deg: dict[str, int] = defaultdict(int)
+    for e in graph["edges"]:
+        a = e["attributes"]
+        if a.get("visible") is False:
+            continue
+        src_k = redirects.get(e["source"], e["source"])
+        tgt_k = redirects.get(e["target"], e["target"])
+        if src_k == tgt_k:
+            continue
+        if src_k not in node_idx_by_key or tgt_k not in node_idx_by_key:
+            continue
+        sa_pos = node_by_key[src_k]["attributes"]
+        ta_pos = node_by_key[tgt_k]["attributes"]
+        if abs(float(sa_pos.get("x", 0)) - float(ta_pos.get("x", 0))) < 0.5 and abs(float(sa_pos.get("y", 0)) - float(ta_pos.get("y", 0))) < 0.5:
+            continue
+        style = a.get("style", "single-color")
+        if style in ("mtr-paid-area", "mtr-unpaid-area", "gzmtr-virtual-int"):
+            if sa_pos.get("type", "virtual") not in STATION_NODE_TYPES or ta_pos.get("type", "virtual") not in STATION_NODE_TYPES:
+                continue
+        node_edge_deg[src_k] += 1
+        node_edge_deg[tgt_k] += 1
+        if style not in ("river", "mtr-paid-area", "mtr-unpaid-area", "gzmtr-virtual-int"):
+            pair_track_counts[(min(src_k, tgt_k), max(src_k, tgt_k))] += 1
+
     station_lines: dict[str, set[str]] = defaultdict(set)
     line_edge_counts: dict[str, int] = defaultdict(int)
+    line_node_pts: dict[str, list[tuple[float, float]]] = defaultdict(list)
     compact_edges = []
 
     for e in graph["edges"]:
         a = e["attributes"]
         if a.get("visible") is False:
             continue
-        src_k = e["source"]
-        tgt_k = e["target"]
+        src_k = redirects.get(e["source"], e["source"])
+        tgt_k = redirects.get(e["target"], e["target"])
+        if src_k == tgt_k:
+            continue
         if src_k not in node_idx_by_key or tgt_k not in node_idx_by_key:
             continue
         sa_pos = node_by_key[src_k]["attributes"]
@@ -591,6 +701,12 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
         gcfg = a.get(geom) or {}
         style = a.get("style", "single-color")
         scfg = a.get(style) or {}
+
+        # Drop orphaned transfer stubs whose source or target is not a real station node
+        # (e.g., intercity out-of-station connectors to filtered-out Dongguan/Shenzhen metro nodes)
+        if style in ("mtr-paid-area", "mtr-unpaid-area", "gzmtr-virtual-int"):
+            if sa_pos.get("type", "virtual") not in STATION_NODE_TYPES or ta_pos.get("type", "virtual") not in STATION_NODE_TYPES:
+                continue
 
         # Normalize edge style & lineId
         color_arr = scfg.get("color") or (a.get("single-color") or {}).get("color")
@@ -658,12 +774,76 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
             line_edge_counts[lid] += 1
             station_lines[src_k].add(lid)
             station_lines[tgt_k].add(lid)
+            line_node_pts[lid].append((float(sa_pos.get("x", 0)), float(sa_pos.get("y", 0))))
+            line_node_pts[lid].append((float(ta_pos.get("x", 0)), float(ta_pos.get("y", 0))))
 
         sf = 0 if (gcfg.get("startFrom") or "from") == "from" else 1
         of1 = round(float(gcfg.get("offsetFrom", 0)), 1)
         of2 = round(float(gcfg.get("offsetTo", 0)), 1)
+        # Targeted upstream RMP Guangzhou offset typos (kinks/spurs at Gongyuanqian, Xilang, Dongping, HEMC S.)
+        if sys_id == "gz-foshan":
+            if src_k == "stn_JNVkF-NEmT" and tgt_k == "stn_nR3BRVpkYJ":
+                of2 = 0.0  # Sun Yat-sen Memorial Hall -> Gongyuanqian (Line 2)
+            elif src_k == "stn_ZFScI8fEPI" and tgt_k == "stn_IUqd4mcnlQ":
+                of2 = 0.0  # Huadiwan/Huwei -> Xilang (Line 10)
+            elif src_k == "stn_IUqd4mcnlQ" and tgt_k == "stn_tVVkZmeXIb":
+                sf = 1
+                of1 = 0.0
+                of2 = 0.0  # Xilang -> Kengkou (Line 1 terminates cleanly at Xilang)
+            elif src_k == "stn_ZVIOJC9UrG" and tgt_k == "stn_bWOjlfO8XO":
+                of2 = 0.0  # Shibi -> Guangzhou South (remove Line 2 -8px jog)
+            elif src_k == "stn_JzELH1Cql-" and tgt_k in ("stn_JGNw1piaSN", "stn_YpuZNtyKA-"):
+                if lid == "gz12":
+                    sf = 0
+                    of1 = 0.0
+                    of2 = -15.0  # HEMC South -> HEMC North (Line 12: exact 45° continuation)
+                else:
+                    sf = 1
+                    of1 = 15.0
+                    of2 = 0.0  # HEMC South <-> HEMC North / Xinzao (Line 4: straight 45° parallel 15px from Line 12)
+            elif src_k == "stn_JzELH1Cql-" and tgt_k in ("stn_6QA2icKp5t", "stn_pIlbz1L9oL"):
+                of1 = 0.0  # HEMC South Line 7 centered on (351.9, 543.1)
+            elif src_k == "stn_wl4LydvWgs" and tgt_k == "stn_p5YfiILhAo":
+                of1 = 0.0  # Jiahewanggang: terminate Line 2 cleanly at pill without overshoot
+            elif src_k in ("stn_ok5AHQ_NZM", "stn_-3ksaMGIGj", "stn_6Gwp2cTliz", "stn_HP46Dvzzsm", "stn__dMImEHLt_", "stn_3baT5Uo5nM", "stn_nR3BRVpkYJ", "stn_2pw5xzTaIq", "stn_L8_-_8fygk", "stn_LXb1bx8_Fo"):
+                of1 = 0.0  # Snapped exact vertical x horizontal intersections
+                of2 = 0.0
+            elif tgt_k in ("stn_ok5AHQ_NZM", "stn_-3ksaMGIGj", "stn_6Gwp2cTliz", "stn_HP46Dvzzsm", "stn__dMImEHLt_", "stn_3baT5Uo5nM", "stn_nR3BRVpkYJ", "stn_2pw5xzTaIq", "stn_L8_-_8fygk", "stn_LXb1bx8_Fo"):
+                of1 = 0.0
+                of2 = 0.0
+            elif src_k == "stn_B4JpXeSXcf":
+                of1 = 0.0  # Guangzhou East snapped to (-150, -60)
+            elif tgt_k == "stn_B4JpXeSXcf":
+                of1 = 0.0
+                of2 = 0.0  # Line 1, Line 3 & Line 11 all terminate/cross centered at (-150, -60)
+            elif src_k in ("stn_JxPdnuD096", "stn_yoBD7mLfYi", "stn_npL9nw9TJM", "stn_-xSvEcF72g", "stn_Ah59zdNbxH", "stn_MDB_bzL20d", "stn_vChm3FOteS", "stn_IUqd4mcnlQ", "stn_iQ8VDrwUkp", "stn_aCySd9fBG9", "stn_pBE687APug", "stn_TuWf7zn6ek", "stn_Z_99dO_KBe", "stn_Sz60J4IGVT", "stn_CePIkVI_Ow", "stn_Uu9iH2oCyF"):
+                of1 = 0.0  # Snapped intersection stations: zero outgoing offset
+                if tgt_k in ("stn_Z_99dO_KBe", "stn_Sz60J4IGVT", "stn_CePIkVI_Ow", "stn_Uu9iH2oCyF"):
+                    of2 = 0.0
+            elif tgt_k in ("stn_JxPdnuD096", "stn_yoBD7mLfYi", "stn_npL9nw9TJM", "stn_-xSvEcF72g", "stn_Ah59zdNbxH", "stn_MDB_bzL20d", "stn_vChm3FOteS", "stn_IUqd4mcnlQ", "stn_iQ8VDrwUkp", "stn_aCySd9fBG9", "stn_pBE687APug", "stn_TuWf7zn6ek", "stn_Z_99dO_KBe", "stn_Sz60J4IGVT", "stn_CePIkVI_Ow", "stn_Uu9iH2oCyF"):
+                of2 = 0.0
+        if st_code in ("p", "u"):
+            # Transfer connectors should always join station-center to station-center
+            of1 = 0.0
+            of2 = 0.0
         rcf = round(float(gcfg.get("roundCornerFactor", 10)), 1)
         geom_code = {"diagonal": "d", "perpendicular": "p", "ro-perp": "r"}.get(geom, "s")
+        if sys_id == "gz-foshan" and src_k == "stn_9GIywIX0hz" and tgt_k == "stn_B4JpXeSXcf":
+            # Line 1: go up past Tianhe Sports Center with a smooth rounded 90° corner to y=-49,
+            # then bend 45° up-left into Guangzhou East (-150, -60)
+            v_idx = node_idx_by_key["misc_node_l1_gze_bend"]
+            compact_edges.append([node_idx_by_key[src_k], v_idx, "p", st_code, lid, hex_col, 1, 0.0, 0.0, 12.0, width])
+            compact_edges.append([v_idx, node_idx_by_key[tgt_k], "d", st_code, lid, hex_col, 0, 0.0, 0.0, 10.0, width])
+            continue
+        if st_code in ("p", "u") and (geom_code == "r" or src_k == "stn_MDB_bzL20d"):
+            # Avoid 45-degree rotated-perpendicular arches on short dashed transfer connectors
+            geom_code = "s"
+        # Guangzhou South -> Panyu dashed transfer: attach straight from right end of GZ South L-pill (+21, 0)
+        if sys_id == "gz-foshan" and src_k == "stn_bWOjlfO8XO" and tgt_k == "stn_eSrI9lA5rf":
+            geom_code = "p"
+            sf = 1
+            of1 = 0.0
+            of2 = 21.0
 
         compact_edges.append([
             node_idx_by_key[src_k],
@@ -678,6 +858,19 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
             rcf,
             width,
         ])
+
+    # Inherit line ID on any metro edge whose upstream color used another city's swatch (e.g. Foshan Line 3
+    # Dunhou <-> Foshan Railway Station accidentally tagged with Shenzhen Line 7's swatch)
+    key_by_node_idx = {idx: k for k, idx in node_idx_by_key.items()}
+    for ce in compact_edges:
+        if ce[3] == "m" and not ce[4]:
+            sk = key_by_node_idx.get(ce[0], "")
+            tk = key_by_node_idx.get(ce[1], "")
+            shared = station_lines.get(sk, set()) & station_lines.get(tk, set())
+            if len(shared) == 1:
+                inferred_lid = next(iter(shared))
+                ce[4] = inferred_lid
+                ce[5] = meta_lines.get(inferred_lid, {}).get("color", ce[5])
 
     # Third pass: build compact schematic nodes + canonical stations list
     # Pre-index small/medium text nodes so unnamed station nodes (whose labels were
@@ -723,6 +916,45 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
                 break
         return zh_found, en_found
 
+    # Merge 0-edge dummy label station nodes into their nearest unnamed connected station node
+    # (RMP Guangzhou uses 0-edge basic nodes as displaced labels for gzmtr-int-2024 & intercity nodes
+    # like Kuiqi Lu, Jiufo, Panyu, Guicheng, Shayuan, Modiesha, Yuancun, Wanshengwei, etc.)
+    unnamed_connected_stations = []
+    zero_edge_named_stations = []
+    for n in kept_nodes:
+        a = n["attributes"]
+        ntype = a.get("type", "virtual")
+        if ntype not in STATION_NODE_TYPES:
+            continue
+        cfg = a.get(ntype) or {}
+        names = cfg.get("names") or ["", ""]
+        zh = clean_name(names[0]) if len(names) > 0 else ""
+        en = clean_name(names[1]) if len(names) > 1 else ""
+        x = round(float(a.get("x", 0)), 1)
+        y = round(float(a.get("y", 0)), 1)
+        if node_edge_deg.get(n["key"], 0) == 0 and (zh or en):
+            zero_edge_named_stations.append((n["key"], x, y, zh, en, cfg.get("nameOffsetX"), cfg.get("nameOffsetY")))
+        elif node_edge_deg.get(n["key"], 0) > 0 and not zh and not en:
+            unnamed_connected_stations.append((n["key"], x, y))
+
+    adopted_labels: dict[str, tuple[str, str, str | None, str | None]] = {}
+    dropped_proxy_keys: set[str] = set()
+    used_unnamed: set[str] = set()
+    for pkey, px, py, zh, en, pox, poy in zero_edge_named_stations:
+        best_key = None
+        best_dist = 65.0
+        for ukey, ux, uy in unnamed_connected_stations:
+            if ukey in used_unnamed:
+                continue
+            d = ((px - ux) ** 2 + (py - uy) ** 2) ** 0.5
+            if d < best_dist:
+                best_dist = d
+                best_key = ukey
+        if best_key is not None:
+            adopted_labels[best_key] = (zh, en, pox, poy)
+            used_unnamed.add(best_key)
+            dropped_proxy_keys.add(pkey)
+
     # Compact node format: [x, y, kind, payload]
     # kind: 0=virtual, 1=station, 2=line-badge, 3=annotation-text
     compact_nodes = []
@@ -739,10 +971,18 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
         ntype = a.get("type", "virtual")
         cfg = a.get(ntype) or {}
 
+        if n["key"] in dropped_proxy_keys:
+            compact_nodes.append([x, y, 0, None])
+            continue
+
         if ntype in STATION_NODE_TYPES:
             names = cfg.get("names") or ["", ""]
             zh = clean_name(names[0]) if len(names) > 0 else ""
             en = clean_name(names[1]) if len(names) > 1 else ""
+            adopted_ox, adopted_oy = None, None
+
+            if not zh and not en and n["key"] in adopted_labels:
+                zh, en, adopted_ox, adopted_oy = adopted_labels[n["key"]]
 
             if not zh and not en:
                 zh, en = match_nearby_labels(x, y)
@@ -806,8 +1046,33 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
                 st_record["geo"] = geo_pt
             stations.append(st_record)
 
-            ox = cfg.get("nameOffsetX") or "right"
-            oy = cfg.get("nameOffsetY") or "middle"
+            ox = adopted_ox or cfg.get("nameOffsetX") or "right"
+            oy = adopted_oy or cfg.get("nameOffsetY") or "middle"
+            if sys_id == "gz-foshan":
+                if n["key"] == "stn_9f9AmP7nYr":
+                    ox = "left"  # Xiankeng: shift label left to clear Luogang Children's Palace
+                elif n["key"] == "stn_IwxKyUeD0H":
+                    ox, oy = "right", "top"  # Civic Square: shift label up to clear Xiankeng
+                elif n["key"] in ("stn_1TmNB1EQuF", "stn_O8Gy7l3fPw"):
+                    ox, oy = "left", "middle"  # Changshou Lu & Shachong: left of station pill
+                elif n["key"] == "stn_9Deqr3cwXC":
+                    ox, oy = "right", "top"  # Shayuan: top-right corner clear of Line 8
+                elif n["key"] == "stn_npL9nw9TJM":
+                    ox, oy = "right", "top"  # Haizhu Square: shifted right a bit
+                elif n["key"] == "stn_B4JpXeSXcf":
+                    ox, oy = "left", "top"  # Guangzhou East: top-left corner of intersection
+                elif n["key"] == "stn_5xz00gb4Dx":
+                    ox, oy = "right", "bottom"  # Subway Chencun: bottom-right corner
+                elif n["key"] == "stn_jtZ5VBN81W":
+                    ox, oy = "left", "top"  # IC Guangzhoubaiyun: left (above dashed line)
+                elif n["key"] in ("stn_ScFTIzMKo7", "stn_Vo3ZByLr2A", "stn_6Gwp2cTliz", "stn_JxPdnuD096"):
+                    ox, oy = "right", "bottom"  # Metro Guangzhou Baiyun Station, Guicheng, Ouzhuang, Wuyangcun: bottom-right
+                elif n["key"] in ("stn_Uu9iH2oCyF", "stn_yoBD7mLfYi", "stn_Z_99dO_KBe", "stn_Sz60J4IGVT", "stn_vChm3FOteS", "stn_aCySd9fBG9", "stn__dMImEHLt_", "stn_3baT5Uo5nM", "stn_nR3BRVpkYJ", "stn_L8_-_8fygk", "stn_LXb1bx8_Fo"):
+                    ox, oy = "right", "top"  # Top-right off tracks
+                elif n["key"] in ("stn_iQ8VDrwUkp", "stn_pBE687APug", "stn_TuWf7zn6ek", "stn_MDB_bzL20d", "stn_HP46Dvzzsm", "stn_2pw5xzTaIq"):
+                    ox, oy = "left", "top"  # Top-left off tracks
+                elif n["key"] in ("stn_Ry9-eC1ZNM", "stn_uQKE2wPPZ0", "stn_mlgedV8gsh"):
+                    ox, oy = "left", "bottom"  # Jiangtai Road, Wufeng, Huadiwan: bottom-left clear of tracks
             rot = int(cfg.get("rotate") or 0)
             # Payload: [st_id, zh, en, line_list, is_interchange, ox, oy, rot, is_ir]
             compact_nodes.append([
@@ -820,13 +1085,66 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
             hex_col = meta_lines.get(lid, {}).get("color") or (col_attr[2] if len(col_attr) >= 3 else "#666666")
             if ntype == "suzhourt-num-line-badge":
                 label = str(cfg.get("num", "")).strip()
-            else:
+            elif ntype == "gd-intercity-rwy-line-badge":
                 names = cfg.get("names") or [""]
-                label = clean_name(names[0])
-                if len(label) > 6:
-                    label = meta_lines.get(lid, {}).get("code", label[:4])
-            if label and lid in meta_lines:
-                compact_nodes.append([x, y, 2, [lid, label, hex_col]])
+                raw_lbl = clean_name(names[0])
+                # Compact intercity corridor tags (e.g. 广州东环城际 -> 东环, 广惠城际 -> 广惠)
+                label = raw_lbl.replace("广州", "").replace("城际", "").strip() or raw_lbl[:2]
+            else:
+                # Proposal 3: compact line codes (1–22, GF, F2, F3, APM, THP1, etc.)
+                label = meta_lines.get(lid, {}).get("code", "")
+                if not label:
+                    names = cfg.get("names") or [""]
+                    label = clean_name(names[0])[:4]
+            # Drop orphaned footnote/legend badges stranded far (>100px) from any node of their own line
+            pts = line_node_pts.get(lid) or []
+            min_line_dist = min((((x - px) ** 2 + (y - py) ** 2) ** 0.5 for px, py in pts), default=9999.0)
+            if label and lid in meta_lines and min_line_dist <= 100.0:
+                bx, by = x, y
+                # Nudge overlapping badges across GZ-Foshan and Shenzhen
+                BADGE_POS_OVERRIDES = {
+                    "gz-foshan": {
+                        "misc_node_1jXEkjOUeH": (-855.0, 492.0),   # TNH1 above tram line
+                        "misc_node_GV_MtyCBid": (-782.5, 474.0),   # Line 1 stacked above Line 10
+                        "misc_node_MRm3YM4jZJ": (-782.5, 496.0),   # Line 10 stacked below Line 1
+                        "misc_node_eBNpaVB4bC": (82.5, 69.0),      # Line 13 stacked above Line 21
+                        "misc_node_3lGsTLWh3s": (82.5, 91.0),      # Line 21 stacked below Line 13
+                        "misc_node_5Ot70iIjg5": (-485.0, 722.0),   # Foshan Line 2 below red line near GZ South
+                        "misc_node_UH4PH47WI1": (-455.0, 677.0),   # Line 2 above Line 22 near GZ South
+                        "misc_node_AWuOCHdTuG": (330.0, 272.0),    # THZ1 above Wanshengwei tram label
+                        "misc_node_BacbXj6-PT": (-240.1, 86.0),    # Line 10 above Yangjidong label
+                        "misc_node_ui676fkCTY": (194.0, 326.0),    # Palian Intercity clear of Pazhou label
+                        "misc_node_p2qLqACeoO": (-145.0, 987.0),   # Foshan Line 3 up above Shunde College Station
+                        "misc_node_w55fIdkVMv": (-340.0, 654.0),   # Guanghui IC down below dashed line
+                        "misc_node_Or7zkl3g4v": (-362.0, 725.0),   # Guangzhao IC right of dashed line
+                        "misc_node_kxtMN76Q4X": (-628.0, -332.0),  # Guangqing IC right of dashed IC line
+                        "misc_node_TfIqjn4H9_": (182.0, 670.0),    # Line 22 above Panyu Square a bit right
+                        "misc_node_k1Caad2CiC": (1120.0, 1098.0),  # Suishen IC below Shenzhen Airport further down
+                        "misc_node_Wn8XLkV4Vf": (955.0, 977.0),    # Line 4 above Nansha Passenger Port a bit up
+                        "misc_node_f1G1rWgnu_": (625.0, 1007.0),   # Line 18 above Wanqingsha a bit up
+                        "misc_node_7oOluXbbbw": (316.0, 325.0),    # Line 8 near Wanshengwei a bit right
+                        "misc_node_Y_w0_PmYRv": (1160.0, 7.0),     # Line 13 above Xinsha a bit up
+                        "misc_node_ajZ3PnUl9w": (218.0, -592.0),   # Suishen IC near Zhuliao right of Line 14
+                        "misc_node_7n574qrI1h": (-176.0, -44.0),   # Line 1 left of GZ East, lower clear of Line 11
+                        "misc_node_ZknnZ0jRIN": (-305.0, 212.0),   # Line 12 above Ersha Island a bit up
+                        "misc_node_2fQlK0Dr25": (486.0, 697.0),    # Line 3 left of Haibang below Line 3 terminus
+                    },
+                    "shenzhen": {
+                        "misc_node_tYfqEH1b1W": (-519.5, 366.0),   # Line 3 below Fubao label
+                        "misc_node_2weXoQ8zsf": (446.0, -573.7),   # Line 3 right of Pingdi Liulian label
+                        "misc_node_JsmAnU2RHk": (-412.7, 366.0),   # Line 10 below Futian Checkpoint label
+                        "misc_node_KmaXaaGKhI": (-149.8, -315.0),  # Line 10 below Shuangyong St label
+                        "misc_node_nFZ5NIbhfR": (-29.0, -4.0),     # Line 7 above Tai'an label
+                        "misc_node_JzI2iyW8Jo": (-230.1, 260.0),   # Line 11 below Hongling South label
+                        "misc_node_zsxBk1-ecD": (-732.0, -714.4),  # Line 13 right of Lisonglang label
+                        "misc_node_8KhJD23IX9": (-470.0, -715.4),  # Line 6B right of SIAT label
+                        "misc_node_PxL5dZzQVM": (232.5, -45.0),    # Line 16 below Yuanshan Xikeng label
+                    },
+                }
+                ov_pos = BADGE_POS_OVERRIDES.get(sys_id, {}).get(n["key"])
+                if ov_pos:
+                    bx, by = ov_pos
+                compact_nodes.append([bx, by, 2, [lid, label, hex_col]])
             else:
                 compact_nodes.append([x, y, 0, None])
         elif ntype == "text":
@@ -842,6 +1160,12 @@ def compile_rmp_system(sys_id: str, rmp_name: str) -> dict:
                 compact_nodes.append([x, y, 0, None])
         else:
             compact_nodes.append([x, y, 0, None])
+
+    # Drop any transfer connector whose endpoint ended up non-station (kind != 1)
+    compact_edges = [
+        e for e in compact_edges
+        if e[3] not in ("p", "u") or (compact_nodes[e[0]][2] == 1 and compact_nodes[e[1]][2] == 1)
+    ]
 
     # Drop orphan 0-line duplicate stations (e.g., tram stop sharing name with a metro station)
     named_with_lines = {st["name_zh"] for st in stations if st.get("name_zh") and st.get("lines")}

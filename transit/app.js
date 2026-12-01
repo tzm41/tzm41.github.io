@@ -566,6 +566,33 @@ document.getElementById("btn-zoom-region").addEventListener("click", () => {
   switchView("region", { easeOutFromSystem: currentSystemData });
 });
 
+const EN_LABEL_PREF_KEY = "transit_hide_en_labels";
+const toggleEnBtn = document.getElementById("btn-toggle-en");
+function applyHideEnLabels(hide, { persist = false } = {}) {
+  stageEl?.classList.toggle("hide-en-labels", hide);
+  if (toggleEnBtn) {
+    toggleEnBtn.classList.toggle("is-active", !hide);
+    toggleEnBtn.setAttribute("aria-pressed", String(!hide));
+    toggleEnBtn.title = hide ? "Show English labels on map" : "Hide English labels on map";
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(EN_LABEL_PREF_KEY, hide ? "1" : "0");
+    } catch {}
+  }
+}
+if (toggleEnBtn) {
+  let initialHide = false;
+  try {
+    initialHide = localStorage.getItem(EN_LABEL_PREF_KEY) === "1";
+  } catch {}
+  applyHideEnLabels(initialHide);
+  toggleEnBtn.addEventListener("click", () => {
+    const nextHide = !stageEl?.classList.contains("hide-en-labels");
+    applyHideEnLabels(nextHide, { persist: true });
+  });
+}
+
 mobileSheetBtn.addEventListener("click", () => {
   if (currentView === "travel") {
     travelExplorer.toggleMobileSheet();

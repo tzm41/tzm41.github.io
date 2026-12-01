@@ -56,12 +56,19 @@ function computeRmpEdgePoints(x1, y1, x2, y2, geomCode, sf, offFrom, offTo) {
 
   if (geomCode === "d") {
     const [x1a, y1a, x2a, y2a] = startFrom === "from" ? [x1, y1, x2, y2] : [x2, y2, x1, y1];
-    const hv = Math.abs(x2a - x1a) < Math.abs(y2a - y1a) ? "vertical" : "horizontal";
+    const adx = Math.abs(x2a - x1a);
+    const ady = Math.abs(y2a - y1a);
+    const hv = adx < ady ? "vertical" : "horizontal";
     const [o1, o2] = startFrom === "from" ? [offFrom, offTo] : [offTo, offFrom];
-    const dx1 = hv === "horizontal" ? 0 : o1;
-    const dy1 = hv === "horizontal" ? o1 : 0;
-    const dx2 = o2 * Math.SQRT1_2;
-    const dy2 = o2 * Math.SQRT1_2 * ((x2a - x1a) * (y2a - y1a) < 0 ? 1 : -1);
+    const alignsHorizontal = hv === "horizontal" && Math.abs(y1a + o1 - (y2a + o2)) < 1.5;
+    const alignsVertical = hv === "vertical" && Math.abs(x1a + o1 - (x2a + o2)) < 1.5;
+    const axisAligned = adx < 1 || ady < 1 || alignsHorizontal || alignsVertical;
+    const pureDiag = !axisAligned && Math.abs(adx - ady) < 1;
+    const diagSign = (x2a - x1a) * (y2a - y1a) < 0 ? 1 : -1;
+    const dx1 = pureDiag ? o1 * Math.SQRT1_2 : hv === "horizontal" ? 0 : o1;
+    const dy1 = pureDiag ? o1 * Math.SQRT1_2 * diagSign : hv === "horizontal" ? o1 : 0;
+    const dx2 = axisAligned ? (hv === "horizontal" ? 0 : o2) : o2 * Math.SQRT1_2;
+    const dy2 = axisAligned ? (hv === "horizontal" ? o2 : 0) : o2 * Math.SQRT1_2 * diagSign;
     const [x1b, y1b, x2b, y2b] = [x1a + dx1, y1a + dy1, x2a + dx2, y2a + dy2];
     const mx = hv === "horizontal" ? x2b + Math.abs(y2b - y1b) * (x2b - x1b > 0 ? -1 : 1) : x1b;
     const my = hv === "horizontal" ? y1b : y2b + Math.abs(x2b - x1b) * (y2b - y1b > 0 ? -1 : 1);

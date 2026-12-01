@@ -41,22 +41,33 @@ function roundCornerPath(p1, mid, p2, radius) {
   return `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${mid[0].toFixed(1)} ${mid[1].toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
 }
 
-function computeRmpPath(x1, y1, x2, y2, geomCode, sf, offFrom, offTo, rcf) {
+function computeRmpGeometry(x1, y1, x2, y2, geomCode, sf, offFrom, offTo, rcf) {
   const startFrom = sf === 0 ? "from" : "to";
 
   if (geomCode === "d") {
     const [x1a, y1a, x2a, y2a] = startFrom === "from" ? [x1, y1, x2, y2] : [x2, y2, x1, y1];
-    const hv = Math.abs(x2a - x1a) < Math.abs(y2a - y1a) ? "vertical" : "horizontal";
+    const adx = Math.abs(x2a - x1a);
+    const ady = Math.abs(y2a - y1a);
+    const hv = adx < ady ? "vertical" : "horizontal";
     const [o1, o2] = startFrom === "from" ? [offFrom, offTo] : [offTo, offFrom];
-    const dx1 = hv === "horizontal" ? 0 : o1;
-    const dy1 = hv === "horizontal" ? o1 : 0;
-    const dx2 = o2 * Math.SQRT1_2;
-    const dy2 = o2 * Math.SQRT1_2 * ((x2a - x1a) * (y2a - y1a) < 0 ? 1 : -1);
+    const alignsHorizontal = hv === "horizontal" && Math.abs(y1a + o1 - (y2a + o2)) < 1.5;
+    const alignsVertical = hv === "vertical" && Math.abs(x1a + o1 - (x2a + o2)) < 1.5;
+    const axisAligned = adx < 1 || ady < 1 || alignsHorizontal || alignsVertical;
+    const pureDiag = !axisAligned && Math.abs(adx - ady) < 1;
+    const diagSign = (x2a - x1a) * (y2a - y1a) < 0 ? 1 : -1;
+    const dx1 = pureDiag ? o1 * Math.SQRT1_2 : hv === "horizontal" ? 0 : o1;
+    const dy1 = pureDiag ? o1 * Math.SQRT1_2 * diagSign : hv === "horizontal" ? o1 : 0;
+    const dx2 = axisAligned ? (hv === "horizontal" ? 0 : o2) : o2 * Math.SQRT1_2;
+    const dy2 = axisAligned ? (hv === "horizontal" ? o2 : 0) : o2 * Math.SQRT1_2 * diagSign;
     const [x1b, y1b, x2b, y2b] = [x1a + dx1, y1a + dy1, x2a + dx2, y2a + dy2];
     const mx = hv === "horizontal" ? x2b + Math.abs(y2b - y1b) * (x2b - x1b > 0 ? -1 : 1) : x1b;
     const my = hv === "horizontal" ? y1b : y2b + Math.abs(x2b - x1b) * (y2b - y1b > 0 ? -1 : 1);
     const [fx1, fy1, fx2, fy2] = startFrom === "from" ? [x1b, y1b, x2b, y2b] : [x2b, y2b, x1b, y1b];
-    return roundCornerPath([fx1, fy1], [mx, my], [fx2, fy2], rcf);
+    return {
+      d: roundCornerPath([fx1, fy1], [mx, my], [fx2, fy2], rcf),
+      p1: [fx1, fy1],
+      p2: [fx2, fy2],
+    };
   }
 
   if (geomCode === "p") {
@@ -64,7 +75,9 @@ function computeRmpPath(x1, y1, x2, y2, geomCode, sf, offFrom, offTo, rcf) {
     const [dx1, dy1, dx2, dy2] = startFrom === "from" ? [0, o1, o2, 0] : [o1, 0, 0, o2];
     const mx = startFrom === "from" ? x2 + dx2 : x1 + dx1;
     const my = startFrom === "from" ? y1 + dy1 : y2 + dy2;
-    return roundCornerPath([x1 + dx1, y1 + dy1], [mx, my], [x2 + dx2, y2 + dy2], rcf);
+    const p1 = [x1 + dx1, y1 + dy1];
+    const p2 = [x2 + dx2, y2 + dy2];
+    return { d: roundCornerPath(p1, [mx, my], p2, rcf), p1, p2 };
   }
 
   if (geomCode === "r") {
@@ -85,10 +98,16 @@ function computeRmpPath(x1, y1, x2, y2, geomCode, sf, offFrom, offTo, rcf) {
     const ry = startFrom === "from" ? ry1 + dy1 : ry2 + dy2;
     const mx = rx * s - ry * s;
     const my = rx * s + ry * s;
-    return roundCornerPath([x1o, y1o], [mx, my], [x2o, y2o], rcf);
+    const p1 = [x1o, y1o];
+    const p2 = [x2o, y2o];
+    return { d: roundCornerPath(p1, [mx, my], p2, rcf), p1, p2 };
   }
 
-  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  return {
+    d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`,
+    p1: [x1, y1],
+    p2: [x2, y2],
+  };
 }
 
 function roundedPolylinePath(points, radius = 18) {
@@ -189,6 +208,15 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
 
   if (systemData.renderer === "rmp") {
     const { nodes, edges } = systemData.schematic;
+    const nodeTrackEndpoints = new Map();
+    const recordTrackEndpoint = (nodeIdx, pt) => {
+      let arr = nodeTrackEndpoints.get(nodeIdx);
+      if (!arr) {
+        arr = [];
+        nodeTrackEndpoints.set(nodeIdx, arr);
+      }
+      arr.push(pt);
+    };
 
     // 1. Edges
     for (const edge of edges) {
@@ -196,7 +224,7 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
       const src = nodes[si];
       const tgt = nodes[ti];
       if (!src || !tgt) continue;
-      const d = computeRmpPath(src[0], src[1], tgt[0], tgt[1], geomCode, sf, of1, of2, rcf);
+      const { d, p1, p2 } = computeRmpGeometry(src[0], src[1], tgt[0], tgt[1], geomCode, sf, of1, of2, rcf);
 
       if (stCode === "r") {
         gWater.appendChild(el("path", { d, class: "rmp-river", "stroke-width": width || 20 }));
@@ -204,14 +232,21 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
       }
 
       if (stCode === "p" || stCode === "u") {
+        const tLines = new Set();
+        if (src[2] === 1 && Array.isArray(src[3]?.[3])) src[3][3].forEach((l) => tLines.add(l));
+        if (tgt[2] === 1 && Array.isArray(tgt[3]?.[3])) tgt[3][3].forEach((l) => tLines.add(l));
+        const dataLines = [...tLines].join(",");
         if (stCode === "p") {
-          gTransfers.appendChild(el("path", { d, class: "rmp-transfer-paid-outer" }));
-          gTransfers.appendChild(el("path", { d, class: "rmp-transfer-paid-inner" }));
+          gTransfers.appendChild(el("path", { d, class: "rmp-transfer-paid-outer transfer-seg", "data-lines": dataLines }));
+          gTransfers.appendChild(el("path", { d, class: "rmp-transfer-paid-inner transfer-seg", "data-lines": dataLines }));
         } else {
-          gTransfers.appendChild(el("path", { d, class: "rmp-transfer-unpaid" }));
+          gTransfers.appendChild(el("path", { d, class: "rmp-transfer-unpaid transfer-seg", "data-lines": dataLines }));
         }
         continue;
       }
+
+      recordTrackEndpoint(si, p1);
+      recordTrackEndpoint(ti, p2);
 
       const isKnownLine = Boolean(lid && lineById.has(lid));
       if (isKnownLine) {
@@ -271,7 +306,8 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
 
     // 2. Nodes (stations, line badges, district annotations)
     const denseNetwork = systemData.stations.length > 220;
-    for (const node of nodes) {
+    for (let nodeIdx = 0; nodeIdx < nodes.length; nodeIdx++) {
+      const node = nodes[nodeIdx];
       const [x, y, kind, payload] = node;
       if (kind === 1 && payload) {
         const [stId, zh, en, lineList, isIntFlag, oxCode, oyCode, rot, isIr] = payload;
@@ -292,41 +328,180 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
           stGrp.appendChild(el("circle", { r: 9.2, class: "hub-halo" }));
         }
 
+        let pillMinX = 0;
+        let pillMaxX = 0;
+        let pillMinY = 0;
+        let pillMaxY = 0;
+
         if (isIntFlag) {
-          const w = Math.min(20, 10 + Math.max(0, lineList.length - 1) * 3.8);
-          stGrp.appendChild(
-            el("rect", {
-              x: -w / 2,
-              y: -4.6,
-              width: w,
-              height: 9.2,
-              rx: 4.6,
-              transform: rot ? `rotate(${rot})` : undefined,
-              class: "rmp-station-pill",
-            })
-          );
+          const endpoints = nodeTrackEndpoints.get(nodeIdx) || [];
+          const offsetPts = [];
+          let hasCenterTrack = false;
+          for (const [ex, ey] of endpoints) {
+            const dx = ex - x;
+            const dy = ey - y;
+            const dist = Math.hypot(dx, dy);
+            if (dist <= 4.2) {
+              hasCenterTrack = true;
+            } else if (dist < 32) {
+              if (!offsetPts.some(([ox, oy]) => Math.hypot(ox - dx, oy - dy) < 2.2)) {
+                offsetPts.push([dx, dy]);
+              }
+            }
+          }
+
+          if (offsetPts.length > 0) {
+            const allPts = hasCenterTrack ? [[0, 0], ...offsetPts] : [...offsetPts];
+            let bestA = allPts[0];
+            let bestB = allPts[1] || allPts[0];
+            let bestDist = 0;
+            for (let i = 0; i < allPts.length; i++) {
+              for (let j = i + 1; j < allPts.length; j++) {
+                const d = Math.hypot(allPts[i][0] - allPts[j][0], allPts[i][1] - allPts[j][1]);
+                if (d > bestDist) {
+                  bestDist = d;
+                  bestA = allPts[i];
+                  bestB = allPts[j];
+                }
+              }
+            }
+
+            // Check if all landing points lie close to the line segment bestA -> bestB
+            let maxPerp = 0;
+            if (bestDist > 0.1) {
+              const ux = (bestB[0] - bestA[0]) / bestDist;
+              const uy = (bestB[1] - bestA[1]) / bestDist;
+              for (const [px, py] of allPts) {
+                const perp = Math.abs((px - bestA[0]) * uy - (py - bestA[1]) * ux);
+                if (perp > maxPerp) maxPerp = perp;
+              }
+            }
+
+            if (maxPerp <= 3.5) {
+              pillMinX = Math.min(bestA[0], bestB[0]);
+              pillMaxX = Math.max(bestA[0], bestB[0]);
+              pillMinY = Math.min(bestA[1], bestB[1]);
+              pillMaxY = Math.max(bestA[1], bestB[1]);
+              // Collinear (horizontal, vertical, or diagonal): render a single sleek stadium pill
+              stGrp.appendChild(
+                el("line", {
+                  x1: bestA[0].toFixed(1),
+                  y1: bestA[1].toFixed(1),
+                  x2: bestB[0].toFixed(1),
+                  y2: bestB[1].toFixed(1),
+                  class: "rmp-pill-bridge-outer",
+                })
+              );
+              stGrp.appendChild(
+                el("line", {
+                  x1: bestA[0].toFixed(1),
+                  y1: bestA[1].toFixed(1),
+                  x2: bestB[0].toFixed(1),
+                  y2: bestB[1].toFixed(1),
+                  class: "rmp-pill-bridge-inner",
+                })
+              );
+            } else if (stId === "stn_bWOjlfO8XO") {
+              // Guangzhou South (Option B): clean L-shaped capsule bridging (0,0) to Line 7 (+21,0) and Line 22 (0,-11)
+              for (const [dx, dy] of offsetPts) {
+                stGrp.appendChild(
+                  el("line", {
+                    x1: 0,
+                    y1: 0,
+                    x2: dx.toFixed(1),
+                    y2: dy.toFixed(1),
+                    class: "rmp-pill-bridge-outer",
+                  })
+                );
+              }
+              for (const [dx, dy] of offsetPts) {
+                stGrp.appendChild(
+                  el("line", {
+                    x1: 0,
+                    y1: 0,
+                    x2: dx.toFixed(1),
+                    y2: dy.toFixed(1),
+                    class: "rmp-pill-bridge-inner",
+                  })
+                );
+              }
+            } else {
+              // Non-collinear fallback: keep standard compact interchange pill (handled case-by-case)
+              const w = Math.min(20, 10 + Math.max(0, lineList.length - 1) * 3.8);
+              const rad = ((rot || 0) * Math.PI) / 180;
+              const halfC = Math.max(0, (w - 9.2) / 2);
+              const hx = Math.abs(halfC * Math.cos(rad)) + 1;
+              const hy = Math.abs(halfC * Math.sin(rad)) + 1;
+              pillMinX = Math.min(pillMinX, -hx);
+              pillMaxX = Math.max(pillMaxX, hx);
+              pillMinY = Math.min(pillMinY, -hy);
+              pillMaxY = Math.max(pillMaxY, hy);
+              stGrp.appendChild(
+                el("rect", {
+                  x: -w / 2,
+                  y: -4.6,
+                  width: w,
+                  height: 9.2,
+                  rx: 4.6,
+                  transform: rot ? `rotate(${rot})` : undefined,
+                  class: "rmp-station-pill",
+                })
+              );
+            }
+          } else {
+            const w = Math.min(20, 10 + Math.max(0, lineList.length - 1) * 3.8);
+            const rad = ((rot || 0) * Math.PI) / 180;
+            const halfC = Math.max(0, (w - 9.2) / 2);
+            const hx = Math.abs(halfC * Math.cos(rad)) + 1;
+            const hy = Math.abs(halfC * Math.sin(rad)) + 1;
+            pillMinX = Math.min(pillMinX, -hx);
+            pillMaxX = Math.max(pillMaxX, hx);
+            pillMinY = Math.min(pillMinY, -hy);
+            pillMaxY = Math.max(pillMaxY, hy);
+            stGrp.appendChild(
+              el("rect", {
+                x: -w / 2,
+                y: -4.6,
+                width: w,
+                height: 9.2,
+                rx: 4.6,
+                transform: rot ? `rotate(${rot})` : undefined,
+                class: "rmp-station-pill",
+              })
+            );
+          }
         } else if (isIr) {
           stGrp.appendChild(el("rect", { x: -4.5, y: -4.5, width: 9, height: 9, rx: 2, class: "rmp-station-ir" }));
         } else {
-          const lineColor = lineList[0] ? lineById.get(lineList[0])?.color : null;
+          const primaryLine = lineList[0] ? lineById.get(lineList[0]) : null;
+          const lineColor = primaryLine?.color || null;
+          const isTram = primaryLine?.category === "tram" || primaryLine?.category === "light-rail";
           stGrp.appendChild(
             el("circle", {
-              r: denseNetwork ? 3.8 : 4.3,
-              class: "rmp-station-dot",
+              r: isTram ? 2.7 : denseNetwork ? 3.4 : 3.9,
+              class: `rmp-station-dot${isTram ? " is-tram-dot" : ""}`,
               stroke: lineColor || undefined,
             })
           );
         }
         gStations.appendChild(stGrp);
 
-        // Bilingual label
+        // Bilingual label (clear extended pill bounds so labels never sit on top of wide capsules)
         if (zh || en) {
-          const dx = oxCode === "l" ? -9 : oxCode === "r" ? 9 : 0;
-          const dy = oyCode === "t" ? -10 : oyCode === "b" ? 13 : 0;
+          const LABEL_NUDGES = {
+            stn_Ah59zdNbxH: [0, 13],
+            stn_Yc1AcmnZMw: [0, 7],
+            stn_IUqd4mcnlQ: [0, 7],
+            stn_6Gwp2cTliz: [-6, 0],
+            stn_dVmdFclIVV: [-7, 0],
+          };
+          const [nudgeX, nudgeY] = LABEL_NUDGES[stId] || [0, 0];
+          const dx = (oxCode === "l" ? Math.min(-9, pillMinX - 8) : oxCode === "r" ? Math.max(9, pillMaxX + 8) : 0) + nudgeX;
+          const dy = (oyCode === "t" ? Math.min(-10, pillMinY - 9) : oyCode === "b" ? Math.max(13, pillMaxY + 12) : 0) + nudgeY;
           const anchor = oxCode === "l" ? "end" : oxCode === "r" ? "start" : "middle";
 
           const lbl = el("g", {
-            class: `station-label-group${denseNetwork ? " is-dense" : ""}${hasCrossHub ? " is-hub-label" : ""}`,
+            class: `station-label-group${denseNetwork ? " is-dense" : ""}${isIntFlag ? " is-interchange-label" : ""}${isIr ? " is-ir-label" : ""}${hasCrossHub ? " is-hub-label" : ""}`,
             "data-station-id": stId,
             "data-lines": lineList.join(","),
             transform: `translate(${x + dx}, ${y + dy})`,
@@ -347,24 +522,26 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
           "data-line-id": lid,
           transform: `translate(${x}, ${y})`,
         });
-        const bw = Math.max(18, label.length * 7.5 + 10);
+        const visualLen = [...label].reduce((acc, ch) => acc + (/[\u4e00-\u9fff]/.test(ch) ? 1.45 : 1), 0);
+        const bw = Math.max(17, visualLen * 5.8 + 8);
         badgeGrp.appendChild(
           el("rect", {
             x: -bw / 2,
-            y: -8.5,
+            y: -7.5,
             width: bw,
-            height: 17,
-            rx: 4,
+            height: 15,
+            rx: 3.5,
             fill: hex,
             class: "badge-rect",
           })
         );
         badgeGrp.appendChild(
-          el("text", { class: "badge-text", "text-anchor": "middle", y: 3.5 }, label)
+          el("text", { class: "badge-text", "text-anchor": "middle", y: 3.1 }, label)
         );
         gBadges.appendChild(badgeGrp);
       } else if (kind === 3 && payload) {
         const [content, fsize] = payload;
+        const hasCjk = /[\u4e00-\u9fff]/.test(content);
         gAnnotations.appendChild(
           el(
             "text",
@@ -372,6 +549,7 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
               x,
               y,
               class: "rmp-annotation-text",
+              "data-lang": hasCjk ? "zh" : "en",
               "font-size": Math.min(fsize, 20),
               "text-anchor": "middle",
             },
@@ -479,6 +657,11 @@ export function renderSchematic(container, systemData, { onLineClick, onStationC
       const match = !activeLine || lid === activeLine;
       seg.classList.toggle("is-dimmed", !match);
       seg.classList.toggle("is-active", Boolean(activeLine && match));
+    });
+    svg.querySelectorAll(".transfer-seg").forEach((seg) => {
+      const segLines = (seg.dataset.lines || "").split(",").filter(Boolean);
+      const match = !activeLine || segLines.includes(activeLine);
+      seg.classList.toggle("is-dimmed", !match);
     });
     svg.querySelectorAll(".station-node, .station-label-group").forEach((node) => {
       const nodeLines = (node.dataset.lines || "").split(",").filter(Boolean);
