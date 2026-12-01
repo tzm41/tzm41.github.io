@@ -334,8 +334,9 @@ function parseMilestoneYear(raw) {
 }
 
 let historyConnectorObserver = null;
+let lastHistoryBoxKey = "";
 
-function drawHistoryTimelineConnectors() {
+function drawHistoryTimelineConnectors(force = false) {
   const container = els.historyTimeline;
   if (!container) return;
   const svg = container.querySelector(".history-connectors-svg");
@@ -343,8 +344,12 @@ function drawHistoryTimelineConnectors() {
   const cRect = container.getBoundingClientRect();
   if (!cRect.width || !cRect.height) {
     svg.innerHTML = "";
+    lastHistoryBoxKey = "";
     return;
   }
+  const boxKey = `${Math.round(cRect.width)}x${Math.round(cRect.height)}`;
+  if (!force && boxKey === lastHistoryBoxKey) return;
+  lastHistoryBoxKey = boxKey;
 
   svg.setAttribute("viewBox", `0 0 ${cRect.width.toFixed(1)} ${cRect.height.toFixed(1)}`);
   const isVertical = window.matchMedia?.("(max-width: 780px)").matches;
@@ -510,6 +515,8 @@ function renderHistoryMilestones(ed) {
     })
     .join("");
 
+  lastHistoryBoxKey = "";
+  els.historyTimeline.style.setProperty("--m-count", String(sorted.length));
   els.historyTimeline.innerHTML = `
     <svg class="history-connectors-svg" aria-hidden="true"></svg>
     <div class="history-cards-row history-cards-top">${topCards.join("")}</div>
@@ -554,7 +561,7 @@ function renderHistoryMilestones(ed) {
     });
     historyConnectorObserver.observe(els.historyTimeline);
   }
-  window.requestAnimationFrame(drawHistoryTimelineConnectors);
+  window.requestAnimationFrame(() => drawHistoryTimelineConnectors(true));
   tts.syncUi();
 }
 

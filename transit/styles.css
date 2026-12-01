@@ -1895,4 +1895,29 @@ body {
   .view-travel {
     grid-template-columns: 1fr;
   }
+
+  .travel-sidebar {
+    height: 84%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  .travel-sidebar .sys-summary {
+    padding: 12px 14px 10px;
+  }
+
+  .travel-sidebar .sys-controls {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .travel-sidebar .sys-list-body {
+    overflow: visible;
+    flex: 0 0 auto;
+  }
+
+  .travel-sidebar .sys-footer {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
 }

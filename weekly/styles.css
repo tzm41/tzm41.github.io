@@ -97,6 +97,7 @@
   pointer-events: none;
   z-index: 1;
   overflow: visible;
+  contain: layout style;
 }
 
 .history-connector-line {
@@ -749,9 +750,9 @@
 
   .history-axis-band {
     grid-column: 1;
-    grid-row: 1 / span 8;
+    grid-row: 1 / span var(--m-count, 4);
+    align-self: stretch;
     height: auto;
-    min-height: 100%;
     padding: 0;
     align-items: stretch;
     justify-content: center;

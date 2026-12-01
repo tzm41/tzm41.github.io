@@ -1856,6 +1856,7 @@ h3 {
   margin: 8px 0;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  overflow-anchor: none;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   cursor: zoom-in;

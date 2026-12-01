@@ -861,8 +861,12 @@ export function initGeoMediaLightbox() {
       if (img?.tagName !== "IMG") return;
       const media = img.closest?.(".geo-fact-media");
       if (!media || !img.naturalWidth || !img.naturalHeight) return;
+      const prevScrollY = window.scrollY;
       const ratio = Math.min(2.4, Math.max(1, img.naturalWidth / img.naturalHeight));
       media.style.aspectRatio = ratio.toFixed(3);
+      if (window.scrollY !== prevScrollY) {
+        window.scrollTo({ top: prevScrollY, behavior: "instant" });
+      }
     },
     true
   );
