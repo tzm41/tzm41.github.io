@@ -1,7 +1,8 @@
 {
-  "updated_at": "2026-12-01T01:01:42Z",
+  "updated_at": "2026-12-01T15:06:29Z",
   "window_days": 7,
   "editions": [
+    "2026-12-01",
     "2026-11-30",
     "2026-11-29",
     "2026-11-28",
@@ -9,6 +10,451 @@
     "2026-11-26"
   ],
   "items": [
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-valve-cancels-february-2027-steam-next-fest-amid-surge-of-ai-slop-h-29b520",
+      "headline": "Valve Cancels February 2027 Steam Next Fest Amid Surge of AI Slop",
+      "urls": [
+        "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop"
+      ],
+      "tokens": [
+        "cancels",
+        "february",
+        "fest",
+        "next",
+        "slop",
+        "steam",
+        "surge",
+        "valve"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-u-s-judge-pauses-planned-firing-squad-execution-of-fort-hood-attack-517c0c",
+      "headline": "U.S. Judge Pauses Planned Firing-Squad Execution of Fort Hood Attacker",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo"
+      ],
+      "tokens": [
+        "attacker",
+        "execution",
+        "firing",
+        "fort",
+        "hood",
+        "judge",
+        "pauses",
+        "planned",
+        "squad"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-u-n-finds-likely-israeli-war-crimes-in-lebanon-as-west-bank-churche-33b744",
+      "headline": "U.N. Finds Likely Israeli War Crimes in Lebanon as West Bank Churches Burn",
+      "urls": [
+        "https://www.npr.org/2026/12/01/g-s1-156302/un-report-israel-lebanon",
+        "https://www.bbc.co.uk/news/articles/cmn907005893o"
+      ],
+      "tokens": [
+        "bank",
+        "burn",
+        "churches",
+        "crimes",
+        "finds",
+        "israeli",
+        "lebanon",
+        "likely",
+        "west"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-thousands-flee-to-burundi-as-kabila-led-rebels-advance-in-eastern-d-428613",
+      "headline": "Thousands Flee to Burundi as Kabila-Led Rebels Advance in Eastern DR Congo",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwm2j720yjeko"
+      ],
+      "tokens": [
+        "advance",
+        "burundi",
+        "congo",
+        "eastern",
+        "flee",
+        "kabila",
+        "rebels",
+        "thousands"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-nvidia-and-spacex-unveil-kyber-galaxy-ai-servers-for-orbital-satell-0916bc",
+      "headline": "Nvidia and SpaceX Unveil Kyber Galaxy AI Servers for Orbital Satellites",
+      "urls": [
+        "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space"
+      ],
+      "tokens": [
+        "galaxy",
+        "kyber",
+        "nvidia",
+        "orbital",
+        "satellites",
+        "servers",
+        "spacex",
+        "unveil"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-nvidia-ceo-jensen-huang-denies-passing-sensitive-info-to-alleged-ch-7b4215",
+      "headline": "Nvidia CEO Jensen Huang Denies Passing Sensitive Info to Alleged Chinese Spy",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o",
+        "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+        "https://thehill.com/homenews/house/6250549-jensen-huang-testimony-nvidia"
+      ],
+      "tokens": [
+        "alleged",
+        "chinese",
+        "denies",
+        "huang",
+        "info",
+        "jensen",
+        "nvidia",
+        "passing",
+        "sensitive"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-los-angeles-braces-for-life-threatening-storms-after-quake-and-tida-bfe293",
+      "headline": "Los Angeles Braces for Life-Threatening Storms After Quake and Tidal Waves",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cvze760e47ddo"
+      ],
+      "tokens": [
+        "angeles",
+        "braces",
+        "life",
+        "quake",
+        "storms",
+        "threatening",
+        "tidal",
+        "waves"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-ford-to-end-car-production-in-germany-after-more-than-100-years-htt-dbdbf5",
+      "headline": "Ford to End Car Production in Germany After More Than 100 Years",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/crly5z4ppvjko"
+      ],
+      "tokens": [
+        "ford",
+        "germany",
+        "production"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-canadian-government-detects-suspected-ai-assisted-cyberattack-on-ne-935e5e",
+      "headline": "Canadian Government Detects Suspected AI-Assisted Cyberattack on Networks",
+      "urls": [
+        "https://www.npr.org/2026/12/01/g-s1-156298/canada-suspected-ai-assisted-cyberattack"
+      ],
+      "tokens": [
+        "assisted",
+        "canadian",
+        "cyberattack",
+        "detects",
+        "government",
+        "networks",
+        "suspected"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-anthropic-ceo-delays-model-training-and-urges-ai-guardrails-as-shar-4f69b3",
+      "headline": "Anthropic CEO Delays Model Training and Urges AI Guardrails as Shares Top $100",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiakFVX3lxTFBoNlJPWkRRTGI4RHEwZ2VNNEtnNjQ3TzlaTU5LODUzVC04NzJhbVR1RXJRQ0otaHRuUWNZc2NsbTkydzgzNExWRjI2YXp3aUtMcmFVLTJOT1BrUkt1Mmt0MWVaX2ZVSHp4NVE",
+        "https://www.cnbc.com/2026/12/01/anthropic-stock-options-traders.html"
+      ],
+      "tokens": [
+        "anthropic",
+        "delays",
+        "guardrails",
+        "model",
+        "shares",
+        "training",
+        "urges"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "positive_news",
+      "id": "story-rutgers-students-earn-international-honors-for-plant-genetics-and-w-c35d9c",
+      "headline": "Rutgers Students Earn International Honors for Plant Genetics and Water Research",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZzdEVXhJWm9TSmhWbmlXZzg1SE9aUFpkQWJCd3N4bm91SjhuVWFHS3FPeVN3dmNkSG5Zc0tkTTI4SDZ4Y2ZUZ0VDOEFFbFlOZFBaQW1Kei1WMXVHUUI0THFoeWJadEdPdWQ0dFlYSUd2Ukh6WFo1MlZhQjRNVEhWZjJSSjViV2llZ1pZSEhhRThOYTVhcklGdDBnSzAybUlhaERVTjh0QWxvM0hreTRJRmZYX2czSURDOE53V3FsMFRxVTAzSFg3RnhoNURLMWtDcnc"
+      ],
+      "tokens": [
+        "earn",
+        "genetics",
+        "honors",
+        "international",
+        "plant",
+        "research",
+        "rutgers",
+        "students",
+        "water"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "positive_news",
+      "id": "story-baylor-blood-donors-reach-lifesaving-community-milestone-https-news-86f518",
+      "headline": "Baylor Blood Donors Reach Lifesaving Community Milestone",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZUVUQ2NJcndFdmdTbU9XRHVQRTd1TDAyZUZtMVJhN3VVVlJ2b1pxSnJsUHNBSTl4Q0dIYXJja0g0TTVMYXF2T2NJN0JIbk9JTWswdURYbUpWM1VpaEpfbEY4NmdJa1ZyV1FiT2NYYjNHMG8tMnJzVHlZTGhaR1JvMjNKYWNkeHBTd29ubllreEhTSjQtMnp0THFBcFo4M0NxVmc"
+      ],
+      "tokens": [
+        "baylor",
+        "blood",
+        "community",
+        "donors",
+        "lifesaving",
+        "milestone",
+        "reach"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "positive_news",
+      "id": "story-ama-joy-in-medicine-recognition-expands-clinician-well-being-standa-a1a39a",
+      "headline": "AMA Joy in Medicine Recognition Expands Clinician Well-Being Standards",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcnZqRHp1bnZxN3g3aGdLLXY4cnczMnU3RGFyRm1IUEVNZnc3d0JibF9FdzlDMHJfVUtfNTAzZGNvSGtNbURORkNhaW1GMnlrYWY2NW12eFBLeUtuX2NfVWxEdTAxZHItNDB4SVNackR1bS1tY1R4TXNra3JFVVFFTEM1MXZ1WGdXSFBNeDc4aG85WW1PX1RlNFduaTdWcmZ2MHpIZGxyMnRoLS1qUWF1eW1qTEVEcW8"
+      ],
+      "tokens": [
+        "clinician",
+        "expands",
+        "medicine",
+        "recognition",
+        "standards",
+        "well"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-20-https-news-google-com-rss-articles-cbmihgfbvv95cuxnuzdlrxfhaldid-a1253d",
+      "headline": "财政部召开中国会计审计准则体系发布20周年座谈会",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUzdlRXFHaldIdGpWbGNOOW5HVC1PQ245UnZUNTVERzZya0lDQkdGUGlzUmViTkxDckctLWV0dTJMNDVNTTZ2eV9iNHljdDAxdmY4RWVwNVNEajRWNWlQdml1RVl5bTg5ZkJaVWJENkJxb3N1dktZVVRaaHBlWmlZZHlmNkpvUQ"
+      ],
+      "tokens": [
+        "中国",
+        "会计",
+        "体系",
+        "准则",
+        "则体",
+        "发布",
+        "召开",
+        "周年",
+        "国会",
+        "审计",
+        "年座",
+        "座谈",
+        "开中",
+        "政部",
+        "系发",
+        "计准",
+        "计审",
+        "谈会",
+        "财政",
+        "部召"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-7-https-www-chinanews-com-cn-sh-2026-12-01-10741003-shtml-386155",
+      "headline": "浙江新报告艾滋病感染者数量连续7年下降",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-01/10741003.shtml"
+      ],
+      "tokens": [
+        "下降",
+        "告艾",
+        "年下",
+        "感染",
+        "报告",
+        "数量",
+        "新报",
+        "染者",
+        "江新",
+        "浙江",
+        "滋病",
+        "病感",
+        "者数",
+        "艾滋",
+        "连续",
+        "量连"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-6-8-ai-https-news-google-com-rss-articles-cbmiyefvx3lxte9xvkprvhdmt-16eb4a",
+      "headline": "汇量科技第三季度收入增速放缓至6.8%，凸显AI替代复杂营销工作的局限",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9xVkprVHdmTUpEdXRTa0lIdDkweTJPWVctSU01RUVlS19UWHQwbzZmNU5QOFBIOEF2aFhSUHN3RTNYb25ybUNpMkxUMXFwOEo0YXVFY09ZT2owSHlYMjUwbg",
+        "https://www.ftchinese.com/story/d0413b31-9f8c-458f-8663-63199bdedec1"
+      ],
+      "tokens": [
+        "三季",
+        "代复",
+        "作的",
+        "入增",
+        "凸显",
+        "增速",
+        "复杂",
+        "季度",
+        "局限",
+        "工作",
+        "度收",
+        "技第",
+        "收入",
+        "放缓",
+        "替代",
+        "杂营",
+        "汇量",
+        "的局",
+        "科技",
+        "第三",
+        "缓至",
+        "营销",
+        "速放",
+        "量科",
+        "销工"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-https-www-chinanews-com-cn-ty-2026-12-01-10741005-shtml-196b4b",
+      "headline": "全国象棋民间棋王争霸赛陕西决赛在西安启幕",
+      "urls": [
+        "https://www.chinanews.com.cn/ty/2026/12-01/10741005.shtml"
+      ],
+      "tokens": [
+        "争霸",
+        "全国",
+        "决赛",
+        "启幕",
+        "国象",
+        "在西",
+        "安启",
+        "棋民",
+        "棋王",
+        "民间",
+        "王争",
+        "西决",
+        "西安",
+        "象棋",
+        "赛在",
+        "赛陕",
+        "间棋",
+        "陕西",
+        "霸赛"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-7-https-www-chinanews-com-cn-sh-2026-12-01-10741003-shtml-386155",
+      "headline": "Zhejiang's Newly Reported HIV Infections Decline for 7 Consecutive Years",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-01/10741003.shtml"
+      ],
+      "tokens": [
+        "consecutive",
+        "decline",
+        "infections",
+        "newly",
+        "reported",
+        "zhejiang"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-https-www-chinanews-com-cn-ty-2026-12-01-10741005-shtml-196b4b",
+      "headline": "National Amateur Xiangqi Championship Shaanxi Finals Open in Xi'an",
+      "urls": [
+        "https://www.chinanews.com.cn/ty/2026/12-01/10741005.shtml"
+      ],
+      "tokens": [
+        "amateur",
+        "championship",
+        "finals",
+        "national",
+        "open",
+        "shaanxi",
+        "xiangqi"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-6-8-ai-https-news-google-com-rss-articles-cbmiyefvx3lxte9xvkprvhdmt-16eb4a",
+      "headline": "Mobvista Q3 Revenue Growth Slows to 6.8%, Highlighting Limits of AI in Complex Tasks",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9xVkprVHdmTUpEdXRTa0lIdDkweTJPWVctSU01RUVlS19UWHQwbzZmNU5QOFBIOEF2aFhSUHN3RTNYb25ybUNpMkxUMXFwOEo0YXVFY09ZT2owSHlYMjUwbg",
+        "https://www.ftchinese.com/story/d0413b31-9f8c-458f-8663-63199bdedec1"
+      ],
+      "tokens": [
+        "complex",
+        "growth",
+        "highlighting",
+        "limits",
+        "mobvista",
+        "revenue",
+        "slows",
+        "tasks"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "local:china",
+      "id": "story-20-https-news-google-com-rss-articles-cbmihgfbvv95cuxnuzdlrxfhaldid-a1253d",
+      "headline": "Ministry of Finance Marks 20th Anniversary of China's Accounting and Auditing Standards",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUzdlRXFHaldIdGpWbGNOOW5HVC1PQ245UnZUNTVERzZya0lDQkdGUGlzUmViTkxDckctLWV0dTJMNDVNTTZ2eV9iNHljdDAxdmY4RWVwNVNEajRWNWlQdml1RVl5bTg5ZkJaVWJENkJxb3N1dktZVVRaaHBlWmlZZHlmNkpvUQ"
+      ],
+      "tokens": [
+        "20th",
+        "accounting",
+        "anniversary",
+        "auditing",
+        "china",
+        "finance",
+        "marks",
+        "ministry",
+        "standards"
+      ]
+    },
     {
       "date": "2026-11-30",
       "section": "top_news",
