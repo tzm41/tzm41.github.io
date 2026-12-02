@@ -1,7 +1,8 @@
 {
-  "updated_at": "2026-12-02T01:01:52Z",
+  "updated_at": "2026-12-02T15:13:29Z",
   "window_days": 7,
   "editions": [
+    "2026-12-02",
     "2026-12-01",
     "2026-11-30",
     "2026-11-29",
@@ -10,6 +11,487 @@
     "2026-11-26"
   ],
   "items": [
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-u-s-private-employers-added-76-000-jobs-in-november-matching-expect-8529c0",
+      "headline": "U.S. Private Employers Added 76,000 Jobs in November, Matching Expectations",
+      "urls": [
+        "https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html"
+      ],
+      "tokens": [
+        "added",
+        "employers",
+        "expectations",
+        "jobs",
+        "matching",
+        "november",
+        "private"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-pentagon-says-china-tested-a-new-space-based-weapon-https-www-bbc-c-a641e6",
+      "headline": "Pentagon Says China Tested a New Space-Based Weapon",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqzjr0mk9g1do"
+      ],
+      "tokens": [
+        "based",
+        "china",
+        "pentagon",
+        "space",
+        "tested",
+        "weapon"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-openai-rolls-out-dots-agent-and-redesigned-mobile-tab-to-chatgpt-pl-95e43a",
+      "headline": "OpenAI Rolls Out Dots Agent and Redesigned Mobile Tab to ChatGPT Plus",
+      "urls": [
+        "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus"
+      ],
+      "tokens": [
+        "agent",
+        "chatgpt",
+        "dots",
+        "mobile",
+        "openai",
+        "plus",
+        "redesigned",
+        "rolls"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-new-analysis-projects-first-u-s-population-loss-in-nation-s-history-b4b99f",
+      "headline": "New Analysis Projects First U.S. Population Loss in Nation's History",
+      "urls": [
+        "https://www.npr.org/2026/12/02/nx-s1-6060320/report-trump-immigration-policies-shrink-us-population"
+      ],
+      "tokens": [
+        "analysis",
+        "history",
+        "loss",
+        "nation",
+        "population",
+        "projects"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-google-plans-to-turn-search-into-an-action-taking-personal-knowledg-56da0a",
+      "headline": "Google Plans to Turn Search Into an Action-Taking Personal Knowledge Agent",
+      "urls": [
+        "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report"
+      ],
+      "tokens": [
+        "action",
+        "agent",
+        "google",
+        "knowledge",
+        "personal",
+        "plans",
+        "search",
+        "taking",
+        "turn"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-eu-naval-force-boards-suspected-russian-shadow-fleet-tanker-in-arab-3e5246",
+      "headline": "EU Naval Force Boards Suspected Russian 'Shadow Fleet' Tanker in Arabian Sea",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo"
+      ],
+      "tokens": [
+        "arabian",
+        "boards",
+        "fleet",
+        "force",
+        "naval",
+        "russian",
+        "shadow",
+        "suspected",
+        "tanker"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-draft-u-s-arctic-strategy-would-press-allies-to-boost-regional-secu-905b20",
+      "headline": "Draft U.S. Arctic Strategy Would Press Allies to Boost Regional Security Spending",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6y80j3yexgyo"
+      ],
+      "tokens": [
+        "allies",
+        "arctic",
+        "boost",
+        "draft",
+        "press",
+        "regional",
+        "security",
+        "spending",
+        "strategy"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-china-and-north-korea-pledge-closer-ties-on-day-two-of-kim-jong-un-47e273",
+      "headline": "China and North Korea Pledge Closer Ties on Day Two of *Kim Jong Un*'s Beijing Visit",
+      "urls": [
+        "https://www.npr.org/2026/12/02/nx-s1-6061713/china-north-korea",
+        "https://www.bbc.co.uk/news/articles/c6j9myvpx1xvo"
+      ],
+      "tokens": [
+        "beijing",
+        "china",
+        "closer",
+        "jong",
+        "korea",
+        "north",
+        "pledge",
+        "ties",
+        "visit"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-anthropic-research-dispels-rumors-that-ai-cracked-2048-bit-rsa-encr-43bfb7",
+      "headline": "Anthropic Research Dispels Rumors That AI Cracked 2048-Bit RSA Encryption",
+      "urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped"
+      ],
+      "tokens": [
+        "anthropic",
+        "cracked",
+        "dispels",
+        "encryption",
+        "research",
+        "rumors"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "positive_news",
+      "id": "story-nature-study-links-slow-breathing-immobility-state-to-faster-stress-ac5917",
+      "headline": "Nature Study Links Slow-Breathing Immobility State to Faster Stress Recovery",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9vX0tXWHhpcVJjZFR1dUJYOWQ3d2JrNWlodEJZS0lBaU05ek1VUHNqMHA1ZFJsQkRtQ0lOb2d2c0pnNWcxQkRoRWkxcDV0TVItMm9IOV9MUXFUb2o1T3lr"
+      ],
+      "tokens": [
+        "breathing",
+        "faster",
+        "immobility",
+        "links",
+        "nature",
+        "recovery",
+        "slow",
+        "state",
+        "stress",
+        "study"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "positive_news",
+      "id": "story-jamaica-celebrates-milestone-in-bringing-native-iguana-back-from-ex-c6ebc1",
+      "headline": "Jamaica Celebrates Milestone in Bringing Native Iguana Back From Extinction",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYlVyOWtoVFRWaFNEWlpQSlRUX0JuVGtYb1kta09fNm9STzJPNzVES0dmbnFLYU1Ga0VhTEFSdGRTZDRrUE1VcmVoekRxOTh6N0xaVmtyRjdxTFdvYlFudEViLXpxSV9xS1lsY0Y1OURqSWV3cHRPTDlzZk8zRVpoZFZxMmZDeWpTSXA3T2E2LU9ZaG5MMUNIRDVVd3FxVkxhbUkteWYyTDZiVTQtSW1iREY3elJDYl9BVFFDRHZXeHh4a0VhRnc"
+      ],
+      "tokens": [
+        "back",
+        "bringing",
+        "celebrates",
+        "extinction",
+        "iguana",
+        "jamaica",
+        "milestone",
+        "native"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "positive_news",
+      "id": "story-chinese-cuisine-gains-unesco-cultural-heritage-status-https-www-bbc-48ac5f",
+      "headline": "Chinese Cuisine Gains UNESCO Cultural Heritage Status",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqd01k4znkpko"
+      ],
+      "tokens": [
+        "chinese",
+        "cuisine",
+        "cultural",
+        "gains",
+        "heritage",
+        "status",
+        "unesco"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-8475-10-https-www-chinanews-com-cn-sh-2026-12-02-10741716-shtml-39bbed",
+      "headline": "杭州累计加装电梯8475台 惠及超10万户居民",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-02/10741716.shtml"
+      ],
+      "tokens": [
+        "万户",
+        "加装",
+        "及超",
+        "居民",
+        "州累",
+        "惠及",
+        "户居",
+        "杭州",
+        "电梯",
+        "累计",
+        "装电",
+        "计加"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-500-30-https-www-chinanews-com-cn-cj-2026-12-02-10741720-shtml-bd8d64",
+      "headline": "广西首座500千伏装配式变电站投产 全区达30座",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-02/10741720.shtml"
+      ],
+      "tokens": [
+        "伏装",
+        "全区",
+        "区达",
+        "千伏",
+        "变电",
+        "广西",
+        "式变",
+        "投产",
+        "电站",
+        "站投",
+        "装配",
+        "西首",
+        "配式",
+        "首座"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-105-https-www-chinanews-com-cn-sh-2026-12-02-10741719-shtml-918ea5",
+      "headline": "宁夏推出105项冬季文旅活动 串联元旦春节消费季",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-02/10741719.shtml"
+      ],
+      "tokens": [
+        "串联",
+        "元旦",
+        "冬季",
+        "夏推",
+        "季文",
+        "宁夏",
+        "推出",
+        "文旅",
+        "旅活",
+        "旦春",
+        "春节",
+        "活动",
+        "消费",
+        "联元",
+        "节消",
+        "费季",
+        "项冬"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-17-https-www-chinanews-com-cn-sh-2026-12-02-10741721-shtml-e6a9fe",
+      "headline": "宁夏出台17条举措 非工程领域欠薪治理有章可循",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-02/10741721.shtml"
+      ],
+      "tokens": [
+        "举措",
+        "出台",
+        "可循",
+        "域欠",
+        "夏出",
+        "宁夏",
+        "工程",
+        "有章",
+        "条举",
+        "欠薪",
+        "治理",
+        "理有",
+        "程领",
+        "章可",
+        "薪治",
+        "非工",
+        "领域"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-105-https-www-chinanews-com-cn-sh-2026-12-02-10741719-shtml-918ea5",
+      "headline": "Ningxia Launches 105 Winter Culture and Tourism Events",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-02/10741719.shtml"
+      ],
+      "tokens": [
+        "culture",
+        "events",
+        "launches",
+        "ningxia",
+        "tourism",
+        "winter"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-17-https-www-chinanews-com-cn-sh-2026-12-02-10741721-shtml-e6a9fe",
+      "headline": "Ningxia Issues 17 Measures to Curb Wage Arrears Outside Construction",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-02/10741721.shtml"
+      ],
+      "tokens": [
+        "arrears",
+        "construction",
+        "curb",
+        "issues",
+        "measures",
+        "ningxia",
+        "outside",
+        "wage"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-8475-10-https-www-chinanews-com-cn-sh-2026-12-02-10741716-shtml-39bbed",
+      "headline": "Hangzhou Installs 8,475 Elevators in Older Residential Buildings, Benefiting Over 100,000 Households",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-02/10741716.shtml"
+      ],
+      "tokens": [
+        "benefiting",
+        "buildings",
+        "elevators",
+        "hangzhou",
+        "households",
+        "installs",
+        "older",
+        "residential"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:china",
+      "id": "story-500-30-https-www-chinanews-com-cn-cj-2026-12-02-10741720-shtml-bd8d64",
+      "headline": "Guangxi Commissions First 500kV Prefabricated Substation, Reaching 30 Total",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-02/10741720.shtml"
+      ],
+      "tokens": [
+        "500kv",
+        "commissions",
+        "guangxi",
+        "prefabricated",
+        "reaching",
+        "substation",
+        "total"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:bay-area",
+      "id": "story-silicon-valley-skilled-trades-teachers-prepare-to-strike-over-wages-391d19",
+      "headline": "Silicon Valley Skilled Trades Teachers Prepare to Strike Over Wages and Healthcare",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEVhSThKRi0wcWVqOTQ2bjUwZ214cVFyVWNmSmZoNk1NRUdzUlY5d3pwdmM1azU5ZUh0RmlNN21kRzVNTnRfZTh4bWUwa0Q3QkY2aDZCMm9WTnF3RV93ajNEbXFscWJucDRFT1piMXFlYUdGTDZ0a1lfR192VUFJcWcwQ0doX2dMRVRmWjNycTdFZkZ0RnhnLWVrRWg1UUhUaVF6SFc3REFZUXlYMFZEUEdGMDBEOFRFTUpaRndHOA"
+      ],
+      "tokens": [
+        "healthcare",
+        "prepare",
+        "silicon",
+        "skilled",
+        "strike",
+        "teachers",
+        "trades",
+        "valley",
+        "wages"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:bay-area",
+      "id": "story-oakland-city-council-puts-30-minimum-wage-proposal-on-2028-ballot-h-dca6ad",
+      "headline": "Oakland City Council Puts $30 Minimum Wage Proposal on 2028 Ballot",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTUFmRTJsNzlDWjlSQUVabWRsSDl6bi1udEQ5VDVxemN2Yk9CN1ZFcUh2SlRRUk53em90bm1QLTdtS0lndmdkWW14WjBhWllvWklPWVo1UWJiYjl0Wm5JTzRObDdvMDdvNUxzWjB5X29TajRvRWRqVUdmNktqU3htZjVUUEpxbDhfYUUzSW9fbnBFNE1nZThIeE1IbnlBOXA1Qnp1czctcjdNT05sRzlDUWhqczJMM3Uw0gG-AUFVX3lxTE42Wi11aWRCMGEtWDcteHgxU2lOR3pxRGtqMzVxT2dFM2pWaTZ5alBpYUxBWWhGOHR6SXoyM2RTYXNEbmE0MVFvQnMtYWdaY0IwMkVjazlsZHYxOFkwODJFV1NmaDV6eldsZnBNN2RsOUpiREp4d2NjR1NjUnNDMk5ya25qOE5SZFBBZHFWTGJGM2gwRHgwQkpHS0JTaVVpTUphRzBLS1FpRnVJQXhlcHJpZUt3b1EzZG1MdzhYYnc"
+      ],
+      "tokens": [
+        "ballot",
+        "city",
+        "council",
+        "minimum",
+        "oakland",
+        "proposal",
+        "puts",
+        "wage"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:bay-area",
+      "id": "story-next-bay-area-rainstorm-arrives-soon-followed-by-chilly-temperature-3fa6c9",
+      "headline": "Next Bay Area Rainstorm Arrives Soon, Followed by Chilly Temperatures",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYkFDRXZocUN3eWp3ZWZLNlB4YmNNVmdGaU9uOEk5VzliaWhiaHQzakpEeF9abHRSMi1IZ3N1b0ZjMksxRTBjTHNiMHFUYTRlOHZSZlpoOHF3cjAzdkk2QkNtb05BZXRqRTRiTE9yNmxLcFJBcVFGTFlsX3Y2N3RJLXk2Y0ozb3RkclhOXzl3"
+      ],
+      "tokens": [
+        "area",
+        "arrives",
+        "chilly",
+        "followed",
+        "next",
+        "rainstorm",
+        "soon",
+        "temperatures"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "local:bay-area",
+      "id": "story-gaps-in-records-leave-bay-area-apartment-sprinkler-coverage-unclear-6409d5",
+      "headline": "Gaps in Records Leave Bay Area Apartment Sprinkler Coverage Unclear",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYk1SR2JQdmdWOUJ6WWlyTkFaVm8tNHBRWV9mMjhoY3JsMV9KZkt5NDhlS1JRV2dLWlB5ZnJKdXVfcWI2OGhhbjVjdFJLUDZmQXZLd2lhV0w5UjZGUmUyZG5vLVJPR0M1NWdhZE5PZ1lHalloVEU4YUY1MUxxWUdlM2JEX0tCenRDc2hvQXNzWEprWl9YM2JJc1I4UzLSAaQBQVVfeXFMT1R4Y0JHZVBubUpyR2wxR253Z2gxVUlpR04xVFRuRmRYUE5oT3FTbGxKZmxjRk9lcUowMVNSRzdmNVg5RF81cU9ZWjQ5UUtlbHZFdExURkgxNzVtYXpwRHBmVUdZbGV2cDJ1LXdsam4yRTJZYXRjem9ySjcwTkk4STVrVFIzSUV6Z1Q4Nm5tV3RseGJzRW1MeUV1RE15dlMySzBGRng"
+      ],
+      "tokens": [
+        "apartment",
+        "area",
+        "coverage",
+        "gaps",
+        "leave",
+        "records",
+        "sprinkler",
+        "unclear"
+      ]
+    },
     {
       "date": "2026-12-01",
       "section": "top_news",
