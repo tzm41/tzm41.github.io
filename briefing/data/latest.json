@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T15:01:08Z",
+  "generated_at": "2026-12-02T01:01:52Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -89,8 +89,172 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-12-02T01:01:52Z",
+    "bullets": [
+      {
+        "text": "Legendary investor and Berkshire Hathaway builder *Warren Buffett* dies at age 96, while British film icon *Michael Caine* passes away at 93.",
+        "points": [
+          {
+            "text": "Billionaire Berkshire Hathaway investor *Warren Buffett* **died at age 96**, closing an era for value investing and corporate America.",
+            "category": "Economy",
+            "sentiment": "negative"
+          },
+          {
+            "text": "British actor *Michael Caine*, who rose to fame in 1966's Alfie and starred across decades of cinema, **died at age 93**.",
+            "category": "Economy",
+            "sentiment": "negative"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "negative"
+      },
+      {
+        "text": "U.S. equities extend gains into the close with the Nasdaq up 1.31% and the VIX dropping below 20, even as the 10-year Treasury yield tops 5%.",
+        "points": [
+          {
+            "text": "The **Nasdaq climbed 1.31%** and the **S&P 500 added 0.81%**, while the **VIX plunged 12.30% to 19.26** and **10-year Treasury yields rose to 5.05%**.",
+            "category": "Economy",
+            "sentiment": "slightly_positive"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "slightly_positive"
+      },
+      {
+        "text": "Senate Democrats re-elect *Chuck Schumer* as majority leader while the House sends a sweeping permitting bill to *Donald Trump*'s desk and passes an Epstein survivors' measure.",
+        "points": [
+          {
+            "text": "Senate Democrats **elected *Chuck Schumer* as majority leader** for the 120th Congress, turning back a progressive challenge from Sen. *Chris Van Hollen*.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          },
+          {
+            "text": "The House **sent a sweeping permitting reform bill to *Donald Trump*'s desk** and **passed legislation allowing Epstein survivors to sue the Justice Department**.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "Policy",
+        "sentiment": "neutral"
+      },
+      {
+        "text": "Google reverses course to let users opt out of AI training without losing search history, as an internal roadmap details plans to turn Search into a personal knowledge agent.",
+        "points": [
+          {
+            "text": "Google is rolling out a setting letting users **block AI training on their activity without disabling search history**, reversing an earlier policy.",
+            "category": "Tech",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "An internal 2027 roadmap led by Google Search head *Liz Reid* outlines plans to **transform Search into a personal knowledge agent** that takes action for users.",
+            "category": "Tech",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "Tech",
+        "sentiment": "slightly_positive"
+      },
+      {
+        "text": "More than 220 migrants die after a boat capsizes off Mauritania, while the U.N. General Assembly backs an end to Israel's presence in Palestinian territories.",
+        "points": [
+          {
+            "text": "More than **220 migrants died after a boat capsized off Mauritania** along the dangerous Atlantic route toward Spain's Canary Islands.",
+            "category": "World",
+            "sentiment": "very_negative"
+          },
+          {
+            "text": "The U.N. General Assembly **backed resolutions calling for an end to Israel's unlawful presence in Palestine** and opposing its occupation of the Syrian Golan.",
+            "category": "World",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "World",
+        "sentiment": "negative"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "story-legendary-berkshire-hathaway-investor-warren-buffett-dies-at-96-htt-08f41a",
+      "category": "Economy",
+      "headline": "Legendary Berkshire Hathaway Investor Warren Buffett Dies at 96",
+      "summary": "Billionaire investor *Warren Buffett*, who transformed Berkshire Hathaway from a struggling textile mill into one of the world's most valuable conglomerates, has **died at age 96**. Known as the Oracle of Omaha, *Buffett* became a defining voice of long-term value investing and pledged to donate virtually his entire fortune to philanthropy.",
+      "why_it_matters": "His passing marks a historic leadership and cultural milestone for Berkshire Hathaway and global capital markets, testing how the conglomerate's post-*Buffett* governance performs.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/1/warren-buffett-legendary-us-businessman-passes-away-at-age-96?traffic_source=rss"
+        },
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/01/nx-s1-1001421/warren-buffett-investor-obituary-berkshire-hathaway"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-chuck-schumer-re-elected-senate-democratic-leader-over-chris-van-ho-49f030",
+      "category": "Policy",
+      "headline": "Chuck Schumer Re-Elected Senate Democratic Leader Over Chris Van Hollen",
+      "summary": "Senate Democrats voted Tuesday to **elect *Chuck Schumer* as majority leader** for the incoming 120th Congress, turning back a progressive challenge from Sen. *Chris Van Hollen*. The secret-ballot vote followed internal calls for generational and strategic change after Democrats' midterm victories.",
+      "why_it_matters": "Retaining *Schumer* keeps an experienced legislative tactician at the helm of the incoming Senate majority ahead of high-stakes funding and judicial battles.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "NPR Politics",
+          "url": "https://www.npr.org/2026/12/01/nx-s1-6060276/chuck-schumer-elected-senate-majority-leader"
+        },
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/administration/6250068-live-updates-trump-jensen-huang-senate-democrats/"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-google-lets-users-opt-out-of-ai-training-without-losing-search-hist-89fb64",
+      "category": "Tech",
+      "headline": "Google Lets Users Opt Out of AI Training Without Losing Search History",
+      "summary": "Google is rolling out a new privacy control that lets users **block its AI models from training on their activity without turning off search history**. The update reverses a policy change from earlier this year that forced users to disable Search Services History to opt out of AI model training.",
+      "why_it_matters": "The reversal eases friction for privacy-conscious users while Google prepares deeper AI personalization across Search.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-over-220-migrants-die-after-boat-capsizes-off-mauritania-https-www-b934c0",
+      "category": "World",
+      "headline": "Over 220 Migrants Die After Boat Capsizes Off Mauritania",
+      "summary": "More than **220 migrants have died after a boat capsized off the coast of Mauritania**, according to an official report. The disaster is the latest mass-casualty incident along the perilous Atlantic migration route toward Spain's Canary Islands.",
+      "why_it_matters": "The scale of the loss underscores worsening humanitarian risks along West African sea routes as European migration enforcement tightens.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cqkg7d1z4yv1o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "very_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
     {
       "id": "story-nvidia-ceo-jensen-huang-denies-passing-sensitive-info-to-alleged-ch-7b4215",
       "category": "Tech",
@@ -289,7 +453,7 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. equities opened December on a firmer footing as the **S&P 500 rose 0.56% to 7,385.68** and the **Nasdaq gained 0.74% to 24,660.18**, supported by a **6.92% drop in the VIX to 20.44** and a rebound in the Fear & Greed Index to **33.3** from 11.0 a week ago. **Nvidia (+4.13%) and Meta (+2.02%)** paced mega-cap tech while **Energy (XLE +1.48%)** outperformed on a **4.49% surge in WTI crude to $86.10**, even as the **10-year Treasury yield edged up to 4.99%** and defensive sectors lagged.",
+    "narrative": "U.S. equities built on morning gains into the close, with the **Nasdaq jumping 1.31% to 24,800.05** and the **S&P 500 rising 0.81% to 7,404.20** as the **VIX tumbled 12.30% to 19.26** and the Fear & Greed Index improved to **35.0**. **Nvidia (+2.75%), Tesla (+2.26%), and Meta (+2.21%)** led mega-cap tech alongside **Communication Services (+1.66%) and Technology (+1.06%)**, offsetting a **2.26% decline in Microsoft** and **Consumer Staples (-1.59%)** weakness. Meanwhile, **WTI crude surged 4.58% to $86.17** and the **10-year Treasury yield climbed to 5.05%**, while **Gold fell 1.55% to $3,608.80**.",
     "regime_tag": "Risk-On",
     "watchlist": [
       {

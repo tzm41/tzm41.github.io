@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T15:06:29Z",
+  "updated_at": "2026-12-02T01:01:52Z",
   "window_days": 7,
   "editions": [
     "2026-12-01",
@@ -92,6 +92,21 @@
     {
       "date": "2026-12-01",
       "section": "top_news",
+      "id": "story-over-220-migrants-die-after-boat-capsizes-off-mauritania-https-www-b934c0",
+      "headline": "Over 220 Migrants Die After Boat Capsizes Off Mauritania",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqkg7d1z4yv1o"
+      ],
+      "tokens": [
+        "boat",
+        "capsizes",
+        "mauritania",
+        "migrants"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
       "id": "story-nvidia-and-spacex-unveil-kyber-galaxy-ai-servers-for-orbital-satell-0916bc",
       "headline": "Nvidia and SpaceX Unveil Kyber Galaxy AI Servers for Orbital Satellites",
       "urls": [
@@ -152,6 +167,44 @@
     {
       "date": "2026-12-01",
       "section": "top_news",
+      "id": "story-legendary-berkshire-hathaway-investor-warren-buffett-dies-at-96-htt-08f41a",
+      "headline": "Legendary Berkshire Hathaway Investor Warren Buffett Dies at 96",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/1/warren-buffett-legendary-us-businessman-passes-away-at-age-96",
+        "https://www.npr.org/2026/12/01/nx-s1-1001421/warren-buffett-investor-obituary-berkshire-hathaway"
+      ],
+      "tokens": [
+        "berkshire",
+        "buffett",
+        "dies",
+        "hathaway",
+        "investor",
+        "legendary",
+        "warren"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-google-lets-users-opt-out-of-ai-training-without-losing-search-hist-89fb64",
+      "headline": "Google Lets Users Opt Out of AI Training Without Losing Search History",
+      "urls": [
+        "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history"
+      ],
+      "tokens": [
+        "google",
+        "history",
+        "lets",
+        "losing",
+        "search",
+        "training",
+        "users",
+        "without"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
       "id": "story-ford-to-end-car-production-in-germany-after-more-than-100-years-htt-dbdbf5",
       "headline": "Ford to End Car Production in Germany After More Than 100 Years",
       "urls": [
@@ -161,6 +214,26 @@
         "ford",
         "germany",
         "production"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "section": "top_news",
+      "id": "story-chuck-schumer-re-elected-senate-democratic-leader-over-chris-van-ho-49f030",
+      "headline": "Chuck Schumer Re-Elected Senate Democratic Leader Over Chris Van Hollen",
+      "urls": [
+        "https://www.npr.org/2026/12/01/nx-s1-6060276/chuck-schumer-elected-senate-majority-leader",
+        "https://thehill.com/homenews/administration/6250068-live-updates-trump-jensen-huang-senate-democrats"
+      ],
+      "tokens": [
+        "chris",
+        "chuck",
+        "democratic",
+        "elected",
+        "hollen",
+        "leader",
+        "schumer",
+        "senate"
       ]
     },
     {
