@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T15:13:29Z",
+  "updated_at": "2026-12-03T01:05:00Z",
   "window_days": 7,
   "editions": [
     "2026-12-02",
@@ -27,6 +27,31 @@
         "matching",
         "november",
         "private"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-russian-attacks-kill-25-across-ukraine-and-damage-german-embassy-in-f227b7",
+      "headline": "Russian Attacks Kill 25 Across Ukraine and Damage German Embassy in Kyiv as *Marco Rubio* Warns of Wider War",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo",
+        "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o"
+      ],
+      "tokens": [
+        "across",
+        "attacks",
+        "damage",
+        "embassy",
+        "german",
+        "kill",
+        "kyiv",
+        "marco",
+        "rubio",
+        "russian",
+        "ukraine",
+        "warns",
+        "wider"
       ]
     },
     {
@@ -105,6 +130,47 @@
     {
       "date": "2026-12-02",
       "section": "top_news",
+      "id": "story-google-launches-faster-gemini-4-live-voice-model-with-proactive-vid-8a7c3f",
+      "headline": "Google Launches Faster Gemini 4 Live Voice Model With Proactive Video",
+      "urls": [
+        "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+      ],
+      "tokens": [
+        "faster",
+        "gemini",
+        "google",
+        "launches",
+        "live",
+        "model",
+        "proactive",
+        "video",
+        "voice"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-ford-recalls-over-700-000-bronco-and-escape-suvs-over-carbon-monoxi-aaad95",
+      "headline": "Ford Recalls Over 700,000 Bronco and Escape SUVs Over Carbon Monoxide Leak Risk",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cq98x906k86go",
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oY2dWVXVzTnUwRC13dWVuUGxmbVdWMmZZMnlkanpIdVFBaXZtODlBTHZrU3BFSDBvU1BJZU9Tc3JadmNqMGo1dS1OWHRXTi03ZU9jX3ZDUElvT2c"
+      ],
+      "tokens": [
+        "bronco",
+        "carbon",
+        "escape",
+        "ford",
+        "leak",
+        "monoxide",
+        "recalls",
+        "risk",
+        "suvs"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
       "id": "story-eu-naval-force-boards-suspected-russian-shadow-fleet-tanker-in-arab-3e5246",
       "headline": "EU Naval Force Boards Suspected Russian 'Shadow Fleet' Tanker in Arabian Sea",
       "urls": [
@@ -178,6 +244,23 @@
         "encryption",
         "research",
         "rumors"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "section": "top_news",
+      "id": "story-aws-makes-anthropic-s-claude-available-on-premises-for-the-first-ti-b8496a",
+      "headline": "AWS Makes Anthropic's Claude Available On-Premises for the First Time",
+      "urls": [
+        "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+      ],
+      "tokens": [
+        "anthropic",
+        "available",
+        "claude",
+        "makes",
+        "premises",
+        "time"
       ]
     },
     {

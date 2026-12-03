@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T15:00:21Z",
+  "generated_at": "2026-12-03T01:05:00Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -84,8 +84,150 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-12-03T01:05:00Z",
+    "bullets": [
+      {
+        "text": "Russian strikes kill 25 across Ukraine and damage Germany's embassy in Kyiv as *Marco Rubio* warns the war risks spreading, while Tehran threatens regional energy hubs if attacked.",
+        "points": [
+          {
+            "text": "Russian attacks across Ukraine **killed 25 people and damaged the German embassy in Kyiv**, as U.S. Secretary of State *Marco Rubio* warned at a Brussels NATO summit that **the war risks spreading into other countries**.",
+            "category": "World",
+            "sentiment": "negative"
+          },
+          {
+            "text": "A senior Iranian military official **threatened to destroy regional energy hubs** if Iran's facilities come under attack.",
+            "category": "World",
+            "sentiment": "slightly_negative"
+          }
+        ],
+        "category": "World",
+        "sentiment": "negative"
+      },
+      {
+        "text": "Google debuts its 3x-faster Gemini 4 Live voice model with proactive video, while AWS brings Anthropic's Claude on-premises for the first time.",
+        "points": [
+          {
+            "text": "Google launched **Gemini 4 Live**, a voice AI model it says responds **three times faster** alongside a developer **proactive video** mode that lets the AI speak first.",
+            "category": "Tech",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "AWS is making **Anthropic's Claude available on-premises for the first time** through its managed AI Factories infrastructure.",
+            "category": "Tech",
+            "sentiment": "slightly_positive"
+          }
+        ],
+        "category": "Tech",
+        "sentiment": "slightly_positive"
+      },
+      {
+        "text": "Ford recalls more than 700,000 Bronco and Escape SUVs over potential carbon monoxide leaks linked to two deaths.",
+        "points": [
+          {
+            "text": "Ford issued a recall for **more than 700,000 Bronco and Escape SUVs** due to an exhaust defect causing **potential carbon monoxide leaks tied to two deaths**.",
+            "category": "Economy",
+            "sentiment": "negative"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "negative"
+      },
+      {
+        "text": "U.S. stocks close mixed with the Dow up 0.63% and the Nasdaq down 0.45% as Nvidia (-3.99%) and Alphabet (-3.16%) weigh on mega-cap tech while the VIX drops 4.57%.",
+        "points": [
+          {
+            "text": "The **Dow Jones rose 0.63% to 51,257.32** and the **Russell 2000 gained 0.55%**, while the **S&P 500 slipped 0.04% to 7,401.26** and the **Nasdaq fell 0.45% to 24,689.01** as **Nvidia (-3.99%) and Alphabet (-3.16%)** declined.",
+            "category": "Economy",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "neutral"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "story-russian-attacks-kill-25-across-ukraine-and-damage-german-embassy-in-f227b7",
+      "category": "World",
+      "headline": "Russian Attacks Kill 25 Across Ukraine and Damage German Embassy in Kyiv as *Marco Rubio* Warns of Wider War",
+      "summary": "Russian drone and missile strikes across Ukraine killed at least 25 people and damaged the German embassy in Kyiv, prompting President *Volodymyr Zelensky* to condemn the barrage. Speaking at a NATO summit in Brussels, U.S. Secretary of State *Marco Rubio* warned that the conflict risks spreading into other countries amid mounting concern over hostile actions on alliance territory.",
+      "why_it_matters": "Striking diplomatic premises in Kyiv alongside a senior U.S. warning at NATO underscores the rising risk of spillover beyond Ukraine's borders. Any escalation onto NATO territory could trigger collective defense consultations and further roil European energy and defense markets.",
+      "reader_text": "Russian drone and missile strikes across Ukraine killed at least 25 people and damaged the German embassy in Kyiv, prompting President Volodymyr Zelensky to condemn the barrage. Speaking at a NATO summit in Brussels, U.S. Secretary of State Marco Rubio warned that the conflict risks spreading into other countries.",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "very_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-ford-recalls-over-700-000-bronco-and-escape-suvs-over-carbon-monoxi-aaad95",
+      "category": "Economy",
+      "headline": "Ford Recalls Over 700,000 Bronco and Escape SUVs Over Carbon Monoxide Leak Risk",
+      "summary": "Ford Motor Co. is recalling more than 700,000 Bronco and Escape SUVs due to an exhaust defect that can allow carbon monoxide to leak into the cabin. Safety alerts note the issue has been tied to two reported deaths.",
+      "why_it_matters": "A recall of this scale carries meaningful warranty and reputational costs for Ford while inviting heightened federal safety scrutiny. It also adds operational pressure on Detroit automakers already navigating margin headwinds and shifting EV/ICE production plans.",
+      "reader_text": "Ford is recalling more than 700,000 Bronco and Escape SUVs due to an exhaust defect that can allow carbon monoxide to leak into the cabin, an issue tied to two deaths.",
+      "sources": [
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/cq98x906k86go?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Google News Business",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oY2dWVXVzTnUwRC13dWVuUGxmbVdWMmZZMnlkanpIdVFBaXZtODlBTHZrU3BFSDBvU1BJZU9Tc3JadmNqMGo1dS1OWHRXTi03ZU9jX3ZDUElvT2c?oc=5"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-google-launches-faster-gemini-4-live-voice-model-with-proactive-vid-8a7c3f",
+      "category": "Tech",
+      "headline": "Google Launches Faster Gemini 4 Live Voice Model With Proactive Video",
+      "summary": "Google introduced Gemini 4 Live, a new voice AI model that the company says responds three times faster than its predecessor. The update also rolls out a proactive video option for developers, allowing the assistant to analyze live camera feeds or screens and speak up before being prompted.",
+      "why_it_matters": "Lower latency and proactive multimodal awareness move voice assistants closer to real-time, ambient computing. The release intensifies competition with OpenAI and other labs racing to turn live video and audio streams into everyday agentic interfaces.",
+      "reader_text": "Google introduced Gemini 4 Live, a voice AI model that responds three times faster than its predecessor and adds a proactive video option for developers.",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-aws-makes-anthropic-s-claude-available-on-premises-for-the-first-ti-b8496a",
+      "category": "Tech",
+      "headline": "AWS Makes Anthropic's Claude Available On-Premises for the First Time",
+      "summary": "Amazon Web Services is bringing Anthropic's Claude models into customers' own data centers for the first time as an option within AWS's fully managed AI Factories infrastructure. The move lets enterprises run frontier Claude models locally rather than exclusively in the public cloud.",
+      "why_it_matters": "On-premises deployment removes a major adoption barrier for regulated industries, defense contractors, and sovereign buyers with strict data-residency rules. It also deepens the strategic AWS-Anthropic alliance against Microsoft Azure and Google Cloud in enterprise AI infrastructure.",
+      "reader_text": "Amazon Web Services is making Anthropic's Claude models available on-premises for the first time through its managed AI Factories infrastructure.",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
     {
       "id": "story-u-s-private-employers-added-76-000-jobs-in-november-matching-expect-8529c0",
       "category": "Economy",
@@ -254,7 +396,7 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. equities traded mixed as **blue-chip and defensive sectors lifted the Dow Jones (+0.89% to 51,389.96) and S&P 500 (+0.15% to 7,415.04)**, while **Technology (-0.96%) dragged the Nasdaq down 0.47% to 24,684.62** on a **3.80% drop in Nvidia** and a 1.89% decline in Alphabet. Health Care (+1.98%), Energy (+1.38%), and Financials (+1.20%) led sector gains as **WTI crude rose 1.57% to $87.77 and gold climbed 1.61% to $3,686.00**. Meanwhile, the **10-year Treasury yield edged up to 5.08%** and the VIX ticked up 0.62% to 19.38, with the Fear & Greed Index holding in Fear territory at 32.2.",
+    "narrative": "U.S. equities closed mixed as **the Dow Jones (+0.63% to 51,257.32) and Russell 2000 (+0.55% to 2,781.24) advanced**, while **the S&P 500 (-0.04% to 7,401.26) and Nasdaq (-0.45% to 24,689.01) edged lower** under pressure from **Nvidia (-3.99%) and Alphabet (-3.16%)**. Industrials (+1.84%), Comm. Services (+1.49%), and Energy (+1.40%) posted solid gains alongside **WTI crude (+0.87% to $87.16) and gold (+1.16% to $3,669.90)**, while Health Care (-1.37%) lagged. Volatility cooled as **the VIX fell 4.57% to 18.38**, with the 10-year Treasury yield at 5.08% and the Fear & Greed Index at 32.4 (Fear).",
     "regime_tag": "Mixed",
     "watchlist": [
       {
