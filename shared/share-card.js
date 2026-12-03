@@ -20,6 +20,8 @@ const DPR = 3;
 const ICON_TIMEOUT_MS = 900;
 
 const CJK_CHAR_RE = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+const NO_LINE_START_RE = /^[.,;:!?%)\]}'"”’»…—–\-。，、；：！？）》】」』〉〕〗〙〛·・]+$/;
+const NO_LINE_END_RE = /^[(\[{“‘«（《【「『〈〔〖〘〚]$/;
 const SKIP_EL_SEL =
   ".bookmark-btn, .share-btn, .tts-btn, .card-toggle-btn, .bm-lang-btn, .geo-fact-close, .sentiment-gauge, .spark-tooltip";
 
@@ -210,52 +212,122 @@ function extractRichTokens(rootEl) {
   return normalized;
 }
 
-function splitToUnits(tokens) {
-  const raw = [];
+function splitWordAtDashes(word, hasPreceding) {
+  const chunks = [];
+  let start = 0;
+  for (let i = 0; i < word.length - 1; i++) {
+    const ch = word[i];
+    const next = word[i + 1];
+    const isLongDash = (ch === "—" || ch === "–") && (i > 0 || hasPreceding) && !NO_LINE_START_RE.test(next);
+    const isInternalHyphen =
+      ch === "-" && i > 0 && /[A-Za-z0-9]/.test(word[i - 1]) && /[A-Za-z0-9]/.test(next);
+    if (isLongDash || isInternalHyphen) {
+      chunks.push(word.slice(start, i + 1));
+      start = i + 1;
+    }
+  }
+  if (start < word.length) chunks.push(word.slice(start));
+  return chunks;
+}
+
+function isLeadOnlyCluster(cluster) {
+  return (
+    cluster.length > 0 &&
+    cluster.every(
+      (p) => p.type === "icon" || p.type === "party" || (p.type === "text" && NO_LINE_END_RE.test(p.text))
+    )
+  );
+}
+
+export function splitToUnits(tokens) {
+  const units = [];
+  let cluster = [];
+
+  const flushCluster = () => {
+    if (!cluster.length) return;
+    units.push(cluster.length === 1 ? cluster[0] : { type: "group", parts: cluster });
+    cluster = [];
+  };
+
+  const attachToPrevious = (part) => {
+    if (cluster.length) {
+      cluster.push(part);
+      return;
+    }
+    const prev = units[units.length - 1];
+    if (prev && prev.type !== "space") {
+      if (prev.type === "group") {
+        prev.parts.push(part);
+      } else {
+        units[units.length - 1] = { type: "group", parts: [prev, part] };
+      }
+      return;
+    }
+    cluster.push(part);
+  };
+
+  const pushNonCjkChunk = (text, bold, italic) => {
+    const part = { type: "text", text, bold, italic };
+    if (!cluster.length && NO_LINE_START_RE.test(text)) {
+      attachToPrevious(part);
+    } else {
+      cluster.push(part);
+    }
+  };
+
   for (const tok of tokens) {
     if (tok.type === "space") {
-      raw.push(tok);
+      flushCluster();
+      units.push(tok);
       continue;
     }
     if (tok.type !== "text") {
-      raw.push(tok);
+      cluster.push(tok);
       continue;
     }
-    const parts = tok.text.split(" ");
-    for (let i = 0; i < parts.length; i++) {
-      if (i > 0) raw.push({ type: "space", bold: tok.bold, italic: tok.italic });
-      const word = parts[i];
+    const words = tok.text.split(" ");
+    for (let i = 0; i < words.length; i++) {
+      if (i > 0) {
+        flushCluster();
+        units.push({ type: "space", bold: tok.bold, italic: tok.italic });
+      }
+      const word = words[i];
       if (!word) continue;
       if (CJK_CHAR_RE.test(word)) {
         let buf = "";
         for (const ch of word) {
           if (CJK_CHAR_RE.test(ch)) {
             if (buf) {
-              raw.push({ type: "text", text: buf, bold: tok.bold, italic: tok.italic });
+              pushNonCjkChunk(buf, tok.bold, tok.italic);
               buf = "";
             }
-            raw.push({ type: "text", text: ch, bold: tok.bold, italic: tok.italic });
+            const part = { type: "text", text: ch, bold: tok.bold, italic: tok.italic };
+            if (NO_LINE_START_RE.test(ch)) {
+              attachToPrevious(part);
+              flushCluster();
+            } else if (NO_LINE_END_RE.test(ch)) {
+              flushCluster();
+              cluster.push(part);
+            } else {
+              if (!isLeadOnlyCluster(cluster)) flushCluster();
+              cluster.push(part);
+              flushCluster();
+            }
           } else {
             buf += ch;
           }
         }
-        if (buf) raw.push({ type: "text", text: buf, bold: tok.bold, italic: tok.italic });
+        if (buf) pushNonCjkChunk(buf, tok.bold, tok.italic);
       } else {
-        raw.push({ type: "text", text: word, bold: tok.bold, italic: tok.italic });
+        const chunks = splitWordAtDashes(word, cluster.length > 0);
+        for (let k = 0; k < chunks.length; k++) {
+          if (k > 0) flushCluster();
+          pushNonCjkChunk(chunks[k], tok.bold, tok.italic);
+        }
       }
     }
   }
-
-  const units = [];
-  for (let i = 0; i < raw.length; i++) {
-    const cur = raw[i];
-    if ((cur.type === "icon" || cur.type === "party") && raw[i + 1] && raw[i + 1].type === "text") {
-      units.push({ type: "group", parts: [cur, raw[i + 1]] });
-      i += 1;
-    } else {
-      units.push(cur);
-    }
-  }
+  flushCluster();
   return units;
 }
 
@@ -290,7 +362,7 @@ function measureUnit(ctx, unit, spec, iconMap) {
   return measurePart(ctx, unit, spec, iconMap);
 }
 
-function layoutLines(ctx, tokens, maxWidth, fontSpec, iconMap) {
+export function layoutLines(ctx, tokens, maxWidth, fontSpec, iconMap) {
   const units = splitToUnits(tokens);
   const lines = [];
   let line = [];
