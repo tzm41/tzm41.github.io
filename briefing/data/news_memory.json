@@ -1,7 +1,8 @@
 {
-  "updated_at": "2026-12-03T01:05:00Z",
+  "updated_at": "2026-12-03T15:06:12Z",
   "window_days": 7,
   "editions": [
+    "2026-12-03",
     "2026-12-02",
     "2026-12-01",
     "2026-11-30",
@@ -11,6 +12,492 @@
     "2026-11-26"
   ],
   "items": [
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-uae-exits-sudan-quad-alliance-amid-push-for-un-secretary-general-bi-25594d",
+      "headline": "UAE Exits Sudan Quad Alliance Amid Push for UN Secretary-General Bid",
+      "urls": [
+        "https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general"
+      ],
+      "tokens": [
+        "alliance",
+        "exits",
+        "general",
+        "push",
+        "quad",
+        "secretary",
+        "sudan"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-tech-giants-back-nsa-call-for-urgent-shift-to-post-quantum-encrypti-d8d396",
+      "headline": "Tech Giants Back NSA Call for Urgent Shift to Post-Quantum Encryption",
+      "urls": [
+        "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+        "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+        "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no"
+      ],
+      "tokens": [
+        "back",
+        "call",
+        "encryption",
+        "giants",
+        "post",
+        "quantum",
+        "shift",
+        "tech",
+        "urgent"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-russian-missile-strike-hits-kyiv-shopping-center-killing-four-https-f9d266",
+      "headline": "Russian Missile Strike Hits Kyiv Shopping Center, Killing Four",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo",
+        "https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre"
+      ],
+      "tokens": [
+        "center",
+        "four",
+        "hits",
+        "killing",
+        "kyiv",
+        "missile",
+        "russian",
+        "shopping",
+        "strike"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-record-breaking-el-nino-pushes-global-heat-to-levels-expected-in-20-aa858c",
+      "headline": "Record-Breaking El Niño Pushes Global Heat to Levels Expected in 2030s",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cklyexwdev96o",
+        "https://www.npr.org/2026/12/03/g-s1-156750/climate-november-record-heat",
+        "https://www.aljazeera.com/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns"
+      ],
+      "tokens": [
+        "2030s",
+        "breaking",
+        "expected",
+        "global",
+        "heat",
+        "levels",
+        "pushes",
+        "record"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-nvidia-ceo-jensen-huang-faces-senate-grillings-over-china-chip-flow-2585be",
+      "headline": "Nvidia CEO *Jensen Huang* Faces Senate Grillings Over China Chip Flows",
+      "urls": [
+        "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
+        "https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties"
+      ],
+      "tokens": [
+        "china",
+        "chip",
+        "faces",
+        "flows",
+        "grillings",
+        "huang",
+        "jensen",
+        "nvidia",
+        "senate"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-norway-ousts-nobel-peace-prize-chair-jrgen-watne-frydnes-in-rare-mo-ceee74",
+      "headline": "Norway Ousts Nobel Peace Prize Chair *Jørgen Watne Frydnes* in Rare Move",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo"
+      ],
+      "tokens": [
+        "chair",
+        "frydnes",
+        "move",
+        "nobel",
+        "norway",
+        "ousts",
+        "peace",
+        "prize",
+        "rare",
+        "rgen",
+        "watne"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-india-s-parliament-clears-sweeping-delimitation-bills-amid-gerryman-4b6ed9",
+      "headline": "India's Parliament Clears Sweeping Delimitation Bills Amid Gerrymandering Concerns",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6d91e88kv40o",
+        "https://www.npr.org/2026/12/03/g-s1-156762/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains"
+      ],
+      "tokens": [
+        "bills",
+        "clears",
+        "concerns",
+        "delimitation",
+        "gerrymandering",
+        "india",
+        "parliament",
+        "sweeping"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-canada-warns-public-websites-may-go-offline-after-ai-enabled-cybera-db920b",
+      "headline": "Canada Warns Public Websites May Go Offline After AI-Enabled Cyberattack",
+      "urls": [
+        "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack"
+      ],
+      "tokens": [
+        "canada",
+        "cyberattack",
+        "enabled",
+        "offline",
+        "public",
+        "warns",
+        "websites"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "top_news",
+      "id": "story-naftali-bennett-s-ultimatum-complicates-israeli-coalition-talks-htt-21a2df",
+      "headline": "*Naftali Bennett*'s Ultimatum Complicates Israeli Coalition Talks",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cxr5g723j55ro",
+        "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks"
+      ],
+      "tokens": [
+        "bennett",
+        "coalition",
+        "complicates",
+        "israeli",
+        "naftali",
+        "talks",
+        "ultimatum"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "positive_news",
+      "id": "story-sei-whale-and-arabian-oryx-rebound-on-updated-iucn-red-list-https-n-6f14ec",
+      "headline": "Sei Whale and Arabian Oryx Rebound on Updated IUCN Red List",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYl9VYVBuVFlIM0djYkZHTHVuZmVxdnQ3WXJKZkQyeFhYQ3JJWHk3MDY0aUVWRXA2aDk4MF9rMXRxanp5VHBnWl9IMUlFdnhRU0lLa1NJVFZHR0Z2RnNWTTlnRl9ZV01GVzZnbkZJRU1VckNOQUp5MHdVWDBVeTZHQ085d1dNd1lSRHh2b0xyR0JEMVdYbGl0MTc2YWU5UE53aGM4OUZIUTJsVGUxODVpazd3"
+      ],
+      "tokens": [
+        "arabian",
+        "iucn",
+        "list",
+        "oryx",
+        "rebound",
+        "updated",
+        "whale"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "positive_news",
+      "id": "story-satellite-imagery-tracks-natural-recovery-of-degraded-ecosystems-ht-53b383",
+      "headline": "Satellite Imagery Tracks Natural Recovery of Degraded Ecosystems",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUmFQT0NwbU1xOHJlaEk3RW1Rd1Rqa2tyRUdqdDYyakpvSVVMV2FsZ2ZfQ2VtaXlXZUlMNzFBRnh3RnlpVTJEMjhuV2dMeHhzcGhPcGhoSFVvRDFVWlJUVFB5Rk41eWt1TFh0WjRiV1pZMVh4UFZ4VGlwdk9zQWwxb0V3"
+      ],
+      "tokens": [
+        "degraded",
+        "ecosystems",
+        "imagery",
+        "natural",
+        "recovery",
+        "satellite",
+        "tracks"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "positive_news",
+      "id": "story-new-ebola-vaccine-enters-human-trials-amid-drc-outbreak-https-www-a-3d4134",
+      "headline": "New Ebola Vaccine Enters Human Trials Amid DRC Outbreak",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet"
+      ],
+      "tokens": [
+        "ebola",
+        "enters",
+        "human",
+        "outbreak",
+        "trials",
+        "vaccine"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-1800-https-www-chinanews-com-cn-dwq-2026-12-03-10742371-shtml-b3f1ca",
+      "headline": "逾1800人参与大湾区超高层建筑火灾扑救演习",
+      "urls": [
+        "https://www.chinanews.com.cn/dwq/2026/12-03/10742371.shtml"
+      ],
+      "tokens": [
+        "与大",
+        "人参",
+        "区超",
+        "参与",
+        "大湾",
+        "层建",
+        "建筑",
+        "扑救",
+        "救演",
+        "湾区",
+        "演习",
+        "火灾",
+        "灾扑",
+        "筑火",
+        "超高",
+        "高层"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-1-4-https-news-google-com-rss-articles-cbmiyefvx3lxte9fnxzwr0nfduv4-8c6fac",
+      "headline": "北京将更新改造1.4万公里地下管网",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fNXZWR0NFdUV4bEItM1BMbEhUVjNDR0VaNzk1aHpSYWhuRFNIb1pSeUJzTlF4eDVYLVZ4cFY0RENCVmFTR3p3VmJlYVZfOEE5dWVXQ0kyR2E3S3VxNzNwVw"
+      ],
+      "tokens": [
+        "万公",
+        "下管",
+        "京将",
+        "公里",
+        "北京",
+        "地下",
+        "将更",
+        "改造",
+        "新改",
+        "更新",
+        "管网",
+        "里地"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-2027-https-www-chinanews-com-cn-cj-2026-12-03-10742374-shtml-4e7673",
+      "headline": "Shanghai Launches 2027 New Year Consumer Season Campaign",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-03/10742374.shtml"
+      ],
+      "tokens": [
+        "campaign",
+        "consumer",
+        "launches",
+        "season",
+        "shanghai"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-1800-https-www-chinanews-com-cn-dwq-2026-12-03-10742371-shtml-b3f1ca",
+      "headline": "Over 1,800 Personnel Join Greater Bay Area Supertall Building Fire Drill",
+      "urls": [
+        "https://www.chinanews.com.cn/dwq/2026/12-03/10742371.shtml"
+      ],
+      "tokens": [
+        "area",
+        "building",
+        "drill",
+        "fire",
+        "greater",
+        "join",
+        "personnel",
+        "supertall"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-20267300-https-www-chinanews-com-cn-cj-2026-12-03-10742372-shtml-d47939",
+      "headline": "China's Smart Rehabilitation Assistive Device Industry Surpasses 730 Billion Yuan",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-03/10742372.shtml"
+      ],
+      "tokens": [
+        "assistive",
+        "billion",
+        "china",
+        "device",
+        "industry",
+        "rehabilitation",
+        "smart",
+        "surpasses",
+        "yuan"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-1-4-https-news-google-com-rss-articles-cbmiyefvx3lxte9fnxzwr0nfduv4-8c6fac",
+      "headline": "Beijing to Upgrade 14,000 Kilometers of Underground Pipelines",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fNXZWR0NFdUV4bEItM1BMbEhUVjNDR0VaNzk1aHpSYWhuRFNIb1pSeUJzTlF4eDVYLVZ4cFY0RENCVmFTR3p3VmJlYVZfOEE5dWVXQ0kyR2E3S3VxNzNwVw"
+      ],
+      "tokens": [
+        "beijing",
+        "kilometers",
+        "pipelines",
+        "underground",
+        "upgrade"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-2027-https-www-chinanews-com-cn-cj-2026-12-03-10742374-shtml-4e7673",
+      "headline": "2027“在上海定制你的新年”跨年迎新消费季活动启动",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-03/10742374.shtml"
+      ],
+      "tokens": [
+        "上海",
+        "你的",
+        "制你",
+        "动启",
+        "启动",
+        "在上",
+        "季活",
+        "定制",
+        "年迎",
+        "新年",
+        "新消",
+        "活动",
+        "海定",
+        "消费",
+        "的新",
+        "费季",
+        "跨年",
+        "迎新"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:china",
+      "id": "story-20267300-https-www-chinanews-com-cn-cj-2026-12-03-10742372-shtml-d47939",
+      "headline": "2026年中国智能康复辅具产业规模突破7300亿元",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-03/10742372.shtml"
+      ],
+      "tokens": [
+        "业规",
+        "中国",
+        "产业",
+        "亿元",
+        "具产",
+        "国智",
+        "复辅",
+        "年中",
+        "康复",
+        "智能",
+        "模突",
+        "突破",
+        "能康",
+        "规模",
+        "辅具"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:bay-area",
+      "id": "story-silicon-valley-pushes-ahead-despite-growing-national-ai-backlash-ht-a18b86",
+      "headline": "Silicon Valley Pushes Ahead Despite Growing National AI Backlash",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORE9YT1FQR1JvbkliNjREOFUtYjFyM0JpTVd4ZGY4aU0ydDJSWkxRWHp0Y1NyeTFvOWlYSG8tX1lhOXhlMWVoZHRoUGhlUndzU202MlBqbm9TaTJ4ZjVXbUN3N2ZkeXFPczhtd2ZRR09aUjJVbkdnbWtETm9sVWZwOEhTUU9EbldZVlFuT3llMlowVmFoZXRlMTVXMmtFWF93Q1BoM1RDLTg"
+      ],
+      "tokens": [
+        "ahead",
+        "backlash",
+        "despite",
+        "growing",
+        "national",
+        "pushes",
+        "silicon",
+        "valley"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:bay-area",
+      "id": "story-san-jose-earthquakes-advance-to-mls-western-conference-semifinals-h-4d91b6",
+      "headline": "San Jose Earthquakes Advance to MLS Western Conference Semifinals",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMifkFVX3lxTFBiVnhrSWR6NDJ5RGQ3ODl2cWpDMnJ2Uzh0c3VFZzBHNWtMSG9HT09BOEhWUVJXME9UaXlOaExYVWhfSGtCSTBPODh0OXFBX1FIcUdmMEUzNnZic1VFNU5BdkhFczNvR09DTVJ6QnRBSkJBOENLUi1YaDlIUVpxZ9IBhgFBVV95cUxQZVRLWVA4VC1mMnlTSklzUlJSVUZaWndLbWF4MDNnU3NOblprLWI4SEZZemQxLWlCSEp5VlF0TDg1WVk2MkJkTTI4a0J5QTVTTkVGMjktVHEzZnl3UE9nZExfNTZjc2JWemQzZXMtM3lzMnRqdDN3ZEpKaFhtREN6cEZ2ejduQQ"
+      ],
+      "tokens": [
+        "advance",
+        "conference",
+        "earthquakes",
+        "jose",
+        "semifinals",
+        "western"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:bay-area",
+      "id": "story-oakland-urged-to-reform-city-hall-ahead-of-sheng-thao-verdict-https-4b4186",
+      "headline": "Oakland Urged to Reform City Hall Ahead of *Sheng Thao* Verdict",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaVNLNEgzYlVYREhFdHVtN294LTdrWVlGUTRUQmlORFlxSGtMU0sxM0pEbXpKU05pdlQ0bk1BWVQ4bjUxUjFiVUVnMEkxMk9qa3VKY1A5Uzc4MDBLY2oxX3l3OUR6NlVPeEo3aERfNFF3QUxMLUh2UHRfaWNmZS1MQUxZYU8tOWJRS2c0MGVGM2xLb05NeS0xVkxiTnlyamNjSnJwalZwcG9KLUZGLVlsLXBRTQ"
+      ],
+      "tokens": [
+        "ahead",
+        "city",
+        "hall",
+        "oakland",
+        "reform",
+        "sheng",
+        "thao",
+        "urged",
+        "verdict"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "section": "local:bay-area",
+      "id": "story-east-oakland-buddha-shrine-sparks-grassroots-neighborhood-renewal-h-f30f7d",
+      "headline": "East Oakland Buddha Shrine Sparks Grassroots Neighborhood Renewal",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ01lSzU0XzlWRGNQZVNDRUVIb0tRd0ljLWtmajFuc1dkMl9ncVNBcG5JYV9hZ2VPVkNDSVhoTkFKQXBsbTJUWEpuN29LQmFqbi1MSEZlMm5HUVNRLVJSQTBnTTRSaVBMdFAxeWtTdnpEZzY1aUVkWGFZWFhreHFmMk9yakp5VndUOUxjU0xWUXdmenJhSzQzamZNU0xFeDR5"
+      ],
+      "tokens": [
+        "buddha",
+        "east",
+        "grassroots",
+        "neighborhood",
+        "oakland",
+        "renewal",
+        "shrine",
+        "sparks"
+      ]
+    },
     {
       "date": "2026-12-02",
       "section": "top_news",
