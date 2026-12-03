@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0",
-  "updated_at": "2026-12-02T17:36:27Z",
+  "updated_at": "2026-12-03T21:37:20Z",
   "companies": {
     "aa.com": {
       "name": "American Airlines",
@@ -200,7 +200,7 @@
       "name": "Amazon",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$2.83T",
+      "valuation": "~$2.80T",
       "leader": "Andy Jassy (CEO)",
       "public": true,
       "symbol": "AMZN",
@@ -209,7 +209,7 @@
         "亚马逊"
       ],
       "wiki": "Amazon_(company)",
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "amd.com": {
@@ -235,14 +235,14 @@
       "name": "Anthropic",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$1.46T",
+      "valuation": "~$1.62T",
       "leader": "Dario Amodei (CEO)",
       "public": true,
       "symbol": "ANT",
       "aliases": [
         "Anthropic"
       ],
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -272,7 +272,7 @@
       "name": "Apple",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$5.11T",
+      "valuation": "~$5.04T",
       "leader": "John Ternus (CEO)",
       "public": true,
       "symbol": "AAPL",
@@ -281,7 +281,7 @@
         "苹果"
       ],
       "wiki": "Apple_Inc.",
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "aramco.com": {
@@ -302,7 +302,7 @@
       "name": "Arm",
       "country": "United Kingdom",
       "country_code": "gb",
-      "valuation": "~$188B",
+      "valuation": "~$192B",
       "leader": "Rene Anthony Andrada Haas (CEO)",
       "public": true,
       "symbol": "ARM",
@@ -312,7 +312,7 @@
       "inline_aliases": [
         "ARM"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-28T03:59:46Z"
     },
     "asc-csa.gc.ca": {
@@ -791,7 +791,7 @@
       "name": "Citigroup",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$198B",
+      "valuation": "~$195B",
       "leader": "Jane Fraser (CEO)",
       "public": true,
       "symbol": "C",
@@ -803,21 +803,21 @@
         "花旗"
       ],
       "wiki": "Citigroup",
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "cloudflare.com": {
       "name": "Cloudflare",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$119B",
+      "valuation": "~$134B",
       "leader": "Matthew Prince (CEO)",
       "public": true,
       "symbol": "NET",
       "aliases": [
         "Cloudflare"
       ],
-      "refreshed_at": "2026-12-01T10:58:50Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "cmbchina.com": {
@@ -983,7 +983,7 @@
         "China Southern",
         "南方航空"
       ],
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "cursor.com": {
@@ -1048,7 +1048,7 @@
         "Delta Air Lines"
       ],
       "wiki": "Delta_Air_Lines",
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "disney.com": {
@@ -1181,7 +1181,7 @@
       "name": "Ford",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$49B",
+      "valuation": "~$45B",
       "leader": "James Duncan Farley Jr. (CEO)",
       "public": true,
       "symbol": "F",
@@ -1193,7 +1193,7 @@
       "inline_aliases": [
         "Ford"
       ],
-      "refreshed_at": "2026-11-30T15:06:06Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-28T03:59:46Z"
     },
     "foxnews.com": {
@@ -1258,7 +1258,7 @@
       "name": "Alphabet / Google",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$3.61T",
+      "valuation": "~$3.59T",
       "leader": "Sundar Pichai (CEO)",
       "public": true,
       "symbol": "GOOGL",
@@ -1268,7 +1268,7 @@
         "谷歌"
       ],
       "wiki": "Alphabet_Inc.",
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "huawei.com": {
@@ -1300,14 +1300,14 @@
       "name": "IBM",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$238B",
+      "valuation": "~$260B",
       "leader": "Arvind Krishna (CEO)",
       "public": true,
       "symbol": "IBM",
       "aliases": [
         "IBM"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "icbc.com.cn": {
@@ -1333,14 +1333,14 @@
       "name": "Intel",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$322B",
+      "valuation": "~$335B",
       "leader": "Lip-Bu Tan (CEO)",
       "public": true,
       "symbol": "INTC",
       "aliases": [
         "Intel"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -1548,7 +1548,7 @@
       "name": "Meta",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$1.65T",
+      "valuation": "~$1.60T",
       "leader": "Mark Zuckerberg (CEO)",
       "public": true,
       "symbol": "META",
@@ -1556,7 +1556,7 @@
         "Meta"
       ],
       "wiki": "Meta_Platforms",
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "mi.com": {
@@ -1585,7 +1585,7 @@
       "name": "Microsoft",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$3.53T",
+      "valuation": "~$3.47T",
       "leader": "Satya Nadella (CEO)",
       "public": true,
       "symbol": "MSFT",
@@ -1593,7 +1593,7 @@
         "Microsoft",
         "微软"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "midjourney.com": {
@@ -1843,7 +1843,7 @@
       "name": "Nvidia",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$3.67T",
+      "valuation": "~$3.64T",
       "leader": "Jensen Huang (CEO)",
       "public": true,
       "symbol": "NVDA",
@@ -1852,7 +1852,7 @@
         "NVIDIA",
         "英伟达"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "nytimes.com": {
@@ -1872,7 +1872,7 @@
         "New York Times",
         "NYT"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "openai.com": {
@@ -1891,14 +1891,14 @@
       "name": "Oracle",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$334B",
+      "valuation": "~$336B",
       "leader": "Michael D. Sicilia & Clayton M. Magouyrk (Co-CEOs)",
       "public": true,
       "symbol": "ORCL",
       "aliases": [
         "Oracle"
       ],
-      "refreshed_at": "2026-12-02T17:36:22Z",
+      "refreshed_at": "2026-12-03T21:37:16Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -1963,7 +1963,7 @@
       "name": "PDD Holdings",
       "country": "China / Ireland",
       "country_code": "cn",
-      "valuation": "~$126B",
+      "valuation": "~$121B",
       "leader": "Chen Lei & Zhao Jiazhen (Co-CEOs)",
       "public": true,
       "symbol": "PDD",
@@ -1971,7 +1971,7 @@
         "PDD",
         "拼多多"
       ],
-      "refreshed_at": "2026-11-30T03:33:55Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "perplexity.ai": {
@@ -1991,21 +1991,21 @@
       "name": "Pfizer",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$163B",
+      "valuation": "~$161B",
       "leader": "Albert Bourla (CEO)",
       "public": true,
       "symbol": "PFE",
       "aliases": [
         "Pfizer"
       ],
-      "refreshed_at": "2026-11-30T03:33:55Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "pnc.com": {
       "name": "PNC Financial Services",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$88B",
+      "valuation": "~$85B",
       "leader": "Bill Demchak (CEO)",
       "public": true,
       "symbol": "PNC",
@@ -2014,7 +2014,7 @@
         "PNC Bank"
       ],
       "wiki": "PNC_Financial_Services",
-      "refreshed_at": "2026-11-30T03:33:55Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "politico.com": {
@@ -2038,7 +2038,7 @@
       "name": "Postal Savings Bank of China",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$84B",
+      "valuation": "~$82B",
       "leader": "Zheng Guoyu (Chairman)",
       "public": true,
       "symbol": "1658.HK",
@@ -2050,21 +2050,21 @@
       ],
       "logo": "psbc.png",
       "wiki": "Postal_Savings_Bank_of_China",
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "qantas.com": {
       "name": "Qantas",
       "country": "Australia",
       "country_code": "au",
-      "valuation": "~$10B",
+      "valuation": "~$9B",
       "leader": "Vanessa Hudson (CEO)",
       "public": true,
       "symbol": "QAN.AX",
       "aliases": [
         "Qantas"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "qatarairways.com": {
@@ -2083,14 +2083,14 @@
       "name": "Qualcomm",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$192B",
+      "valuation": "~$181B",
       "leader": "Cristiano Amon (CEO)",
       "public": true,
       "symbol": "QCOM",
       "aliases": [
         "Qualcomm"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "$",
@@ -2116,7 +2116,7 @@
         "Reuters"
       ],
       "wiki": "Reuters",
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "roscosmos.ru": {
@@ -2150,35 +2150,35 @@
       "name": "Ryanair",
       "country": "Ireland",
       "country_code": "ie",
-      "valuation": "~$30B",
+      "valuation": "~$29B",
       "leader": "Michael O'Leary (CEO)",
       "public": true,
       "symbol": "RYAAY",
       "aliases": [
         "Ryanair"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "salesforce.com": {
       "name": "Salesforce",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$163B",
+      "valuation": "~$151B",
       "leader": "Marc R. Benioff & Parker Harris (Co-CEOs)",
       "public": true,
       "symbol": "CRM",
       "aliases": [
         "Salesforce"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "samsung.com": {
       "name": "Samsung Electronics",
       "country": "South Korea",
       "country_code": "kr",
-      "valuation": "~$917B",
+      "valuation": "~$942B",
       "leader": "Jun Young-hyun (Co-CEO)",
       "public": true,
       "symbol": "005930.KS",
@@ -2186,7 +2186,7 @@
         "Samsung",
         "三星"
       ],
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "₩",
@@ -2212,7 +2212,7 @@
       "name": "Charles Schwab",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$162B",
+      "valuation": "~$156B",
       "leader": "Rick Wurster (CEO)",
       "public": true,
       "symbol": "SCHW",
@@ -2221,21 +2221,21 @@
         "Schwab"
       ],
       "wiki": "Charles_Schwab_Corporation",
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "singaporeair.com": {
       "name": "Singapore Airlines",
       "country": "Singapore",
       "country_code": "sg",
-      "valuation": "~$16B",
+      "valuation": "~$15B",
       "leader": "Choon Phong Goh (CSE) (CEO)",
       "public": true,
       "symbol": "C6L.SI",
       "aliases": [
         "Singapore Airlines"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "smics.com": {
@@ -2264,28 +2264,28 @@
       "name": "Snowflake",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$97B",
+      "valuation": "~$100B",
       "leader": "Sridhar Ramaswamy (CEO)",
       "public": true,
       "symbol": "SNOW",
       "aliases": [
         "Snowflake"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "softbank.jp": {
       "name": "SoftBank Group",
       "country": "Japan",
       "country_code": "jp",
-      "valuation": "~$112B",
+      "valuation": "~$126B",
       "leader": "Masayoshi Son (CEO)",
       "public": true,
       "symbol": "9984.T",
       "aliases": [
         "SoftBank"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "¥",
@@ -2299,14 +2299,14 @@
       "name": "Sony",
       "country": "Japan",
       "country_code": "jp",
-      "valuation": "~$170B",
+      "valuation": "~$164B",
       "leader": "Hiroki Totoki (CEO)",
       "public": true,
       "symbol": "6758.T",
       "aliases": [
         "Sony"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "¥",
@@ -2327,7 +2327,7 @@
       "aliases": [
         "Southwest Airlines"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "space.gov.ae": {
@@ -2367,14 +2367,14 @@
       "aliases": [
         "SpaceX"
       ],
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "spdb.com.cn": {
       "name": "Shanghai Pudong Development Bank",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$47B",
+      "valuation": "~$48B",
       "leader": "Zhang Weizhong (Chairman)",
       "public": true,
       "symbol": "600000.SS",
@@ -2385,21 +2385,21 @@
       ],
       "logo": "spdb.png",
       "wiki": "Shanghai_Pudong_Development_Bank",
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "spotify.com": {
       "name": "Spotify",
       "country": "Sweden",
       "country_code": "se",
-      "valuation": "~$128B",
+      "valuation": "~$129B",
       "leader": "Alex Norström & Gustav Söderström (Co-CEOs)",
       "public": true,
       "symbol": "SPOT",
       "aliases": [
         "Spotify"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "ssi.inc": {
@@ -2426,7 +2426,7 @@
         "State Street"
       ],
       "wiki": "State_Street_Corporation",
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "stripe.com": {
@@ -2445,7 +2445,7 @@
       "name": "Tencent",
       "country": "China",
       "country_code": "cn",
-      "valuation": "~$409B",
+      "valuation": "~$394B",
       "leader": "Ma Huateng / Pony Ma (CEO)",
       "public": true,
       "symbol": "0700.HK",
@@ -2453,7 +2453,7 @@
         "Tencent",
         "腾讯"
       ],
-      "refreshed_at": "2026-11-30T03:33:56Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "HK$",
@@ -2467,7 +2467,7 @@
       "name": "Tesla",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$1.67T",
+      "valuation": "~$1.68T",
       "leader": "Elon Musk (CEO)",
       "public": true,
       "symbol": "TSLA",
@@ -2475,7 +2475,7 @@
         "Tesla",
         "特斯拉"
       ],
-      "refreshed_at": "2026-12-02T17:36:24Z",
+      "refreshed_at": "2026-12-03T21:37:18Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "theatlantic.com": {
@@ -2541,14 +2541,14 @@
       "name": "Toyota",
       "country": "Japan",
       "country_code": "jp",
-      "valuation": "~$260B",
+      "valuation": "~$263B",
       "leader": "Kenta Kon (CEO)",
       "public": true,
       "symbol": "7203.T",
       "aliases": [
         "Toyota"
       ],
-      "refreshed_at": "2026-11-30T15:06:04Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "¥",
@@ -2562,7 +2562,7 @@
       "name": "Truist Financial",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$58B",
+      "valuation": "~$56B",
       "leader": "Bill Rogers (CEO)",
       "public": true,
       "symbol": "TFC",
@@ -2571,14 +2571,14 @@
         "Truist"
       ],
       "wiki": "Truist_Financial",
-      "refreshed_at": "2026-11-30T15:06:04Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "tsmc.com": {
       "name": "TSMC",
       "country": "Taiwan",
       "country_code": "tw",
-      "valuation": "~$1.83T",
+      "valuation": "~$1.86T",
       "leader": "C.C. Wei (Chairman & CEO)",
       "public": true,
       "symbol": "2330.TW",
@@ -2586,7 +2586,7 @@
         "TSMC",
         "台积电"
       ],
-      "refreshed_at": "2026-11-30T15:06:04Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z",
       "inline_ticker": true,
       "currency": "NT$",
@@ -2600,14 +2600,14 @@
       "name": "Uber",
       "country": "United States",
       "country_code": "us",
-      "valuation": "~$134B",
+      "valuation": "~$133B",
       "leader": "Dara Khosrowshahi (CEO)",
       "public": true,
       "symbol": "UBER",
       "aliases": [
         "Uber"
       ],
-      "refreshed_at": "2026-11-30T15:06:04Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "united.com": {
@@ -2621,7 +2621,7 @@
       "aliases": [
         "United Airlines"
       ],
-      "refreshed_at": "2026-11-30T15:06:04Z",
+      "refreshed_at": "2026-12-03T21:37:20Z",
       "leader_refreshed_at": "2026-11-27T04:20:09Z"
     },
     "ups.com": {
