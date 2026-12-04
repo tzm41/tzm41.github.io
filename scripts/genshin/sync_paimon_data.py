@@ -68,6 +68,7 @@ WEBP_METHOD = 6
 # Persistent Simplified Chinese character name overrides applied during sync so
 # local fixes survive future upstream paimon-moe patch refreshes.
 CHARACTER_ZH_OVERRIDES: dict[str, str] = {
+    "traveler_dendro": "旅行者 (草元素)",
     "traveler_hydro": "旅行者 (水元素)",
     "traveler_pyro": "旅行者 (火元素)",
 }
