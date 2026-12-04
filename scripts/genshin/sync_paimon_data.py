@@ -65,6 +65,13 @@ UI_ICON_MAX_PX = 64
 WEBP_QUALITY = 80
 WEBP_METHOD = 6
 
+# Persistent Simplified Chinese character name overrides applied during sync so
+# local fixes survive future upstream paimon-moe patch refreshes.
+CHARACTER_ZH_OVERRIDES: dict[str, str] = {
+    "traveler_hydro": "旅行者 (水元素)",
+    "traveler_pyro": "旅行者 (火元素)",
+}
+
 IMPORT_RE = re.compile(r"""(from\s+['"])(\./[^'"]+)(['"])""")
 
 
@@ -401,8 +408,9 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
     weapons_zh = json.loads(weapons_zh_src.read_text(encoding="utf-8")) if weapons_zh_src.is_file() else {}
 
     characters = dict(sorted(extracted["characters"].items()))
-    for entry in characters.values():
-        zh_name = items_zh.get(entry["name"])
+    for cid, entry in characters.items():
+        override_zh = CHARACTER_ZH_OVERRIDES.get(entry["id"]) or CHARACTER_ZH_OVERRIDES.get(cid)
+        zh_name = override_zh or items_zh.get(entry["name"])
         if zh_name:
             entry["name_zh"] = str(zh_name)
 

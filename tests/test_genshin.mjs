@@ -250,6 +250,8 @@ describe("Wish pity, 50/50, guaranteed & incremental merge math", () => {
     assert.equal(Object.keys(achievementsZh).length, Object.keys(achievements).length);
     assert.equal(getItemDisplayName(catalog.characters.furina, "furina", "zh"), "芙宁娜");
     assert.equal(getItemDisplayName(catalog.characters.furina, "furina", "en"), "Furina");
+    assert.equal(getItemDisplayName(catalog.characters.traveler_pyro, "traveler_pyro", "zh"), "旅行者 (火元素)");
+    assert.equal(getItemDisplayName(catalog.characters.traveler_hydro, "traveler_hydro", "zh"), "旅行者 (水元素)");
     assert.equal(getItemDisplayName(catalog.weapons.wolfs_gravestone, "wolfs_gravestone", "zh"), "狼的末路");
     assert.equal(resolveItemIdByName("芙宁娜", "角色", catalog), "furina");
     assert.equal(resolveItemIdByName("狼的末路", "武器", catalog), "wolfs_gravestone");
