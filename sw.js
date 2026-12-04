@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "v-a3f0cc7c";
+const SW_VERSION = "v-ab76217a";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;

@@ -112,6 +112,16 @@ describe("Cloudflare Worker /user/genshin KV isolation, ETag & validation", () =
 
     assert.ok(validateGenshinPayload({ data: [] }).error);
     assert.ok(validateGenshinPayload(null).error);
+
+    // Real Paimon.moe passthrough keys (e.g. todos/furnishing) can nest >10 levels deep
+    let deep16 = { ok: true };
+    for (let i = 0; i < 15; i++) deep16 = { child: deep16 };
+    assert.equal(validateGenshinPayload({ data: { todos: deep16 } }).error, undefined);
+
+    // Still rejects pathological nesting (>32 levels)
+    let deep40 = { ok: true };
+    for (let i = 0; i < 40; i++) deep40 = { child: deep40 };
+    assert.ok(validateGenshinPayload({ data: { todos: deep40 } }).error);
   });
 });
 

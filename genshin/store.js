@@ -180,7 +180,7 @@ export function isManagedKey(key) {
 }
 
 function stripForbiddenKeysDeep(val, depth = 0) {
-  if (depth > 10 || val === null || typeof val !== "object") return val;
+  if (depth > 32 || val === null || typeof val !== "object") return val;
   if (Array.isArray(val)) return val.map((item) => stripForbiddenKeysDeep(item, depth + 1));
   const out = {};
   for (const [k, v] of Object.entries(val)) {
