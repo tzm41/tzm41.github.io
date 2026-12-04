@@ -68,9 +68,28 @@ WEBP_METHOD = 6
 # Persistent Simplified Chinese character name overrides applied during sync so
 # local fixes survive future upstream paimon-moe patch refreshes.
 CHARACTER_ZH_OVERRIDES: dict[str, str] = {
+    "traveler_cryo": "旅行者 (冰元素)",
     "traveler_dendro": "旅行者 (草元素)",
     "traveler_hydro": "旅行者 (水元素)",
     "traveler_pyro": "旅行者 (火元素)",
+}
+
+# Fallback character entries injected ONLY when upstream paimon-moe does not yet
+# include them; automatically superseded once upstream adds the matching ID.
+CUSTOM_CHARACTER_FALLBACKS: dict[str, dict] = {
+    "traveler_cryo": {
+        "id": "traveler_cryo",
+        "name": "Traveler (Cryo)",
+        "rarity": 5,
+        "element": "cryo",
+        "weapon": "sword",
+        "stats": {"hp": 10875, "atk": 212, "def": 683},
+    },
+}
+
+# Fallback upstream PNG basenames used only when <id>.png is not yet in upstream.
+CHARACTER_ICON_FALLBACKS: dict[str, str] = {
+    "traveler_cryo": "traveler",
 }
 
 IMPORT_RE = re.compile(r"""(from\s+['"])(\./[^'"]+)(['"])""")
@@ -270,10 +289,14 @@ def mirror_webp_icons(
     keep_char_files: set[str] = set()
 
     for cid, entry in characters.items():
-        # Match paimon-moe filename convention: <id>.png (fallback to key)
+        # Match paimon-moe filename convention: <id>.png (fallback to key, then local icon fallback)
         src = char_src_dir / f"{entry['id']}.png"
         if not src.is_file():
             src = char_src_dir / f"{cid}.png"
+        if not src.is_file():
+            fallback_name = CHARACTER_ICON_FALLBACKS.get(entry["id"]) or CHARACTER_ICON_FALLBACKS.get(cid)
+            if fallback_name:
+                src = char_src_dir / f"{fallback_name}.png"
         if src.is_file():
             dst = char_dst_dir / f"{entry['id']}.webp"
             raw_b, webp_b = convert_png_to_webp(src, dst, max_px=ICON_MAX_PX)
@@ -408,7 +431,12 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
     weapons_zh_src = CACHE_DIR / "src" / "data" / "weapons" / "zh.json"
     weapons_zh = json.loads(weapons_zh_src.read_text(encoding="utf-8")) if weapons_zh_src.is_file() else {}
 
-    characters = dict(sorted(extracted["characters"].items()))
+    merged_chars = dict(extracted["characters"])
+    for fallback_id, fallback_entry in CUSTOM_CHARACTER_FALLBACKS.items():
+        if fallback_id not in merged_chars:
+            merged_chars[fallback_id] = json.loads(json.dumps(fallback_entry))
+
+    characters = dict(sorted(merged_chars.items()))
     for cid, entry in characters.items():
         override_zh = CHARACTER_ZH_OVERRIDES.get(entry["id"]) or CHARACTER_ZH_OVERRIDES.get(cid)
         zh_name = override_zh or items_zh.get(entry["name"])
