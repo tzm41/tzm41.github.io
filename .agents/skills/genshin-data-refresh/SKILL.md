@@ -12,9 +12,9 @@ All commands run from the `tzm41.github.io` repo root.
 
 | Dataset / Asset | Upstream source (`MadeBaruna/paimon-moe`, MIT) | Script | Output (committed) |
 | :--- | :--- | :--- | :--- |
-| Characters & Weapons catalog | `src/data/characters.js`, `src/data/weaponList.js` | `scripts/genshin/sync_paimon_data.py` | `genshin/data/catalog.json` |
+| Characters & Weapons catalog (EN + ZH names) | `src/data/characters.js`, `weaponList.js`, `data/weapons/zh.json`, `locales/items/zh.json` | `scripts/genshin/sync_paimon_data.py` | `genshin/data/catalog.json` |
 | Banner schedule & featured pools | `src/data/banners.js`, `src/data/bannersDual.js` | same | `genshin/data/banners.json` |
-| Achievements database (EN) | `src/data/achievement/en.json` | same | `genshin/data/achievements.json` |
+| Achievements database (EN & Simplified Chinese) | `src/data/achievement/en.json`, `src/data/achievement/zh.json` | same | `genshin/data/achievements.json`, `genshin/data/achievements.zh.json` |
 | Character icons (96×96 WebP) | `static/images/characters/*.png` | same | `genshin/img/characters/*.webp` |
 | Weapon icons (96×96 WebP) | `static/images/weapons/*.png` | same | `genshin/img/weapons/*.webp` |
 | UI currency icons (64×64 WebP) | `static/images/primogem.png`, `intertwined_fate.png` | same | `genshin/img/*.webp` |

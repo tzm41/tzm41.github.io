@@ -1,26 +1,16 @@
 /**
  * Achievements Database View (/genshin/)
+ * - Localized EN / Simplified Chinese datasets & UI controls
  * - Uses upstream Paimon.moe achievement IDs and category keys 1:1
- * - Supports search across all 75 categories, version/commission/status filters,
- *   lockstep multi-tier checkboxes, sub-checklists, and sanitized wiki quest links
  */
 
 import { escapeHtml, safeUrl } from "../shared/utils.js";
 import { summarizeAchievements } from "./store.js";
+import { getDict } from "./i18n.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
 
-const COMMISSION_OPTIONS = [
-  { value: "", label: "All Types" },
-  { value: "commissions", label: "Daily Commissions (Any)" },
-  { value: "mondstadt", label: "Commissions: Mondstadt" },
-  { value: "liyue", label: "Commissions: Liyue" },
-  { value: "inazuma", label: "Commissions: Inazuma" },
-  { value: "sumeru", label: "Commissions: Sumeru" },
-  { value: "fontaine", label: "Commissions: Fontaine" },
-  { value: "natlan", label: "Commissions: Natlan" },
-  { value: "snezhnaya", label: "Commissions: Snezhnaya" },
-];
+const COMMISSION_KEYS = ["", "commissions", "mondstadt", "liyue", "inazuma", "sumeru", "fontaine", "natlan", "snezhnaya"];
 
 function extractUniqueVersions(achievementsData) {
   const set = new Set();
@@ -67,7 +57,7 @@ export function createAchievementsController({ container, store, getAchievements
   let searchQuery = "";
   let versionFilter = "";
   let commissionFilter = "";
-  let statusFilter = "all"; // "all" | "incomplete" | "completed"
+  let statusFilter = "all";
   let sortIncompleteFirst = false;
   let cachedVersions = null;
 
@@ -113,9 +103,10 @@ export function createAchievementsController({ container, store, getAchievements
   }
 
   function render() {
+    const t = getDict(store.getLocale());
     const achData = getAchievements();
     if (!achData) {
-      container.innerHTML = `<div class="gi-loading-note">Loading achievement database…</div>`;
+      container.innerHTML = `<div class="gi-loading-note">${escapeHtml(t.loadingAchievements)}</div>`;
       return;
     }
     if (!cachedVersions) {
@@ -128,7 +119,6 @@ export function createAchievementsController({ container, store, getAchievements
     const pct = summary.total > 0 ? ((summary.finished / summary.total) * 100).toFixed(1) : "0.0";
     const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || commissionFilter || statusFilter !== "all");
 
-    // Compute per-category filter match counts so sidebar highlights hits during search
     const matchCounts = new Map();
     let firstMatchingCat = null;
     for (const cat of summary.categories) {
@@ -153,7 +143,7 @@ export function createAchievementsController({ container, store, getAchievements
       <section class="gi-ach-header">
         <div class="gi-ach-progress-row">
           <div>
-            <div class="gi-kpi-label">Overall Completion</div>
+            <div class="gi-kpi-label">${escapeHtml(t.achOverall)}</div>
             <div class="gi-ach-big-stat">
               <strong>${NUMBER_FMT.format(summary.finished)}</strong>
               <span class="gi-pity-cap">/ ${NUMBER_FMT.format(summary.total)} (${pct}%)</span>
@@ -169,33 +159,33 @@ export function createAchievementsController({ container, store, getAchievements
         </div>
       </section>
 
-      <section class="gi-ach-filters" aria-label="Filter achievements">
-        <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="Search 1,900+ achievements by title or description…" value="${escapeHtml(searchQuery)}">
-        <select id="gi-ach-ver" class="gi-input gi-select-sm" aria-label="Filter by patch version">
-          <option value="">All Versions</option>
+      <section class="gi-ach-filters" aria-label="${escapeHtml(t.tabAchievements)}">
+        <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="${escapeHtml(t.achSearchPlaceholder)}" value="${escapeHtml(searchQuery)}">
+        <select id="gi-ach-ver" class="gi-input gi-select-sm" aria-label="${escapeHtml(t.achAllVersions)}">
+          <option value="">${escapeHtml(t.achAllVersions)}</option>
           ${cachedVersions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
         </select>
-        <select id="gi-ach-comm" class="gi-input gi-select-sm" aria-label="Filter by commission type">
-          ${COMMISSION_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === commissionFilter ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
+        <select id="gi-ach-comm" class="gi-input gi-select-sm" aria-label="${escapeHtml(t.commissions[""])}">
+          ${COMMISSION_KEYS.map((key) => `<option value="${escapeHtml(key)}" ${key === commissionFilter ? "selected" : ""}>${escapeHtml(t.commissions[key] || key)}</option>`).join("")}
         </select>
-        <select id="gi-ach-status" class="gi-input gi-select-sm" aria-label="Filter by completion status">
-          <option value="all" ${statusFilter === "all" ? "selected" : ""}>All Status</option>
-          <option value="incomplete" ${statusFilter === "incomplete" ? "selected" : ""}>Incomplete</option>
-          <option value="completed" ${statusFilter === "completed" ? "selected" : ""}>Completed</option>
+        <select id="gi-ach-status" class="gi-input gi-select-sm" aria-label="${escapeHtml(t.achAllStatus)}">
+          <option value="all" ${statusFilter === "all" ? "selected" : ""}>${escapeHtml(t.achAllStatus)}</option>
+          <option value="incomplete" ${statusFilter === "incomplete" ? "selected" : ""}>${escapeHtml(t.achIncomplete)}</option>
+          <option value="completed" ${statusFilter === "completed" ? "selected" : ""}>${escapeHtml(t.achCompleted)}</option>
         </select>
         <label class="gi-check-inline gi-sort-toggle">
           <input type="checkbox" id="gi-ach-sort" ${sortIncompleteFirst ? "checked" : ""}>
-          <span>Incomplete first</span>
+          <span>${escapeHtml(t.achIncompleteFirst)}</span>
         </label>
         ${
           hasActiveFilter
-            ? `<button type="button" class="gi-btn gi-btn-sm" data-ach-action="clear-filters">Reset</button>`
+            ? `<button type="button" class="gi-btn gi-btn-sm" data-ach-action="clear-filters">${escapeHtml(t.btnReset)}</button>`
             : ""
         }
       </section>
 
       <div class="gi-ach-layout">
-        <aside class="gi-ach-sidebar" aria-label="Achievement categories">
+        <aside class="gi-ach-sidebar" aria-label="${escapeHtml(t.tabAchievements)}">
           ${summary.categories
             .map((cat) => {
               const matchedCount = matchCounts.get(cat.id)?.length || 0;
@@ -206,7 +196,7 @@ export function createAchievementsController({ container, store, getAchievements
                 <button type="button" class="gi-cat-btn ${isActive ? "active" : ""} ${isDone ? "is-complete" : ""}" data-ach-action="select-cat" data-cat-id="${escapeHtml(cat.id)}">
                   <span class="gi-cat-name">${escapeHtml(cat.name)}</span>
                   <span class="gi-cat-counts">
-                    ${hasActiveFilter ? `<span class="gi-cat-hit">${matchedCount} hit${matchedCount === 1 ? "" : "s"}</span>` : ""}
+                    ${hasActiveFilter ? `<span class="gi-cat-hit">${escapeHtml(t.achHits(matchedCount))}</span>` : ""}
                     <span class="gi-mono">${cat.finished}/${cat.total}</span>
                   </span>
                 </button>`;
@@ -214,15 +204,21 @@ export function createAchievementsController({ container, store, getAchievements
             .join("")}
         </aside>
 
-        <section class="gi-ach-main" aria-label="Achievement items">
+        <section class="gi-ach-main" aria-label="${escapeHtml(t.tabAchievements)}">
           ${
             activeCatMeta
               ? `<header class="gi-ach-cat-head">
                    <div>
                      <h2>${escapeHtml(activeCatMeta.name)}</h2>
                      <p class="gi-muted-note">
-                       ${activeCatMeta.finished} / ${activeCatMeta.total} completed &middot;
-                       ${NUMBER_FMT.format(activeCatMeta.obtainedPrimos)} / ${NUMBER_FMT.format(activeCatMeta.totalPrimos)} primogems
+                       ${escapeHtml(
+                         t.achCatMeta(
+                           activeCatMeta.finished,
+                           activeCatMeta.total,
+                           NUMBER_FMT.format(activeCatMeta.obtainedPrimos),
+                           NUMBER_FMT.format(activeCatMeta.totalPrimos)
+                         )
+                       )}
                      </p>
                    </div>
                  </header>`
@@ -231,8 +227,10 @@ export function createAchievementsController({ container, store, getAchievements
           <div class="gi-ach-list">
             ${
               visibleItems.length === 0
-                ? `<div class="gi-empty-callout"><p>No achievements match the active filter criteria.</p></div>`
-                : visibleItems.map((entry) => renderAchievementEntry(entry, activeCategoryId, checkMap, checklistMap)).join("")
+                ? `<div class="gi-empty-callout"><p>${escapeHtml(t.achNoMatch)}</p></div>`
+                : visibleItems
+                    .map((entry) => renderAchievementEntry(entry, activeCategoryId, checkMap, checklistMap, t))
+                    .join("")
             }
           </div>
         </section>
@@ -240,10 +238,16 @@ export function createAchievementsController({ container, store, getAchievements
     `;
   }
 
-  function renderAchievementEntry(entry, catId, checkMap, checklistMap) {
+  function renderCommissionBadge(commKey, t) {
+    if (!commKey) return "";
+    const regionLabel = t.regions[String(commKey).toLowerCase()] || commKey;
+    return `<span class="gi-comm-pill">${escapeHtml(t.achCommissionTag(regionLabel))}</span>`;
+  }
+
+  function renderAchievementEntry(entry, catId, checkMap, checklistMap, t) {
     if (entry.isGroup) {
       const tiers = entry.items;
-      const tierIdsCsv = tiers.map((t) => t.id).join(",");
+      const tierIdsCsv = tiers.map((x) => x.id).join(",");
       return `
         <article class="gi-ach-card gi-ach-group ${entry.allChecked ? "is-done" : ""}">
           ${tiers
@@ -256,7 +260,7 @@ export function createAchievementsController({ container, store, getAchievements
                     <div class="gi-ach-title-line">
                       <span class="gi-ach-title">${escapeHtml(sub.name)}</span>
                       ${sub.ver ? `<span class="gi-ver-pill">v${escapeHtml(sub.ver)}</span>` : ""}
-                      ${sub.commissions ? `<span class="gi-comm-pill">Commission · ${escapeHtml(sub.commissions)}</span>` : ""}
+                      ${renderCommissionBadge(sub.commissions, t)}
                     </div>
                     <p class="gi-ach-desc">${escapeHtml(sub.desc || "")}</p>
                   </div>
@@ -272,7 +276,7 @@ export function createAchievementsController({ container, store, getAchievements
                         data-tier-ids="${escapeHtml(tierIdsCsv)}"
                         data-tier-index="${idx}"
                         ${checked ? "checked" : ""}>
-                      <span class="sr-only">Mark ${escapeHtml(sub.name)} completed</span>
+                      <span class="sr-only">${escapeHtml(sub.name)}</span>
                     </label>
                   </div>
                 </div>`;
@@ -288,7 +292,7 @@ export function createAchievementsController({ container, store, getAchievements
       item.quest && Array.isArray(item.quest.id) && item.quest.id.length
         ? `<div class="gi-ach-quest-box">
              <div class="gi-ach-quest-links">
-               <strong>Quest:</strong>
+               <strong>${escapeHtml(t.achQuestLabel)}</strong>
                ${item.quest.id
                  .map((qid, qi) => {
                    const qName = item.quest.name?.[qi] || qid;
@@ -328,7 +332,7 @@ export function createAchievementsController({ container, store, getAchievements
             <div class="gi-ach-title-line">
               <span class="gi-ach-title">${escapeHtml(item.name)}</span>
               ${item.ver ? `<span class="gi-ver-pill">v${escapeHtml(item.ver)}</span>` : ""}
-              ${item.commissions ? `<span class="gi-comm-pill">Commission · ${escapeHtml(item.commissions)}</span>` : ""}
+              ${renderCommissionBadge(item.commissions, t)}
             </div>
             <p class="gi-ach-desc">${escapeHtml(item.desc || "")}</p>
             ${questLinks}
@@ -344,7 +348,7 @@ export function createAchievementsController({ container, store, getAchievements
                 data-cat-id="${escapeHtml(catId)}"
                 data-ach-id="${item.id}"
                 ${checked ? "checked" : ""}>
-              <span class="sr-only">Mark ${escapeHtml(item.name)} completed</span>
+              <span class="sr-only">${escapeHtml(item.name)}</span>
             </label>
           </div>
         </div>
@@ -406,10 +410,8 @@ export function createAchievementsController({ container, store, getAchievements
       const tierIdx = Number(el.dataset.tierIndex);
       const updates = [];
       if (el.checked) {
-        // Lockstep: checking tier N also checks all lower tiers 0..N
         for (let i = 0; i <= tierIdx; i++) updates.push({ id: tierIds[i], done: true });
       } else {
-        // Lockstep: unchecking tier N also unchecks higher tiers N..end
         for (let i = tierIdx; i < tierIds.length; i++) updates.push({ id: tierIds[i], done: false });
       }
       store.setAchievementTierStates(catId, updates);
