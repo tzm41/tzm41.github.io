@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0",
-  "updated_at": "2026-12-03T21:37:20Z",
+  "updated_at": "2026-12-04T02:07:00Z",
   "companies": {
     "aa.com": {
       "name": "American Airlines",
@@ -1154,14 +1154,14 @@
       "country": "United States",
       "country_code": "us",
       "valuation": "Central bank",
-      "leader": "Jerome Powell (Chair)",
+      "leader": "Kevin Warsh (Chair)",
       "public": false,
       "aliases": [
         "Federal Reserve",
         "美联储"
       ],
       "wiki": "Federal_Reserve",
-      "refreshed_at": "2026-11-27T04:20:09Z"
+      "refreshed_at": "2026-12-04T02:07:00Z"
     },
     "fedex.com": {
       "name": "FedEx",
@@ -2854,6 +2854,7 @@
     "Javier Milei",
     "Claudia Sheinbaum",
     "Anthony Albanese",
+    "Kevin Warsh",
     "Jerome Powell",
     "Scott Bessent",
     "Marco Rubio",
