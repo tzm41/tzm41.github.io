@@ -288,13 +288,63 @@ select.gi-header-select {
   flex-wrap: wrap;
 }
 
-/* ---------- Wish KPI Strip ---------- */
+/* ---------- KPI Strip & Mobile Auto-Collapse Wrapper ---------- */
+
+.gi-kpi-wrapper {
+  margin-bottom: 18px;
+}
+
+.gi-kpi-mobile-toggle {
+  display: none;
+  width: 100%;
+  height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.gi-kpi-toggle-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gi-kpi-toggle-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gi-kpi-mobile-toggle[aria-expanded="true"] .collapse-chevron {
+  transform: rotate(180deg);
+}
 
 .gi-kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 20px;
+}
+
+.gi-kpi-wrapper .gi-kpi-strip,
+.gi-kpi-wrapper .gi-ach-header {
+  margin-bottom: 0;
 }
 
 .gi-kpi-card {
@@ -376,8 +426,16 @@ select.gi-header-select {
 .gi-banner-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 16px;
   margin-bottom: 22px;
+}
+
+.gi-banner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
 .gi-banner-card {
@@ -390,7 +448,7 @@ select.gi-header-select {
   border-radius: var(--radius);
   padding: 16px 18px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .gi-banner-card[data-banner-card="character-event"] {
@@ -414,11 +472,61 @@ select.gi-header-select {
   border-color: var(--border-strong);
 }
 
+.gi-banner-card.is-collapsed {
+  background: var(--surface-subtle);
+  cursor: pointer;
+}
+
+.gi-banner-card.is-collapsed:hover {
+  border-color: var(--border-strong);
+}
+
+.gi-banner-card.is-collapsed .gi-pity-block,
+.gi-banner-card.is-collapsed .gi-recent-5-wrap,
+.gi-banner-card.is-collapsed .gi-banner-foot {
+  display: none;
+}
+
 .gi-banner-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+}
+
+.gi-banner-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.gi-banner-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.gi-banner-collapse-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.gi-banner-card.is-collapsed .gi-banner-collapse-btn:hover {
+  background: var(--surface);
+}
+
+.gi-banner-collapse-btn[aria-expanded="true"] .collapse-chevron {
+  transform: rotate(180deg);
 }
 
 .gi-banner-head h3 {
@@ -2535,6 +2643,20 @@ select.gi-header-select {
   }
   .gi-ach-sidebar {
     display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .gi-kpi-mobile-toggle {
+    display: flex;
+  }
+
+  .gi-kpi-wrapper:not(.is-expanded) > .gi-kpi-collapsible {
+    display: none;
+  }
+
+  .gi-kpi-wrapper.is-expanded > .gi-kpi-collapsible {
+    margin-top: 10px;
   }
 }
 

@@ -123,6 +123,7 @@ export function createAchievementsController({
   let sortIncompleteFirst = Boolean(saved.sortIncompleteFirst);
 
   let shellMountedForData = null;
+  let kpiExpanded = false;
   let suppressNextStoreRender = false;
   let searchDebounceTimer = null;
 
@@ -404,21 +405,30 @@ export function createAchievementsController({
     const isCatSearchShown = catSearchVisible || Boolean(catSearchQuery);
 
     container.innerHTML = `
-      <section class="gi-ach-header">
-        <div class="gi-ach-progress-row">
-          <div>
-            <div class="gi-kpi-label">Overall Completion</div>
-            <div class="gi-ach-big-stat" id="gi-ach-overall-stat"></div>
+      <div class="gi-kpi-wrapper ${kpiExpanded ? "is-expanded" : ""}" id="gi-ach-kpi-wrapper">
+        <button type="button" class="gi-kpi-mobile-toggle" id="gi-ach-kpi-toggle" data-ach-action="toggle-kpi" aria-expanded="${kpiExpanded}" aria-controls="gi-ach-header">
+          <span class="gi-kpi-toggle-title" id="gi-ach-kpi-summary">Overall Completion</span>
+          <span class="gi-kpi-toggle-action">
+            <span class="collapse-label">${kpiExpanded ? "Collapse" : "Expand"}</span>
+            <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+          </span>
+        </button>
+        <section class="gi-ach-header gi-kpi-collapsible" id="gi-ach-header">
+          <div class="gi-ach-progress-row">
+            <div>
+              <div class="gi-kpi-label">Overall Completion</div>
+              <div class="gi-ach-big-stat" id="gi-ach-overall-stat"></div>
+            </div>
+            <div class="gi-ach-primo-stat">
+              <img src="./img/primogem.webp" alt="" width="20" height="20">
+              <span id="gi-ach-primo-stat"></span>
+            </div>
           </div>
-          <div class="gi-ach-primo-stat">
-            <img src="./img/primogem.webp" alt="" width="20" height="20">
-            <span id="gi-ach-primo-stat"></span>
+          <div class="gi-progress-track">
+            <div class="gi-progress-fill is-ach" id="gi-ach-overall-bar" style="width:0%"></div>
           </div>
-        </div>
-        <div class="gi-progress-track">
-          <div class="gi-progress-fill is-ach" id="gi-ach-overall-bar" style="width:0%"></div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="gi-ach-filters" aria-label="Search achievements">
         <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="Search..." aria-label="Search achievements" value="${escapeHtml(searchQuery)}">
@@ -462,6 +472,12 @@ export function createAchievementsController({
     const barEl = container.querySelector("#gi-ach-overall-bar");
     if (barEl) {
       barEl.style.width = `${pct}%`;
+    }
+    const toggleSummary = container.querySelector("#gi-ach-kpi-summary");
+    if (toggleSummary) {
+      const collapsedText = `${NUMBER_FMT.format(summary.finished)}/${NUMBER_FMT.format(summary.total)} (${pct}%) · ${NUMBER_FMT.format(summary.obtainedPrimos)} primos`;
+      toggleSummary.dataset.collapsedText = collapsedText;
+      toggleSummary.textContent = kpiExpanded ? "Overall Completion" : collapsedText;
     }
 
     const mobileTrigger = container.querySelector("#gi-cat-mobile-trigger");
@@ -748,6 +764,22 @@ export function createAchievementsController({
     const btn = e.target.closest("[data-ach-action]");
     if (!btn) return;
     const action = btn.dataset.achAction;
+    if (action === "toggle-kpi") {
+      kpiExpanded = !kpiExpanded;
+      const wrap = container.querySelector("#gi-ach-kpi-wrapper");
+      const toggleBtn = container.querySelector("#gi-ach-kpi-toggle");
+      const summaryEl = container.querySelector("#gi-ach-kpi-summary");
+      wrap?.classList.toggle("is-expanded", kpiExpanded);
+      toggleBtn?.setAttribute("aria-expanded", String(kpiExpanded));
+      const lbl = toggleBtn?.querySelector(".collapse-label");
+      if (lbl) lbl.textContent = kpiExpanded ? "Collapse" : "Expand";
+      if (summaryEl) {
+        summaryEl.textContent = kpiExpanded
+          ? "Overall Completion"
+          : summaryEl.dataset.collapsedText || "Overall Completion";
+      }
+      return;
+    }
     if (action === "open-cat-picker") {
       openCategoryPickerModal();
       return;

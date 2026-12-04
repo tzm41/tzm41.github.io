@@ -181,6 +181,8 @@ export function createWishController({ container, store, getCatalog, getBanners,
   let activeDetailBanner = null;
   let detailFilterRarity = { 5: true, 4: true, 3: false };
   let detailSearch = "";
+  let kpiExpanded = false;
+  const collapsedBanners = new Set(["chronicled", "beginners"]);
   let chartMode = "recent"; // "recent" (bar) | "full" (line)
   let latestLineGeometry = null;
 
@@ -190,40 +192,73 @@ export function createWishController({ container, store, getCatalog, getBanners,
     const snap = store.getSnapshot();
     const stats = computeAggregateStats(store, catalog);
 
+    const kpiCollapsedSummary =
+      stats.totalWishes > 0
+        ? `${NUMBER_FMT.format(stats.totalWishes)} wishes · ${NUMBER_FMT.format(stats.total5)} 5★ · Avg ${stats.avg5Pity}`
+        : "0 wishes · Import & Update";
+
     const kpiHtml = `
-      <section class="gi-kpi-strip" aria-label="Wish summary">
-        <div class="gi-kpi-card">
-          <div class="gi-kpi-label">Lifetime Wishes</div>
-          <div class="gi-kpi-val">${NUMBER_FMT.format(stats.totalWishes)}</div>
-          <div class="gi-kpi-sub">
-            <img src="./img/primogem.webp" alt="" width="14" height="14" class="gi-inline-icon">
-            ${NUMBER_FMT.format(stats.totalPrimos)} Primogems
+      <div class="gi-kpi-wrapper ${kpiExpanded ? "is-expanded" : ""}" id="gi-wish-kpi-wrapper">
+        <button type="button" class="gi-kpi-mobile-toggle" data-wish-action="toggle-kpi" aria-expanded="${kpiExpanded}" aria-controls="gi-wish-kpi-strip">
+          <span class="gi-kpi-toggle-title">${escapeHtml(kpiExpanded ? "Wish Summary" : kpiCollapsedSummary)}</span>
+          <span class="gi-kpi-toggle-action">
+            <span class="collapse-label">${kpiExpanded ? "Collapse" : "Expand"}</span>
+            <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+          </span>
+        </button>
+        <section class="gi-kpi-strip gi-kpi-collapsible" id="gi-wish-kpi-strip" aria-label="Wish summary">
+          <div class="gi-kpi-card">
+            <div class="gi-kpi-label">Lifetime Wishes</div>
+            <div class="gi-kpi-val">${NUMBER_FMT.format(stats.totalWishes)}</div>
+            <div class="gi-kpi-sub">
+              <img src="./img/primogem.webp" alt="" width="14" height="14" class="gi-inline-icon">
+              ${NUMBER_FMT.format(stats.totalPrimos)} Primogems
+            </div>
           </div>
-        </div>
-        <div class="gi-kpi-card">
-          <div class="gi-kpi-label">5★ Obtained</div>
-          <div class="gi-kpi-val is-r5">${NUMBER_FMT.format(stats.total5)}</div>
-          <div class="gi-kpi-sub">Avg pity ${escapeHtml(stats.avg5Pity)} · ${NUMBER_FMT.format(stats.total4)} 4★</div>
-        </div>
-        <div class="gi-kpi-card">
-          <div class="gi-kpi-label">Character 50/50</div>
-          <div class="gi-kpi-val">${escapeHtml(stats.fiftyWinPct)}</div>
-          <div class="gi-kpi-sub">${stats.wins50} won · ${stats.losses50} lost</div>
-        </div>
-        <div class="gi-kpi-card gi-kpi-actions">
-          <div class="gi-kpi-label">Import &amp; Update</div>
-          <div class="gi-kpi-btn-row">
-            <button type="button" class="gi-btn gi-btn-primary" data-wish-action="open-auto-import">Auto-Import URL</button>
-            <button type="button" class="gi-btn" data-wish-action="open-manual-add">+ Add Pull</button>
+          <div class="gi-kpi-card">
+            <div class="gi-kpi-label">5★ Obtained</div>
+            <div class="gi-kpi-val is-r5">${NUMBER_FMT.format(stats.total5)}</div>
+            <div class="gi-kpi-sub">Avg pity ${escapeHtml(stats.avg5Pity)} · ${NUMBER_FMT.format(stats.total4)} 4★</div>
           </div>
-          <div class="gi-kpi-sub">${snap.wishUid ? `UID ${escapeHtml(snap.wishUid)} · ` : ""}${escapeHtml(snap.server)} server</div>
-        </div>
-      </section>
+          <div class="gi-kpi-card">
+            <div class="gi-kpi-label">Character 50/50</div>
+            <div class="gi-kpi-val">${escapeHtml(stats.fiftyWinPct)}</div>
+            <div class="gi-kpi-sub">${stats.wins50} won · ${stats.losses50} lost</div>
+          </div>
+          <div class="gi-kpi-card gi-kpi-actions">
+            <div class="gi-kpi-label">Import &amp; Update</div>
+            <div class="gi-kpi-btn-row">
+              <button type="button" class="gi-btn gi-btn-primary" data-wish-action="open-auto-import">Auto-Import URL</button>
+              <button type="button" class="gi-btn" data-wish-action="open-manual-add">+ Add Pull</button>
+            </div>
+            <div class="gi-kpi-sub">${snap.wishUid ? `UID ${escapeHtml(snap.wishUid)} · ` : ""}${escapeHtml(snap.server)} server</div>
+          </div>
+        </section>
+      </div>
     `;
 
-    const cardsHtml = BANNER_LIST.map((cfg) =>
-      renderBannerCard(cfg, store.getBannerData(cfg.id), catalog, locale)
-    ).join("");
+    const renderedCards = [];
+    for (let i = 0; i < BANNER_LIST.length; i++) {
+      const cfg = BANNER_LIST[i];
+      const nextCfg = BANNER_LIST[i + 1];
+      if (
+        cfg.id === "chronicled" &&
+        nextCfg?.id === "beginners" &&
+        collapsedBanners.has("chronicled") &&
+        collapsedBanners.has("beginners")
+      ) {
+        renderedCards.push(
+          `<div class="gi-banner-stack">
+            ${renderBannerCard(cfg, store.getBannerData(cfg.id), catalog, locale)}
+            ${renderBannerCard(nextCfg, store.getBannerData(nextCfg.id), catalog, locale)}
+          </div>`
+        );
+        i++;
+      } else {
+        renderedCards.push(renderBannerCard(cfg, store.getBannerData(cfg.id), catalog, locale));
+      }
+    }
+    const cardsHtml = renderedCards.join("");
 
     const detailHtml = activeDetailBanner
       ? renderBannerDetailPanel(activeDetailBanner, store.getBannerData(activeDetailBanner), catalog, locale)
@@ -259,6 +294,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
     const inSoftPity = pity5 >= cfg.softPity;
     const isGuar5 = Boolean(bd.guaranteed?.legendary);
     const isSelected = activeDetailBanner === cfg.id;
+    const isCollapsed = collapsedBanners.has(cfg.id);
 
     const fiveStars = [];
     for (let i = pulls.length - 1; i >= 0; i--) {
@@ -307,9 +343,12 @@ export function createWishController({ container, store, getCatalog, getBanners,
       cfg.withRate && bd.rateoff?.legendary && (bd.rateoff.legendary.win || bd.rateoff.legendary.lose)
         ? `<span class="gi-meta-pill">50/50: ${bd.rateoff.legendary.win}W–${bd.rateoff.legendary.lose}L</span>`
         : "";
+    const collapsedPityPill = isCollapsed
+      ? `<span class="gi-meta-pill">5★ pity ${pity5}/${cfg.hardPity}</span>`
+      : "";
 
     return `
-      <article class="gi-banner-card ${isSelected ? "is-selected" : ""}" data-banner-card="${cfg.id}">
+      <article class="gi-banner-card ${isSelected ? "is-selected" : ""} ${isCollapsed ? "is-collapsed" : ""}" data-banner-card="${cfg.id}">
         <header class="gi-banner-head">
           <div>
             <h3>${escapeHtml(cfg.name)}</h3>
@@ -318,9 +357,15 @@ export function createWishController({ container, store, getCatalog, getBanners,
               <span>&middot;</span>
               <span>${NUMBER_FMT.format(total * 160)} primos</span>
               ${rateSummary}
+              ${collapsedPityPill}
             </div>
           </div>
-          ${isGuar5 ? `<span class="gi-guar-badge">Guaranteed 5★</span>` : ""}
+          <div class="gi-banner-head-right">
+            ${isGuar5 ? `<span class="gi-guar-badge">Guaranteed 5★</span>` : ""}
+            <button type="button" class="gi-banner-collapse-btn" data-wish-action="toggle-banner-collapse" data-banner="${cfg.id}" aria-expanded="${!isCollapsed}" aria-label="${isCollapsed ? "Expand" : "Collapse"} ${escapeHtml(cfg.name)}" title="${isCollapsed ? "Expand" : "Collapse"}">
+              <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
         </header>
 
         <div class="gi-pity-block">
@@ -1021,9 +1066,32 @@ export function createWishController({ container, store, getCatalog, getBanners,
 
   container.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-wish-action]");
-    if (!btn) return;
+    if (!btn) {
+      const collapsedCard = e.target.closest(".gi-banner-card.is-collapsed[data-banner-card]");
+      if (collapsedCard) {
+        collapsedBanners.delete(collapsedCard.dataset.bannerCard);
+        render();
+      }
+      return;
+    }
     const action = btn.dataset.wishAction;
 
+    if (action === "toggle-kpi") {
+      kpiExpanded = !kpiExpanded;
+      render();
+      return;
+    }
+    if (action === "toggle-banner-collapse") {
+      const bid = btn.dataset.banner;
+      if (collapsedBanners.has(bid)) {
+        collapsedBanners.delete(bid);
+      } else {
+        collapsedBanners.add(bid);
+        if (activeDetailBanner === bid) activeDetailBanner = null;
+      }
+      render();
+      return;
+    }
     if (action === "toggle-detail") {
       const bid = btn.dataset.banner;
       activeDetailBanner = activeDetailBanner === bid ? null : bid;

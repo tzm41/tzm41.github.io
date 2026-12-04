@@ -168,6 +168,10 @@ export function createCharactersController({ container, store, getCatalog, openM
   };
 
   let shellBuilt = false;
+  let kpiExpanded = false;
+  let kpiWrapEl = null;
+  let kpiToggleBtnEl = null;
+  let kpiSummaryEl = null;
   let kpiEl = null;
   let toolbarEl = null;
   let listHostEl = null;
@@ -461,6 +465,12 @@ export function createCharactersController({ container, store, getCatalog, openM
         <div class="gi-kpi-sub">${NUMBER_FMT.format(s.totalCopies)} copies &middot; ${s.c6Count} C6</div>
       </div>
     `;
+
+    if (kpiSummaryEl) {
+      const collapsedText = `Owned ${s.owned}/${s.total} (${pct}%) · ${s.c6Count} C6`;
+      kpiSummaryEl.dataset.collapsedText = collapsedText;
+      kpiSummaryEl.textContent = kpiExpanded ? "Roster Summary" : collapsedText;
+    }
   }
 
   function renderToolbarControls() {
@@ -713,7 +723,16 @@ export function createCharactersController({ container, store, getCatalog, openM
 
   function buildShell() {
     container.innerHTML = `
-      <section class="gi-kpi-strip" id="gi-char-kpi" aria-label="Character collection summary"></section>
+      <div class="gi-kpi-wrapper ${kpiExpanded ? "is-expanded" : ""}" id="gi-char-kpi-wrapper">
+        <button type="button" class="gi-kpi-mobile-toggle" id="gi-char-kpi-toggle" aria-expanded="${kpiExpanded}" aria-controls="gi-char-kpi">
+          <span class="gi-kpi-toggle-title" id="gi-char-kpi-summary">Roster Summary</span>
+          <span class="gi-kpi-toggle-action">
+            <span class="collapse-label">${kpiExpanded ? "Collapse" : "Expand"}</span>
+            <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+          </span>
+        </button>
+        <section class="gi-kpi-strip gi-kpi-collapsible" id="gi-char-kpi" aria-label="Character collection summary"></section>
+      </div>
 
       <div class="gi-char-toolbar" id="gi-char-toolbar">
         <div class="gi-char-toolbar-row">
@@ -769,10 +788,26 @@ export function createCharactersController({ container, store, getCatalog, openM
       <div id="gi-char-list-host"></div>
     `;
 
+    kpiWrapEl = container.querySelector("#gi-char-kpi-wrapper");
+    kpiToggleBtnEl = container.querySelector("#gi-char-kpi-toggle");
+    kpiSummaryEl = container.querySelector("#gi-char-kpi-summary");
     kpiEl = container.querySelector("#gi-char-kpi");
     toolbarEl = container.querySelector("#gi-char-toolbar");
     listHostEl = container.querySelector("#gi-char-list-host");
     searchInputEl = container.querySelector("#gi-char-search");
+
+    kpiToggleBtnEl?.addEventListener("click", () => {
+      kpiExpanded = !kpiExpanded;
+      kpiWrapEl?.classList.toggle("is-expanded", kpiExpanded);
+      kpiToggleBtnEl.setAttribute("aria-expanded", String(kpiExpanded));
+      const lbl = kpiToggleBtnEl.querySelector(".collapse-label");
+      if (lbl) lbl.textContent = kpiExpanded ? "Collapse" : "Expand";
+      if (kpiSummaryEl) {
+        kpiSummaryEl.textContent = kpiExpanded
+          ? "Roster Summary"
+          : kpiSummaryEl.dataset.collapsedText || "Roster Summary";
+      }
+    });
 
     searchInputEl?.addEventListener("input", () => {
       state.search = searchInputEl.value;
