@@ -767,9 +767,6 @@ export function createCharactersController({ container, store, getCatalog, openM
       </div>
 
       <div id="gi-char-list-host"></div>
-      <p class="gi-char-footnote">
-        Click any character to edit constellations (or toggle <strong>Quick Edit</strong> for inline <code>-</code>/<code>+</code> buttons). Starter characters (Amber, Kaeya, Lisa, Barbara, Xiangling, Traveler) and wish pulls are tracked in Paimon.moe's lossless <code>characters</code> format.
-      </p>
     `;
 
     kpiEl = container.querySelector("#gi-char-kpi");

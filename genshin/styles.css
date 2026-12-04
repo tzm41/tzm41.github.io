@@ -1577,14 +1577,6 @@
   color: var(--gi-r4);
 }
 
-.gi-weapon-type-icon {
-  filter: brightness(0.42) contrast(1.25);
-}
-
-[data-theme="dark"] .gi-weapon-type-icon {
-  filter: none;
-}
-
 .gi-char-toolbar {
   display: flex;
   flex-direction: column;
@@ -2103,13 +2095,6 @@
 
 .gi-char-rarity-tag.is-r4 {
   color: var(--gi-r4);
-}
-
-.gi-char-footnote {
-  margin: 18px 0 0;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  line-height: 1.5;
 }
 
 /* Constellation Editor Modal */
