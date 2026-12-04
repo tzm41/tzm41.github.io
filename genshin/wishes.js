@@ -71,6 +71,52 @@ function rateLabelBadge(rate) {
   return "";
 }
 
+/**
+ * Expand a sorted list of active YYYY-MM wish buckets into a continuous
+ * calendar-month time series (filling inactive months with 0 wishes).
+ */
+export function buildFullMonthlySeries(monthlyAll) {
+  if (!Array.isArray(monthlyAll) || monthlyAll.length === 0) return [];
+  if (monthlyAll.length === 1) return [{ ...monthlyAll[0] }];
+
+  const byYm = new Map();
+  for (const m of monthlyAll) {
+    if (m && typeof m.ym === "string" && /^\d{4}-\d{2}$/.test(m.ym)) {
+      byYm.set(m.ym, m);
+    }
+  }
+  const sortedKeys = [...byYm.keys()].sort();
+  if (sortedKeys.length <= 1) return sortedKeys.map((k) => ({ ...byYm.get(k) }));
+
+  const [startY, startM] = sortedKeys[0].split("-").map(Number);
+  const [endY, endM] = sortedKeys[sortedKeys.length - 1].split("-").map(Number);
+
+  const out = [];
+  let y = startY;
+  let m = startM;
+  let guard = 0;
+  while ((y < endY || (y === endY && m <= endM)) && guard < 240) {
+    const ym = `${y}-${String(m).padStart(2, "0")}`;
+    const existing = byYm.get(ym);
+    out.push(existing ? { ...existing } : { ym, total: 0, fiveStar: 0, fourStar: 0 });
+    m++;
+    if (m > 12) {
+      m = 1;
+      y++;
+    }
+    guard++;
+  }
+  return out;
+}
+
+function niceAxisMax(val) {
+  if (val <= 10) return Math.max(4, Math.ceil(val / 2) * 2);
+  const mag = Math.pow(10, Math.floor(Math.log10(val)));
+  const norm = val / mag;
+  const step = norm <= 1.2 ? 1.2 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
+  return Math.ceil((step * mag) / 4) * 4;
+}
+
 function computeAggregateStats(store, catalog) {
   let totalWishes = 0;
   let total5 = 0;
@@ -114,7 +160,8 @@ function computeAggregateStats(store, catalog) {
   const avg5Pity = total5 > 0 ? (total5PitySum / total5).toFixed(1) : "—";
   const fiftyTotal = wins50 + losses50;
   const fiftyWinPct = fiftyTotal > 0 ? `${Math.round((wins50 / fiftyTotal) * 100)}%` : "—";
-  const monthly = [...monthlyMap.values()].sort((a, b) => a.ym.localeCompare(b.ym)).slice(-18);
+  const monthlyAll = [...monthlyMap.values()].sort((a, b) => a.ym.localeCompare(b.ym));
+  const monthly = monthlyAll.slice(-18);
 
   return {
     totalWishes,
@@ -126,6 +173,7 @@ function computeAggregateStats(store, catalog) {
     losses50,
     fiftyWinPct,
     monthly,
+    monthlyAll,
   };
 }
 
@@ -133,6 +181,8 @@ export function createWishController({ container, store, getCatalog, getBanners,
   let activeDetailBanner = null;
   let detailFilterRarity = { 5: true, 4: true, 3: false };
   let detailSearch = "";
+  let chartMode = "recent"; // "recent" (bar) | "full" (line)
+  let latestLineGeometry = null;
 
   function render() {
     const locale = store.getLocale();
@@ -179,7 +229,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
       ? renderBannerDetailPanel(activeDetailBanner, store.getBannerData(activeDetailBanner), catalog, locale)
       : "";
 
-    const monthlyHtml = stats.monthly.length > 0 ? renderMonthlyChart(stats.monthly) : "";
+    const monthlyHtml = stats.monthly.length > 0 ? renderMonthlyChart(stats.monthly, stats.monthlyAll) : "";
 
     const emptyNotice =
       stats.totalWishes === 0
@@ -396,14 +446,158 @@ export function createWishController({ container, store, getCatalog, getBanners,
     `;
   }
 
-  function renderMonthlyChart(monthly) {
-    const maxTotal = Math.max(1, ...monthly.map((m) => m.total));
+  function renderFullHistoryLineChart(series, activeCount) {
+    const svgW = 760;
+    const svgH = 220;
+    const padL = 42;
+    const padR = 16;
+    const padT = 16;
+    const padB = 30;
+    const plotW = svgW - padL - padR;
+    const plotH = svgH - padT - padB;
+
+    const rawMax = Math.max(1, ...series.map((m) => m.total));
+    const yMax = niceAxisMax(rawMax);
+    const n = series.length;
+
+    const points = series.map((m, i) => {
+      const x = n > 1 ? padL + (i / (n - 1)) * plotW : padL + plotW / 2;
+      const y = padT + plotH - (m.total / yMax) * plotH;
+      return { ...m, x, y, i };
+    });
+
+    latestLineGeometry = { svgW, padL, padR, padT, plotW, plotH, points };
+
+    const lineD = points
+      .map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+      .join(" ");
+    const baseY = (padT + plotH).toFixed(1);
+    const areaD =
+      points.length > 1
+        ? `${lineD} L${points[points.length - 1].x.toFixed(1)},${baseY} L${points[0].x.toFixed(1)},${baseY} Z`
+        : "";
+
+    const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+      const val = Math.round(yMax * f);
+      const y = padT + plotH - f * plotH;
+      return { val, y };
+    });
+
+    // Smart X-axis tick labels: year boundaries for multi-year spans, evenly spaced YY-MM otherwise
+    const xTicks = [];
+    if (n >= 20) {
+      let lastX = -Infinity;
+      for (const p of points) {
+        const isJan = p.ym.endsWith("-01");
+        const isEdge = p.i === 0 || p.i === n - 1;
+        if (isJan && p.x - lastX >= 48) {
+          xTicks.push({ x: p.x, label: p.ym.slice(0, 4) });
+          lastX = p.x;
+        } else if (isEdge && p.i === 0) {
+          xTicks.push({ x: p.x, label: p.ym.slice(2) });
+          lastX = p.x;
+        }
+      }
+      const lastPt = points[n - 1];
+      if (lastPt.x - lastX >= 46) {
+        xTicks.push({ x: lastPt.x, label: lastPt.ym.slice(2) });
+      }
+    } else {
+      const step = Math.max(1, Math.ceil(n / 8));
+      for (let i = 0; i < n; i += step) {
+        xTicks.push({ x: points[i].x, label: points[i].ym.slice(2) });
+      }
+      if (n > 1 && xTicks[xTicks.length - 1].x < points[n - 1].x - 38) {
+        xTicks.push({ x: points[n - 1].x, label: points[n - 1].ym.slice(2) });
+      }
+    }
+
+    let peak = points[0];
+    for (const p of points) {
+      if (p.total > peak.total) peak = p;
+    }
+
+    const defaultSummary = `Peak: ${peak.ym} (${NUMBER_FMT.format(peak.total)} wishes${peak.fiveStar ? `, ${peak.fiveStar} 5★` : ""}) · ${activeCount}/${n} active months`;
+
     return `
-      <section class="gi-chart-card" aria-label="Monthly wish activity">
-        <div class="gi-chart-head">
-          <h3>Monthly Wish Activity</h3>
-          <span class="gi-muted-note">Last ${monthly.length} active months</span>
+      <div class="gi-line-chart-wrap">
+        <svg class="gi-line-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Full monthly wish history line chart">
+          <defs>
+            <linearGradient id="gi-wish-area-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--weekly-accent)" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="var(--weekly-accent)" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+
+          ${yTicks
+            .map(
+              (t) => `
+                <line x1="${padL}" y1="${t.y.toFixed(1)}" x2="${svgW - padR}" y2="${t.y.toFixed(1)}" class="gi-line-grid"/>
+                <text x="${padL - 8}" y="${(t.y + 3.5).toFixed(1)}" text-anchor="end" class="gi-line-axis-txt">${NUMBER_FMT.format(t.val)}</text>
+              `
+            )
+            .join("")}
+
+          ${xTicks
+            .map(
+              (t) =>
+                `<text x="${t.x.toFixed(1)}" y="${svgH - 8}" text-anchor="middle" class="gi-line-axis-txt">${escapeHtml(t.label)}</text>`
+            )
+            .join("")}
+
+          ${areaD ? `<path d="${areaD}" fill="url(#gi-wish-area-grad)"/>` : ""}
+          ${points.length > 1 ? `<path d="${lineD}" fill="none" class="gi-line-path"/>` : ""}
+
+          <line x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" class="gi-line-crosshair hidden" id="gi-line-crosshair"/>
+          <circle cx="0" cy="0" r="5" class="gi-line-active-dot hidden" id="gi-line-active-dot"/>
+
+          ${points
+            .map((p) => {
+              const titleText = `${p.ym}: ${p.total} wishes (${p.fiveStar} 5★, ${p.fourStar} 4★)`;
+              if (p.fiveStar > 0) {
+                return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" class="gi-line-star-dot"><title>${escapeHtml(titleText)}</title></circle>`;
+              }
+              if (n <= 24 && p.total > 0) {
+                return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.3" class="gi-line-pt-dot"><title>${escapeHtml(titleText)}</title></circle>`;
+              }
+              return "";
+            })
+            .join("")}
+        </svg>
+
+        <div class="gi-line-footer">
+          <div class="gi-line-legend">
+            <span class="gi-line-legend-item"><span class="gi-swatch-line"></span>Monthly wishes</span>
+            <span class="gi-line-legend-item"><span class="gi-swatch-dot"></span>5★ month</span>
+          </div>
+          <div class="gi-line-readout gi-mono" id="gi-line-readout" data-default="${escapeHtml(defaultSummary)}">
+            ${escapeHtml(defaultSummary)}
+          </div>
         </div>
+      </div>
+    `;
+  }
+
+  function renderMonthlyChart(monthly, monthlyAll) {
+    const isFull = chartMode === "full";
+    const fullSeries = isFull ? buildFullMonthlySeries(monthlyAll) : [];
+    const toggleLabel = isFull
+      ? `Full history (${fullSeries[0]?.ym || ""} – ${fullSeries[fullSeries.length - 1]?.ym || ""})`
+      : `Last ${monthly.length} active months`;
+    const toggleTitle = isFull
+      ? `Switch to last ${monthly.length} active months bar chart`
+      : "Switch to full history line chart";
+
+    if (!isFull) {
+      latestLineGeometry = null;
+    }
+
+    let bodyHtml;
+    if (isFull) {
+      bodyHtml = renderFullHistoryLineChart(fullSeries, monthlyAll.length);
+    } else {
+      const maxTotal = Math.max(1, ...monthly.map((m) => m.total));
+      bodyHtml = `
         <div class="gi-bar-chart">
           ${monthly
             .map((m) => {
@@ -422,6 +616,19 @@ export function createWishController({ container, store, getCatalog, getBanners,
             })
             .join("")}
         </div>
+      `;
+    }
+
+    return `
+      <section class="gi-chart-card" aria-label="Monthly wish activity">
+        <div class="gi-chart-head">
+          <h3>Monthly Wish Activity</h3>
+          <button type="button" class="gi-chart-toggle" data-wish-action="toggle-chart-mode" aria-pressed="${isFull}" title="${escapeHtml(toggleTitle)}">
+            <span>${escapeHtml(toggleLabel)}</span>
+            <span class="gi-chart-toggle-hint" aria-hidden="true">${isFull ? "Bars" : "Line"}</span>
+          </button>
+        </div>
+        ${bodyHtml}
       </section>
     `;
   }
@@ -846,6 +1053,11 @@ export function createWishController({ container, store, getCatalog, getBanners,
       openAutoImportModal();
       return;
     }
+    if (action === "toggle-chart-mode") {
+      chartMode = chartMode === "full" ? "recent" : "full";
+      render();
+      return;
+    }
     if (action === "delete-pull") {
       const bid = btn.dataset.banner;
       const idx = Number(btn.dataset.index);
@@ -861,6 +1073,55 @@ export function createWishController({ container, store, getCatalog, getBanners,
       );
       store.setBannerData(bid, recalculated);
       showToast("Pull removed and pity recalculated.");
+    }
+  });
+
+  container.addEventListener("pointermove", (e) => {
+    if (!latestLineGeometry) return;
+    const svg = e.target.closest(".gi-line-svg");
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    if (rect.width <= 0) return;
+
+    const svgX = ((e.clientX - rect.left) / rect.width) * latestLineGeometry.svgW;
+    const { points } = latestLineGeometry;
+    if (!points.length) return;
+
+    let nearest = points[0];
+    let bestDist = Math.abs(svgX - nearest.x);
+    for (let i = 1; i < points.length; i++) {
+      const d = Math.abs(svgX - points[i].x);
+      if (d < bestDist) {
+        bestDist = d;
+        nearest = points[i];
+      }
+    }
+
+    const crosshair = svg.querySelector("#gi-line-crosshair");
+    const activeDot = svg.querySelector("#gi-line-active-dot");
+    const readout = container.querySelector("#gi-line-readout");
+    if (crosshair) {
+      crosshair.setAttribute("x1", nearest.x.toFixed(1));
+      crosshair.setAttribute("x2", nearest.x.toFixed(1));
+      crosshair.classList.remove("hidden");
+    }
+    if (activeDot) {
+      activeDot.setAttribute("cx", nearest.x.toFixed(1));
+      activeDot.setAttribute("cy", nearest.y.toFixed(1));
+      activeDot.classList.remove("hidden");
+    }
+    if (readout) {
+      readout.textContent = `${nearest.ym}: ${NUMBER_FMT.format(nearest.total)} wishes · ${nearest.fiveStar} 5★ · ${nearest.fourStar} 4★`;
+    }
+  });
+
+  container.addEventListener("pointerleave", () => {
+    if (!latestLineGeometry) return;
+    container.querySelector("#gi-line-crosshair")?.classList.add("hidden");
+    container.querySelector("#gi-line-active-dot")?.classList.add("hidden");
+    const readout = container.querySelector("#gi-line-readout");
+    if (readout && readout.dataset.default) {
+      readout.textContent = readout.dataset.default;
     }
   });
 

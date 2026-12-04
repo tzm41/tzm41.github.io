@@ -22,6 +22,7 @@ import {
   summarizeCharacters,
 } from "../genshin/store.js";
 import { ELEMENT_LIST, WEAPON_TYPE_LIST, toggleSmartFilterGroup } from "../genshin/characters.js";
+import { buildFullMonthlySeries } from "../genshin/wishes.js";
 import { getItemDisplayName, normalizeLocale } from "../genshin/i18n.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -203,6 +204,22 @@ describe("Wish pity, 50/50, guaranteed & incremental merge math", () => {
     assert.equal(parsed.pullsByBanner["character-event"][0].id, "debate_club");
     assert.equal(parsed.pullsByBanner["character-event"][1].id, "venti");
     assert.equal(parsed.pullsByBanner["character-event"][1].code, "400");
+  });
+
+  it("expands full monthly wish history across year boundaries with 0-wish gap months", () => {
+    const series = buildFullMonthlySeries([
+      { ym: "2024-11", total: 40, fiveStar: 1, fourStar: 5 },
+      { ym: "2025-02", total: 25, fiveStar: 0, fourStar: 3 },
+    ]);
+    assert.deepEqual(
+      series.map((s) => [s.ym, s.total, s.fiveStar]),
+      [
+        ["2024-11", 40, 1],
+        ["2024-12", 0, 0],
+        ["2025-01", 0, 0],
+        ["2025-02", 25, 0],
+      ]
+    );
   });
 
   it("summarizes achievements and primogems accurately", () => {

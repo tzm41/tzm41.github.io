@@ -842,8 +842,10 @@ select.gi-header-select {
 
 .gi-chart-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 14px;
 }
 
@@ -851,6 +853,48 @@ select.gi-header-select {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 19px;
+}
+
+.gi-chart-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.gi-chart-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.gi-chart-toggle[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gi-chart-toggle-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.gi-chart-toggle[aria-pressed="true"] .gi-chart-toggle-hint {
+  color: var(--accent);
 }
 
 .gi-bar-chart {
@@ -910,6 +954,111 @@ select.gi-header-select {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--ink-muted);
+}
+
+/* Full History SVG Line Chart */
+
+.gi-line-chart-wrap {
+  width: 100%;
+}
+
+.gi-line-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.gi-line-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.gi-line-axis-txt {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.gi-line-path {
+  stroke: var(--weekly-accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.gi-line-star-dot {
+  fill: var(--gi-r5);
+  stroke: var(--surface);
+  stroke-width: 1.4;
+}
+
+.gi-line-pt-dot {
+  fill: var(--weekly-accent);
+  stroke: var(--surface);
+  stroke-width: 1.2;
+}
+
+.gi-line-crosshair {
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.gi-line-active-dot {
+  fill: var(--weekly-accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.gi-line-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.gi-line-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.gi-line-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gi-swatch-line {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--weekly-accent);
+}
+
+.gi-swatch-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gi-r5);
+}
+
+.gi-line-readout {
+  font-size: 12px;
+  color: var(--ink-secondary);
 }
 
 /* ---------- Achievements View ---------- */
