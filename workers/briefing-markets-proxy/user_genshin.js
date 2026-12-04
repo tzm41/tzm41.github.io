@@ -13,8 +13,8 @@ import { sha256Hex } from "./auth.js";
 import { authSecurityHeaders, checkSlidingRateLimit, readJsonBody } from "./user_state.js";
 
 export const MAX_GENSHIN_BODY_BYTES = 2 * 1024 * 1024; // 2 MiB (~15k+ pulls + passthrough keys)
-export const MAX_GENSHIN_KEYS = 500;
-export const MAX_GENSHIN_DEPTH = 10;
+export const MAX_GENSHIN_KEYS = 1000;
+export const MAX_GENSHIN_DEPTH = 32;
 export const MAX_PROXY_BODY_BYTES = 4096;
 
 const GENSHIN_READ_WINDOW_SEC = 300;

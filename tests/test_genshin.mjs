@@ -5,14 +5,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  deleteAccountFromMap,
   getAccountsFromMap,
   mergeWishPulls,
   parsePaimonExportJson,
   parsePclocalText,
   recalculateBannerData,
+  resolveItemIdByName,
   serializePaimonExportJson,
   summarizeAchievements,
 } from "../genshin/store.js";
+import { getItemDisplayName, normalizeLocale } from "../genshin/i18n.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -20,6 +23,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "genshin/data/catalog.json"), "utf8"));
 const banners = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "genshin/data/banners.json"), "utf8"));
 const achievements = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "genshin/data/achievements.json"), "utf8"));
+const achievementsZh = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "genshin/data/achievements.zh.json"), "utf8"));
 
 describe("Genshin reference datasets & compressed WebP mirror integrity", () => {
   it("contains valid catalog, banners, and achievements data with MIT attribution", () => {
@@ -189,5 +193,42 @@ describe("Wish pity, 50/50, guaranteed & incremental merge math", () => {
     assert.equal(summary.obtainedPrimos, firstEntry.reward);
     assert.ok(summary.total >= 1500);
     assert.ok(summary.totalPrimos >= 10000);
+  });
+
+  it("deletes secondary account keys cleanly while refusing to delete main", () => {
+    const map = {
+      accounts: "account2,account3",
+      server: "Asia",
+      "wish-counter-character-event": { total: 5, pulls: [] },
+      "account2-server": "America",
+      "account2-wish-counter-standard": { total: 2, pulls: [] },
+      "account2-todos": [{ id: "furina" }],
+      "account3-server": "Europe",
+    };
+
+    assert.throws(() => deleteAccountFromMap(map, "main"));
+
+    const afterDel2 = deleteAccountFromMap(map, "account2");
+    assert.equal(afterDel2.accounts, "account3");
+    assert.equal(afterDel2["account2-server"], undefined);
+    assert.equal(afterDel2["account2-wish-counter-standard"], undefined);
+    assert.equal(afterDel2["account2-todos"], undefined);
+    assert.equal(afterDel2["account3-server"], "Europe");
+    assert.equal(afterDel2.server, "Asia");
+
+    const afterDel3 = deleteAccountFromMap(afterDel2, "account3");
+    assert.equal(afterDel3.accounts, undefined);
+    assert.equal(afterDel3["account3-server"], undefined);
+  });
+
+  it("supports Simplified Chinese achievements, character/weapon names, and locale normalization", () => {
+    assert.equal(Object.keys(achievementsZh).length, Object.keys(achievements).length);
+    assert.equal(getItemDisplayName(catalog.characters.furina, "furina", "zh"), "芙宁娜");
+    assert.equal(getItemDisplayName(catalog.characters.furina, "furina", "en"), "Furina");
+    assert.equal(getItemDisplayName(catalog.weapons.wolfs_gravestone, "wolfs_gravestone", "zh"), "狼的末路");
+    assert.equal(resolveItemIdByName("芙宁娜", "角色", catalog), "furina");
+    assert.equal(resolveItemIdByName("狼的末路", "武器", catalog), "wolfs_gravestone");
+    assert.equal(normalizeLocale("zh-CN"), "zh");
+    assert.equal(normalizeLocale("en"), "en");
   });
 });

@@ -42,6 +42,9 @@ UPSTREAM_URL = f"https://github.com/{UPSTREAM_REPO}.git"
 SPARSE_PATHS = [
     "/LICENSE",
     "/src/data/achievement/en.json",
+    "/src/data/achievement/zh.json",
+    "/src/data/weapons/zh.json",
+    "/src/locales/items/zh.json",
     "/src/data/characters.js",
     "/src/data/weaponList.js",
     "/src/data/banners.js",
@@ -357,8 +360,28 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
     if not isinstance(achievements, dict) or not achievements:
         raise ValueError("Upstream achievement/en.json is empty or invalid.")
 
+    ach_zh_src = CACHE_DIR / "src" / "data" / "achievement" / "zh.json"
+    achievements_zh = json.loads(ach_zh_src.read_text(encoding="utf-8"))
+    if not isinstance(achievements_zh, dict) or not achievements_zh:
+        raise ValueError("Upstream achievement/zh.json is empty or invalid.")
+
+    items_zh_src = CACHE_DIR / "src" / "locales" / "items" / "zh.json"
+    items_zh = json.loads(items_zh_src.read_text(encoding="utf-8")) if items_zh_src.is_file() else {}
+    weapons_zh_src = CACHE_DIR / "src" / "data" / "weapons" / "zh.json"
+    weapons_zh = json.loads(weapons_zh_src.read_text(encoding="utf-8")) if weapons_zh_src.is_file() else {}
+
     characters = dict(sorted(extracted["characters"].items()))
+    for entry in characters.values():
+        zh_name = items_zh.get(entry["name"])
+        if zh_name:
+            entry["name_zh"] = str(zh_name)
+
     weapons = dict(sorted(extracted["weapons"].items()))
+    for wid, entry in weapons.items():
+        zh_name = (weapons_zh.get(entry["id"]) or weapons_zh.get(wid) or {}).get("name") or items_zh.get(entry["name"])
+        if zh_name:
+            entry["name_zh"] = str(zh_name)
+
     banners = extracted["banners"]
     banners_dual = extracted["bannersDual"]
 
@@ -412,6 +435,10 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
     )
     (OUT_DATA_DIR / "achievements.json").write_text(
         json.dumps(achievements, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    (OUT_DATA_DIR / "achievements.zh.json").write_text(
+        json.dumps(achievements_zh, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
 

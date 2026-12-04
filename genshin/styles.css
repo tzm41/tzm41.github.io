@@ -85,6 +85,15 @@
   cursor: pointer;
 }
 
+.gi-lang-switch {
+  height: 32px;
+}
+
+.gi-lang-switch .seg-btn {
+  padding: 0 9px;
+  font-size: 12px;
+}
+
 .gi-nav-tabs {
   display: flex;
   align-items: center;

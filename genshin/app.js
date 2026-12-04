@@ -1,7 +1,8 @@
 /**
  * Genshin Tracker Main Controller (/genshin/)
  * - Wires shared theme toggle, Google Auth, PWA, IndexedDB + Worker KV sync
- * - Hosts Wish Counter & Achievements Database views + Lossless Paimon.moe JSON Data Modal
+ * - Website UI remains in English; EN / 中文 switcher controls in-game content
+ *   (character names, weapon names, and achievements) and persists per user
  */
 
 import { escapeHtml, fetchJson, fmtLocalTimestamp } from "../shared/utils.js";
@@ -23,6 +24,7 @@ const NUMBER_FMT = new Intl.NumberFormat();
 const els = {
   patchLabel: document.getElementById("gi-patch-label"),
   accountSelect: document.getElementById("gi-account-select"),
+  langSwitch: document.getElementById("gi-lang-switch"),
   btnData: document.getElementById("btn-gi-data"),
   themeToggle: document.getElementById("theme-toggle"),
   authMount: document.getElementById("auth-mount"),
@@ -37,11 +39,11 @@ const els = {
   syncIndicator: document.getElementById("gi-sync-indicator"),
 };
 
-let activeTab = "wishes"; // "wishes" | "achievements"
+let activeTab = "wishes";
 let catalogData = { meta: {}, characters: {}, weapons: {} };
 let bannersData = {};
-let achievementsData = null;
-let achievementsLoading = null;
+const achievementsByLocale = { en: null, zh: null };
+const achievementsPromises = { en: null, zh: null };
 
 const store = createGenshinStore();
 
@@ -88,29 +90,41 @@ const wishCtrl = createWishController({
 const achCtrl = createAchievementsController({
   container: els.viewAchievements,
   store,
-  getAchievements: () => achievementsData,
+  getAchievements: () => achievementsByLocale[store.getLocale()] || achievementsByLocale.en,
 });
 
-async function ensureAchievementsLoaded() {
-  if (achievementsData) return achievementsData;
-  if (!achievementsLoading) {
-    achievementsLoading = fetchJson("./data/achievements.json")
+async function ensureAchievementsLoaded(locale = store.getLocale()) {
+  const loc = locale === "zh" ? "zh" : "en";
+  if (achievementsByLocale[loc]) return achievementsByLocale[loc];
+  if (!achievementsPromises[loc]) {
+    const file = loc === "zh" ? "./data/achievements.zh.json" : "./data/achievements.json";
+    achievementsPromises[loc] = fetchJson(file)
       .then((d) => {
-        achievementsData = d;
+        achievementsByLocale[loc] = d;
         return d;
       })
       .catch((err) => {
-        achievementsLoading = null;
+        achievementsPromises[loc] = null;
         throw err;
       });
   }
-  return achievementsLoading;
+  return achievementsPromises[loc];
 }
 
-/* ---------- Header, Tabs, Conflict Banner & Footer Sync UI ---------- */
+/* ---------- Header, Language Toggle, Conflict Banner & Footer Sync UI ---------- */
+
+function syncLangSwitchUi(locale) {
+  if (!els.langSwitch) return;
+  els.langSwitch.querySelectorAll(".seg-btn").forEach((btn) => {
+    const active = btn.dataset.lang === locale;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
 
 function updateHeaderAndBadges(snap) {
-  // Account dropdown (visible if >1 account)
+  syncLangSwitchUi(snap.locale);
+
   if (els.accountSelect) {
     if (snap.accounts.length > 1) {
       els.accountSelect.classList.remove("hidden");
@@ -125,7 +139,6 @@ function updateHeaderAndBadges(snap) {
     }
   }
 
-  // Wish total badge
   let totalWishes = 0;
   for (const b of BANNER_LIST) {
     const bd = store.getBannerData(b.id);
@@ -135,12 +148,12 @@ function updateHeaderAndBadges(snap) {
     els.tabWishesBadge.textContent = NUMBER_FMT.format(totalWishes);
   }
 
-  // Achievement badge
   const achTotalCount = catalogData?.meta?.counts?.achievements || 0;
   const checkMap = store.getAchievementsMap();
+  const activeAchData = achievementsByLocale[snap.locale] || achievementsByLocale.en;
   let achDone = 0;
-  if (achievementsData) {
-    const s = summarizeAchievements(achievementsData, checkMap);
+  if (activeAchData) {
+    const s = summarizeAchievements(activeAchData, checkMap);
     achDone = s.finished;
     if (els.tabAchBadge) els.tabAchBadge.textContent = `${achDone}/${s.total}`;
   } else {
@@ -154,7 +167,6 @@ function updateHeaderAndBadges(snap) {
     }
   }
 
-  // Conflict banner
   if (els.conflictBanner) {
     if (snap.pendingConflict) {
       const localTs = snap.pendingConflict.localUpdatedAt
@@ -179,7 +191,6 @@ function updateHeaderAndBadges(snap) {
     }
   }
 
-  // Footer sync indicator
   if (els.syncIndicator) {
     const textEl = els.syncIndicator.querySelector(".gi-footer-sync-text");
     els.syncIndicator.className = `gi-footer-sync is-${snap.syncState}`;
@@ -212,6 +223,22 @@ els.accountSelect?.addEventListener("change", (e) => {
   store.setActiveAccount(e.target.value);
 });
 
+els.langSwitch?.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".seg-btn[data-lang]");
+  if (!btn) return;
+  const nextLang = btn.dataset.lang;
+  store.setLocale(nextLang);
+  if (activeTab === "achievements") {
+    try {
+      await ensureAchievementsLoaded(nextLang);
+      achCtrl.render();
+      updateHeaderAndBadges(store.getSnapshot());
+    } catch {
+      // keep fallback rendered
+    }
+  }
+});
+
 /* ---------- Tab Switching ---------- */
 
 async function switchTab(tab) {
@@ -227,7 +254,7 @@ async function switchTab(tab) {
   if (activeTab === "achievements") {
     achCtrl.render();
     try {
-      await ensureAchievementsLoaded();
+      await ensureAchievementsLoaded(store.getLocale());
       achCtrl.render();
       updateHeaderAndBadges(store.getSnapshot());
     } catch {
@@ -242,7 +269,7 @@ document.querySelectorAll("[data-gi-tab]").forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.giTab));
 });
 
-/* ---------- Data Import / Export & Cloud Sync Modal ---------- */
+/* ---------- Data & Cloud Sync Modal ---------- */
 
 function downloadTextFile(filename, content) {
   const blob = new Blob([content], { type: "application/json;charset=utf-8" });
@@ -258,10 +285,13 @@ function downloadTextFile(filename, content) {
 
 function openDataModal() {
   const snap = store.getSnapshot();
+  const isMainAccount = snap.activeAccount === "main";
+  const activeAccountObj = snap.accounts.find((a) => a.value === snap.activeAccount);
+  const activeAccountLabel = activeAccountObj?.label || snap.activeAccount;
   let pendingParsed = null;
 
   openModal({
-    title: "Data, Paimon.moe Import/Export & Cloud Sync",
+    title: "Data & Cloud Sync",
     bodyHtml: `
       <section class="gi-modal-section">
         <h3>Account &amp; Server</h3>
@@ -275,6 +305,11 @@ function openDataModal() {
               .join("")}
           </select>
           <button type="button" class="gi-btn gi-btn-sm" id="gi-add-account">+ Add Account</button>
+          <button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-delete-account" ${
+            isMainAccount ? 'disabled title="Main account cannot be deleted"' : ""
+          }>Delete Account</button>
+        </div>
+        <div class="gi-inline-row" style="margin-top:8px">
           <select id="gi-modal-server" class="gi-input gi-select-sm" aria-label="Server">
             ${SERVERS.map(
               (s) =>
@@ -321,12 +356,25 @@ function openDataModal() {
     onMount(modalEl) {
       modalEl.querySelector("#gi-modal-account")?.addEventListener("change", (e) => {
         store.setActiveAccount(e.target.value);
+        openDataModal();
       });
 
       modalEl.querySelector("#gi-add-account")?.addEventListener("click", () => {
         const added = store.addAccount();
         showToast(`Created and switched to ${added}.`);
         openDataModal();
+      });
+
+      modalEl.querySelector("#gi-delete-account")?.addEventListener("click", () => {
+        if (isMainAccount) return;
+        const confirmed = window.confirm(
+          `Delete "${activeAccountLabel}" and all of its wishes & achievements? Your Main account will not be affected.`
+        );
+        if (!confirmed) return;
+        if (store.deleteAccount(snap.activeAccount)) {
+          showToast(`Deleted ${activeAccountLabel} and switched to Main.`);
+          openDataModal();
+        }
       });
 
       modalEl.querySelector("#gi-modal-server")?.addEventListener("change", (e) => {
@@ -419,8 +467,16 @@ els.btnData?.addEventListener("click", openDataModal);
 
 store.subscribe((snap) => {
   updateHeaderAndBadges(snap);
-  if (activeTab === "wishes") wishCtrl.render();
-  else achCtrl.render();
+  if (activeTab === "wishes") {
+    wishCtrl.render();
+  } else {
+    if (!achievementsByLocale[snap.locale]) {
+      ensureAchievementsLoaded(snap.locale)
+        .then(() => achCtrl.render())
+        .catch(() => {});
+    }
+    achCtrl.render();
+  }
 });
 
 async function boot() {
@@ -428,8 +484,8 @@ async function boot() {
     setPreference("theme", pref);
   });
   initPwa();
+  syncLangSwitchUi(store.getLocale());
 
-  // Load local IndexedDB + reference catalog & banners in parallel
   const [, catalog, banners] = await Promise.all([
     store.initLocal(),
     fetchJson("./data/catalog.json"),
@@ -447,7 +503,6 @@ async function boot() {
   updateHeaderAndBadges(store.getSnapshot());
   wishCtrl.render();
 
-  // Wire Google Auth -> automatic cloud sync with /user/genshin
   initAuth({
     mountEl: els.authMount,
     bookmarksHref: "/bookmarks/",

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../shared/tokens.css?v=755cb100">
   <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
   <link rel="stylesheet" href="../shared/briefing-base.css?v=f7265755">
-  <link rel="stylesheet" href="./styles.css?v=206a3520">
+  <link rel="stylesheet" href="./styles.css?v=c503d7fd">
 </head>
 <body class="genshin-page">
   <header class="masthead" id="top">
@@ -43,13 +43,16 @@
           <h1>Genshin Tracker</h1>
           <span class="edition-label" id="gi-patch-label">Loading…</span>
         </div>
-        <p class="masthead-sub">Wish Counter &amp; Achievements Database &middot; Lossless Paimon.moe JSON compatible</p>
       </div>
 
       <div class="masthead-controls">
         <select id="gi-account-select" class="gi-header-select hidden" aria-label="Active Genshin account"></select>
-        <button type="button" id="btn-gi-data" class="masthead-btn" title="Import, export, and cloud sync settings">
-          Data &amp; Sync
+        <div class="segmented gi-lang-switch" id="gi-lang-switch" role="group" aria-label="Game content language" title="Game content language (characters, weapons, achievements)">
+          <button type="button" class="seg-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="seg-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" id="btn-gi-data" class="masthead-btn" title="Data &amp; Cloud Sync">
+          Data &amp; Cloud Sync
         </button>
         <button type="button" id="theme-toggle" class="masthead-icon-btn" aria-label="Toggle color theme" title="Toggle color theme"></button>
         <div id="auth-mount" class="auth-mount"></div>
@@ -104,6 +107,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=6f957eb7"></script>
+  <script type="module" src="./app.js?v=b751d9d0"></script>
 </body>
 </html>

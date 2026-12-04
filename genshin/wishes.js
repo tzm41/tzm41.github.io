@@ -1,6 +1,6 @@
 /**
  * Wish Counter View, Banner History Drawer, Manual Entry & Live HoYoverse Auto-Importer
- * - Matches colintan.dev editorial design tokens (Light & Dark)
+ * - Website UI stays in English; character & weapon names follow the active EN / 中文 content language
  * - Uses compressed WebP portraits mirrored under ./img/characters/ and ./img/weapons/
  * - Live URL auto-import proxies strictly through authenticated `/user/genshin/gacha-proxy`
  */
@@ -21,6 +21,7 @@ import {
   recalculateBannerData,
   resolveItemIdByName,
 } from "./store.js";
+import { getItemDisplayName } from "./i18n.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
 
@@ -43,9 +44,9 @@ function sleep(ms, signal) {
   });
 }
 
-function getItemIconHtml(pull, catalog, size = 32) {
+function getItemIconHtml(pull, catalog, locale, size = 32) {
   const item = lookupCatalogItem(pull, catalog);
-  const name = item?.name || pull.id || "Unknown";
+  const name = getItemDisplayName(item, pull.id, locale);
   const rarity = item?.rarity || 3;
   const folder = pull.type === "character" ? "characters" : "weapons";
   if (item?.hasIcon) {
@@ -77,7 +78,7 @@ function computeAggregateStats(store, catalog) {
   let total4 = 0;
   let wins50 = 0;
   let losses50 = 0;
-  const monthlyMap = new Map(); // "YYYY-MM" -> { total, fiveStar, fourStar }
+  const monthlyMap = new Map();
 
   for (const cfg of BANNER_LIST) {
     const bd = store.getBannerData(cfg.id);
@@ -129,11 +130,12 @@ function computeAggregateStats(store, catalog) {
 }
 
 export function createWishController({ container, store, getCatalog, getBanners, openModal, closeModal }) {
-  let activeDetailBanner = null; // bannerId or null
+  let activeDetailBanner = null;
   let detailFilterRarity = { 5: true, 4: true, 3: false };
   let detailSearch = "";
 
   function render() {
+    const locale = store.getLocale();
     const catalog = getCatalog();
     const snap = store.getSnapshot();
     const stats = computeAggregateStats(store, catalog);
@@ -169,10 +171,12 @@ export function createWishController({ container, store, getCatalog, getBanners,
       </section>
     `;
 
-    const cardsHtml = BANNER_LIST.map((cfg) => renderBannerCard(cfg, store.getBannerData(cfg.id), catalog)).join("");
+    const cardsHtml = BANNER_LIST.map((cfg) =>
+      renderBannerCard(cfg, store.getBannerData(cfg.id), catalog, locale)
+    ).join("");
 
     const detailHtml = activeDetailBanner
-      ? renderBannerDetailPanel(activeDetailBanner, store.getBannerData(activeDetailBanner), catalog)
+      ? renderBannerDetailPanel(activeDetailBanner, store.getBannerData(activeDetailBanner), catalog, locale)
       : "";
 
     const monthlyHtml = stats.monthly.length > 0 ? renderMonthlyChart(stats.monthly) : "";
@@ -181,7 +185,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
       stats.totalWishes === 0
         ? `<div class="gi-empty-callout">
              <h3>No wishes tracked yet</h3>
-             <p>Import your existing <code>paimon-moe-local-data.json</code> from <strong>Data &amp; Sync</strong>, use <strong>Auto-Import URL</strong> from Genshin Impact, or log pulls manually.</p>
+             <p>Import your existing <code>paimon-moe-local-data.json</code> from <strong>Data &amp; Cloud Sync</strong>, use <strong>Auto-Import URL</strong> from Genshin Impact, or log pulls manually.</p>
            </div>`
         : "";
 
@@ -196,7 +200,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
     `;
   }
 
-  function renderBannerCard(cfg, bd, catalog) {
+  function renderBannerCard(cfg, bd, catalog, locale) {
     const pulls = Array.isArray(bd.pulls) ? bd.pulls : [];
     const total = pulls.length || Number(bd.total) || 0;
     const pity5 = Number(bd.legendary) || 0;
@@ -226,7 +230,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
             ${fiveStars
               .slice(0, 10)
               .map(({ pull, item }) => {
-                const name = item?.name || pull.id;
+                const name = getItemDisplayName(item, pull.id, locale);
                 const pity = Number(pull.pity) || "?";
                 const tone = pityToneClass(Number(pull.pity) || 0, cfg.hardPity);
                 const rateDot =
@@ -238,7 +242,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
                     ? `<span class="gi-dot is-guar" title="Guaranteed"></span>`
                     : "";
                 return `<span class="gi-pull-chip ${tone}" title="${escapeHtml(name)} · Pity ${pity} · ${escapeHtml(pull.time || "")}">
-                  ${getItemIconHtml(pull, catalog, 24)}
+                  ${getItemIconHtml(pull, catalog, locale, 24)}
                   <span class="gi-pull-chip-name">${escapeHtml(name)}</span>
                   <span class="gi-pull-chip-pity">${pity}</span>
                   ${rateDot}
@@ -300,7 +304,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
     `;
   }
 
-  function renderBannerDetailPanel(bannerId, bd, catalog) {
+  function renderBannerDetailPanel(bannerId, bd, catalog, locale) {
     const cfg = BANNER_BY_ID[bannerId];
     if (!cfg) return "";
     const pulls = Array.isArray(bd.pulls) ? bd.pulls : [];
@@ -312,8 +316,9 @@ export function createWishController({ container, store, getCatalog, getBanners,
       const item = lookupCatalogItem(p, catalog);
       const rarity = item?.rarity || 3;
       if (!detailFilterRarity[rarity]) continue;
-      const name = item?.name || p.id || "Unknown";
-      if (query && !name.toLowerCase().includes(query) && !(p.time || "").includes(query)) continue;
+      const name = getItemDisplayName(item, p.id, locale);
+      const matchHay = `${name} ${item?.name || ""} ${item?.name_zh || ""} ${p.time || ""}`.toLowerCase();
+      if (query && !matchHay.includes(query)) continue;
       rows.push({ idx: i, rollNum: i + 1, pull: p, item, rarity, name });
     }
 
@@ -364,7 +369,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
                         <td class="gi-mono">${rollNum}</td>
                         <td>
                           <div class="gi-table-item">
-                            ${getItemIconHtml(pull, catalog, 28)}
+                            ${getItemIconHtml(pull, catalog, locale, 28)}
                             <span>${escapeHtml(name)}</span>
                             ${pull.manualInput ? `<span class="gi-tiny-tag">Manual</span>` : ""}
                           </div>
@@ -403,7 +408,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
           ${monthly
             .map((m) => {
               const hPct = Math.max(4, Math.round((m.total / maxTotal) * 100));
-              const label = m.ym.slice(2); // YY-MM
+              const label = m.ym.slice(2);
               return `
                 <div class="gi-bar-col" title="${escapeHtml(m.ym)}: ${m.total} wishes (${m.fiveStar} 5★, ${m.fourStar} 4★)">
                   <div class="gi-bar-count">${m.total}</div>
@@ -424,14 +429,27 @@ export function createWishController({ container, store, getCatalog, getBanners,
   /* ---------- Manual Pull Modal ---------- */
 
   function openManualAddModal(defaultBannerId = "character-event") {
+    const locale = store.getLocale();
     const catalog = getCatalog();
     const charOptions = Object.values(catalog.characters || {})
-      .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name))
-      .map((c) => `<option value="character:${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.rarity}★ Character)</option>`)
+      .sort((a, b) =>
+        b.rarity - a.rarity ||
+        getItemDisplayName(a, a.id, locale).localeCompare(getItemDisplayName(b, b.id, locale))
+      )
+      .map(
+        (c) =>
+          `<option value="character:${escapeHtml(c.id)}">${escapeHtml(getItemDisplayName(c, c.id, locale))} (${c.rarity}★ Character)</option>`
+      )
       .join("");
     const weaponOptions = Object.values(catalog.weapons || {})
-      .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name))
-      .map((w) => `<option value="weapon:${escapeHtml(w.id)}">${escapeHtml(w.name)} (${w.rarity}★ Weapon)</option>`)
+      .sort((a, b) =>
+        b.rarity - a.rarity ||
+        getItemDisplayName(a, a.id, locale).localeCompare(getItemDisplayName(b, b.id, locale))
+      )
+      .map(
+        (w) =>
+          `<option value="weapon:${escapeHtml(w.id)}">${escapeHtml(getItemDisplayName(w, w.id, locale))} (${w.rarity}★ Weapon)</option>`
+      )
       .join("");
 
     openModal({
@@ -496,7 +514,6 @@ export function createWishController({ container, store, getCatalog, getBanners,
             manualInput: true,
           };
 
-          // Insert chronologically
           const newMs = parseGameTimeMs(time);
           let insertAt = existing.length;
           for (let i = existing.length - 1; i >= 0; i--) {
@@ -518,7 +535,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
     });
   }
 
-  /* ---------- Auto-Import Modal (Live HoYoverse Proxy + pclocal Text) ---------- */
+  /* ---------- Auto-Import Modal ---------- */
 
   function openAutoImportModal() {
     const snap = store.getSnapshot();
@@ -536,7 +553,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
         <div data-imp-pane="url">
           ${
             !isSignedIn()
-              ? `<div class="gi-warn-box">Sign in with Google first to use the authenticated <code>/user/genshin/gacha-proxy</code> endpoint (prevents open-proxy abuse). Or switch to <strong>Local Importer Text</strong> / <strong>Data &amp; Sync</strong> JSON import.</div>`
+              ? `<div class="gi-warn-box">Sign in with Google first to use the authenticated <code>/user/genshin/gacha-proxy</code> endpoint (prevents open-proxy abuse). Or switch to <strong>Local Importer Text</strong> / <strong>Data &amp; Cloud Sync</strong> JSON import.</div>`
               : ""
           }
           <ol class="gi-steps">
@@ -750,7 +767,6 @@ export function createWishController({ container, store, getCatalog, getBanners,
               await sleep(600, abortCtrl.signal);
             }
 
-            // Reverse each banner list (API returns newest-first -> store oldest-first)
             for (const bid of Object.keys(collectedByBanner)) {
               collectedByBanner[bid].reverse();
             }
@@ -790,7 +806,6 @@ export function createWishController({ container, store, getCatalog, getBanners,
       const existing = store.getBannerData(bid).pulls || [];
       const merged = mergeWishPulls(existing, incoming);
       const recalculated = recalculateBannerData(merged, bid, catalog, bannersData, server);
-      // Schedule cloud sync once on final banner
       store.setBannerData(bid, recalculated, { scheduleCloud: idx === bannerIds.length - 1 });
     });
   }

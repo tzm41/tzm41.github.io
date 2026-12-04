@@ -90,12 +90,38 @@ const MANAGED_KEY_SUFFIXES = [
   "achievement-checklist",
   "server",
 ];
-const MANAGED_ROOT_KEYS = new Set(["accounts", "update-time", "converted"]);
+const MANAGED_ROOT_KEYS = new Set(["accounts", "update-time", "converted", "locale"]);
 
 const IDB_NAME = "colintan-genshin-v1";
 const IDB_STORE = "kv";
 const IDB_RECORD_KEY = "paimon-save-v1";
+const LOCALE_STORAGE_KEY = "genshin-locale-v1";
 const SYNC_DEBOUNCE_MS = 4000;
+
+function normalizeLocaleValue(val) {
+  if (typeof val === "string" && val.toLowerCase().startsWith("zh")) return "zh";
+  return "en";
+}
+
+function readLocalLocale() {
+  try {
+    const saved = typeof localStorage !== "undefined" ? localStorage.getItem(LOCALE_STORAGE_KEY) : null;
+    if (saved) return normalizeLocaleValue(saved);
+  } catch {
+    // ignore
+  }
+  return "en";
+}
+
+function writeLocalLocale(loc) {
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(LOCALE_STORAGE_KEY, normalizeLocaleValue(loc));
+    }
+  } catch {
+    // ignore
+  }
+}
 
 /* ---------- Pure Paimon.moe Helpers ---------- */
 
@@ -154,7 +180,7 @@ export function isManagedKey(key) {
 }
 
 function stripForbiddenKeysDeep(val, depth = 0) {
-  if (depth > 10 || val === null || typeof val !== "object") return val;
+  if (depth > 32 || val === null || typeof val !== "object") return val;
   if (Array.isArray(val)) return val.map((item) => stripForbiddenKeysDeep(item, depth + 1));
   const out = {};
   for (const [k, v] of Object.entries(val)) {
@@ -257,12 +283,13 @@ export function resolveItemIdByName(name, itemType, catalog) {
   if (!name || !catalog) return null;
   const cleanName = String(name).trim();
   const low = cleanName.toLowerCase();
-  const isChar = String(itemType || "").toLowerCase().replace(/\s+/g, "") === "character";
+  const typeNorm = String(itemType || "").trim().toLowerCase().replace(/\s+/g, "");
+  const isChar = typeNorm === "character" || typeNorm === "角色";
   const dict = isChar ? catalog.characters : catalog.weapons;
   if (!dict) return null;
 
   for (const entry of Object.values(dict)) {
-    if (entry.name === cleanName) return entry.id;
+    if (entry.name === cleanName || entry.name_zh === cleanName) return entry.id;
   }
   for (const entry of Object.values(dict)) {
     if (entry.name.toLowerCase() === low) return entry.id;
@@ -271,6 +298,32 @@ export function resolveItemIdByName(name, itemType, catalog) {
   const slug = low.replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
   if (dict[slug]) return dict[slug].id;
   return null;
+}
+
+/**
+ * Pure helper matching Paimon.moe's deleteAccount behavior:
+ * Removes all `${accountValue}-*` keys and removes `accountValue` from `accounts`.
+ * Refuses to delete "main". Returns a new map object.
+ */
+export function deleteAccountFromMap(rawMap, accountValue) {
+  if (!accountValue || accountValue === "main") {
+    throw new Error("Main account cannot be deleted.");
+  }
+  const prefix = getAccountPrefix(accountValue);
+  const next = {};
+  for (const [k, v] of Object.entries(rawMap || {})) {
+    if (k.startsWith(prefix)) continue;
+    next[k] = v;
+  }
+  const remaining = getAccountsFromMap(next)
+    .filter((a) => a.value !== "main" && a.value !== accountValue)
+    .map((a) => a.value);
+  if (remaining.length > 0) {
+    next.accounts = remaining.join(",");
+  } else {
+    delete next.accounts;
+  }
+  return next;
 }
 
 /**
@@ -625,12 +678,20 @@ async function idbWrite(payload) {
 export function createGenshinStore() {
   let rawMap = {};
   let activeAccount = "main";
+  let locale = readLocalLocale();
   let syncState = "local"; // "local" | "syncing" | "synced" | "dirty" | "conflict" | "error"
   let syncError = "";
   let cloudMeta = { updatedAt: null, etag: "", loadedForUid: null };
   let pendingConflict = null; // { cloudData, cloudUpdatedAt, localUpdatedAt }
   let pushTimer = null;
   let listeners = new Set();
+
+  function syncLocaleFromMap() {
+    if (typeof rawMap?.locale === "string" && rawMap.locale.trim()) {
+      locale = normalizeLocaleValue(rawMap.locale);
+      writeLocalLocale(locale);
+    }
+  }
 
   function emit() {
     const snap = getSnapshot();
@@ -647,6 +708,7 @@ export function createGenshinStore() {
     return {
       rawMap,
       activeAccount,
+      locale,
       accounts: getAccountsFromMap(rawMap),
       prefix: getAccountPrefix(activeAccount),
       server: rawMap[`${getAccountPrefix(activeAccount)}server`] || "Asia",
@@ -843,6 +905,7 @@ export function createGenshinStore() {
     if (!accounts.some((a) => a.value === activeAccount)) {
       activeAccount = "main";
     }
+    syncLocaleFromMap();
   }
 
   return {
@@ -864,6 +927,19 @@ export function createGenshinStore() {
       }
       emit();
       return getSnapshot();
+    },
+
+    getLocale() {
+      return locale;
+    },
+
+    setLocale(nextLocale) {
+      const normalized = normalizeLocaleValue(nextLocale);
+      if (normalized === locale && rawMap.locale === normalized) return;
+      locale = normalized;
+      writeLocalLocale(normalized);
+      rawMap.locale = normalized;
+      touchLocal();
     },
 
     getValue(unprefixedKey) {
@@ -909,6 +985,16 @@ export function createGenshinStore() {
       activeAccount = nextVal;
       touchLocal();
       return nextVal;
+    },
+
+    deleteAccount(accountValue = activeAccount) {
+      if (!accountValue || accountValue === "main") return false;
+      rawMap = deleteAccountFromMap(rawMap, accountValue);
+      if (activeAccount === accountValue) {
+        activeAccount = "main";
+      }
+      touchLocal();
+      return true;
     },
 
     setServer(serverValue) {
