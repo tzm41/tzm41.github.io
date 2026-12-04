@@ -15,7 +15,7 @@ import {
   serializePaimonExportJson,
   summarizeAchievements,
 } from "../genshin/store.js";
-import { getDict, getItemDisplayName } from "../genshin/i18n.js";
+import { getItemDisplayName, normalizeLocale } from "../genshin/i18n.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -221,13 +221,14 @@ describe("Wish pity, 50/50, guaranteed & incremental merge math", () => {
     assert.equal(afterDel3["account3-server"], undefined);
   });
 
-  it("supports Simplified Chinese achievements, catalog names, and i18n dictionary", () => {
+  it("supports Simplified Chinese achievements, character/weapon names, and locale normalization", () => {
     assert.equal(Object.keys(achievementsZh).length, Object.keys(achievements).length);
     assert.equal(getItemDisplayName(catalog.characters.furina, "furina", "zh"), "芙宁娜");
     assert.equal(getItemDisplayName(catalog.characters.furina, "furina", "en"), "Furina");
+    assert.equal(getItemDisplayName(catalog.weapons.wolfs_gravestone, "wolfs_gravestone", "zh"), "狼的末路");
     assert.equal(resolveItemIdByName("芙宁娜", "角色", catalog), "furina");
     assert.equal(resolveItemIdByName("狼的末路", "武器", catalog), "wolfs_gravestone");
-    assert.equal(getDict("en").dataModalTitle, "Data & Cloud Sync");
-    assert.equal(getDict("zh").dataModalTitle, "数据与云同步");
+    assert.equal(normalizeLocale("zh-CN"), "zh");
+    assert.equal(normalizeLocale("en"), "en");
   });
 });

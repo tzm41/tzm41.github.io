@@ -1,6 +1,6 @@
 /**
  * Wish Counter View, Banner History Drawer, Manual Entry & Live HoYoverse Auto-Importer
- * - Localized EN / Simplified Chinese UI & character/weapon names
+ * - Website UI stays in English; character & weapon names follow the active EN / 中文 content language
  * - Uses compressed WebP portraits mirrored under ./img/characters/ and ./img/weapons/
  * - Live URL auto-import proxies strictly through authenticated `/user/genshin/gacha-proxy`
  */
@@ -21,7 +21,7 @@ import {
   recalculateBannerData,
   resolveItemIdByName,
 } from "./store.js";
-import { getDict, getItemDisplayName } from "./i18n.js";
+import { getItemDisplayName } from "./i18n.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
 
@@ -64,10 +64,10 @@ function pityToneClass(pity, hardPity = 90) {
   return "is-late";
 }
 
-function rateLabelBadge(rate, t) {
-  if (rate === 1) return `<span class="gi-rate-pill is-win" title="${escapeHtml(t.rateWin)}">${escapeHtml(t.rateWin)}</span>`;
-  if (rate === 0) return `<span class="gi-rate-pill is-lose" title="${escapeHtml(t.rateLose)}">${escapeHtml(t.rateLose)}</span>`;
-  if (rate === 2) return `<span class="gi-rate-pill is-guar" title="${escapeHtml(t.rateGuar)}">${escapeHtml(t.rateGuar)}</span>`;
+function rateLabelBadge(rate) {
+  if (rate === 1) return `<span class="gi-rate-pill is-win" title="Won 50/50">Won 50/50</span>`;
+  if (rate === 0) return `<span class="gi-rate-pill is-lose" title="Lost 50/50">Lost 50/50</span>`;
+  if (rate === 2) return `<span class="gi-rate-pill is-guar" title="Guaranteed featured">Guaranteed</span>`;
   return "";
 }
 
@@ -134,71 +134,65 @@ export function createWishController({ container, store, getCatalog, getBanners,
   let detailFilterRarity = { 5: true, 4: true, 3: false };
   let detailSearch = "";
 
-  function getLocaleAndDict() {
-    const locale = store.getLocale();
-    return { locale, t: getDict(locale) };
-  }
-
   function render() {
-    const { locale, t } = getLocaleAndDict();
+    const locale = store.getLocale();
     const catalog = getCatalog();
     const snap = store.getSnapshot();
     const stats = computeAggregateStats(store, catalog);
-    const serverLabel = t.servers[snap.server] || snap.server;
 
     const kpiHtml = `
-      <section class="gi-kpi-strip" aria-label="${escapeHtml(t.tabWishes)}">
+      <section class="gi-kpi-strip" aria-label="Wish summary">
         <div class="gi-kpi-card">
-          <div class="gi-kpi-label">${escapeHtml(t.kpiLifetime)}</div>
+          <div class="gi-kpi-label">Lifetime Wishes</div>
           <div class="gi-kpi-val">${NUMBER_FMT.format(stats.totalWishes)}</div>
           <div class="gi-kpi-sub">
             <img src="./img/primogem.webp" alt="" width="14" height="14" class="gi-inline-icon">
-            ${escapeHtml(t.kpiPrimos(NUMBER_FMT.format(stats.totalPrimos)))}
+            ${NUMBER_FMT.format(stats.totalPrimos)} Primogems
           </div>
         </div>
         <div class="gi-kpi-card">
-          <div class="gi-kpi-label">${escapeHtml(t.kpi5Star)}</div>
+          <div class="gi-kpi-label">5★ Obtained</div>
           <div class="gi-kpi-val is-r5">${NUMBER_FMT.format(stats.total5)}</div>
-          <div class="gi-kpi-sub">${escapeHtml(t.kpiAvgAnd4(stats.avg5Pity, NUMBER_FMT.format(stats.total4)))}</div>
+          <div class="gi-kpi-sub">Avg pity ${escapeHtml(stats.avg5Pity)} · ${NUMBER_FMT.format(stats.total4)} 4★</div>
         </div>
         <div class="gi-kpi-card">
-          <div class="gi-kpi-label">${escapeHtml(t.kpi5050)}</div>
+          <div class="gi-kpi-label">Character 50/50</div>
           <div class="gi-kpi-val">${escapeHtml(stats.fiftyWinPct)}</div>
-          <div class="gi-kpi-sub">${escapeHtml(t.kpiWinLose(stats.wins50, stats.losses50))}</div>
+          <div class="gi-kpi-sub">${stats.wins50} won · ${stats.losses50} lost</div>
         </div>
         <div class="gi-kpi-card gi-kpi-actions">
-          <div class="gi-kpi-label">${escapeHtml(t.kpiImportTitle)}</div>
+          <div class="gi-kpi-label">Import &amp; Update</div>
           <div class="gi-kpi-btn-row">
-            <button type="button" class="gi-btn gi-btn-primary" data-wish-action="open-auto-import">${escapeHtml(t.btnAutoImport)}</button>
-            <button type="button" class="gi-btn" data-wish-action="open-manual-add">${escapeHtml(t.btnAddPull)}</button>
+            <button type="button" class="gi-btn gi-btn-primary" data-wish-action="open-auto-import">Auto-Import URL</button>
+            <button type="button" class="gi-btn" data-wish-action="open-manual-add">+ Add Pull</button>
           </div>
-          <div class="gi-kpi-sub">${escapeHtml(t.serverSub(snap.wishUid, serverLabel))}</div>
+          <div class="gi-kpi-sub">${snap.wishUid ? `UID ${escapeHtml(snap.wishUid)} · ` : ""}${escapeHtml(snap.server)} server</div>
         </div>
       </section>
     `;
 
     const cardsHtml = BANNER_LIST.map((cfg) =>
-      renderBannerCard(cfg, store.getBannerData(cfg.id), catalog, locale, t)
+      renderBannerCard(cfg, store.getBannerData(cfg.id), catalog, locale)
     ).join("");
 
     const detailHtml = activeDetailBanner
-      ? renderBannerDetailPanel(activeDetailBanner, store.getBannerData(activeDetailBanner), catalog, locale, t)
+      ? renderBannerDetailPanel(activeDetailBanner, store.getBannerData(activeDetailBanner), catalog, locale)
       : "";
 
-    const monthlyHtml = stats.monthly.length > 0 ? renderMonthlyChart(stats.monthly, t) : "";
+    const monthlyHtml = stats.monthly.length > 0 ? renderMonthlyChart(stats.monthly) : "";
 
     const emptyNotice =
       stats.totalWishes === 0
         ? `<div class="gi-empty-callout">
-             <h3>${escapeHtml(t.noWishesTitle)}</h3>
-             <p>${t.noWishesBody}</p>
+             <h3>No wishes tracked yet</h3>
+             <p>Import your existing <code>paimon-moe-local-data.json</code> from <strong>Data &amp; Cloud Sync</strong>, use <strong>Auto-Import URL</strong> from Genshin Impact, or log pulls manually.</p>
            </div>`
         : "";
 
     container.innerHTML = `
       ${kpiHtml}
       ${emptyNotice}
-      <section class="gi-banner-grid" aria-label="${escapeHtml(t.tabWishes)}">
+      <section class="gi-banner-grid" aria-label="Wish counters by banner">
         ${cardsHtml}
       </section>
       ${detailHtml}
@@ -206,7 +200,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
     `;
   }
 
-  function renderBannerCard(cfg, bd, catalog, locale, t) {
+  function renderBannerCard(cfg, bd, catalog, locale) {
     const pulls = Array.isArray(bd.pulls) ? bd.pulls : [];
     const total = pulls.length || Number(bd.total) || 0;
     const pity5 = Number(bd.legendary) || 0;
@@ -215,7 +209,6 @@ export function createWishController({ container, store, getCatalog, getBanners,
     const inSoftPity = pity5 >= cfg.softPity;
     const isGuar5 = Boolean(bd.guaranteed?.legendary);
     const isSelected = activeDetailBanner === cfg.id;
-    const bannerTitle = t.banners[cfg.id] || cfg.name;
 
     const fiveStars = [];
     for (let i = pulls.length - 1; i >= 0; i--) {
@@ -242,13 +235,13 @@ export function createWishController({ container, store, getCatalog, getBanners,
                 const tone = pityToneClass(Number(pull.pity) || 0, cfg.hardPity);
                 const rateDot =
                   pull.rate === 1
-                    ? `<span class="gi-dot is-win" title="${escapeHtml(t.rateWin)}"></span>`
+                    ? `<span class="gi-dot is-win" title="Won 50/50"></span>`
                     : pull.rate === 0
-                    ? `<span class="gi-dot is-lose" title="${escapeHtml(t.rateLose)}"></span>`
+                    ? `<span class="gi-dot is-lose" title="Lost 50/50"></span>`
                     : pull.rate === 2
-                    ? `<span class="gi-dot is-guar" title="${escapeHtml(t.rateGuar)}"></span>`
+                    ? `<span class="gi-dot is-guar" title="Guaranteed"></span>`
                     : "";
-                return `<span class="gi-pull-chip ${tone}" title="${escapeHtml(name)} · ${escapeHtml(t.thPity)} ${pity} · ${escapeHtml(pull.time || "")}">
+                return `<span class="gi-pull-chip ${tone}" title="${escapeHtml(name)} · Pity ${pity} · ${escapeHtml(pull.time || "")}">
                   ${getItemIconHtml(pull, catalog, locale, 24)}
                   <span class="gi-pull-chip-name">${escapeHtml(name)}</span>
                   <span class="gi-pull-chip-pity">${pity}</span>
@@ -256,9 +249,9 @@ export function createWishController({ container, store, getCatalog, getBanners,
                 </span>`;
               })
               .join("")}
-            ${fiveStars.length > 10 ? `<span class="gi-more-chip">${escapeHtml(t.moreCount(fiveStars.length - 10))}</span>` : ""}
+            ${fiveStars.length > 10 ? `<span class="gi-more-chip">+${fiveStars.length - 10} more</span>` : ""}
           </div>`
-        : `<p class="gi-muted-note">${escapeHtml(t.no5OnBanner)}</p>`;
+        : `<p class="gi-muted-note">No 5★ recorded on this banner yet.</p>`;
 
     const rateSummary =
       cfg.withRate && bd.rateoff?.legendary && (bd.rateoff.legendary.win || bd.rateoff.legendary.lose)
@@ -269,52 +262,51 @@ export function createWishController({ container, store, getCatalog, getBanners,
       <article class="gi-banner-card ${isSelected ? "is-selected" : ""}" data-banner-card="${cfg.id}">
         <header class="gi-banner-head">
           <div>
-            <h3>${escapeHtml(bannerTitle)}</h3>
+            <h3>${escapeHtml(cfg.name)}</h3>
             <div class="gi-banner-meta">
-              <span>${NUMBER_FMT.format(total)} ${escapeHtml(t.wishUnit(total))}</span>
+              <span>${NUMBER_FMT.format(total)} ${total === 1 ? "wish" : "wishes"}</span>
               <span>&middot;</span>
-              <span>${NUMBER_FMT.format(total * 160)} ${escapeHtml(t.primosShort)}</span>
+              <span>${NUMBER_FMT.format(total * 160)} primos</span>
               ${rateSummary}
             </div>
           </div>
-          ${isGuar5 ? `<span class="gi-guar-badge">${escapeHtml(t.guaranteed5)}</span>` : ""}
+          ${isGuar5 ? `<span class="gi-guar-badge">Guaranteed 5★</span>` : ""}
         </header>
 
         <div class="gi-pity-block">
           <div class="gi-pity-row">
-            <span class="gi-pity-label">${escapeHtml(t.pity5Label)} ${inSoftPity ? `<em class="gi-soft-tag">${escapeHtml(t.softPity)}</em>` : ""}</span>
+            <span class="gi-pity-label">5★ Pity ${inSoftPity ? `<em class="gi-soft-tag">Soft Pity</em>` : ""}</span>
             <span class="gi-pity-num is-r5">${pity5} <span class="gi-pity-cap">/ ${cfg.hardPity}</span></span>
           </div>
           <div class="gi-progress-track">
             <div class="gi-progress-fill is-r5 ${inSoftPity ? "is-soft" : ""}" style="width:${pct5}%"></div>
           </div>
           <div class="gi-pity-subrow">
-            <span>${escapeHtml(t.pity4Label)} <strong class="is-r4">${pity4}</strong> / 10</span>
-            <span>${escapeHtml(t.avg5Label)} <strong>${escapeHtml(avg5)}</strong></span>
+            <span>4★ Pity: <strong class="is-r4">${pity4}</strong> / 10</span>
+            <span>Avg 5★: <strong>${escapeHtml(avg5)}</strong></span>
           </div>
         </div>
 
         <div class="gi-recent-5-wrap">
-          <div class="gi-sub-label">${escapeHtml(t.recent5Label(fiveStars.length))}</div>
+          <div class="gi-sub-label">Recent 5★ (${fiveStars.length})</div>
           ${recent5Html}
         </div>
 
         <footer class="gi-banner-foot">
           <button type="button" class="gi-btn gi-btn-sm" data-wish-action="toggle-detail" data-banner="${cfg.id}">
-            ${isSelected ? escapeHtml(t.btnHideHistory) : escapeHtml(t.btnHistory(NUMBER_FMT.format(pulls.length)))}
+            ${isSelected ? "Hide History" : `History (${NUMBER_FMT.format(pulls.length)})`}
           </button>
           <button type="button" class="gi-btn gi-btn-sm" data-wish-action="open-manual-add" data-banner="${cfg.id}">
-            ${escapeHtml(t.btnAddPull)}
+            + Add Pull
           </button>
         </footer>
       </article>
     `;
   }
 
-  function renderBannerDetailPanel(bannerId, bd, catalog, locale, t) {
+  function renderBannerDetailPanel(bannerId, bd, catalog, locale) {
     const cfg = BANNER_BY_ID[bannerId];
     if (!cfg) return "";
-    const bannerTitle = t.banners[cfg.id] || cfg.name;
     const pulls = Array.isArray(bd.pulls) ? bd.pulls : [];
     const query = detailSearch.trim().toLowerCase();
 
@@ -334,38 +326,38 @@ export function createWishController({ container, store, getCatalog, getBanners,
     const shown = rows.slice(0, MAX_RENDER);
 
     return `
-      <section class="gi-detail-panel" aria-label="${escapeHtml(t.historyTitle(bannerTitle))}">
+      <section class="gi-detail-panel" aria-label="${escapeHtml(cfg.name)} pull history">
         <header class="gi-detail-head">
           <div>
-            <h3>${escapeHtml(t.historyTitle(bannerTitle))}</h3>
-            <p class="gi-muted-note">${escapeHtml(t.historyCount(shown.length, rows.length, pulls.length))}</p>
+            <h3>${escapeHtml(cfg.name)} — Wish History</h3>
+            <p class="gi-muted-note">Showing ${shown.length} of ${rows.length} matching pulls (${pulls.length} total)</p>
           </div>
           <div class="gi-detail-controls">
-            <input type="search" class="gi-input gi-input-sm" id="wish-detail-search" placeholder="${escapeHtml(t.filterNamePlaceholder)}" value="${escapeHtml(detailSearch)}">
-            <div class="gi-rarity-toggles" role="group" aria-label="${escapeHtml(t.thRarity)}">
+            <input type="search" class="gi-input gi-input-sm" id="wish-detail-search" placeholder="Filter name or date…" value="${escapeHtml(detailSearch)}">
+            <div class="gi-rarity-toggles" role="group" aria-label="Filter rarity">
               ${[5, 4, 3]
                 .map(
                   (r) => `<button type="button" class="gi-pill-toggle r${r} ${detailFilterRarity[r] ? "active" : ""}" data-wish-action="toggle-rarity" data-rarity="${r}">${r}★</button>`
                 )
                 .join("")}
             </div>
-            <button type="button" class="gi-btn gi-btn-sm" data-wish-action="close-detail">${escapeHtml(t.btnClose)}</button>
+            <button type="button" class="gi-btn gi-btn-sm" data-wish-action="close-detail">Close</button>
           </div>
         </header>
 
         ${
           shown.length === 0
-            ? `<p class="gi-muted-note gi-pad-sm">${escapeHtml(t.noMatchingPulls)}</p>`
+            ? `<p class="gi-muted-note gi-pad-sm">No pulls match the active filters.</p>`
             : `<div class="gi-table-wrap">
                 <table class="gi-table">
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>${escapeHtml(t.thItem)}</th>
-                      <th>${escapeHtml(t.thRarity)}</th>
-                      <th>${escapeHtml(t.thPity)}</th>
-                      ${cfg.withRate ? `<th>${escapeHtml(t.thRate)}</th>` : ""}
-                      <th>${escapeHtml(t.thTime)}</th>
+                      <th>Item</th>
+                      <th>Rarity</th>
+                      <th>Pity</th>
+                      ${cfg.withRate ? "<th>50/50</th>" : ""}
+                      <th>Time</th>
                       <th></th>
                     </tr>
                   </thead>
@@ -379,7 +371,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
                           <div class="gi-table-item">
                             ${getItemIconHtml(pull, catalog, locale, 28)}
                             <span>${escapeHtml(name)}</span>
-                            ${pull.manualInput ? `<span class="gi-tiny-tag">${escapeHtml(t.tagManual)}</span>` : ""}
+                            ${pull.manualInput ? `<span class="gi-tiny-tag">Manual</span>` : ""}
                           </div>
                         </td>
                         <td class="gi-mono is-r${rarity}">${rarity}★</td>
@@ -388,10 +380,10 @@ export function createWishController({ container, store, getCatalog, getBanners,
                             ${Number(pull.pity) || 1}
                           </span>
                         </td>
-                        ${cfg.withRate ? `<td>${rarity >= 4 ? rateLabelBadge(pull.rate, t) : ""}</td>` : ""}
+                        ${cfg.withRate ? `<td>${rarity >= 4 ? rateLabelBadge(pull.rate) : ""}</td>` : ""}
                         <td class="gi-mono gi-time-cell">${escapeHtml(pull.time || "—")}</td>
                         <td class="gi-row-actions">
-                          <button type="button" class="gi-icon-del" title="${escapeHtml(t.removePullTitle)}" aria-label="${escapeHtml(t.removePullTitle)} ${escapeHtml(name)}" data-wish-action="delete-pull" data-banner="${cfg.id}" data-index="${idx}">&times;</button>
+                          <button type="button" class="gi-icon-del" title="Remove pull" aria-label="Remove ${escapeHtml(name)}" data-wish-action="delete-pull" data-banner="${cfg.id}" data-index="${idx}">&times;</button>
                         </td>
                       </tr>`
                       )
@@ -404,13 +396,13 @@ export function createWishController({ container, store, getCatalog, getBanners,
     `;
   }
 
-  function renderMonthlyChart(monthly, t) {
+  function renderMonthlyChart(monthly) {
     const maxTotal = Math.max(1, ...monthly.map((m) => m.total));
     return `
-      <section class="gi-chart-card" aria-label="${escapeHtml(t.monthlyTitle)}">
+      <section class="gi-chart-card" aria-label="Monthly wish activity">
         <div class="gi-chart-head">
-          <h3>${escapeHtml(t.monthlyTitle)}</h3>
-          <span class="gi-muted-note">${escapeHtml(t.monthlySub(monthly.length))}</span>
+          <h3>Monthly Wish Activity</h3>
+          <span class="gi-muted-note">Last ${monthly.length} active months</span>
         </div>
         <div class="gi-bar-chart">
           ${monthly
@@ -418,7 +410,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
               const hPct = Math.max(4, Math.round((m.total / maxTotal) * 100));
               const label = m.ym.slice(2);
               return `
-                <div class="gi-bar-col" title="${escapeHtml(m.ym)}: ${m.total} (${m.fiveStar} 5★, ${m.fourStar} 4★)">
+                <div class="gi-bar-col" title="${escapeHtml(m.ym)}: ${m.total} wishes (${m.fiveStar} 5★, ${m.fourStar} 4★)">
                   <div class="gi-bar-count">${m.total}</div>
                   <div class="gi-bar-track">
                     <div class="gi-bar-fill" style="height:${hPct}%">
@@ -437,53 +429,59 @@ export function createWishController({ container, store, getCatalog, getBanners,
   /* ---------- Manual Pull Modal ---------- */
 
   function openManualAddModal(defaultBannerId = "character-event") {
-    const { locale, t } = getLocaleAndDict();
+    const locale = store.getLocale();
     const catalog = getCatalog();
     const charOptions = Object.values(catalog.characters || {})
-      .sort((a, b) => b.rarity - a.rarity || getItemDisplayName(a, a.id, locale).localeCompare(getItemDisplayName(b, b.id, locale)))
+      .sort((a, b) =>
+        b.rarity - a.rarity ||
+        getItemDisplayName(a, a.id, locale).localeCompare(getItemDisplayName(b, b.id, locale))
+      )
       .map(
         (c) =>
-          `<option value="character:${escapeHtml(c.id)}">${escapeHtml(getItemDisplayName(c, c.id, locale))} (${c.rarity}★ ${escapeHtml(t.typeCharacter)})</option>`
+          `<option value="character:${escapeHtml(c.id)}">${escapeHtml(getItemDisplayName(c, c.id, locale))} (${c.rarity}★ Character)</option>`
       )
       .join("");
     const weaponOptions = Object.values(catalog.weapons || {})
-      .sort((a, b) => b.rarity - a.rarity || getItemDisplayName(a, a.id, locale).localeCompare(getItemDisplayName(b, b.id, locale)))
+      .sort((a, b) =>
+        b.rarity - a.rarity ||
+        getItemDisplayName(a, a.id, locale).localeCompare(getItemDisplayName(b, b.id, locale))
+      )
       .map(
         (w) =>
-          `<option value="weapon:${escapeHtml(w.id)}">${escapeHtml(getItemDisplayName(w, w.id, locale))} (${w.rarity}★ ${escapeHtml(t.typeWeapon)})</option>`
+          `<option value="weapon:${escapeHtml(w.id)}">${escapeHtml(getItemDisplayName(w, w.id, locale))} (${w.rarity}★ Weapon)</option>`
       )
       .join("");
 
     openModal({
-      title: t.manualTitle,
+      title: "Add Manual Wish Pull",
       bodyHtml: `
         <form id="gi-manual-pull-form" class="gi-form">
           <label class="gi-field">
-            <span>${escapeHtml(t.fieldBanner)}</span>
+            <span>Banner</span>
             <select name="banner" class="gi-input">
-              ${BANNER_LIST.map((b) => `<option value="${b.id}" ${b.id === defaultBannerId ? "selected" : ""}>${escapeHtml(t.banners[b.id] || b.name)}</option>`).join("")}
+              ${BANNER_LIST.map((b) => `<option value="${b.id}" ${b.id === defaultBannerId ? "selected" : ""}>${escapeHtml(b.name)}</option>`).join("")}
             </select>
           </label>
           <label class="gi-field">
-            <span>${escapeHtml(t.fieldItem)}</span>
+            <span>Character or Weapon</span>
             <select name="item" class="gi-input" required>
-              <optgroup label="${escapeHtml(t.groupCharacters)}">${charOptions}</optgroup>
-              <optgroup label="${escapeHtml(t.groupWeapons)}">${weaponOptions}</optgroup>
+              <optgroup label="Characters">${charOptions}</optgroup>
+              <optgroup label="Weapons">${weaponOptions}</optgroup>
             </select>
           </label>
           <div class="gi-form-row">
             <label class="gi-field">
-              <span>${escapeHtml(t.fieldDateTime)}</span>
+              <span>Date &amp; Time (YYYY-MM-DD HH:mm:ss)</span>
               <input type="text" name="time" class="gi-input gi-mono" value="${escapeHtml(formatGameTimeNow())}" required>
             </label>
             <label class="gi-field">
-              <span>${escapeHtml(t.fieldPityOpt)}</span>
-              <input type="number" name="pity" class="gi-input gi-mono" min="0" max="90" placeholder="${escapeHtml(t.placeholderAuto)}">
+              <span>Pity (optional override)</span>
+              <input type="number" name="pity" class="gi-input gi-mono" min="0" max="90" placeholder="Auto">
             </label>
           </div>
           <div class="gi-modal-actions">
-            <button type="button" class="gi-btn" data-close-modal>${escapeHtml(t.btnCancel)}</button>
-            <button type="submit" class="gi-btn gi-btn-primary">${escapeHtml(t.btnSavePull)}</button>
+            <button type="button" class="gi-btn" data-close-modal>Cancel</button>
+            <button type="submit" class="gi-btn gi-btn-primary">Save Pull</button>
           </div>
         </form>
       `,
@@ -498,7 +496,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
           const time = String(fd.get("time") || "").trim();
           const pityRaw = String(fd.get("pity") || "").trim();
           if (!type || !id || !Number.isFinite(parseGameTimeMs(time))) {
-            showToast(t.toastInvalidPull);
+            showToast("Please select a valid item and timestamp (YYYY-MM-DD HH:mm:ss).");
             return;
           }
 
@@ -531,7 +529,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
           const recalculated = recalculateBannerData(existing, bannerId, getCatalog(), getBanners(), snap.server);
           store.setBannerData(bannerId, recalculated);
           closeModal();
-          showToast(t.toastAddedPull(t.banners[bannerId] || bannerCfg.name));
+          showToast(`Added pull to ${bannerCfg.name}.`);
         });
       },
     });
@@ -540,54 +538,57 @@ export function createWishController({ container, store, getCatalog, getBanners,
   /* ---------- Auto-Import Modal ---------- */
 
   function openAutoImportModal() {
-    const { t } = getLocaleAndDict();
     const snap = store.getSnapshot();
     const psScript = snap.server === "China" ? POWERSHELL_CHINA : POWERSHELL_GLOBAL;
     let abortCtrl = null;
 
     openModal({
-      title: t.importWishTitle,
+      title: "Import Wish History",
       bodyHtml: `
         <div class="gi-import-tabs" role="tablist">
-          <button type="button" class="gi-tab-btn active" data-imp-tab="url" role="tab" aria-selected="true">${escapeHtml(t.impTabUrl)}</button>
-          <button type="button" class="gi-tab-btn" data-imp-tab="pclocal" role="tab" aria-selected="false">${escapeHtml(t.impTabPclocal)}</button>
+          <button type="button" class="gi-tab-btn active" data-imp-tab="url" role="tab" aria-selected="true">Live Wish URL (Proxy)</button>
+          <button type="button" class="gi-tab-btn" data-imp-tab="pclocal" role="tab" aria-selected="false">Local Importer Text</button>
         </div>
 
         <div data-imp-pane="url">
-          ${!isSignedIn() ? `<div class="gi-warn-box">${t.impSignInWarn}</div>` : ""}
+          ${
+            !isSignedIn()
+              ? `<div class="gi-warn-box">Sign in with Google first to use the authenticated <code>/user/genshin/gacha-proxy</code> endpoint (prevents open-proxy abuse). Or switch to <strong>Local Importer Text</strong> / <strong>Data &amp; Cloud Sync</strong> JSON import.</div>`
+              : ""
+          }
           <ol class="gi-steps">
-            <li>${t.impStep1}</li>
-            <li>${t.impStep2} (<a href="https://gist.github.com/MadeBaruna/1d75c1d37d19eca71591ec8a31178235" target="_blank" rel="noopener noreferrer" class="gi-link">${escapeHtml(t.inspectSource)}</a>):</li>
+            <li>Open Genshin Impact on PC and open your in-game <strong>Wish History</strong> page.</li>
+            <li>Open Windows PowerShell and run Paimon.moe’s link extractor (<a href="https://gist.github.com/MadeBaruna/1d75c1d37d19eca71591ec8a31178235" target="_blank" rel="noopener noreferrer" class="gi-link">inspect source</a>):</li>
           </ol>
           <div class="gi-code-box">
             <code id="gi-ps-cmd">${escapeHtml(psScript)}</code>
-            <button type="button" class="gi-btn gi-btn-sm" id="gi-copy-ps">${escapeHtml(t.btnCopy)}</button>
+            <button type="button" class="gi-btn gi-btn-sm" id="gi-copy-ps">Copy</button>
           </div>
           <label class="gi-field">
-            <span>${escapeHtml(t.fieldPasteUrl)}</span>
+            <span>Paste copied HoYoverse Wish History URL</span>
             <textarea id="gi-wish-url-input" class="gi-input gi-mono" rows="3" placeholder="https://public-operation-hk4e-sg.hoyoverse.com/gacha_info/api/getGachaLog?authkey=..."></textarea>
           </label>
           <label class="gi-check-inline">
             <input type="checkbox" id="gi-force-rescan">
-            <span>${escapeHtml(t.forceRescan)}</span>
+            <span>Force full re-scan (ignore newest local timestamp, still merges older wishes)</span>
           </label>
           <div id="gi-import-status" class="gi-status-box hidden" role="status" aria-live="polite"></div>
           <div class="gi-modal-actions">
-            <button type="button" class="gi-btn" id="gi-import-cancel" data-close-modal>${escapeHtml(t.btnCancel)}</button>
-            <button type="button" class="gi-btn gi-btn-primary" id="gi-start-url-import" ${!isSignedIn() ? "disabled" : ""}>${escapeHtml(t.btnStartImport)}</button>
+            <button type="button" class="gi-btn" id="gi-import-cancel" data-close-modal>Cancel</button>
+            <button type="button" class="gi-btn gi-btn-primary" id="gi-start-url-import" ${!isSignedIn() ? "disabled" : ""}>Start Import</button>
           </div>
         </div>
 
         <div data-imp-pane="pclocal" class="hidden">
-          <p class="gi-muted-note">${t.pclocalDesc}</p>
+          <p class="gi-muted-note">Paste output from Paimon.moe’s local importer script (starts with <code>paimonmoe,importer,version,1,0</code>). Processed 100% locally in your browser.</p>
           <label class="gi-field">
-            <span>${escapeHtml(t.fieldPclocal)}</span>
+            <span>Local Importer Output</span>
             <textarea id="gi-pclocal-input" class="gi-input gi-mono" rows="6" placeholder="paimonmoe,importer,version,1,0&#10;301,2026-01-15 12:00:00,Furina,Character"></textarea>
           </label>
           <div id="gi-pclocal-status" class="gi-status-box hidden" role="status"></div>
           <div class="gi-modal-actions">
-            <button type="button" class="gi-btn" data-close-modal>${escapeHtml(t.btnCancel)}</button>
-            <button type="button" class="gi-btn gi-btn-primary" id="gi-start-pclocal-import">${escapeHtml(t.btnImportText)}</button>
+            <button type="button" class="gi-btn" data-close-modal>Cancel</button>
+            <button type="button" class="gi-btn gi-btn-primary" id="gi-start-pclocal-import">Import Text</button>
           </div>
         </div>
       `,
@@ -609,9 +610,9 @@ export function createWishController({ container, store, getCatalog, getBanners,
         modalEl.querySelector("#gi-copy-ps")?.addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(psScript);
-            showToast(t.toastCopiedPs);
+            showToast("PowerShell command copied.");
           } catch {
-            showToast(t.toastCopyFailed);
+            showToast("Could not copy automatically — select the text manually.");
           }
         });
 
@@ -625,15 +626,18 @@ export function createWishController({ container, store, getCatalog, getBanners,
           try {
             const parsed = parsePclocalText(text, getCatalog());
             if (parsed.count === 0) {
-              statusEl.textContent = t.noPullsFoundText;
+              statusEl.textContent = "No recognized pulls found in text.";
               statusEl.classList.remove("hidden");
               return;
             }
             applyIncomingPulls(parsed.pullsByBanner);
             closeModal();
-            showToast(t.toastImportedCount(parsed.count, parsed.unknownItems.length));
+            const warn = parsed.unknownItems.length
+              ? ` (${parsed.unknownItems.length} unrecognized item names skipped — refresh patch data if needed)`
+              : "";
+            showToast(`Imported ${parsed.count} pulls${warn}.`);
           } catch (err) {
-            statusEl.textContent = err?.message || t.importFailed;
+            statusEl.textContent = err?.message || "Failed to parse text.";
             statusEl.classList.remove("hidden");
           }
         });
@@ -646,7 +650,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
 
           const urlMatch = rawInput.match(/https:\/\/[^\s]+/);
           if (!urlMatch) {
-            statusEl.textContent = t.invalidUrlMsg;
+            statusEl.textContent = "Please paste a valid https:// HoYoverse Wish History URL.";
             statusEl.classList.remove("hidden");
             return;
           }
@@ -655,7 +659,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
           try {
             baseUrl = new URL(urlMatch[0]);
           } catch {
-            statusEl.textContent = t.malformedUrlMsg;
+            statusEl.textContent = "Malformed URL.";
             statusEl.classList.remove("hidden");
             return;
           }
@@ -692,10 +696,9 @@ export function createWishController({ container, store, getCatalog, getBanners,
               let page = 1;
               let endId = "0";
               let keepGoing = true;
-              const bannerLabel = t.banners[bannerCfg.id] || bannerCfg.name;
 
               while (keepGoing) {
-                statusEl.textContent = t.fetchingPage(bannerLabel, page, importedCount);
+                statusEl.textContent = `Fetching ${bannerCfg.name} — page ${page} (${importedCount} new pulls found)…`;
 
                 baseUrl.searchParams.set("gacha_type", bannerCfg.code);
                 baseUrl.searchParams.set("page", String(page));
@@ -713,7 +716,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
                 }
                 if (payload.retcode !== 0) {
                   if (String(payload.message || "").toLowerCase().includes("authkey")) {
-                    throw new Error(t.authkeyExpired);
+                    throw new Error("Wish URL authkey has expired. Re-open Wish History in-game and copy a fresh URL.");
                   }
                   throw new Error(`HoYoverse API error (${payload.retcode}): ${payload.message || "Unknown"}`);
                 }
@@ -772,16 +775,17 @@ export function createWishController({ container, store, getCatalog, getBanners,
             if (importedCount > 0) {
               applyIncomingPulls(collectedByBanner);
               closeModal();
-              showToast(t.toastImportedCount(importedCount, unknownCount));
+              const extra = unknownCount ? ` (${unknownCount} unknown items skipped)` : "";
+              showToast(`Imported ${importedCount} new wishes${extra}.`);
             } else {
-              statusEl.textContent = t.upToDateMsg;
+              statusEl.textContent = "Up to date — no newer wishes found.";
               startBtn.disabled = false;
             }
           } catch (err) {
             if (err?.name === "AbortError") {
-              statusEl.textContent = t.importCancelled;
+              statusEl.textContent = "Import cancelled.";
             } else {
-              statusEl.textContent = err?.message || t.importFailed;
+              statusEl.textContent = err?.message || "Import failed.";
             }
             startBtn.disabled = false;
           }
@@ -856,7 +860,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
         store.getSnapshot().server
       );
       store.setBannerData(bid, recalculated);
-      showToast(getDict(store.getLocale()).toastPullRemoved);
+      showToast("Pull removed and pity recalculated.");
     }
   });
 
