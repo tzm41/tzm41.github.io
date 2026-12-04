@@ -1,17 +1,568 @@
 {
-  "updated_at": "2026-12-04T01:01:07Z",
+  "updated_at": "2026-12-04T15:09:30Z",
   "window_days": 7,
   "editions": [
+    "2026-12-04",
     "2026-12-03",
     "2026-12-02",
     "2026-12-01",
     "2026-11-30",
     "2026-11-29",
     "2026-11-28",
-    "2026-11-27",
-    "2026-11-26"
+    "2026-11-27"
   ],
   "items": [
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-venezuelan-opposition-leader-edmundo-gonzalez-returns-home-from-exi-af8ae2",
+      "headline": "Venezuelan Opposition Leader *Edmundo González* Returns Home From Exile",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c3702117kdj5o",
+        "https://www.npr.org/2026/12/04/nx-s1-6064742/edmundo-gonzalez-venezuela-return",
+        "https://www.theguardian.com/world/2026/dec/04/edmundo-gonzalez-returns-exile-venezuela"
+      ],
+      "tokens": [
+        "edmundo",
+        "exile",
+        "gonz",
+        "home",
+        "leader",
+        "opposition",
+        "returns",
+        "venezuelan"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-u-s-economy-sheds-6-000-jobs-in-november-as-hiring-stalls-https-the-955705",
+      "headline": "U.S. Economy Sheds 6,000 Jobs in November as Hiring Stalls",
+      "urls": [
+        "https://thehill.com/business/6257618-us-november-jobs-data"
+      ],
+      "tokens": [
+        "economy",
+        "hiring",
+        "jobs",
+        "november",
+        "sheds",
+        "stalls"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-strait-of-hormuz-mine-strikes-and-beirut-clashes-widen-middle-east-3b46ba",
+      "headline": "Strait of Hormuz Mine Strikes and Beirut Clashes Widen Middle East Escalation",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next",
+        "https://www.npr.org/2026/12/04/g-s1-157031/up-first-newsletter-jensen-huang-ai-encryption-syria-iran-us-israel-war"
+      ],
+      "tokens": [
+        "beirut",
+        "clashes",
+        "east",
+        "escalation",
+        "hormuz",
+        "middle",
+        "mine",
+        "strait",
+        "strikes",
+        "widen"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-senators-subpoena-nvidia-board-and-howard-lutnick-as-donald-trump-d-c260af",
+      "headline": "Senators Subpoena Nvidia Board and *Howard Lutnick* as *Donald Trump* Defends *Jensen Huang*",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do",
+        "https://www.npr.org/2026/12/04/g-s1-157031/up-first-newsletter-jensen-huang-ai-encryption-syria-iran-us-israel-war",
+        "https://thehill.com/homenews/administration/6259205-trump-lutnick-senate-subpoena-insulting"
+      ],
+      "tokens": [
+        "board",
+        "defends",
+        "donald",
+        "howard",
+        "huang",
+        "jensen",
+        "lutnick",
+        "nvidia",
+        "senators",
+        "subpoena",
+        "trump"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-global-billionaire-ranks-top-3-000-as-combined-wealth-nears-20-tril-82a2cc",
+      "headline": "Global Billionaire Ranks Top 3,000 as Combined Wealth Nears $20 Trillion",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm742wxl49p1o"
+      ],
+      "tokens": [
+        "billionaire",
+        "combined",
+        "global",
+        "nears",
+        "ranks",
+        "trillion",
+        "wealth"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-frozen-museum-bat-specimens-offer-clues-to-next-viral-spillover-htt-a706fa",
+      "headline": "Frozen Museum Bat Specimens Offer Clues to Next Viral Spillover",
+      "urls": [
+        "https://www.npr.org/2026/12/04/nx-s1-6062460/coronavirus-covid-bats-frozen"
+      ],
+      "tokens": [
+        "clues",
+        "frozen",
+        "museum",
+        "next",
+        "offer",
+        "specimens",
+        "spillover",
+        "viral"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-five-killed-in-explosives-accident-at-russian-nuclear-research-cent-896d52",
+      "headline": "Five Killed in Explosives Accident at Russian Nuclear Research Center in Sarov",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c8zx9325q13eo"
+      ],
+      "tokens": [
+        "accident",
+        "center",
+        "explosives",
+        "five",
+        "killed",
+        "nuclear",
+        "research",
+        "russian",
+        "sarov"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-doordash-discloses-data-breach-after-automated-ai-cyberattack-https-50405c",
+      "headline": "DoorDash Discloses Data Breach After Automated AI Cyberattack",
+      "urls": [
+        "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
+      ],
+      "tokens": [
+        "automated",
+        "breach",
+        "cyberattack",
+        "data",
+        "discloses",
+        "doordash"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-baghdad-crowd-answers-muqtada-al-sadr-s-reform-prayer-call-backing-de774b",
+      "headline": "Baghdad Crowd Answers *Muqtada al-Sadr*'s Reform Prayer Call Backing PM *Ali al-Zaidi*",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/4/huge-crowd-answers-leader-sadrs-call-to-pray-for-reform-in-baghdad"
+      ],
+      "tokens": [
+        "answers",
+        "backing",
+        "baghdad",
+        "call",
+        "crowd",
+        "muqtada",
+        "prayer",
+        "reform",
+        "sadr",
+        "zaidi"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-ai-video-tools-reframe-real-footage-deepening-verification-challeng-848c7b",
+      "headline": "AI Video Tools Reframe Real Footage, Deepening Verification Challenges",
+      "urls": [
+        "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+      ],
+      "tokens": [
+        "challenges",
+        "deepening",
+        "footage",
+        "real",
+        "reframe",
+        "tools",
+        "verification",
+        "video"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "positive_news",
+      "id": "story-queens-zoo-welcomes-two-near-threatened-maned-wolves-to-support-con-f6264e",
+      "headline": "Queens Zoo Welcomes Two Near-Threatened Maned Wolves to Support Conservation",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOTTV2R3J0MWd2LURpRkRIVnU3d256WmMxLWV1dDhXN3BZQ0ZJVkNxYlVUa1lwYXdlNE9hYUFjRmJyR0dMTXV3eTg0ckxBX2FMeWVEYnUyZ3hQdjNGS3hNeFo4Y0toN1lGUi1VUXZYcE1wdUJnTVpWQVlZal9sb2JSdTRmMVNpMlZOVjVsMkxPTmdBQ28yLWcwWGsyR2hQTEYzakxRNkJjRnlKcmRKd3BPeXJ4WUFqU2sxeGRBVGJmM0VZNHUyMDhkd3YzcG5UM2NTTGhuSDhkSV9Rai03bFQ4TA"
+      ],
+      "tokens": [
+        "conservation",
+        "maned",
+        "near",
+        "queens",
+        "support",
+        "threatened",
+        "welcomes",
+        "wolves"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "positive_news",
+      "id": "story-peruvian-artisanal-free-divers-partner-with-scientists-to-protect-c-9289fa",
+      "headline": "Peruvian Artisanal Free-Divers Partner With Scientists to Protect Coastal Reefs",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaS1kWnBSVUVmZE5lMFRzSXNpX0I3ekM0V2dEX2hvVktOVHNLeFdmYnRvRDhVN2dQNW9uVXh5c0JvZU5kSzJEZGIwaldIbmpFWl9XZWJwZjBCT0sxeUREOEtpY3ZnZ1BiMWNEeTJ2TXQwaGhObjZQQnU4My1DVmU0SGw0Q1ViaTA"
+      ],
+      "tokens": [
+        "artisanal",
+        "coastal",
+        "divers",
+        "free",
+        "partner",
+        "peruvian",
+        "protect",
+        "reefs",
+        "scientists"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "positive_news",
+      "id": "story-infant-given-weeks-to-live-recovers-from-aggressive-brain-cancer-af-1d8027",
+      "headline": "Infant Given Weeks to Live Recovers From Aggressive Brain Cancer After St. Jude Trial",
+      "urls": [
+        "https://www.goodnewsnetwork.org/girl-given-weeks-to-live-on-christmas-eve-makes-miracle-recovery-after-serendipitous-call-to-st-jude"
+      ],
+      "tokens": [
+        "aggressive",
+        "brain",
+        "cancer",
+        "given",
+        "infant",
+        "jude",
+        "live",
+        "recovers",
+        "trial",
+        "weeks"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-50-https-www-chinanews-com-cn-cj-2026-12-04-10743113-shtml-d157c9",
+      "headline": "珠海奕源半导体材料产业基地二期开工，总投资约50亿元",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-04/10743113.shtml"
+      ],
+      "tokens": [
+        "业基",
+        "二期",
+        "产业",
+        "亿元",
+        "体材",
+        "半导",
+        "地二",
+        "基地",
+        "奕源",
+        "导体",
+        "开工",
+        "总投",
+        "投资",
+        "料产",
+        "期开",
+        "材料",
+        "海奕",
+        "源半",
+        "珠海",
+        "资约"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-ai-https-www-ftchinese-com-story-c81744bc-15fc-43de-bed9-9b822589c6-45b9b4",
+      "headline": "无人机芯片企业酷芯赴港招股，考验端侧AI估值",
+      "urls": [
+        "https://www.ftchinese.com/story/c81744bc-15fc-43de-bed9-9b822589c650"
+      ],
+      "tokens": [
+        "业酷",
+        "人机",
+        "企业",
+        "估值",
+        "招股",
+        "无人",
+        "机芯",
+        "港招",
+        "片企",
+        "端侧",
+        "考验",
+        "芯片",
+        "芯赴",
+        "赴港",
+        "酷芯",
+        "验端"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-40-https-news-google-com-rss-articles-cbmigafbvv95cuxpsgdhnlphz0rkd-ed8c83",
+      "headline": "中国女足4比0胜马拉维，三战全胜夺得永川四国赛冠军",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGdhNlphZ0RKdHNRV21iXzJmRWpFeFdZbnV4b19Rck1vYmhIUlRRREVnZlBaeDczdG5WN2xRYVJ3ZGM2SmxTUkpQeFVURm1wWEdMUmVtbEVaVTAyQ2ppUzBSNW54UnR2NFJSTm9Pb2E5Z1B0T2ZzSEp6TUd6TExGRQ"
+      ],
+      "tokens": [
+        "三战",
+        "中国",
+        "全胜",
+        "冠军",
+        "四国",
+        "国女",
+        "国赛",
+        "夺得",
+        "女足",
+        "川四",
+        "得永",
+        "战全",
+        "拉维",
+        "永川",
+        "胜夺",
+        "胜马",
+        "赛冠",
+        "马拉"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-50-https-www-chinanews-com-cn-cj-2026-12-04-10743113-shtml-d157c9",
+      "headline": "Phase II of Zhuhai Semiconductor Materials Base Breaks Ground With 5 Billion Yuan Investment",
+      "urls": [
+        "https://www.chinanews.com.cn/cj/2026/12-04/10743113.shtml"
+      ],
+      "tokens": [
+        "base",
+        "billion",
+        "breaks",
+        "ground",
+        "investment",
+        "materials",
+        "phase",
+        "semiconductor",
+        "yuan",
+        "zhuhai"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-2026-https-www-chinanews-com-cn-dwq-2026-12-04-10743110-shtml-a1eb54",
+      "headline": "Global Coalition of Metropolitan Universities Convenes in Macao on Urban Governance",
+      "urls": [
+        "https://www.chinanews.com.cn/dwq/2026/12-04/10743110.shtml"
+      ],
+      "tokens": [
+        "coalition",
+        "convenes",
+        "global",
+        "governance",
+        "macao",
+        "metropolitan",
+        "universities",
+        "urban"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-ai-https-www-ftchinese-com-story-c81744bc-15fc-43de-bed9-9b822589c6-45b9b4",
+      "headline": "Drone Chipmaker Kuxin Launches Hong Kong IPO, Testing Edge-AI Valuations",
+      "urls": [
+        "https://www.ftchinese.com/story/c81744bc-15fc-43de-bed9-9b822589c650"
+      ],
+      "tokens": [
+        "chipmaker",
+        "drone",
+        "edge",
+        "hong",
+        "kong",
+        "kuxin",
+        "launches",
+        "testing",
+        "valuations"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-40-https-news-google-com-rss-articles-cbmigafbvv95cuxpsgdhnlphz0rkd-ed8c83",
+      "headline": "China Women's Football Team Beats Malawi 4-0 to Sweep Yongchuan Four-Nations Title",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGdhNlphZ0RKdHNRV21iXzJmRWpFeFdZbnV4b19Rck1vYmhIUlRRREVnZlBaeDczdG5WN2xRYVJ3ZGM2SmxTUkpQeFVURm1wWEdMUmVtbEVaVTAyQ2ppUzBSNW54UnR2NFJSTm9Pb2E5Z1B0T2ZzSEp6TUd6TExGRQ"
+      ],
+      "tokens": [
+        "beats",
+        "china",
+        "football",
+        "four",
+        "malawi",
+        "nations",
+        "sweep",
+        "team",
+        "title",
+        "women",
+        "yongchuan"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:china",
+      "id": "story-2026-https-www-chinanews-com-cn-dwq-2026-12-04-10743110-shtml-a1eb54",
+      "headline": "2026都会型大学全球联盟年会在澳门举行，共议城市治理创新",
+      "urls": [
+        "https://www.chinanews.com.cn/dwq/2026/12-04/10743110.shtml"
+      ],
+      "tokens": [
+        "举行",
+        "会在",
+        "会型",
+        "全球",
+        "共议",
+        "创新",
+        "在澳",
+        "型大",
+        "城市",
+        "大学",
+        "学全",
+        "市治",
+        "年会",
+        "治理",
+        "澳门",
+        "球联",
+        "理创",
+        "盟年",
+        "联盟",
+        "议城",
+        "都会",
+        "门举"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:bay-area",
+      "id": "story-san-francisco-housing-and-transit-advocates-challenge-mayor-daniel-a5d862",
+      "headline": "San Francisco Housing and Transit Advocates Challenge Mayor *Daniel Lurie*",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxONF9SYkFNZU51VlFNSHZYLVowMHZJdmhKcXJhUm0tUGRvSWx6Ung0UkVQSTdrREU0NXJiSGZJTDV1MHBBVUwzN3VFVGhVbGtLZ0ZzejBuTTBBdmY0TjFRd0ROX2lId29uOTZhenNtbDNCMFZxRkMtSGh6OUdxMWJUUWVweUdSaUkwX081V0M0UjZMNmtBQlE"
+      ],
+      "tokens": [
+        "advocates",
+        "challenge",
+        "daniel",
+        "francisco",
+        "housing",
+        "lurie",
+        "mayor",
+        "transit"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:bay-area",
+      "id": "story-san-francisco-federal-judge-questions-ice-arrest-tactics-https-news-1a2b73",
+      "headline": "San Francisco Federal Judge Questions ICE Arrest Tactics",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxQa2JVVWV5UkROZ0ZhOEFqTGZaS2JwVUE5dHB1Tk9oTlFQcFptOXpzTTNfNGVNMk40RUExMG1Vbndja0NLY19pbFFnZVRhcXgxNE5JY2FJSU9BN1I4TmdjZlYyV3dEU0loeTYyQTl5blVjRm81dUUzdFJMdVBYdkJwcNIBiAFBVV95cUxNNjMtcko1U2VfSVFJVVBaUGVFSklqam9qZ2FSTzdYcjdqWEFQM0toTmR5X0FJRmZHRmloNU5vTzBodXBteTk2RDktcmlVZk9XTUo3TEpKcS1Zekd5SHg2VjVIZkRqcTV4M1VkSU1kcVhnX21NV3RxOU5ic3k5QVJ1WGdjRnI5NmYw"
+      ],
+      "tokens": [
+        "arrest",
+        "federal",
+        "francisco",
+        "judge",
+        "questions",
+        "tactics"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:bay-area",
+      "id": "story-ghost-ship-memorials-mark-10th-anniversary-of-deadly-oakland-wareho-fb5c96",
+      "headline": "Ghost Ship Memorials Mark 10th Anniversary of Deadly Oakland Warehouse Fire",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdG82U3BHNnNKcFN3SWpDWWVLN0VwMnRkaXZLZUVaWG1LYkJ1UGZwcjFEVUdMWWFvTS1UcnowRHVOVk4xOTRxazNRREJ0NlF2dHU2NlBoYmstRlVqeFVtWVBqdGxDcVJWLVhvVFFyalY2N3F6ajdqSFNRUVdkQVBiRU54TTdFOUNEN2FVN2JsMUdmQWE5TkVOdV93Y25JTGY1Q3JHbVFzS3BUWGNpMWZxRzE1ZmlQTHJtckgzOdIBwgFBVV95cUxOeVFWTzhUOFoyYzdMVlVzQWpXYmpPVUNVSlh6NnpwVVByX3llRkp1R1RQOVg1WmNtdWN0OHp3STQ3YjJXODRVWHBtbXZhZDF4YlRxSWoxcWE3TlQzejdJNWhiZFVPeWFTaGtON25XOFNJbWRKU3dfWmV6SWJBejZCWThIZzJVWXRNQVlYcGtyblNRdnNRU1VTVjBERmxSUUpZZmhyNHNtb3hiY01jbmNCLXFmWGVGRUhmUTZBd2VPZWVUUQ"
+      ],
+      "tokens": [
+        "10th",
+        "anniversary",
+        "deadly",
+        "fire",
+        "ghost",
+        "mark",
+        "memorials",
+        "oakland",
+        "ship",
+        "warehouse"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:bay-area",
+      "id": "story-bay-area-set-for-prolonged-dry-spell-after-recent-rain-https-news-g-2457e1",
+      "headline": "Bay Area Set for Prolonged Dry Spell After Recent Rain",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMimAFBVV95cUxOLWdWYmg0RVdXbFhUUllTTlVhVGkyQ3dEUlV0UEJIUDNucHA4a1VzVnFob2JCa3pwOERKQlBLdmJWT1NGTDNGOVZ3dU5IeHNSNkZFUkFocmtsa1hMeUVTQ3plS3VERmN1WXNrYk9zNTR1X00yWGxGNFN0SldOaS1Pa3NhNmJodjNvcHZhVmRFcFIzekZ0V1dJQg"
+      ],
+      "tokens": [
+        "area",
+        "prolonged",
+        "rain",
+        "recent",
+        "spell"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "local:bay-area",
+      "id": "story-anthropic-commits-50-million-to-san-francisco-foundation-for-bay-ar-24ed97",
+      "headline": "Anthropic Commits $50 Million to San Francisco Foundation for Bay Area Nonprofits",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLTlmQ2lXeGNTakZpTTdNc1R1TjRGQUNDZHlyOHRoVFgyUDQ0bHpJZmlzdlkwRmRsZkhadk50amRCZVhaTXY3aTdaOEthTFBIbC1teExZQkRCajBSeWlfbVduM2tuSFZpN0lQbF9KNmt6dTNiV3VRSTdieUs5aWJyWk56V0ZmYjN6T0dqbGhlQ0g"
+      ],
+      "tokens": [
+        "anthropic",
+        "area",
+        "commits",
+        "foundation",
+        "francisco",
+        "million",
+        "nonprofits"
+      ]
+    },
     {
       "date": "2026-12-03",
       "section": "top_news",
@@ -3742,509 +4293,6 @@
         "giants",
         "largest",
         "venture"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "trump-new-tariffs-proposal",
-      "headline": "White House Proposes New Tariffs on Major U.S. Trading Partners",
-      "urls": [
-        "https://www.npr.org/2026/11/26/nx-s1-6054103/trump-administration-proposes-new-tariffs-on-goods-from-major-u-s-trading-partners"
-      ],
-      "tokens": [
-        "house",
-        "major",
-        "partners",
-        "proposes",
-        "tariffs",
-        "trading",
-        "white"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "kuwait-strike-kills-italians-iran",
-      "headline": "Strike in Kuwait Kills Two Italian Technicians as Iran Denies Responsibility",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o",
-        "https://www.aljazeera.com/news/liveblog/2026/11/27/iran-war-live-irans-araghchi-calls-deadly-kuwait-attack-suspicious"
-      ],
-      "tokens": [
-        "denies",
-        "iran",
-        "italian",
-        "kills",
-        "kuwait",
-        "responsibility",
-        "strike",
-        "technicians"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "nvidia-pauses-southeast-asia-shipments",
-      "headline": "Nvidia Pauses AI Chip Shipments to Southeast Asia Amid Export Curbs",
-      "urls": [
-        "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia",
-        "https://news.google.com/rss/articles/CBMikgFBVV95cUxOd3BvSkxTQnd6ZVRTQUJ4RHBUY3l5M0J1aW1yTl9zUVFNaE1tUjlrVG1MeE9lVlNTMTVrOFFPUjA3R0RnWktyNERHcGhnWk9YYlQ3RXRRVXQtUXhCZDg3d3Foa2dxZndDSTU5UW51eU1ZSW91Nk45bFFZVjk2YzU0MGtwal9zbldIVU93NkpDLTFXdw"
-      ],
-      "tokens": [
-        "asia",
-        "chip",
-        "curbs",
-        "export",
-        "nvidia",
-        "pauses",
-        "shipments",
-        "southeast"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "norse-atlantic-suspends-flights",
-      "headline": "Norse Atlantic Suspends All Flights Amid Urgent Funding Plea",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/c9kgmd0ldy0lo"
-      ],
-      "tokens": [
-        "atlantic",
-        "flights",
-        "funding",
-        "norse",
-        "plea",
-        "suspends",
-        "urgent"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "thanksgiving-storms-power-outages-travel",
-      "headline": "Major Thanksgiving Storms Cut Power to Nearly 1 Million, Disrupt U.S. Travel",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/ckm2mz3prq77o",
-        "https://thehill.com/policy/energy-environment/6244928-thanksgiving-storm-flight-delays-power-outages"
-      ],
-      "tokens": [
-        "disrupt",
-        "major",
-        "million",
-        "nearly",
-        "power",
-        "storms",
-        "thanksgiving",
-        "travel"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "north-korea-kim-nuclear-vow",
-      "headline": "Kim Jong Un Vows to Expand Nuclear Arsenal, Ignoring U.S. Overture",
-      "urls": [
-        "https://www.npr.org/2026/11/26/g-s1-155955/north-korea-kim-nuclear-weapons-trump"
-      ],
-      "tokens": [
-        "arsenal",
-        "expand",
-        "ignoring",
-        "jong",
-        "nuclear",
-        "overture",
-        "vows"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "fcc-abc-free-speech-ruling",
-      "headline": "Federal Judge Rules FCC Violated ABC's First Amendment Rights",
-      "urls": [
-        "https://www.npr.org/2026/11/26/nx-s1-6000576/fcc-disney-abc-first-amendment-trump-brendan-carr"
-      ],
-      "tokens": [
-        "amendment",
-        "federal",
-        "judge",
-        "rights",
-        "rules",
-        "violated"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "spacex-orbital-data-centers",
-      "headline": "FCC Approves SpaceX Plan for 1 Million Orbital Data Center Satellites",
-      "urls": [
-        "https://www.npr.org/2026/11/26/g-s1-155940/fcc-spacex-satellites-data-centers-in-space"
-      ],
-      "tokens": [
-        "approves",
-        "center",
-        "data",
-        "million",
-        "orbital",
-        "plan",
-        "satellites",
-        "spacex"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "esa-hera-asteroid-deflection",
-      "headline": "ESA's Hera Mission Captures Chaotic Aftermath of Asteroid Deflection Test",
-      "urls": [
-        "https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup"
-      ],
-      "tokens": [
-        "aftermath",
-        "asteroid",
-        "captures",
-        "chaotic",
-        "deflection",
-        "hera",
-        "mission",
-        "test"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "congo-ebola-12000-cases",
-      "headline": "Congo Ebola Outbreak Reaches 12,000 Cases Amid Rebel Fighting",
-      "urls": [
-        "https://www.npr.org/2026/11/26/g-s1-155957/congo-ebola-responders"
-      ],
-      "tokens": [
-        "cases",
-        "congo",
-        "ebola",
-        "fighting",
-        "outbreak",
-        "reaches",
-        "rebel"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "lenacapavir-hiv-prevention-africa",
-      "headline": "Cheaper Twice-Yearly HIV Prevention Injection Reaches Africa",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/cmly7jve72r2o"
-      ],
-      "tokens": [
-        "africa",
-        "cheaper",
-        "injection",
-        "prevention",
-        "reaches",
-        "twice",
-        "yearly"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "argentina-central-bank-money-printing-ban",
-      "headline": "Argentina Bars Central Bank From Printing Money to Fund Government Spending",
-      "urls": [
-        "https://www.aljazeera.com/news/2026/11/27/argentina-bars-central-bank-from-printing-money-to-fund-government-spending"
-      ],
-      "tokens": [
-        "argentina",
-        "bank",
-        "bars",
-        "central",
-        "fund",
-        "government",
-        "money",
-        "printing",
-        "spending"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "top_news",
-      "id": "character-ai-bankruptcy-chat-sale",
-      "headline": "42 State Attorneys General Move to Block Character.AI User Chat Sale",
-      "urls": [
-        "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats"
-      ],
-      "tokens": [
-        "attorneys",
-        "block",
-        "character",
-        "chat",
-        "general",
-        "move",
-        "sale",
-        "state",
-        "user"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "positive_news",
-      "id": "texas-town-thanksgiving-car-gift",
-      "headline": "Texas Town Raises Over $27,000 to Gift New Car to Woman Who Feeds 2,000 Every Thanksgiving",
-      "urls": [
-        "https://www.goodnewsnetwork.org/town-rewards-a-woman-whose-thanksgiving-meal-feeds-thousands-with-a-new-car"
-      ],
-      "tokens": [
-        "every",
-        "feeds",
-        "gift",
-        "raises",
-        "texas",
-        "thanksgiving",
-        "town",
-        "woman"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "positive_news",
-      "id": "baby-brain-cancer-recovery",
-      "headline": "Infant Given Weeks to Live Is Now Brain Cancer-Free After St. Jude Trial",
-      "urls": [
-        "https://www.goodnewsnetwork.org/girl-given-weeks-to-live-on-christmas-eve-makes-miracle-recovery-after-serendipitous-call-to-st-jude"
-      ],
-      "tokens": [
-        "brain",
-        "cancer",
-        "free",
-        "given",
-        "infant",
-        "jude",
-        "live",
-        "trial",
-        "weeks"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "positive_news",
-      "id": "cape-cod-indigenous-land-return",
-      "headline": "126 Acres of Cape Cod Salt Marsh Returned to Indigenous Ownership After 400 Years",
-      "urls": [
-        "https://www.goodnewsnetwork.org/land-returned-indigenous-care-first-encounter-beach"
-      ],
-      "tokens": [
-        "acres",
-        "cape",
-        "indigenous",
-        "marsh",
-        "ownership",
-        "returned",
-        "salt"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-us-tariff-threat-40pct",
-      "headline": "特朗普深圳会晤一周后再提关税威胁 对华税率或达40%",
-      "urls": [
-        "https://www.bbc.com/zhongwen/articles/c9ly484v6pdzo/trad"
-      ],
-      "tokens": [
-        "对华税率或达",
-        "特朗普深圳会晤一周后再提关税威胁"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-chengdu-crosswalk-safety",
-      "headline": "成都残疾男子绿灯过街被撞身亡引发交通无障碍热议",
-      "urls": [
-        "https://www.chinanews.com.cn/sh/2026/11-26/10738468.shtml"
-      ],
-      "tokens": [
-        "成都残疾男子绿灯过街被撞身亡引发交通无障碍热议"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-buyback-loans-600b",
-      "headline": "四大商业银行已签订超6000亿元股票回购增持贷款合同",
-      "urls": [
-        "https://www.chinanews.com.cn/cj/2026/11-26/10738467.shtml"
-      ],
-      "tokens": [
-        "6000",
-        "亿元股票回购增持贷款合同",
-        "四大商业银行已签订超"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-us-tariff-threat-40pct",
-      "headline": "Trump Threatens Up to 40% China Tariffs One Week After Shenzhen Summit",
-      "urls": [
-        "https://www.bbc.com/zhongwen/articles/c9ly484v6pdzo/trad"
-      ],
-      "tokens": [
-        "china",
-        "shenzhen",
-        "summit",
-        "tariffs",
-        "threatens",
-        "trump",
-        "week"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-chengdu-crosswalk-safety",
-      "headline": "Fatal Crosswalk Crash in Chengdu Sparks Debate on Accessible Traffic Timing",
-      "urls": [
-        "https://www.chinanews.com.cn/sh/2026/11-26/10738468.shtml"
-      ],
-      "tokens": [
-        "accessible",
-        "chengdu",
-        "crash",
-        "crosswalk",
-        "debate",
-        "fatal",
-        "sparks",
-        "timing",
-        "traffic"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-buyback-loans-600b",
-      "headline": "China's Big Four Banks Sign Over 600 Billion Yuan in Share Buyback Loans",
-      "urls": [
-        "https://www.chinanews.com.cn/cj/2026/11-26/10738467.shtml"
-      ],
-      "tokens": [
-        "banks",
-        "billion",
-        "buyback",
-        "china",
-        "four",
-        "loans",
-        "share",
-        "sign",
-        "yuan"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-3d-printing-86b",
-      "headline": "China's 3D Printing Industry Projected to Reach 86 Billion Yuan in 2026",
-      "urls": [
-        "https://www.chinanews.com.cn/cj/2026/11-26/10738463.shtml"
-      ],
-      "tokens": [
-        "2026",
-        "billion",
-        "china",
-        "industry",
-        "printing",
-        "projected",
-        "reach",
-        "yuan"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:china",
-      "id": "china-3d-printing-86b",
-      "headline": "2026年中国增材制造产业规模预计达约860亿元",
-      "urls": [
-        "https://www.chinanews.com.cn/cj/2026/11-26/10738463.shtml"
-      ],
-      "tokens": [
-        "2026",
-        "亿元",
-        "年中国增材制造产业规模预计达约"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:bay-area",
-      "id": "bay-area-san-jose-thanksgiving",
-      "headline": "San Jose Community Builders Highlighted in Thanksgiving Tributes",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYnZ2U2lCSUl2YUdEYUI2ZEpYUzlrb1lDemJZTFllSmVUS1hPNVpJTTZCYUVmY0hRQkc2NjRHT0NubWdXMjdoekFsclpCS3NvV0gtUjhwTlFUcTZrWHh3UjRGMVY3V3pTTlRHOEI5YUVVMkROWllHUEdZS3RfZE5ORVRLcUpjTlFnVkFDeXI5UEZCTmM"
-      ],
-      "tokens": [
-        "builders",
-        "community",
-        "highlighted",
-        "jose",
-        "thanksgiving",
-        "tributes"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:bay-area",
-      "id": "bay-area-startups-shenzhen",
-      "headline": "More U.S. Tech Startups Look to Shenzhen Over Silicon Valley",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQXB2aXJXWFFXbWZaMC0tTHZKQkpfZjRIRnBNM0hhX1dpd1FxVGNncWdzWEZVU2ZYSG5OajVLU2pTUGd1UmFmT2pUV2NzM0xpbWcyMkpKSUhrQkdNM3A1NEdxMTJuLWpDTm9tQXN4cUhheVBSMVVBX0JJdXEtVFZMUU9kN0JZQkdaNHR4c1JQS2ctdW96OEp5ZVRRUXAybW8yb2JhU3BXRFNSV2lpM2JnY08tclZpS1k"
-      ],
-      "tokens": [
-        "look",
-        "shenzhen",
-        "silicon",
-        "startups",
-        "tech",
-        "valley"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:bay-area",
-      "id": "bay-area-king-tides-flooding",
-      "headline": "Monster King Tides Flood Bay Area Coastline",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSEFhZ0EtSWNJRmJSY1U4TkU3cjRhbUFyQ1ZSWGNuZ3NiazBZbGlUZ2xTR3ktODlIb045dGYzdGRoRTBFemR0RXp3MDluOFpvQXRua29XOWd2OEtDRGlsSmlPNWs4LXA0ZnRLakFkeU5qbmc2ZE95MzFFeU1ydmZnTVg4NlB4MDk5cGRVbEg4OG4"
-      ],
-      "tokens": [
-        "area",
-        "coastline",
-        "flood",
-        "king",
-        "monster",
-        "tides"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "section": "local:bay-area",
-      "id": "bay-area-sharks-ducks",
-      "headline": "Anaheim Ducks Cruise Past San Jose Sharks to Snap 4-Game Skid",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZm43WkUxY2o0US1meEc5azltSVd3Z1BXaUFHaS1Eak85ZlpYVTVBSV9Ta19NQzNtTkhNRFJMWmtZTHRCRFRlVDJOLUVmMVhaT0h3T2gzR1AyMDVmeVFVMlZfZVdfUFd4Vm5uUFRfb1dPbXZSYU9sdThJUVc3Skh5MlNfcEl4UGlMT0U3YTVSNUtLcGdWVTBMekJLUQ"
-      ],
-      "tokens": [
-        "anaheim",
-        "cruise",
-        "ducks",
-        "game",
-        "jose",
-        "past",
-        "sharks",
-        "skid",
-        "snap"
       ]
     }
   ]

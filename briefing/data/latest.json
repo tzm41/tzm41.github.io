@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
   "archive_ttl_days": 30,
-  "date": "2026-12-03",
-  "generated_at": "2026-12-04T01:01:07Z",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T15:01:14Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -12,167 +12,74 @@
     "local_news": "ok"
   },
   "morning_brief": {
-    "generated_at": "2026-12-03T15:00:32Z",
+    "generated_at": "2026-12-04T15:01:14Z",
     "bullets": [
       {
-        "text": "Major U.S. tech giants back an urgent NSA call to adopt post-quantum encryption against AI-accelerated threats, while Nvidia CEO *Jensen Huang* prepares to face Senate questioning over China chip flows.",
+        "text": "Senate lawmakers move to subpoena Nvidia's board and Commerce Secretary *Howard Lutnick* over AI chip smuggling to China as *Donald Trump* defends *Jensen Huang*, while DoorDash discloses an AI-assisted data breach.",
         "points": [
           {
-            "text": "Anthropic, OpenAI, Google, Apple, Microsoft, and Cloudflare **urged organizations to transition immediately to post-quantum cryptography**, backing an NSA warning on AI-era security risks.",
-            "category": "Tech",
-            "sentiment": "slightly_negative"
-          },
-          {
-            "text": "Nvidia CEO *Jensen Huang* is set to tell the Senate Banking Committee he **\"did not see clearly\" China's geopolitical risks**, facing scrutiny over **how advanced AI chips reached Chinese buyers**.",
-            "category": "Tech",
-            "sentiment": "slightly_negative"
-          }
-        ],
-        "category": "Tech",
-        "sentiment": "slightly_negative"
-      },
-      {
-        "text": "U.S. equities open lower alongside a 10.39% drop in Bitcoin to $52,753 and a 2.95% surge in Gold to $3,788.10, as reports show November layoffs jumping to a multi-year high.",
-        "points": [
-          {
-            "text": "The **Dow fell 0.56% to 50,969.38**, the **S&P 500 dipped 0.34% to 7,375.84**, and the **Nasdaq eased 0.18% to 24,645.29**, while **VIX climbed 7.29% to 19.72**.",
-            "category": "Economy",
-            "sentiment": "slightly_negative"
-          },
-          {
-            "text": "**Bitcoin tumbled 10.39% to $52,753.22** and **WTI Crude fell 2.52% to $84.80**, while **Gold rallied 2.95% to $3,788.10** amid risk-off positioning and a **71% spike in November layoffs**.",
-            "category": "Economy",
-            "sentiment": "negative"
-          }
-        ],
-        "category": "Economy",
-        "sentiment": "negative"
-      },
-      {
-        "text": "Russian strikes hit a Kyiv shopping center killing four, *Naftali Bennett* issues an ultimatum complicating Israeli coalition talks, and the UN warns a record El Niño is driving unprecedented global heat.",
-        "points": [
-          {
-            "text": "A Russian missile struck a **shopping center in northern Kyiv, killing four people**, as heavy drone and missile barrages **overwhelmed Ukrainian air defenses**.",
-            "category": "World",
-            "sentiment": "very_negative"
-          },
-          {
-            "text": "Former Israeli Prime Minister *Naftali Bennett* ruled out joining any coalition **relying on an Arab party's support**, narrowing *Gadi Eisenkot*'s path to unseat *Benjamin Netanyahu*.",
-            "category": "World",
-            "sentiment": "neutral"
-          },
-          {
-            "text": "The UN weather agency warned that the **strongest El Niño since 1950** helped push November's global average temperature to **levels climate models had not expected until the 2030s**.",
-            "category": "World",
-            "sentiment": "very_negative"
-          }
-        ],
-        "category": "World",
-        "sentiment": "negative"
-      },
-      {
-        "text": "The Supreme Court signals skepticism toward state AR-15 bans as a unanimous Senate sends a second *Jeffrey Epstein* transparency bill to *Donald Trump* and the USDA proposes stricter school lunch sugar limits.",
-        "points": [
-          {
-            "text": "The Supreme Court's conservative majority appeared **inclined to strike down state and local bans on AR-15-style weapons** in Connecticut and Cook County, Illinois.",
-            "category": "Policy",
-            "sentiment": "neutral"
-          },
-          {
-            "text": "The Senate **unanimously passed a second *Jeffrey Epstein* transparency bill** allowing survivors to sue the Justice Department, sending the measure to *Donald Trump*'s desk alongside **new USDA school lunch sugar-cut proposals**.",
-            "category": "Policy",
-            "sentiment": "slightly_positive"
-          }
-        ],
-        "category": "Policy",
-        "sentiment": "neutral"
-      }
-    ]
-  },
-  "afternoon_brief": {
-    "generated_at": "2026-12-04T01:01:07Z",
-    "bullets": [
-      {
-        "text": "Nvidia CEO *Jensen Huang* admitted in Senate testimony that advanced AI chips were smuggled into China as Sen. *Elizabeth Warren* moved toward a DOJ referral, while OpenAI faced a UN human rights complaint over data center emissions.",
-        "points": [
-          {
-            "text": "Nvidia CEO *Jensen Huang* **acknowledged for the first time that advanced AI chips were smuggled into China** during a bruising Senate Banking Committee hearing that also scrutinized his relationship with *Alice Huang*.",
+            "text": "Senators **moved to subpoena Nvidia's board** and Commerce Secretary *Howard Lutnick* following *Jensen Huang*'s testimony on AI chip flows to China, as President *Donald Trump* **defended *Huang* and called the *Lutnick* subpoena \"insulting\"**.",
             "category": "Tech",
             "sentiment": "negative"
           },
           {
-            "text": "Sen. *Elizabeth Warren* said she will **begin the process of referring *Jensen Huang* to the Justice Department**, alleging the Nvidia chief **\"demonstrably lied to Congress\"** during Thursday's testimony.",
+            "text": "DoorDash disclosed a November **data breach exposing user contact and delivery addresses** after attackers probed its systems with **automated AI tools**, while California Gov. *Gavin Newsom* **floated state AI \"speed limits\"**.",
             "category": "Tech",
             "sentiment": "negative"
-          },
-          {
-            "text": "OpenAI was hit with a **United Nations Human Rights Council complaint** alleging its energy-intensive AI data centers **fail to prevent climate-driven human rights harms**.",
-            "category": "Tech",
-            "sentiment": "slightly_negative"
           }
         ],
         "category": "Tech",
         "sentiment": "negative"
       },
       {
-        "text": "U.S. stocks clawed back morning losses to close mixed as Anthropic surged 8% above its $111.50 IPO debut price, while Bitcoin stayed down over 10% and *Donald Trump* said Fed Chair *Kevin Warsh* called ahead of the Fed meeting.",
+        "text": "Tech shares slide with Nvidia plunging 7.72% and the Nasdaq down 2.06% after U.S. payrolls unexpectedly shed 6,000 jobs in November, while global billionaire wealth nears $20 trillion.",
         "points": [
           {
-            "text": "The **S&P 500 (+0.06% to 7,405.98)** and **Nasdaq (+0.34% to 24,773.02)** turned positive by the close while the **Dow (-0.20% to 51,156.87)** trimmed losses, and **Anthropic rallied 8%** above its **$111.50 IPO debut price**.",
+            "text": "The **Nasdaq tumbled 2.06% to 24,261.50** and the **S&P 500 fell 0.99% to 7,332.60** as **Nvidia dropped 7.72% to $138.95**, while **VIX jumped 8.88% to 20.10** and **Bitcoin slipped 2.57% to $51,405.91**.",
             "category": "Economy",
-            "sentiment": "slightly_positive"
+            "sentiment": "negative"
           },
           {
-            "text": "**Bitcoin remained down 10.31% at $52,795.99** and **WTI Crude fell 3.08% to $84.31**, while **Gold climbed 2.24% to $3,761.90** and **10-year Treasury yields held at 5.08%**.",
+            "text": "U.S. nonfarm payrolls **unexpectedly contracted by 6,000 jobs in November** even as unemployment **edged down from 4.1% to 4.0%**, while UBS reported **global billionaires topped 3,000** with nearly **$20 trillion in combined wealth**.",
             "category": "Economy",
             "sentiment": "slightly_negative"
-          },
-          {
-            "text": "*Donald Trump* said Fed Chair *Kevin Warsh* **called him to discuss jobs data and the economy** ahead of the upcoming Federal Reserve meeting, as *Donald Trump* renewed calls for **lower interest rates**.",
-            "category": "Economy",
-            "sentiment": "neutral"
           }
         ],
         "category": "Economy",
-        "sentiment": "neutral"
+        "sentiment": "negative"
       },
       {
-        "text": "Iran claimed an oil tanker is ablaze in the Strait of Hormuz after hitting a sea mine, Syria's naval chief was killed in a Houthi-claimed strike in Saudi Arabia, and Canadian PM *Mark Carney* abandoned Ottawa's 2030 climate target.",
+        "text": "Five workers die in an explosives accident at Russia's Sarov nuclear center as Strait of Hormuz mine strikes and Beirut clashes deepen Gulf tensions, while *Edmundo González* returns to Venezuela.",
         "points": [
           {
-            "text": "Iran's IRGC claimed an **oil tanker is ablaze in the Strait of Hormuz after striking a naval mine** during a covert exit, while **clashes in Beirut between Hezbollah supporters and Lebanese security forces** entered a third day.",
+            "text": "An explosives incident at **Russia's Sarov nuclear research center killed five staff** with no reported radiation threat, while Ukraine estimated **Russia lost 68,000 troops in November** for marginal territorial gains.",
             "category": "World",
             "sentiment": "very_negative"
           },
           {
-            "text": "Syrian officials said **the country's naval chief was killed during a Saudi military exercise** in a strike claimed by Yemen's Houthis, who said they targeted **two Saudi bases**.",
+            "text": "Escalating **Strait of Hormuz mine attacks** and a **grenade blast injuring Lebanese soldiers amid Hezbollah protests** heightened Middle East tensions as a **U.S. general warned 500 troops could deploy to Gaza within 60 days**.",
             "category": "World",
             "sentiment": "very_negative"
           },
           {
-            "text": "Canadian Prime Minister *Mark Carney* **abandoned Canada's 2030 climate target** as **Bill C-39**, which accelerates approvals for major infrastructure projects, cleared a key House of Commons vote.",
+            "text": "Venezuelan opposition leader *Edmundo González* **returned from more than two years of exile in Spain**, while massive Baghdad crowds **answered *Muqtada al-Sadr*'s reform prayer call** backing Prime Minister *Ali al-Zaidi*.",
             "category": "World",
-            "sentiment": "slightly_negative"
+            "sentiment": "slightly_positive"
           }
         ],
         "category": "World",
         "sentiment": "negative"
       },
       {
-        "text": "The Supreme Court rejected a religious challenge to Maine's school vaccine mandate, *Donald Trump* signed a permitting reform bill, and Democrat *Jake Johnson* flipped a Minnesota House seat.",
+        "text": "President *Donald Trump* declines to commit on the *Jeffrey Epstein* files bill as a federal judge frees detained Princeton student *Eva Yi Xie*, while *Jake Johnson* seals a House seat flip and *John Bolton* faces sentencing.",
         "points": [
           {
-            "text": "The Supreme Court **denied a Maine parent's request for a religious exemption** from state-mandated school vaccinations.",
+            "text": "President *Donald Trump* **offered noncommittal remarks on the *Jeffrey Epstein* transparency bill** passed by Congress, while U.S. District Judge *Anthony Trenga* **ordered ICE to release** detained Princeton doctoral student *Eva Yi Xie*.",
             "category": "Policy",
             "sentiment": "neutral"
           },
           {
-            "text": "*Donald Trump* **signed a permitting bill** aimed at speeding up major infrastructure development **over objections from environmental groups**.",
-            "category": "Policy",
-            "sentiment": "neutral"
-          },
-          {
-            "text": "Democrat *Jake Johnson* is **projected to defeat Republican incumbent *Brad Finstad*** in Minnesota's 1st Congressional District, flipping the southern Minnesota House seat.",
+            "text": "A recount confirmed Democrat *Jake Johnson* defeated Republican incumbent *Brad Finstad* in Minnesota's 1st District, **securing Democrats' 260th House seat**, as former national security adviser *John Bolton* **faced federal sentencing**.",
             "category": "Policy",
             "sentiment": "neutral"
           }
@@ -182,282 +89,232 @@
       }
     ]
   },
+  "afternoon_brief": null,
   "top_news": [
     {
-      "id": "story-anthropic-surges-8-to-close-above-111-50-debut-price-after-record-i-a4707a",
-      "category": "Economy",
-      "headline": "Anthropic Surges 8% to Close Above $111.50 Debut Price After Record IPO",
-      "summary": "Anthropic shares rallied 8% on Thursday to close above their $111.50 debut price, rebounding from volatile early trading following the AI lab's November public listing. The company completed the largest initial public offering on record last month amid intense investor demand for frontier AI exposure.",
-      "why_it_matters": "Closing decisively above its debut level signals stabilizing institutional demand for mega-cap AI equities even as broader tech names faced selling pressure.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "CNBC Top News",
-          "url": "https://www.cnbc.com/2026/12/03/anthropic-rises-8percent-closing-above-111point50-debut-price-.html"
-        }
-      ],
-      "sentiment": "positive",
-      "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": []
-    },
-    {
-      "id": "story-supreme-court-rejects-religious-challenge-to-maine-school-vaccine-m-91c358",
-      "category": "Policy",
-      "headline": "Supreme Court Rejects Religious Challenge to Maine School Vaccine Mandate",
-      "summary": "The U.S. Supreme Court denied a request from a Maine parent seeking a religious exemption for his son from state-mandated school vaccinations. The ruling leaves Maine's strict immunization requirements intact without a religious opt-out.",
-      "why_it_matters": "The decision reinforces states' broad authority to enforce public health vaccination mandates in schools even amid heightened legal challenges over religious exemptions.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "NPR News",
-          "url": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs"
-        }
-      ],
-      "sentiment": "neutral",
-      "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": []
-    },
-    {
-      "id": "story-canadian-pm-mark-carney-abandons-2030-climate-target-as-permitting-463d35",
-      "category": "World",
-      "headline": "Canadian PM *Mark Carney* Abandons 2030 Climate Target as Permitting Bill Advances",
-      "summary": "Prime Minister *Mark Carney* announced that Canada is dropping its 2030 climate target, arguing previous emissions goals do not match the economic and strategic challenges facing the country. The shift came as Bill C-39, legislation designed to speed up approvals for major infrastructure projects, cleared a key House of Commons vote.",
-      "why_it_matters": "Ottawa's pivot prioritizes faster industrial and resource development over near-term emissions pledges, reshaping North American energy and climate policy.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss"
-        }
-      ],
-      "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": true,
-      "entities": []
-    },
-    {
-      "id": "story-tech-giants-back-nsa-call-for-urgent-shift-to-post-quantum-encrypti-d8d396",
+      "id": "story-doordash-discloses-data-breach-after-automated-ai-cyberattack-https-50405c",
       "category": "Tech",
-      "headline": "Tech Giants Back NSA Call for Urgent Shift to Post-Quantum Encryption",
-      "summary": "An alliance of major U.S. technology firms—including Anthropic, OpenAI, Google, Apple, Microsoft, and Cloudflare—issued a joint statement **urging organizations to immediately upgrade to post-quantum cryptography**. The coordinated push follows a **National Security Agency warning** that rapid advances in AI and quantum-era threats require faster hardening of critical digital systems.",
-      "why_it_matters": "Widespread enterprise migration to **post-quantum cryptographic standards** represents a major infrastructure undertaking across cloud, finance, and government networks.",
+      "headline": "DoorDash Discloses Data Breach After Automated AI Cyberattack",
+      "summary": "DoorDash disclosed a November cyberattack in which **unauthorized actors used automated AI tools** to compromise its systems and access customer contact details. Exposed information includes **user names, phone numbers, emails, and delivery addresses**, while the company said passwords and payment card details were not compromised.",
+      "why_it_matters": "The breach underscores how **automated AI tooling is accelerating vulnerability discovery and exploitation** across consumer platforms.",
       "reader_text": "",
       "sources": [
-        {
-          "name": "CNBC Top News",
-          "url": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html"
-        },
         {
           "name": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement"
-        },
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss"
-        }
-      ],
-      "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-nvidia-ceo-jensen-huang-faces-senate-grillings-over-china-chip-flow-2585be",
-      "category": "Economy",
-      "headline": "Nvidia CEO *Jensen Huang* Faces Senate Grillings Over China Chip Flows",
-      "summary": "Nvidia CEO *Jensen Huang* is testifying before the Senate Banking Committee amid bipartisan scrutiny over **how restricted advanced AI chips reached China**. In prepared remarks, *Huang* said he **\"did not see clearly\" China's geopolitical risks**, while lawmakers also press him on **ties to Megaspeed and *Alice Huang***.",
-      "why_it_matters": "The hearing could shape **tighter U.S. export-control enforcement** and compliance rules for semiconductor makers operating globally.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "NPR News",
-          "url": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties?traffic_source=rss"
-        }
-      ],
-      "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-russian-missile-strike-hits-kyiv-shopping-center-killing-four-https-f9d266",
-      "category": "World",
-      "headline": "Russian Missile Strike Hits Kyiv Shopping Center, Killing Four",
-      "summary": "A Russian missile **struck the roof of a shopping center in Kyiv's northern Obolon district**, killing at least four people following days of heavy bombardment. Ukrainian officials said the **sheer volume of drones and missiles overwhelmed air defenses**, causing widespread disruption across the capital.",
-      "why_it_matters": "Sustained strikes on civilian infrastructure highlight **growing strain on Ukraine's air-defense stockpiles** heading into winter.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre?traffic_source=rss"
-        }
-      ],
-      "sentiment": "very_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-record-breaking-el-nino-pushes-global-heat-to-levels-expected-in-20-aa858c",
-      "category": "Science",
-      "headline": "Record-Breaking El Niño Pushes Global Heat to Levels Expected in 2030s",
-      "summary": "The UN weather agency confirmed that this year's El Niño is the **strongest since modern records began in 1950** and is expected to peak in December and January. Scientists described November's global average temperature as **\"horrifying\" and \"crazy\"**, noting it reached **warmth levels climate models did not project until the 2030s**.",
-      "why_it_matters": "An intensifying El Niño amplifies **extreme weather, drought, and flood risks worldwide** well into next year.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "NPR News",
-          "url": "https://www.npr.org/2026/12/03/g-s1-156750/climate-november-record-heat"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns?traffic_source=rss"
-        }
-      ],
-      "sentiment": "very_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-india-s-parliament-clears-sweeping-delimitation-bills-amid-gerryman-4b6ed9",
-      "category": "World",
-      "headline": "India's Parliament Clears Sweeping Delimitation Bills Amid Gerrymandering Concerns",
-      "summary": "Indian lawmakers approved bills backed by Prime Minister *Narendra Modi* to **dramatically expand parliament through constituency delimitation**, marking one of India's largest electoral overhauls in decades. Critics warn the **reapportionment could shift representation toward northern states** and advantage *Modi*'s political strongholds, though the government insists the process will be fair.",
-      "why_it_matters": "Redrawing parliamentary seats could **reshape India's regional balance of power** between northern and southern states for decades.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/c6d91e88kv40o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "NPR News",
-          "url": "https://www.npr.org/2026/12/03/g-s1-156762/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains"
-        }
-      ],
-      "sentiment": "neutral",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-naftali-bennett-s-ultimatum-complicates-israeli-coalition-talks-htt-21a2df",
-      "category": "World",
-      "headline": "*Naftali Bennett*'s Ultimatum Complicates Israeli Coalition Talks",
-      "summary": "Former Prime Minister *Naftali Bennett* declared he **will not join any Israeli government reliant on an Arab party's support** and set strict conditions for ultra-Orthodox factions. The ultimatum—alongside reported friction within his own party—leaves *Gadi Eisenkot* with **shrinking arithmetic options to unseat *Benjamin Netanyahu***.",
-      "why_it_matters": "Deadlocked coalition negotiations increase the likelihood of **prolonged political instability or fresh Israeli elections**.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cxr5g723j55ro?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks?traffic_source=rss"
-        }
-      ],
-      "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-norway-ousts-nobel-peace-prize-chair-jrgen-watne-frydnes-in-rare-mo-ceee74",
-      "category": "World",
-      "headline": "Norway Ousts Nobel Peace Prize Chair *Jørgen Watne Frydnes* in Rare Move",
-      "summary": "Norway's parliament has **removed Nobel Peace Prize committee chair *Jørgen Watne Frydnes*** in an unusual intervention that has alarmed defenders of the award. Critics warn the **ouster could undermine perceptions of the committee's political independence**.",
-      "why_it_matters": "Politicizing leadership of the Nobel committee risks **eroding global trust in one of the world's most prominent peace institutions**.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo?at_medium=RSS&at_campaign=rss"
-        }
-      ],
-      "sentiment": "slightly_negative",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-uae-exits-sudan-quad-alliance-amid-push-for-un-secretary-general-bi-25594d",
-      "category": "World",
-      "headline": "UAE Exits Sudan Quad Alliance Amid Push for UN Secretary-General Bid",
-      "summary": "The United Arab Emirates has **withdrawn from the four-nation Sudan Quad alliance** as it seeks to demonstrate support for a ceasefire and civilian rule. Diplomats say Abu Dhabi hopes the move will persuade the **UK to lift its veto on Emirati candidate *Lana Nusseibeh*** for UN Secretary-General.",
-      "why_it_matters": "The diplomatic shift underscores how **competition over top UN leadership** is intersecting with efforts to mediate Sudan's civil war.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "The Guardian World",
-          "url": "https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general"
-        }
-      ],
-      "sentiment": "neutral",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-canada-warns-public-websites-may-go-offline-after-ai-enabled-cybera-db920b",
-      "category": "Tech",
-      "headline": "Canada Warns Public Websites May Go Offline After AI-Enabled Cyberattack",
-      "summary": "Canadian officials warned that some **government websites may be taken offline** after detecting an intrusion into digital networks over recent weeks. Authorities linked the breach to a **surge in AI-enabled cyberattacks** targeting public infrastructure.",
-      "why_it_matters": "The incident highlights how **automated, AI-assisted intrusion tools** are lowering the barrier for disruptive attacks on state systems.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "The Guardian World",
-          "url": "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack"
+          "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
         }
       ],
       "sentiment": "negative",
       "continued_from_prior": false,
       "is_afternoon": false,
       "entities": []
+    },
+    {
+      "id": "story-senators-subpoena-nvidia-board-and-howard-lutnick-as-donald-trump-d-c260af",
+      "category": "Tech",
+      "headline": "Senators Subpoena Nvidia Board and *Howard Lutnick* as *Donald Trump* Defends *Jensen Huang*",
+      "summary": "Unsatisfied with Nvidia CEO *Jensen Huang*'s testimony on AI chip flows to China, **senators moved to subpoena Nvidia's board** and Commerce Secretary *Howard Lutnick* to examine export-control enforcement. President *Donald Trump* defended *Huang* on Friday, calling advanced chips **\"the most powerful weapon in the world\"**, while describing the *Lutnick* subpoena as \"somewhat insulting.\"",
+      "why_it_matters": "Escalating congressional subpoenas expose **growing rifts between White House industrial policy and Senate national-security oversight** over AI hardware exports.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/04/g-s1-157031/up-first-newsletter-jensen-huang-ai-encryption-syria-iran-us-israel-war"
+        },
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/administration/6259205-trump-lutnick-senate-subpoena-insulting/"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": true,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-ai-video-tools-reframe-real-footage-deepening-verification-challeng-848c7b",
+      "category": "Tech",
+      "headline": "AI Video Tools Reframe Real Footage, Deepening Verification Challenges",
+      "summary": "New generative video models can now **anchor synthetic scenes in genuine real-world footage** while rendering real people from fabricated camera angles. Researchers and media analysts warn the hybrid technique **makes manipulated clips far harder to distinguish from authentic recordings**.",
+      "why_it_matters": "Blending real camera captures with AI-synthesized perspectives **erodes traditional visual verification standards** for journalism, courts, and public discourse.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-u-s-economy-sheds-6-000-jobs-in-november-as-hiring-stalls-https-the-955705",
+      "category": "Economy",
+      "headline": "U.S. Economy Sheds 6,000 Jobs in November as Hiring Stalls",
+      "summary": "Bureau of Labor Statistics data released Friday showed **the U.S. economy lost 6,000 nonfarm jobs in November**, falling well short of consensus hiring forecasts. Although the **headline unemployment rate edged down from 4.1% to 4.0%**, flat payroll growth across major sectors signaled heightened employer caution.",
+      "why_it_matters": "Stalling job creation complicates the **Federal Reserve's upcoming interest-rate deliberations** and heightens concern over 2027 consumer momentum.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/business/6257618-us-november-jobs-data/"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-global-billionaire-ranks-top-3-000-as-combined-wealth-nears-20-tril-82a2cc",
+      "category": "Economy",
+      "headline": "Global Billionaire Ranks Top 3,000 as Combined Wealth Nears $20 Trillion",
+      "summary": "The global billionaire population **surpassed 3,000 for the first time in 2026**, according to Swiss bank UBS's annual wealth report. Combined fortunes **reached nearly $20 trillion**, reflecting sharp asset appreciation among technology and financial founders.",
+      "why_it_matters": "Expanding top-tier wealth concentration is **intensifying global tax and inequality debates** even as labor markets soften.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-five-killed-in-explosives-accident-at-russian-nuclear-research-cent-896d52",
+      "category": "World",
+      "headline": "Five Killed in Explosives Accident at Russian Nuclear Research Center in Sarov",
+      "summary": "Russian officials confirmed **five employees died in an explosives-related accident** at a key nuclear research facility in the closed city of Sarov. Authorities emphasized the non-nuclear industrial incident **posed no radiation danger to residents or the surrounding environment**.",
+      "why_it_matters": "Fatal accidents inside Russia's premier weapons-design complex highlight **strain across its defense-industrial base** amid ongoing wartime mobilization.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "very_negative",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-strait-of-hormuz-mine-strikes-and-beirut-clashes-widen-middle-east-3b46ba",
+      "category": "World",
+      "headline": "Strait of Hormuz Mine Strikes and Beirut Clashes Widen Middle East Escalation",
+      "summary": "Attacks intensified in the Strait of Hormuz as **Iran moved to challenge a U.S. shipping blockade with sea mines**, while **a grenade attack injured Lebanese soldiers during Hezbollah-backed protests** in Beirut. Meanwhile, the bodies of **four Syrian officers killed in Saudi Arabia—including Syria's naval commander—returned to Damascus** amid fears of a broader Gulf war.",
+      "why_it_matters": "Simultaneous maritime disruptions in Hormuz and internal unrest in Lebanon risk **turning localized proxy clashes into a wider regional conflict**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next?traffic_source=rss"
+        },
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/04/g-s1-157031/up-first-newsletter-jensen-huang-ai-encryption-syria-iran-us-israel-war"
+        }
+      ],
+      "sentiment": "very_negative",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-venezuelan-opposition-leader-edmundo-gonzalez-returns-home-from-exi-af8ae2",
+      "category": "World",
+      "headline": "Venezuelan Opposition Leader *Edmundo González* Returns Home From Exile",
+      "summary": "Retired diplomat *Edmundo González*, widely recognized internationally as the winner of Venezuela's disputed 2024 presidential election, **returned to Venezuela on Thursday after more than two years of exile in Spain**. *González* had fled the country in 2024 to avoid arrest after *Nicolás Maduro* claimed victory.",
+      "why_it_matters": "His homecoming injects **renewed momentum and political testing into Venezuela's post-2024 transition**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c3702117kdj5o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6064742/edmundo-gonzalez-venezuela-return"
+        },
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/04/edmundo-gonzalez-returns-exile-venezuela"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-baghdad-crowd-answers-muqtada-al-sadr-s-reform-prayer-call-backing-de774b",
+      "category": "World",
+      "headline": "Baghdad Crowd Answers *Muqtada al-Sadr*'s Reform Prayer Call Backing PM *Ali al-Zaidi*",
+      "summary": "Large crowds gathered in Baghdad after influential Shia cleric *Muqtada al-Sadr* **called for mass reform prayers** in support of Prime Minister *Ali al-Zaidi*. The show of street backing comes as *al-Zaidi*'s **anti-corruption campaign sparks political friction** among rival Iraqi factions.",
+      "why_it_matters": "*al-Sadr*'s public endorsement strengthens **Prime Minister *Ali al-Zaidi*'s domestic leverage** as Baghdad navigates institutional reform and regional instability.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/4/huge-crowd-answers-leader-sadrs-call-to-pray-for-reform-in-baghdad?traffic_source=rss"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-frozen-museum-bat-specimens-offer-clues-to-next-viral-spillover-htt-a706fa",
+      "category": "Science",
+      "headline": "Frozen Museum Bat Specimens Offer Clues to Next Viral Spillover",
+      "summary": "Researchers are turning to **frozen museum collections of bat tissues** to identify pathogens before they jump from wildlife to humans. Combining **archival specimen screening with targeted fieldwork** allows disease ecologists to trace coronavirus and spillover lineages across decades.",
+      "why_it_matters": "Tapping existing museum biobanks provides a **cost-effective early warning system for pandemic preparedness**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6062460/coronavirus-covid-bats-frozen"
+        }
+      ],
+      "sentiment": "slightly_positive",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
     }
   ],
   "markets": {
-    "narrative": "U.S. equities recovered from morning declines to finish mixed at the close, with the **S&P 500 (+0.06% to 7,405.98)** and **Nasdaq (+0.34% to 24,773.02)** edging higher while the **Dow (-0.20% to 51,156.87)** and **Russell 2000 (-0.09% to 2,778.70)** dipped slightly. **VIX eased to 18.46 (+0.44%)** and **10-year Treasury yields held at 5.08%**, even as **Bitcoin tumbled 10.31% to $52,795.99**, **WTI Crude fell 3.08% to $84.31**, and safe-haven **Gold rose 2.24% to $3,761.90**. Defensive sectors led gains—**Health Care (+1.69%)**, **Utilities (+1.39%)**, and **Cons. Staples (+1.27%)**—while mega-cap tech lagged, led lower by **Meta (-2.77%)**, **Microsoft (-2.09%)**, **Amazon (-1.52%)**, and **Nvidia (-1.46%)**.",
-    "regime_tag": "Mixed",
+    "narrative": "U.S. equities opened with sharp tech selling as **the Nasdaq dropped 2.06% to 24,261.50** and **the S&P 500 slipped 0.99% to 7,332.60**, weighed down by a **7.72% plunge in Nvidia ($138.95)** after Senate subpoenas and an unexpected **6,000-job November payroll contraction**. Value and defensive rotation lifted the **Dow (+0.09% to 51,201.00)** and **Russell 2000 (+0.34% to 2,788.10)** alongside **Health Care (+1.50%)** and **Materials (+0.94%)**, even as **Technology slumped 3.27%** and **VIX climbed 8.88% to 20.10**. Elsewhere, **10-year Treasury yields eased 1.18% to 5.02%**, **WTI Crude fell 2.50% to $82.25**, **Gold edged down 0.42% to $3,755.00**, and **Bitcoin slid 2.57% to $51,405.91**, keeping CNN's Fear & Greed Index in **Fear at 43.0**.",
+    "regime_tag": "Risk-Off",
     "watchlist": [
       {
         "symbol": "^GSPC",
         "name": "S&P 500",
         "group": "Equity",
-        "price": 7375.84,
-        "change_pct": -0.34,
-        "change_5d_pct": 2.69,
-        "change_30d_pct": -3.75,
+        "price": 7332.6,
+        "change_pct": -0.99,
+        "change_5d_pct": 0.48,
+        "change_30d_pct": -3.82,
         "sparkline_1d": [
-          7358.61,
-          7371.21,
-          7375.84
+          7352.07,
+          7335.1,
+          7332.6
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          7245.17,
-          7269.5,
-          7284.08,
           7320.93,
           7326.77,
           7340.36,
@@ -479,12 +336,16 @@
           7416.45,
           7417.92,
           7402.51,
-          7375.84
+          7376.37,
+          7399.75,
+          7410.15,
+          7398.55,
+          7391.77,
+          7398.64,
+          7406.41,
+          7332.6
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -506,10 +367,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          7663.43,
           7623.68,
           7676.77,
           7722.6,
@@ -538,10 +405,10 @@
           7344.73,
           7404.2,
           7401.26,
-          7374.81
+          7405.98,
+          7334.79
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -570,31 +437,29 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "^IXIC",
         "name": "Nasdaq",
         "group": "Equity",
-        "price": 24645.29,
-        "change_pct": -0.18,
-        "change_5d_pct": 4.49,
-        "change_30d_pct": -5.24,
+        "price": 24261.5,
+        "change_pct": -2.06,
+        "change_5d_pct": 0.55,
+        "change_30d_pct": -6.53,
         "sparkline_1d": [
-          24596.02,
-          24632.44,
-          24645.29
+          24406.79,
+          24293.94,
+          24261.5
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          23847.54,
-          23974.15,
-          24037.92,
           24306.42,
           24331.16,
           24429.17,
@@ -616,12 +481,16 @@
           24741.16,
           24766.74,
           24691.54,
-          24645.29
+          24669.92,
+          24783.13,
+          24807.18,
+          24748.71,
+          24698.92,
+          24746.94,
+          24780.21,
+          24261.5
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -643,10 +512,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          26008.86,
           25955.34,
           26169.38,
           26477.81,
@@ -675,10 +550,10 @@
           24479.21,
           24800.05,
           24689.01,
-          24645.29
+          24773.02,
+          24267.25
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -707,31 +582,29 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "^DJI",
         "name": "Dow Jones",
         "group": "Equity",
-        "price": 50969.38,
-        "change_pct": -0.56,
-        "change_5d_pct": 1.57,
-        "change_30d_pct": -3.59,
+        "price": 51201.0,
+        "change_pct": 0.09,
+        "change_5d_pct": 0.84,
+        "change_30d_pct": -1.94,
         "sparkline_1d": [
-          50818.04,
-          50928.01,
-          50969.38
+          51276.84,
+          51196.35,
+          51201.0
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          50564.66,
-          50679.04,
-          50764.52,
           50843.77,
           50810.69,
           50825.33,
@@ -753,12 +626,16 @@
           51324.48,
           51355.59,
           51266.32,
-          50969.53
+          50978.54,
+          51071.31,
+          51100.77,
+          51079.61,
+          51118.01,
+          51102.87,
+          51160.53,
+          51200.82
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -780,10 +657,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          52867.98,
           52215.16,
           52361.58,
           52377.57,
@@ -812,10 +695,10 @@
           50823.73,
           50935.33,
           51257.32,
-          50969.53
+          51156.87,
+          51199.01
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -844,29 +727,27 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "^RUT",
         "name": "Russell 2000",
         "group": "Equity",
-        "price": 2750.64,
-        "change_pct": -1.1,
-        "change_5d_pct": 1.72,
-        "change_30d_pct": -1.2,
+        "price": 2788.1,
+        "change_pct": 0.34,
+        "change_5d_pct": 1.37,
+        "change_30d_pct": 0.44,
         "sparkline_1d": [
-          2750.12,
-          2750.64
+          2789.46,
+          2788.1
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z"
         ],
         "sparkline_5d": [
-          2730.06,
-          2740.27,
-          2744.49,
           2741.39,
           2744.81,
           2750.63,
@@ -888,12 +769,16 @@
           2784.91,
           2788.84,
           2781.09,
-          2750.64
+          2774.8,
+          2774.26,
+          2779.28,
+          2777.97,
+          2775.25,
+          2777.02,
+          2778.9,
+          2788.1
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -915,10 +800,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          2784.03,
           2775.9,
           2786.42,
           2818.87,
@@ -947,10 +838,10 @@
           2751.26,
           2766.06,
           2781.24,
-          2750.64
+          2778.7,
+          2788.14
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -979,17 +870,18 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "^VIX",
         "name": "VIX",
         "group": "Volatility",
-        "price": 19.72,
-        "change_pct": 7.29,
-        "change_5d_pct": -26.42,
-        "change_30d_pct": 1.39,
+        "price": 20.1,
+        "change_pct": 8.88,
+        "change_5d_pct": -15.58,
+        "change_30d_pct": 9.3,
         "sparkline_1d": [
           19.73,
           19.72
@@ -1123,7 +1015,6 @@
           "2026-12-03T14:00:00Z"
         ],
         "sparkline_30d": [
-          19.45,
           18.39,
           17.52,
           16.91,
@@ -1152,10 +1043,10 @@
           21.96,
           19.26,
           18.38,
-          19.72
+          18.46,
+          20.1
         ],
         "sparkline_30d_times": [
-          "2026-10-23",
           "2026-10-26",
           "2026-10-27",
           "2026-10-28",
@@ -1184,37 +1075,35 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "^TNX",
         "name": "US 10Y Yield",
         "group": "Rates",
-        "price": 5.06,
-        "change_pct": -0.39,
-        "change_5d_pct": 4.33,
-        "change_30d_pct": 2.22,
+        "price": 5.02,
+        "change_pct": -1.18,
+        "change_5d_pct": 1.62,
+        "change_30d_pct": 0.6,
         "sparkline_1d": [
-          5.02,
           5.03,
+          5.04,
           5.05,
-          5.06,
-          5.06,
-          5.06
+          5.03,
+          5.04,
+          5.02
         ],
         "sparkline_1d_times": [
-          "2026-12-03T13:20:00Z",
-          "2026-12-03T13:35:00Z",
-          "2026-12-03T13:50:00Z",
-          "2026-12-03T14:05:00Z",
-          "2026-12-03T14:20:00Z",
-          "2026-12-03T14:35:00Z"
+          "2026-12-04T13:20:00Z",
+          "2026-12-04T13:35:00Z",
+          "2026-12-04T13:50:00Z",
+          "2026-12-04T14:05:00Z",
+          "2026-12-04T14:20:00Z",
+          "2026-12-04T14:35:00Z"
         ],
         "sparkline_5d": [
-          4.92,
-          4.93,
-          4.94,
           4.94,
           4.98,
           4.97,
@@ -1237,12 +1126,16 @@
           5.07,
           5.08,
           5.06,
-          5.06
+          5.06,
+          5.09,
+          5.1,
+          5.08,
+          5.07,
+          5.08,
+          5.03,
+          5.02
         ],
         "sparkline_5d_times": [
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
-          "2026-11-27T17:30:00Z",
           "2026-11-30T13:20:00Z",
           "2026-11-30T14:20:00Z",
           "2026-11-30T15:20:00Z",
@@ -1265,10 +1158,16 @@
           "2026-12-02T18:20:00Z",
           "2026-12-02T19:20:00Z",
           "2026-12-03T13:20:00Z",
-          "2026-12-03T14:20:00Z"
+          "2026-12-03T14:20:00Z",
+          "2026-12-03T15:20:00Z",
+          "2026-12-03T16:20:00Z",
+          "2026-12-03T17:20:00Z",
+          "2026-12-03T18:20:00Z",
+          "2026-12-03T19:20:00Z",
+          "2026-12-04T13:20:00Z",
+          "2026-12-04T14:20:00Z"
         ],
         "sparkline_30d": [
-          4.95,
           4.99,
           4.99,
           4.99,
@@ -1297,10 +1196,10 @@
           4.92,
           5.05,
           5.08,
-          5.06
+          5.08,
+          5.01
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -1329,17 +1228,18 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "CL=F",
         "name": "WTI Crude",
         "group": "Commodities",
-        "price": 84.8,
-        "change_pct": -2.52,
-        "change_5d_pct": 1.34,
-        "change_30d_pct": -14.75,
+        "price": 82.25,
+        "change_pct": -2.5,
+        "change_5d_pct": -1.0,
+        "change_30d_pct": -20.35,
         "sparkline_1d": [
           86.76,
           86.54,
@@ -1425,26 +1325,20 @@
           "2026-12-03T14:45:00Z"
         ],
         "sparkline_5d": [
-          83.22,
-          83.05,
-          83.49,
-          83.61,
-          84.02,
-          84.1,
           84.21,
           84.27,
           83.98,
           83.62,
           84.28,
           83.84,
-          83.41,
+          83.4,
           83.8,
           84.24,
-          84.0,
+          83.99,
           84.04,
           83.79,
           83.43,
-          82.99,
+          82.98,
           82.52,
           82.58,
           82.51,
@@ -1456,18 +1350,18 @@
           83.76,
           83.69,
           83.88,
-          83.52,
+          83.5,
           83.49,
           83.45,
           83.35,
           83.74,
           83.98,
-          85.02,
+          85.0,
           86.45,
           86.35,
-          86.17,
+          86.18,
           86.02,
-          86.36,
+          86.37,
           86.29,
           86.28,
           86.33,
@@ -1485,7 +1379,7 @@
           87.53,
           87.64,
           87.61,
-          87.17,
+          87.13,
           87.74,
           87.11,
           86.67,
@@ -1498,26 +1392,43 @@
           87.26,
           87.19,
           86.87,
-          87.01,
+          87.02,
           86.9,
           86.5,
           86.78,
           86.75,
           86.49,
-          85.77,
+          85.78,
           85.89,
           85.47,
           85.18,
           85.22,
-          84.8
+          84.66,
+          85.29,
+          86.03,
+          85.29,
+          84.49,
+          84.34,
+          84.23,
+          84.36,
+          84.4,
+          84.37,
+          84.32,
+          83.68,
+          83.65,
+          83.57,
+          83.85,
+          84.01,
+          83.49,
+          83.16,
+          82.87,
+          82.66,
+          82.28,
+          82.41,
+          82.54,
+          82.35
         ],
         "sparkline_5d_times": [
-          "2026-11-29T23:00:00Z",
-          "2026-11-30T00:00:00Z",
-          "2026-11-30T01:00:00Z",
-          "2026-11-30T02:00:00Z",
-          "2026-11-30T03:00:00Z",
-          "2026-11-30T04:00:00Z",
           "2026-11-30T05:00:00Z",
           "2026-11-30T06:00:00Z",
           "2026-11-30T07:00:00Z",
@@ -1596,10 +1507,32 @@
           "2026-12-03T11:00:00Z",
           "2026-12-03T12:00:00Z",
           "2026-12-03T13:00:00Z",
-          "2026-12-03T14:00:00Z"
+          "2026-12-03T14:00:00Z",
+          "2026-12-03T15:00:00Z",
+          "2026-12-03T16:00:00Z",
+          "2026-12-03T17:00:00Z",
+          "2026-12-03T18:00:00Z",
+          "2026-12-03T19:00:00Z",
+          "2026-12-03T20:00:00Z",
+          "2026-12-03T21:00:00Z",
+          "2026-12-03T23:00:00Z",
+          "2026-12-04T00:00:00Z",
+          "2026-12-04T01:00:00Z",
+          "2026-12-04T02:00:00Z",
+          "2026-12-04T03:00:00Z",
+          "2026-12-04T04:00:00Z",
+          "2026-12-04T05:00:00Z",
+          "2026-12-04T06:00:00Z",
+          "2026-12-04T07:00:00Z",
+          "2026-12-04T08:00:00Z",
+          "2026-12-04T09:00:00Z",
+          "2026-12-04T10:00:00Z",
+          "2026-12-04T11:00:00Z",
+          "2026-12-04T12:00:00Z",
+          "2026-12-04T13:00:00Z",
+          "2026-12-04T14:00:00Z"
         ],
         "sparkline_30d": [
-          99.47,
           103.27,
           101.76,
           99.9,
@@ -1628,10 +1561,10 @@
           82.4,
           86.41,
           86.99,
-          84.8
+          84.36,
+          82.25
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -1660,108 +1593,103 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "GC=F",
         "name": "Gold",
         "group": "Commodities",
-        "price": 3788.1,
-        "change_pct": 2.95,
-        "change_5d_pct": 7.14,
-        "change_30d_pct": -6.71,
+        "price": 3755.0,
+        "change_pct": -0.42,
+        "change_5d_pct": 3.17,
+        "change_30d_pct": -6.31,
         "sparkline_1d": [
+          3693.6,
+          3688.6,
+          3674.8,
+          3668.1,
+          3673.2,
+          3668.1,
+          3671.8,
+          3669.2,
+          3663.1,
+          3664.1,
+          3658.1,
+          3654.4,
+          3661.5,
+          3666.7,
+          3671.0,
+          3665.1,
+          3660.1,
+          3657.2,
+          3662.8,
+          3664.0,
+          3663.1,
+          3667.1,
+          3666.6,
+          3669.1,
+          3672.2,
           3676.5,
-          3671.4,
-          3676.0,
-          3675.3,
-          3677.3,
-          3690.4,
-          3707.6,
-          3707.3,
-          3694.0,
-          3692.0,
-          3688.8,
-          3689.6,
-          3683.2,
-          3681.4,
-          3680.4,
-          3677.1,
-          3683.0,
-          3690.1,
-          3699.6,
-          3724.3,
-          3740.7,
-          3744.4,
-          3750.0,
-          3761.8,
-          3767.9,
-          3762.7,
-          3759.5,
-          3763.5,
-          3754.4,
-          3775.3,
-          3780.2,
-          3780.5,
-          3798.6,
-          3794.0,
-          3787.5,
-          3775.3,
-          3766.9,
-          3776.9,
-          3783.2,
-          3788.1
+          3679.9,
+          3679.2,
+          3673.7,
+          3669.2,
+          3672.3,
+          3672.1,
+          3656.2,
+          3661.8,
+          3733.2,
+          3731.9,
+          3748.9,
+          3740.3,
+          3751.3,
+          3755.0
         ],
         "sparkline_1d_times": [
-          "2026-12-03T05:00:00Z",
-          "2026-12-03T05:15:00Z",
-          "2026-12-03T05:30:00Z",
-          "2026-12-03T05:45:00Z",
-          "2026-12-03T06:00:00Z",
-          "2026-12-03T06:15:00Z",
-          "2026-12-03T06:30:00Z",
-          "2026-12-03T06:45:00Z",
-          "2026-12-03T07:00:00Z",
-          "2026-12-03T07:15:00Z",
-          "2026-12-03T07:30:00Z",
-          "2026-12-03T07:45:00Z",
-          "2026-12-03T08:00:00Z",
-          "2026-12-03T08:15:00Z",
-          "2026-12-03T08:30:00Z",
-          "2026-12-03T08:45:00Z",
-          "2026-12-03T09:00:00Z",
-          "2026-12-03T09:15:00Z",
-          "2026-12-03T09:30:00Z",
-          "2026-12-03T09:45:00Z",
-          "2026-12-03T10:00:00Z",
-          "2026-12-03T10:15:00Z",
-          "2026-12-03T10:30:00Z",
-          "2026-12-03T10:45:00Z",
-          "2026-12-03T11:00:00Z",
-          "2026-12-03T11:15:00Z",
-          "2026-12-03T11:30:00Z",
-          "2026-12-03T11:45:00Z",
-          "2026-12-03T12:00:00Z",
-          "2026-12-03T12:15:00Z",
-          "2026-12-03T12:30:00Z",
-          "2026-12-03T12:45:00Z",
-          "2026-12-03T13:00:00Z",
-          "2026-12-03T13:15:00Z",
-          "2026-12-03T13:30:00Z",
-          "2026-12-03T13:45:00Z",
-          "2026-12-03T14:00:00Z",
-          "2026-12-03T14:15:00Z",
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z"
+          "2026-12-04T05:00:00Z",
+          "2026-12-04T05:15:00Z",
+          "2026-12-04T05:30:00Z",
+          "2026-12-04T05:45:00Z",
+          "2026-12-04T06:00:00Z",
+          "2026-12-04T06:15:00Z",
+          "2026-12-04T06:30:00Z",
+          "2026-12-04T06:45:00Z",
+          "2026-12-04T07:00:00Z",
+          "2026-12-04T07:15:00Z",
+          "2026-12-04T07:30:00Z",
+          "2026-12-04T07:45:00Z",
+          "2026-12-04T08:00:00Z",
+          "2026-12-04T08:15:00Z",
+          "2026-12-04T08:30:00Z",
+          "2026-12-04T08:45:00Z",
+          "2026-12-04T09:00:00Z",
+          "2026-12-04T09:15:00Z",
+          "2026-12-04T09:30:00Z",
+          "2026-12-04T09:45:00Z",
+          "2026-12-04T10:00:00Z",
+          "2026-12-04T10:15:00Z",
+          "2026-12-04T10:30:00Z",
+          "2026-12-04T10:45:00Z",
+          "2026-12-04T11:00:00Z",
+          "2026-12-04T11:15:00Z",
+          "2026-12-04T11:30:00Z",
+          "2026-12-04T11:45:00Z",
+          "2026-12-04T12:00:00Z",
+          "2026-12-04T12:15:00Z",
+          "2026-12-04T12:30:00Z",
+          "2026-12-04T12:45:00Z",
+          "2026-12-04T13:00:00Z",
+          "2026-12-04T13:15:00Z",
+          "2026-12-04T13:30:00Z",
+          "2026-12-04T13:45:00Z",
+          "2026-12-04T14:00:00Z",
+          "2026-12-04T14:15:00Z",
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z"
         ],
         "sparkline_5d": [
-          3720.4,
-          3717.4,
-          3699.3,
-          3693.0,
-          3690.9,
-          3700.7,
           3689.8,
           3684.8,
           3680.5,
@@ -1770,33 +1698,33 @@
           3689.1,
           3678.5,
           3672.6,
-          3653.2,
-          3680.0,
+          3653.0,
+          3679.8,
           3666.7,
           3657.1,
-          3669.3,
+          3669.1,
           3659.5,
-          3656.2,
-          3651.7,
+          3656.4,
+          3651.6,
           3653.2,
-          3644.8,
+          3644.7,
           3637.4,
           3616.8,
           3641.4,
           3666.6,
           3668.7,
-          3659.4,
+          3659.5,
           3672.3,
           3676.2,
           3674.7,
           3672.2,
           3679.4,
-          3686.2,
+          3685.8,
           3689.9,
           3669.8,
           3677.4,
-          3630.6,
-          3635.6,
+          3630.5,
+          3635.7,
           3622.0,
           3633.0,
           3641.5,
@@ -1808,12 +1736,12 @@
           3600.8,
           3611.9,
           3626.2,
-          3628.3,
+          3628.0,
           3632.8,
           3637.4,
           3650.1,
           3648.5,
-          3656.9,
+          3657.0,
           3659.4,
           3665.5,
           3686.3,
@@ -1827,28 +1755,45 @@
           3686.1,
           3667.3,
           3667.1,
-          3688.0,
+          3688.3,
           3698.8,
           3693.8,
           3678.0,
           3675.3,
           3707.3,
-          3689.6,
+          3689.1,
           3677.1,
           3724.3,
           3761.8,
-          3763.5,
+          3763.6,
           3780.5,
-          3775.3,
-          3788.1
+          3775.7,
+          3788.1,
+          3774.7,
+          3763.5,
+          3776.3,
+          3780.6,
+          3781.3,
+          3767.2,
+          3758.8,
+          3752.8,
+          3765.9,
+          3758.0,
+          3722.3,
+          3713.9,
+          3697.6,
+          3668.1,
+          3669.2,
+          3654.4,
+          3665.1,
+          3664.0,
+          3669.1,
+          3679.2,
+          3672.1,
+          3731.9,
+          3755.0
         ],
         "sparkline_5d_times": [
-          "2026-11-29T23:00:00Z",
-          "2026-11-30T00:00:00Z",
-          "2026-11-30T01:00:00Z",
-          "2026-11-30T02:00:00Z",
-          "2026-11-30T03:00:00Z",
-          "2026-11-30T04:00:00Z",
           "2026-11-30T05:00:00Z",
           "2026-11-30T06:00:00Z",
           "2026-11-30T07:00:00Z",
@@ -1927,10 +1872,32 @@
           "2026-12-03T11:00:00Z",
           "2026-12-03T12:00:00Z",
           "2026-12-03T13:00:00Z",
-          "2026-12-03T14:00:00Z"
+          "2026-12-03T14:00:00Z",
+          "2026-12-03T15:00:00Z",
+          "2026-12-03T16:00:00Z",
+          "2026-12-03T17:00:00Z",
+          "2026-12-03T18:00:00Z",
+          "2026-12-03T19:00:00Z",
+          "2026-12-03T20:00:00Z",
+          "2026-12-03T21:00:00Z",
+          "2026-12-03T23:00:00Z",
+          "2026-12-04T00:00:00Z",
+          "2026-12-04T01:00:00Z",
+          "2026-12-04T02:00:00Z",
+          "2026-12-04T03:00:00Z",
+          "2026-12-04T04:00:00Z",
+          "2026-12-04T05:00:00Z",
+          "2026-12-04T06:00:00Z",
+          "2026-12-04T07:00:00Z",
+          "2026-12-04T08:00:00Z",
+          "2026-12-04T09:00:00Z",
+          "2026-12-04T10:00:00Z",
+          "2026-12-04T11:00:00Z",
+          "2026-12-04T12:00:00Z",
+          "2026-12-04T13:00:00Z",
+          "2026-12-04T14:00:00Z"
         ],
         "sparkline_30d": [
-          4060.4,
           4007.9,
           4038.4,
           4074.6,
@@ -1959,10 +1926,10 @@
           3665.8,
           3627.7,
           3679.5,
-          3788.1
+          3770.9,
+          3751.7
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -1991,354 +1958,331 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "BTC-USD",
         "name": "Bitcoin",
         "group": "Crypto",
-        "price": 52753.22,
-        "change_pct": -10.39,
-        "change_5d_pct": -11.07,
-        "change_30d_pct": -34.39,
+        "price": 51405.91,
+        "change_pct": -2.57,
+        "change_5d_pct": -14.27,
+        "change_30d_pct": -32.31,
         "sparkline_1d": [
-          59255.59,
-          59392.21,
-          59303.98,
-          59638.32,
-          59658.56,
-          59530.48,
-          59707.2,
-          59684.06,
-          59352.32,
-          59397.9,
-          59439.46,
-          59491.73,
-          59397.92,
-          59367.08,
-          59405.21,
-          59336.59,
-          59638.38,
-          59702.02,
-          59705.06,
-          59733.31,
-          59678.38,
-          59691.98,
-          59598.36,
-          59575.24,
-          59454.42,
-          59405.29,
-          59123.37,
-          59091.73,
-          59335.19,
-          59190.53,
-          59200.1,
-          59135.62,
-          58954.01,
-          58936.49,
-          58961.83,
-          58857.66,
-          58982.72,
-          59127.32,
-          59172.13,
-          59189.28,
-          59092.19,
-          59295.34,
-          59465.17,
-          59452.32,
-          59428.54,
-          59331.39,
-          59274.83,
-          59235.64,
-          59312.73,
-          59255.07,
-          59287.7,
-          59291.45,
-          59213.73,
-          59123.24,
-          58827.44,
-          58617.67,
-          58556.49,
-          57443.92,
-          57357.37,
-          56744.2,
-          56360.26,
-          57262.86,
-          57086.38,
-          56925.66,
-          56555.13,
-          56190.93,
-          56152.25,
-          56053.15,
-          56066.74,
-          56001.12,
-          56132.03,
-          55794.96,
-          55813.46,
-          55279.43,
-          53884.68,
-          52895.26,
-          53731.53,
-          53439.64,
-          52913.2,
-          52806.52,
-          52854.97,
-          52846.65,
-          52814.33,
-          52392.65,
-          51190.44,
-          51763.76,
-          51485.57,
-          51288.38,
-          52152.82,
-          51726.24,
-          52099.54,
-          52378.34,
-          53096.46,
-          52713.51,
-          52704.29,
-          52729.46,
-          52753.22
+          52896.27,
+          53729.47,
+          54279.7,
+          54630.06,
+          54304.43,
+          54329.61,
+          54341.29,
+          53995.12,
+          53714.15,
+          53381.3,
+          53114.52,
+          52733.76,
+          51995.18,
+          51743.64,
+          52059.59,
+          51768.8,
+          51592.85,
+          51318.11,
+          51680.14,
+          51257.77,
+          53262.0,
+          52346.61,
+          51864.0,
+          52463.07,
+          52023.64,
+          54023.95,
+          53782.31,
+          53632.73,
+          53727.12,
+          54204.25,
+          53880.91,
+          53629.11,
+          53496.23,
+          52702.8,
+          52952.26,
+          52754.14,
+          52530.38,
+          53233.78,
+          53040.01,
+          52778.22,
+          53225.67,
+          53004.0,
+          52806.59,
+          52426.86,
+          52253.26,
+          52157.42,
+          51747.21,
+          51912.94,
+          52254.77,
+          52460.43,
+          52330.99,
+          51930.97,
+          51763.21,
+          52004.05,
+          51781.64,
+          51558.55,
+          51341.91,
+          51652.39,
+          51658.45,
+          51420.03,
+          51916.08,
+          51786.6,
+          52424.1,
+          51378.51,
+          50968.77,
+          51295.76,
+          51050.1,
+          50504.75,
+          50466.9,
+          50069.25,
+          50671.7,
+          51091.39,
+          50883.61,
+          50831.5,
+          50693.82,
+          50413.3,
+          50328.65,
+          51613.2,
+          51530.48,
+          51163.35,
+          51209.18,
+          50932.47,
+          51178.71,
+          51043.77,
+          51242.62,
+          52206.55,
+          52351.43,
+          51909.57,
+          51797.64,
+          51967.42,
+          52419.66,
+          51783.05,
+          51816.03,
+          51730.95,
+          51239.16,
+          51394.41,
+          51405.91
         ],
         "sparkline_1d_times": [
-          "2026-12-02T15:00:00Z",
-          "2026-12-02T15:15:00Z",
-          "2026-12-02T15:30:00Z",
-          "2026-12-02T15:45:00Z",
-          "2026-12-02T16:00:00Z",
-          "2026-12-02T16:15:00Z",
-          "2026-12-02T16:30:00Z",
-          "2026-12-02T16:45:00Z",
-          "2026-12-02T17:00:00Z",
-          "2026-12-02T17:15:00Z",
-          "2026-12-02T17:30:00Z",
-          "2026-12-02T17:45:00Z",
-          "2026-12-02T18:00:00Z",
-          "2026-12-02T18:15:00Z",
-          "2026-12-02T18:30:00Z",
-          "2026-12-02T18:45:00Z",
-          "2026-12-02T19:00:00Z",
-          "2026-12-02T19:15:00Z",
-          "2026-12-02T19:30:00Z",
-          "2026-12-02T19:45:00Z",
-          "2026-12-02T20:00:00Z",
-          "2026-12-02T20:15:00Z",
-          "2026-12-02T20:30:00Z",
-          "2026-12-02T20:45:00Z",
-          "2026-12-02T21:00:00Z",
-          "2026-12-02T21:15:00Z",
-          "2026-12-02T21:30:00Z",
-          "2026-12-02T21:45:00Z",
-          "2026-12-02T22:00:00Z",
-          "2026-12-02T22:15:00Z",
-          "2026-12-02T22:30:00Z",
-          "2026-12-02T22:45:00Z",
-          "2026-12-02T23:00:00Z",
-          "2026-12-02T23:15:00Z",
-          "2026-12-02T23:30:00Z",
-          "2026-12-02T23:45:00Z",
-          "2026-12-03T00:00:00Z",
-          "2026-12-03T00:15:00Z",
-          "2026-12-03T00:30:00Z",
-          "2026-12-03T00:45:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T01:15:00Z",
-          "2026-12-03T01:30:00Z",
-          "2026-12-03T01:45:00Z",
-          "2026-12-03T02:00:00Z",
-          "2026-12-03T02:15:00Z",
-          "2026-12-03T02:30:00Z",
-          "2026-12-03T02:45:00Z",
-          "2026-12-03T03:00:00Z",
-          "2026-12-03T03:15:00Z",
-          "2026-12-03T03:30:00Z",
-          "2026-12-03T03:45:00Z",
-          "2026-12-03T04:00:00Z",
-          "2026-12-03T04:15:00Z",
-          "2026-12-03T04:30:00Z",
-          "2026-12-03T04:45:00Z",
-          "2026-12-03T05:00:00Z",
-          "2026-12-03T05:15:00Z",
-          "2026-12-03T05:30:00Z",
-          "2026-12-03T05:45:00Z",
-          "2026-12-03T06:00:00Z",
-          "2026-12-03T06:15:00Z",
-          "2026-12-03T06:30:00Z",
-          "2026-12-03T06:45:00Z",
-          "2026-12-03T07:00:00Z",
-          "2026-12-03T07:15:00Z",
-          "2026-12-03T07:30:00Z",
-          "2026-12-03T07:45:00Z",
-          "2026-12-03T08:00:00Z",
-          "2026-12-03T08:15:00Z",
-          "2026-12-03T08:30:00Z",
-          "2026-12-03T08:45:00Z",
-          "2026-12-03T09:00:00Z",
-          "2026-12-03T09:15:00Z",
-          "2026-12-03T09:30:00Z",
-          "2026-12-03T09:45:00Z",
-          "2026-12-03T10:00:00Z",
-          "2026-12-03T10:15:00Z",
-          "2026-12-03T10:30:00Z",
-          "2026-12-03T10:45:00Z",
-          "2026-12-03T11:00:00Z",
-          "2026-12-03T11:15:00Z",
-          "2026-12-03T11:30:00Z",
-          "2026-12-03T11:45:00Z",
-          "2026-12-03T12:00:00Z",
-          "2026-12-03T12:15:00Z",
-          "2026-12-03T12:30:00Z",
-          "2026-12-03T12:45:00Z",
-          "2026-12-03T13:00:00Z",
-          "2026-12-03T13:15:00Z",
-          "2026-12-03T13:30:00Z",
-          "2026-12-03T13:45:00Z",
-          "2026-12-03T14:00:00Z",
-          "2026-12-03T14:15:00Z",
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-03T15:00:00Z",
+          "2026-12-03T15:15:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T15:45:00Z",
+          "2026-12-03T16:00:00Z",
+          "2026-12-03T16:15:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T16:45:00Z",
+          "2026-12-03T17:00:00Z",
+          "2026-12-03T17:15:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T17:45:00Z",
+          "2026-12-03T18:00:00Z",
+          "2026-12-03T18:15:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T18:45:00Z",
+          "2026-12-03T19:00:00Z",
+          "2026-12-03T19:15:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T19:45:00Z",
+          "2026-12-03T20:00:00Z",
+          "2026-12-03T20:15:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-03T20:45:00Z",
+          "2026-12-03T21:00:00Z",
+          "2026-12-03T21:15:00Z",
+          "2026-12-03T21:30:00Z",
+          "2026-12-03T21:45:00Z",
+          "2026-12-03T22:00:00Z",
+          "2026-12-03T22:15:00Z",
+          "2026-12-03T22:30:00Z",
+          "2026-12-03T22:45:00Z",
+          "2026-12-03T23:00:00Z",
+          "2026-12-03T23:15:00Z",
+          "2026-12-03T23:30:00Z",
+          "2026-12-03T23:45:00Z",
+          "2026-12-04T00:00:00Z",
+          "2026-12-04T00:15:00Z",
+          "2026-12-04T00:30:00Z",
+          "2026-12-04T00:45:00Z",
+          "2026-12-04T01:00:00Z",
+          "2026-12-04T01:15:00Z",
+          "2026-12-04T01:30:00Z",
+          "2026-12-04T01:45:00Z",
+          "2026-12-04T02:00:00Z",
+          "2026-12-04T02:15:00Z",
+          "2026-12-04T02:30:00Z",
+          "2026-12-04T02:45:00Z",
+          "2026-12-04T03:00:00Z",
+          "2026-12-04T03:15:00Z",
+          "2026-12-04T03:30:00Z",
+          "2026-12-04T03:45:00Z",
+          "2026-12-04T04:00:00Z",
+          "2026-12-04T04:15:00Z",
+          "2026-12-04T04:30:00Z",
+          "2026-12-04T04:45:00Z",
+          "2026-12-04T05:00:00Z",
+          "2026-12-04T05:15:00Z",
+          "2026-12-04T05:30:00Z",
+          "2026-12-04T05:45:00Z",
+          "2026-12-04T06:00:00Z",
+          "2026-12-04T06:15:00Z",
+          "2026-12-04T06:30:00Z",
+          "2026-12-04T06:45:00Z",
+          "2026-12-04T07:00:00Z",
+          "2026-12-04T07:15:00Z",
+          "2026-12-04T07:30:00Z",
+          "2026-12-04T07:45:00Z",
+          "2026-12-04T08:00:00Z",
+          "2026-12-04T08:15:00Z",
+          "2026-12-04T08:30:00Z",
+          "2026-12-04T08:45:00Z",
+          "2026-12-04T09:00:00Z",
+          "2026-12-04T09:15:00Z",
+          "2026-12-04T09:30:00Z",
+          "2026-12-04T09:45:00Z",
+          "2026-12-04T10:00:00Z",
+          "2026-12-04T10:15:00Z",
+          "2026-12-04T10:30:00Z",
+          "2026-12-04T10:45:00Z",
+          "2026-12-04T11:00:00Z",
+          "2026-12-04T11:15:00Z",
+          "2026-12-04T11:30:00Z",
+          "2026-12-04T11:45:00Z",
+          "2026-12-04T12:00:00Z",
+          "2026-12-04T12:15:00Z",
+          "2026-12-04T12:30:00Z",
+          "2026-12-04T12:45:00Z",
+          "2026-12-04T13:00:00Z",
+          "2026-12-04T13:15:00Z",
+          "2026-12-04T13:30:00Z",
+          "2026-12-04T13:45:00Z",
+          "2026-12-04T14:00:00Z",
+          "2026-12-04T14:15:00Z",
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          59184.12,
-          59180.7,
-          59291.48,
-          59238.63,
-          59270.08,
-          59514.07,
-          59402.84,
-          59314.89,
-          58665.91,
-          58583.15,
-          58445.55,
-          59032.55,
-          58894.26,
-          59618.68,
-          59860.31,
-          59912.02,
-          60039.5,
-          59996.04,
-          60569.97,
-          60390.28,
-          60162.09,
-          59427.89,
-          59319.99,
-          59938.79,
-          60123.64,
-          59846.44,
-          60351.78,
-          60358.29,
-          60253.83,
+          60120.98,
+          59850.8,
+          60351.77,
+          60357.76,
+          60253.84,
           60026.4,
           59987.12,
-          59633.31,
-          59484.4,
-          59194.0,
-          59614.2,
-          59294.77,
+          59621.06,
+          59484.56,
+          59196.43,
+          59614.19,
+          59297.75,
           59532.54,
-          59090.88,
-          59008.56,
-          58825.88,
-          58877.14,
-          58852.13,
-          58211.35,
-          58015.93,
-          58255.63,
-          58925.13,
-          59242.13,
-          59538.02,
-          59457.3,
-          59316.1,
-          60143.02,
+          59089.68,
+          59026.22,
+          58825.74,
+          58871.28,
+          58847.42,
+          58220.66,
+          58016.26,
+          58224.95,
+          58930.15,
+          59242.06,
+          59539.45,
+          59454.93,
+          59321.46,
+          60152.4,
           60490.62,
           60474.36,
-          60364.85,
-          60498.34,
+          60362.12,
+          60498.75,
           60624.63,
-          60828.77,
-          60892.21,
+          60831.41,
+          60892.19,
           61230.6,
-          61162.49,
+          61154.08,
           61143.07,
-          60583.02,
-          61041.33,
-          60972.09,
-          60660.57,
+          60583.04,
+          61030.12,
+          60971.88,
+          60655.34,
           60425.01,
           60701.11,
           60595.48,
-          60416.09,
-          60327.47,
-          59806.26,
-          59633.15,
-          59807.6,
-          59648.23,
-          59721.26,
+          60410.98,
+          60327.94,
+          59806.25,
+          59631.45,
+          59801.78,
+          59645.56,
+          59721.34,
           59787.05,
-          60061.28,
+          60073.47,
           59850.0,
-          59813.54,
-          60119.95,
-          60012.76,
-          59634.74,
-          59566.16,
+          59813.34,
+          60115.92,
+          60012.69,
+          59637.19,
+          59564.69,
           59955.42,
-          59945.39,
-          59773.11,
-          59538.35,
+          59950.0,
+          59772.27,
+          59541.23,
           59638.32,
           59684.06,
           59491.73,
-          59336.59,
-          59733.31,
-          59575.24,
-          59091.73,
-          59135.62,
-          58857.66,
-          59189.28,
+          59339.42,
+          59733.3,
+          59575.28,
+          59094.97,
+          59135.89,
+          58856.59,
+          59188.31,
           59452.32,
-          59235.64,
-          59291.45,
-          58617.67,
-          56744.2,
-          56925.66,
-          56053.15,
-          55794.96,
-          52895.26,
-          52806.52,
+          59235.37,
+          59297.85,
+          58611.37,
+          56732.49,
+          56925.65,
+          56075.88,
+          55798.75,
+          52927.59,
+          52786.82,
           52392.65,
           51288.38,
           52378.34,
-          52729.46,
-          52753.22
+          52734.17,
+          54630.06,
+          53995.12,
+          52733.76,
+          51768.8,
+          51257.77,
+          52463.07,
+          53632.73,
+          53629.11,
+          52754.14,
+          52778.22,
+          52426.86,
+          51912.94,
+          51930.97,
+          51558.55,
+          51420.03,
+          51378.51,
+          50504.75,
+          51091.39,
+          50413.3,
+          51163.35,
+          51043.77,
+          51909.57,
+          51783.05,
+          51394.41,
+          51414.97
         ],
         "sparkline_5d_times": [
-          "2026-11-29T00:00:00Z",
-          "2026-11-29T01:00:00Z",
-          "2026-11-29T02:00:00Z",
-          "2026-11-29T03:00:00Z",
-          "2026-11-29T04:00:00Z",
-          "2026-11-29T05:00:00Z",
-          "2026-11-29T06:00:00Z",
-          "2026-11-29T07:00:00Z",
-          "2026-11-29T08:00:00Z",
-          "2026-11-29T09:00:00Z",
-          "2026-11-29T10:00:00Z",
-          "2026-11-29T11:00:00Z",
-          "2026-11-29T12:00:00Z",
-          "2026-11-29T13:00:00Z",
-          "2026-11-29T14:00:00Z",
-          "2026-11-29T15:00:00Z",
-          "2026-11-29T16:00:00Z",
-          "2026-11-29T17:00:00Z",
-          "2026-11-29T18:00:00Z",
-          "2026-11-29T19:00:00Z",
-          "2026-11-29T20:00:00Z",
-          "2026-11-29T21:00:00Z",
-          "2026-11-29T22:00:00Z",
-          "2026-11-29T23:00:00Z",
           "2026-11-30T00:00:00Z",
           "2026-11-30T01:00:00Z",
           "2026-11-30T02:00:00Z",
@@ -2426,10 +2370,33 @@
           "2026-12-03T12:00:00Z",
           "2026-12-03T13:00:00Z",
           "2026-12-03T14:00:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-03T15:00:00Z",
+          "2026-12-03T16:00:00Z",
+          "2026-12-03T17:00:00Z",
+          "2026-12-03T18:00:00Z",
+          "2026-12-03T19:00:00Z",
+          "2026-12-03T20:00:00Z",
+          "2026-12-03T21:00:00Z",
+          "2026-12-03T22:00:00Z",
+          "2026-12-03T23:00:00Z",
+          "2026-12-04T00:00:00Z",
+          "2026-12-04T01:00:00Z",
+          "2026-12-04T02:00:00Z",
+          "2026-12-04T03:00:00Z",
+          "2026-12-04T04:00:00Z",
+          "2026-12-04T05:00:00Z",
+          "2026-12-04T06:00:00Z",
+          "2026-12-04T07:00:00Z",
+          "2026-12-04T08:00:00Z",
+          "2026-12-04T09:00:00Z",
+          "2026-12-04T10:00:00Z",
+          "2026-12-04T11:00:00Z",
+          "2026-12-04T12:00:00Z",
+          "2026-12-04T13:00:00Z",
+          "2026-12-04T14:00:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_30d": [
-          80405.29,
           75942.12,
           75746.93,
           75747.58,
@@ -2458,10 +2425,10 @@
           59535.66,
           59621.58,
           58867.99,
-          52753.22
+          52760.89,
+          51424.86
         ],
         "sparkline_30d_times": [
-          "2026-11-04",
           "2026-11-05",
           "2026-11-06",
           "2026-11-07",
@@ -2490,7 +2457,8 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       }
     ],
@@ -2499,24 +2467,21 @@
         "symbol": "AAPL",
         "name": "Apple",
         "group": "Big 7",
-        "price": 345.16,
-        "change_pct": -1.65,
-        "change_5d_pct": -2.93,
-        "change_30d_pct": -0.8,
+        "price": 349.14,
+        "change_pct": 0.66,
+        "change_5d_pct": -2.62,
+        "change_30d_pct": 0.48,
         "sparkline_1d": [
-          345.73,
-          344.83,
-          345.16
+          350.62,
+          348.98,
+          349.14
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          358.42,
-          356.93,
-          357.99,
           356.14,
           353.97,
           353.24,
@@ -2538,12 +2503,16 @@
           351.85,
           351.68,
           351.04,
-          345.16
+          346.16,
+          345.68,
+          345.78,
+          345.84,
+          346.15,
+          345.98,
+          346.77,
+          349.32
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -2565,10 +2534,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          347.96,
           347.47,
           343.65,
           346.84,
@@ -2597,10 +2572,10 @@
           354.0,
           351.19,
           350.95,
-          345.14
+          346.85,
+          349.36
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -2629,17 +2604,18 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "MSFT",
         "name": "Microsoft",
         "group": "Big 7",
-        "price": 468.97,
-        "change_pct": -1.59,
-        "change_5d_pct": -4.28,
-        "change_30d_pct": -9.83,
+        "price": 457.26,
+        "change_pct": -2.11,
+        "change_5d_pct": -7.22,
+        "change_30d_pct": -12.65,
         "sparkline_1d": [
           468.29,
           468.97
@@ -2703,7 +2679,6 @@
           "2026-12-03T14:30:00Z"
         ],
         "sparkline_30d": [
-          520.08,
           523.5,
           531.57,
           530.31,
@@ -2732,10 +2707,10 @@
           487.2,
           475.46,
           476.54,
-          469.73
+          467.11,
+          457.26
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -2764,31 +2739,29 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "GOOGL",
         "name": "Alphabet",
         "group": "Big 7",
-        "price": 290.46,
-        "change_pct": -0.4,
-        "change_5d_pct": 6.36,
-        "change_30d_pct": -10.41,
+        "price": 286.84,
+        "change_pct": -1.67,
+        "change_5d_pct": 4.32,
+        "change_30d_pct": -10.42,
         "sparkline_1d": [
-          289.9,
-          290.75,
-          290.46
+          291.36,
+          288.16,
+          286.84
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          270.84,
-          273.23,
-          273.71,
           286.73,
           289.54,
           291.38,
@@ -2810,12 +2783,16 @@
           292.22,
           291.91,
           291.76,
-          290.46
+          290.57,
+          290.79,
+          291.39,
+          290.8,
+          290.62,
+          291.08,
+          291.62,
+          286.86
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -2837,10 +2814,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          324.22,
           320.21,
           316.8,
           320.58,
@@ -2869,10 +2852,10 @@
           295.16,
           299.98,
           291.63,
-          290.46
+          291.71,
+          287.26
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -2901,31 +2884,29 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "AMZN",
         "name": "Amazon",
         "group": "Big 7",
-        "price": 257.6,
-        "change_pct": -1.86,
-        "change_5d_pct": 5.39,
-        "change_30d_pct": 2.88,
+        "price": 254.2,
+        "change_pct": -1.77,
+        "change_5d_pct": 0.03,
+        "change_30d_pct": 2.5,
         "sparkline_1d": [
-          256.92,
-          257.78,
-          257.6
+          257.65,
+          254.98,
+          254.2
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          251.28,
-          253.8,
-          254.78,
           257.55,
           256.22,
           256.48,
@@ -2947,12 +2928,16 @@
           261.17,
           261.81,
           262.56,
-          257.58
+          257.61,
+          258.32,
+          260.09,
+          259.29,
+          258.3,
+          258.5,
+          258.74,
+          254.2
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -2974,10 +2959,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          250.38,
           248.0,
           249.09,
           253.1,
@@ -3006,10 +2997,10 @@
           258.74,
           262.48,
           262.47,
-          257.6
+          258.78,
+          254.62
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -3038,17 +3029,18 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "NVDA",
         "name": "Nvidia",
         "group": "Big 7",
-        "price": 148.97,
-        "change_pct": -1.81,
-        "change_5d_pct": -0.22,
-        "change_30d_pct": -29.8,
+        "price": 138.95,
+        "change_pct": -7.72,
+        "change_5d_pct": -7.67,
+        "change_30d_pct": -34.13,
         "sparkline_1d": [
           148.68,
           149.11,
@@ -3114,7 +3106,6 @@
           "2026-12-03T14:30:00Z"
         ],
         "sparkline_30d": [
-          212.21,
           210.96,
           216.0,
           217.94,
@@ -3143,10 +3134,10 @@
           152.55,
           156.67,
           151.72,
-          149.01
+          150.57,
+          138.95
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -3175,31 +3166,29 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "META",
         "name": "Meta",
         "group": "Big 7",
-        "price": 630.6,
-        "change_pct": -2.43,
-        "change_5d_pct": 3.4,
-        "change_30d_pct": -2.81,
+        "price": 634.36,
+        "change_pct": 1.09,
+        "change_5d_pct": 0.86,
+        "change_30d_pct": -1.29,
         "sparkline_1d": [
-          631.67,
-          631.49,
-          630.6
+          640.35,
+          637.45,
+          634.36
         ],
         "sparkline_1d_times": [
-          "2026-12-03T14:30:00Z",
-          "2026-12-03T14:45:00Z",
-          "2026-12-03T15:00:00Z"
+          "2026-12-04T14:30:00Z",
+          "2026-12-04T14:45:00Z",
+          "2026-12-04T15:00:00Z"
         ],
         "sparkline_5d": [
-          630.7,
-          632.1,
-          629.49,
           629.75,
           626.31,
           630.18,
@@ -3221,12 +3210,16 @@
           640.9,
           645.9,
           646.52,
-          630.6
+          628.77,
+          634.0,
+          632.05,
+          629.72,
+          628.02,
+          629.87,
+          627.51,
+          634.27
         ],
         "sparkline_5d_times": [
-          "2026-11-27T14:30:00Z",
-          "2026-11-27T15:30:00Z",
-          "2026-11-27T16:30:00Z",
           "2026-11-30T14:30:00Z",
           "2026-11-30T15:30:00Z",
           "2026-11-30T16:30:00Z",
@@ -3248,10 +3241,16 @@
           "2026-12-02T18:30:00Z",
           "2026-12-02T19:30:00Z",
           "2026-12-02T20:30:00Z",
-          "2026-12-03T14:30:00Z"
+          "2026-12-03T14:30:00Z",
+          "2026-12-03T15:30:00Z",
+          "2026-12-03T16:30:00Z",
+          "2026-12-03T17:30:00Z",
+          "2026-12-03T18:30:00Z",
+          "2026-12-03T19:30:00Z",
+          "2026-12-03T20:30:00Z",
+          "2026-12-04T14:30:00Z"
         ],
         "sparkline_30d": [
-          648.85,
           642.62,
           630.56,
           620.19,
@@ -3280,10 +3279,10 @@
           633.47,
           647.97,
           646.3,
-          630.6
+          627.51,
+          635.5
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -3312,17 +3311,18 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       },
       {
         "symbol": "TSLA",
         "name": "Tesla",
         "group": "Big 7",
-        "price": 426.23,
-        "change_pct": 0.39,
-        "change_5d_pct": 12.12,
-        "change_30d_pct": 13.79,
+        "price": 411.97,
+        "change_pct": -3.01,
+        "change_5d_pct": 2.99,
+        "change_30d_pct": 10.68,
         "sparkline_1d": [
           421.0,
           425.8,
@@ -3388,7 +3388,6 @@
           "2026-12-03T14:30:00Z"
         ],
         "sparkline_30d": [
-          374.58,
           372.22,
           391.62,
           407.46,
@@ -3417,10 +3416,10 @@
           413.73,
           424.46,
           424.59,
-          426.23
+          424.76,
+          411.97
         ],
         "sparkline_30d_times": [
-          "2026-10-22",
           "2026-10-23",
           "2026-10-26",
           "2026-10-27",
@@ -3449,39 +3448,40 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ]
       }
     ],
     "fear_greed": {
-      "score": 47.5,
-      "rating": "Neutral",
-      "previous_close": 32.4,
-      "previous_1_week": 21.3,
-      "previous_1_month": 23.5,
-      "previous_1_year": 24.8
+      "score": 43.0,
+      "rating": "Fear",
+      "previous_close": 47.1,
+      "previous_1_week": 29.5,
+      "previous_1_month": 34.2,
+      "previous_1_year": 36.0
     },
     "sectors": [
       {
         "symbol": "XLK",
         "name": "Technology",
-        "change_pct": 0.88,
-        "change_5d_pct": 6.25,
-        "change_30d_pct": -9.22
+        "change_pct": -3.27,
+        "change_5d_pct": 0.92,
+        "change_30d_pct": -11.79
       },
       {
         "symbol": "XLF",
         "name": "Financials",
-        "change_pct": -1.57,
-        "change_5d_pct": -0.35,
-        "change_30d_pct": -0.6
+        "change_pct": 0.49,
+        "change_5d_pct": -0.49,
+        "change_30d_pct": 1.75
       },
       {
         "symbol": "XLV",
         "name": "Health Care",
-        "change_pct": -0.72,
-        "change_5d_pct": -0.64,
-        "change_30d_pct": 0.67
+        "change_pct": 1.5,
+        "change_5d_pct": 0.58,
+        "change_30d_pct": 3.34
       },
       {
         "symbol": "XLE",
@@ -3500,9 +3500,9 @@
       {
         "symbol": "XLY",
         "name": "Cons. Discret.",
-        "change_pct": -0.72,
-        "change_5d_pct": 2.55,
-        "change_30d_pct": 4.76
+        "change_pct": -0.32,
+        "change_5d_pct": 0.34,
+        "change_30d_pct": 6.44
       },
       {
         "symbol": "XLP",
@@ -3514,38 +3514,38 @@
       {
         "symbol": "XLU",
         "name": "Utilities",
-        "change_pct": 0.43,
-        "change_5d_pct": 2.48,
-        "change_30d_pct": 4.25
+        "change_pct": -0.07,
+        "change_5d_pct": 2.04,
+        "change_30d_pct": 4.84
       },
       {
         "symbol": "XLRE",
         "name": "Real Estate",
-        "change_pct": 0.05,
-        "change_5d_pct": -0.11,
-        "change_30d_pct": 3.03
+        "change_pct": 0.77,
+        "change_5d_pct": 0.2,
+        "change_30d_pct": 3.9
       },
       {
         "symbol": "XLB",
         "name": "Materials",
-        "change_pct": 0.87,
-        "change_5d_pct": 1.56,
-        "change_30d_pct": 0.62
+        "change_pct": 0.94,
+        "change_5d_pct": 1.04,
+        "change_30d_pct": 2.69
       },
       {
         "symbol": "XLC",
         "name": "Comm. Services",
-        "change_pct": -1.68,
-        "change_5d_pct": 3.16,
-        "change_30d_pct": 1.2
+        "change_pct": 0.57,
+        "change_5d_pct": 1.65,
+        "change_30d_pct": 3.54
       }
     ],
     "mentioned_quotes": [
       {
         "symbol": "ANT",
         "name": "Anthropic",
-        "price": 116.13,
-        "change_pct": 3.89,
+        "price": 112.1,
+        "change_pct": -7.39,
         "currency": "$",
         "aliases": [
           "Anthropic"
@@ -3554,7 +3554,7 @@
     ]
   },
   "conflicts": {
-    "overview": "Global conflict intensity remains **elevated across major theaters**, led by heavy Russian missile and drone barrages on Kyiv and escalating diplomatic and military strains in the Middle East. Meanwhile, **regional proxy clashes in Yemen and the Horn of Africa** continue to intersect with shifting Gulf alliances.",
+    "overview": "Global conflict pressure remains **elevated and escalating across major theaters**, led by heavy attrition in Ukraine and widening maritime and proxy confrontations across the Strait of Hormuz, Beirut, and the Red Sea. Compared with yesterday, **Iranian mine warfare, Lebanese unrest, and Darfur drone strikes** have heightened spillovers across critical energy and humanitarian corridors.",
     "theaters": [
       {
         "id": "ukraine",
@@ -3593,29 +3593,8 @@
           "2026-11-25",
           "2026-11-26"
         ],
-        "summary": "Russian forces **struck a shopping center in northern Kyiv, killing four**, as sustained drone and missile waves overwhelmed Ukrainian air defenses. Frontline assessments continue to highlight **intense Russian offensive pressure and Ukrainian manpower strains**.",
-        "timeline_events": [
-          {
-            "headline": "Russian Offensive Campaign Assessment, December 2, 2026 - Institute for the Study of War",
-            "source": "Institute for the Study of War",
-            "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUzl1bTJRaGw0bnl6NnlINndKYmN3bEdZa3BpOU84Uy1CeS1wMGdRVkN2cXVGUklzQ2o5aTJMSEFRUmVhMnJTVXFEWUQyU1Nhc2VCbHdYRWoyc3BpWTdZMDB1TTYwSkV3YnA3UENwZ0QyRmpEODlPaFBOUFNlSzRGVjlSai1LLUdnOFRMVEttQ1ZkSXZ3THg3NTdqVXlNcjJONVFHLWxicWVZcGc?oc=5"
-          },
-          {
-            "headline": "Does Putin Have Any Clue About the Real Ukrainian Frontline? - Center for European Policy Analysis (CEPA)",
-            "source": "Center for European Policy Analysis (CEPA)",
-            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUnFKelBYOUNMRy1TRHNxa0RwcFpYMlVsNlNmTzZMaHJ6TmJhLURlS0RGeWlhbUZ2cnpHUU5YanZjRFdYRE9uMk9oWDR0dFdhVzM1R0lGNWhueE9wcGZWLVN3SDBCRFRzdFpXN01ER3FWSjJkNVpzeU4xdXQxcldKNUVzLTdzQWJFbzRDRm1n?oc=5"
-          },
-          {
-            "headline": "Is Ukraine running out of soldiers to fight Russia? - DW.com",
-            "source": "DW.com",
-            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNG14U1RtSFIzdVd5U3IyMlppYUJxWnpUekJxaHJLVm9NWG1NN2gxWmJST1NvSVVfY0ZxLUk0blRVRmo5MTAzSkhHRy1wNDM3LXRVTWViSEhlRmtoZzVGR29UNUp2MUw4QzhPYkF2ZnAxc2FDOGhNQUhmWGVuby04TEpzV0c0bWxsaGNv?oc=5"
-          },
-          {
-            "headline": "Russian Offensive Campaign Assessment, December 1, 2026 - Institute for the Study of War",
-            "source": "Institute for the Study of War",
-            "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNWZULWVHaTgzR1BOSW5CN3V5RndxaHJNY1hfeGxnMUxXUkxrX3lPMWs2aWhMMTNYNk9aTDZVQlRjbm9XTXE5d0FyallUNVlHYUdrM25fZFVyT0s5SXZVNmI5R01rcDhZZlRSeGR3ZHF5NzNvRkgzU0x1YTROT2hxR0ZJZVVnZ2EzSjU3QlVnQXdwVmIxU0FDTWtDN2oyY2kzNU9GRmVBNG9UYWc?oc=5"
-          }
-        ]
+        "summary": "GDELT media intensity remained **sharply elevated at 688.0** as Ukrainian assessments estimated **Russia suffered 68,000 casualties in November** for 20 sq km of territory while Starshield restrictions hampered Ukrainian air defenses. Separately, **five workers died in an explosives incident at Russia's Sarov nuclear research center**, and Moscow summoned British and French ambassadors over an alleged plot both nations called fabricated.",
+        "timeline_events": []
       },
       {
         "id": "middle-east",
@@ -3623,11 +3602,8 @@
         "region": "Middle East",
         "status": "escalating",
         "trend_7d": "up",
-        "intensity_score": 245.0,
+        "intensity_score": 284.0,
         "intensity_series_14d": [
-          70.0,
-          174.0,
-          529.0,
           309.0,
           338.0,
           144.0,
@@ -3638,12 +3614,12 @@
           1357.0,
           1914.0,
           710.0,
-          245.0
+          373.0,
+          304.0,
+          174.0,
+          284.0
         ],
         "intensity_dates_14d": [
-          "2026-11-18",
-          "2026-11-19",
-          "2026-11-20",
           "2026-11-21",
           "2026-11-22",
           "2026-11-23",
@@ -3654,29 +3630,32 @@
           "2026-11-28",
           "2026-11-29",
           "2026-11-30",
-          "2026-12-01"
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
         ],
-        "summary": "UN investigators reported **likely war crimes by Israel and Hezbollah in Lebanon**, while torrential rains flooded Gaza shelters amid ongoing aid restrictions. Separately, **several Syrian soldiers were killed** during a joint naval military exercise in Saudi Arabia.",
+        "summary": "Theater intensity **rose to 284.0** as **Strait of Hormuz mine strikes** intensified Iran's push against a U.S. shipping blockade and a **grenade attack wounded Lebanese soldiers** amid Hezbollah-backed protests in Beirut. An Iranian delegation arrived to mediate between *Nabih Berri* and Hezbollah while a **U.S. general indicated 500 troops could deploy to Gaza within 60 days** and Damascus received the bodies of four Syrian officers killed in Saudi Arabia.",
         "timeline_events": [
           {
-            "headline": "Washington Post. . Journalist and author Kim Ghattas joins Jason Rezaian on this week’s episode of The Freedom Desk, talking about how violence in her native Lebanon shaped her path to…",
-            "source": "Facebook",
-            "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVjdpdHZINlp5N1EyS0VMWkxhYTRQeEpKZDUzX3BOcGhvN05xUU5ta2dXSVhrWUp1YVluVEl0VXBYUy1rU21aVWdrLU0wanRtcTYyU2hJNlI3QUYtNkFkbkxmRUx3a21kNGkyc29vT3ZiTmhMdWtRd0tDQVJqRmRIMjR6dmFIejZncmQtSzJqNE9uR0hHTU13MnVGY21MVlVfTlhSNjl6MVpTVVQ0a0lVV2JySXFaZ3pHRmJDb3FsbmQxU0R0MTRNS09DSlVUeHJZMEh4SEN5emtQTHlnZEE?oc=5"
+            "headline": "Trump claims military victory in Iran. But is the mission accomplished? ANALYSIS - ABC News - Breaking News, Latest News and Videos",
+            "source": "ABC News - Breaking News, Latest News and Videos",
+            "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWnZ4cllvVUNVMWJidExDVmVfQjI5V3k1WF9xakpiNlBDWnIwbThWREVBRTd5R2RRaS1QRXMwYnJWSGI4OURfX2N1MDlUOVJ2VDlCSnJvaDBmVkNobDZvb2FvdXZ5cDNXb3ZYOGpMdTVBa3luSGx5WmJVa3RYaGl3cVlYS2VIempuOXBLbll1anB3UlZtd1pqbWVVSHo2ejVVVG4weGZlcWtCUGlmR05YN0xB0gG3AUFVX3lxTFB5WDBGakw1MEdlVzRUN3pTMWIyLXBCek1RbTNRLWRidUt3aXFtbTA0TXJyTTJrOVJTQ2t5X3hMaFVESVh6NTlZYk1XNWJQVFRnV3NlM0tlRHhzRVotRTc1NFRrY2hGX3RrOEdQZVVIYzZ4aXNTaWViWFV1UFFSRzN0R19PWXdwZjVndEEzdXJrbHZiNS1mbXRiWkdYRmpYVDJfeGdqQXhzdTZ6SEw5ZWhxOVd6YzhiRQ?oc=5"
           },
           {
-            "headline": "U.N. accuses Israel of war crimes in Lebanon as Houthis kill dozens of Yemeni soldiers - CBS News",
-            "source": "CBS News",
-            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fc205UlFWb0JsQ3RoWFlzQ1RnZGNLMnVnWU8wbms2S2tUVmg3QnhLYlNqcThGLTM3Vm5CTkN0bzVQR21ac1RfZkE5cGRlcHlnRkxEc3lkeDA5M3RHc2gwTDZSeEZRYjdyZHVRU1c4VndTdTBlY2lzeDNiQQ?oc=5"
+            "headline": "Hezbollah’s Position is Eroding - Carnegie Endowment for International Peace",
+            "source": "Carnegie Endowment for International Peace",
+            "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV09oVHlVWU9ELVlrX2p2a2NZX3hpTl9oM1RSVWdsUHJJNW1ldE5xLWhES2tfNDJuZnFXdS10QU5EMWpSUGh0dG1la1Z6ZzVzZ2lNdFdDTzBuUGxyOW51UDRQMkRveHBvczM0bkN2QXBadWxySDNKZ3FMRnZKenJRMlZTNHYyaVJTZWJuRFVEeDlycnJVaVhiVmpKNUljMTVBYUZJ?oc=5"
           },
           {
-            "headline": "Everyone can break the Middle East, but who can rebuild it? - Al Jazeera",
-            "source": "Al Jazeera",
-            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeVdBVHRzMDluVHY4REM4ZzY3Rk54dGFsQVFLUWJVN054akNPdHFoU2daUzI3dmM2NlRJZDRoMXRUYVVPSUlEdnItSGJBZXo1T2Q4X1FBLWF4VzJsbGJBdnJ0R0dVeG1vZVpFRW5ld3ZINGFFQnZpVHotTTdEUjRRYUdReXhsVlUxbkJGRFViNHFYWkl6Q0lMQURVYm96ZW5pTFhLStIBqgFBVV95cUxPRUxzU1UwcUZ1NEx4X1RpSGU5VFNuTXUxN2VUbmx3a090NTUzd3JidXpYbmxTMUdzc1hTbFJTUU5veUhXVVl4MDNtYU5kS2VlenFGNm9IQlEwQ1R0WkkwanF5Wklhbzc2TnNQOXhRb0NXNjlLQWNFR3M0a3U4QXRCUlJlazFNMWhYU285WHo0Nl90UUFGZnpuRUl4a040d1c5VWExRFA1WnZEUQ?oc=5"
+            "headline": "Anti-government protesters gather across Lebanon in 'day of rage' called by Hezbollah - The Jerusalem Post",
+            "source": "The Jerusalem Post",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA2MVRETWR2eGZxbmpNbUVNUi01dkg1TU5saDhsWUJhZS1NYkdPV2Q3dGhVTFdOS1pBeE1na09EZ0I1WWJEZUl0Tk9IY0FnbVJkdl9zUWZLVjd5cFU2?oc=5"
           },
           {
-            "headline": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict - BBC",
-            "source": "BBC",
-            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA4NHdYQzRfaU9pQUh1WklIOGt3aGt6VVhsRXhmaUpnOEQzNi1HRjFiSlE0ZTF6MEdzV1YzTnN5YktTZ2ZReExiNUlFMXdVVURyN0s1LVFfMjhybm8?oc=5"
+            "headline": "Iran Says Tankers Violating Its Shipping Restrictions Hit Mines and Catch Fire in Strait of Hormuz - https://globalpost.com/",
+            "source": "https://globalpost.com/",
+            "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdjVtZ0FST2FuOEY5QXBTcnM0TFRNamM3UVFIbFFndndWNHBXY3c5VG9YaFdzaXdmT19iRHJQVUxzbjd2R0oxY3FzUml1dEpYNDd4aVJhM3BMNndBNUM4ekdheDM4RVVFVU0xd29qZS0tNnBpcjNYeVgtemxjRTdJaE0tQmx4SXdpOVBPWXVHR3hfRDFPbWdpZmQySGNXQURpWGRHdHUyQzFyZ2RJTmx3VjNJWGhBbnF0YlJPVHA2bFRoMEUwSGFzN3RB?oc=5"
           }
         ]
       },
@@ -3685,59 +3664,61 @@
         "name": "Indo-Pacific / Taiwan Strait",
         "region": "Asia-Pacific",
         "status": "elevated",
-        "trend_7d": "up",
-        "intensity_score": 98.0,
+        "trend_7d": "flat",
+        "intensity_score": 23.0,
         "intensity_series_14d": [
-          3.0,
-          12.0,
-          3.0,
-          5.0,
-          4.0,
-          6.0,
-          39.0,
           8.0,
           29.0,
           13.0,
           90.0,
           47.0,
-          98.0
+          111.0,
+          50.0,
+          76.0,
+          67.0,
+          94.0,
+          72.0,
+          47.0,
+          15.0,
+          23.0
         ],
         "intensity_dates_14d": [
-          "2026-11-13",
-          "2026-11-14",
-          "2026-11-15",
-          "2026-11-16",
-          "2026-11-18",
-          "2026-11-19",
-          "2026-11-20",
           "2026-11-21",
           "2026-11-22",
           "2026-11-23",
           "2026-11-24",
           "2026-11-25",
-          "2026-11-26"
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
         ],
-        "summary": "Regional tensions persist as **Beijing asserted claims over the Philippines' Batanes Islands** and Japanese analysts warned of potential **economic shocks ahead of a possible Taiwan crisis**. Meanwhile, a top Pentagon official stated the U.S. is **not pursuing the \"strangulation of China\"**.",
+        "summary": "Regional activity held steady at **23.0** after Beijing said **East China Sea air patrols** answered alleged Japanese provocations and reiterated sovereignty claims over the Batanes Islands. Meanwhile, a senior Pentagon official stated the **United States is not seeking China's strangulation**, and a South Korean court lowered former President *Yoon Suk Yeol*'s sentence over drone incursions.",
         "timeline_events": [
+          {
+            "headline": "China Says East China Sea Air Patrols Respond to ‘Japanese Provocations’ - The Defense Post",
+            "source": "The Defense Post",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQUnJyN2dkWm9JRm1RMjR5ZExXZHFMVlppSDJVRjRodUktTVIydnFRZ1E3dVhBSkFaQmhRTTJxTlJmdGNiMFk2N25qaWJCVUVmUWtIdkZ3Tk9qMUtIZC1pY0stQVJoc01wUTd4dWRVN0s0eXlyZlNvckRMTlRxQklla3NmNk7SAYQBQVVfeXFMUFJycjdnZFpvSUZtUTI0eWRMV2RxTFZaaUgyVUY0aHVJLU1SMnZxUWdRN3VYQUpBWkJoUU0ycU5SZnRjYjBZNjduamliQlVFZlFrSHZGd05PajFLSGQtaWNLLUFSaHNNcFE3eHVkVTdLNHl5cmZTb3JETE5UcUJJZWtzZjZO?oc=5"
+          },
+          {
+            "headline": "Beyond Arms Deals: Poland and South Korea’s Emerging Security Partnership - orfonline.org",
+            "source": "orfonline.org",
+            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRWF2Zmk3Qm1wSDU2REtXWkZiZUFGbUdyNXBrT3lpa1hZT1czMEVOU1FNeEx1djFqc3lhakQzTmdGcXFXTE05UVFIRDRLX2k0VXVibFVTLTRBRkNDS090X0dHM0VHV2t6VU1TN3FIXy05WC1UMktTcVVJSDdvRWZRTDdHY1lCTWh5dkxvMmtzSTZPNHFON2F3QnZISDJfU2dWR1o3OU5uQmZQNm9uYkhVNg?oc=5"
+          },
+          {
+            "headline": "Slowly but Surely Washington Drifts Away from Southeast Asia - Foreign Policy in Focus",
+            "source": "Foreign Policy in Focus",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZERWVDFHT0l6eFd4cGF4aFZHbGhYT2poNGM2UHg3YmdHX3YzbFpxQXJpQ0Rrc1ByVDg3M2dLd1FsMFlHckcya3JTN1hQV3FWdTJHSjJMWG0yd29HVzI4NU5iREtPYnlSTEZLTFQ4MExHMF9TNDZmR2JtdFZUNEJxX0EzLUo?oc=5"
+          },
           {
             "headline": "US is not pursuing 'strangulation of China', top Pentagon official says - The Korea Times",
             "source": "The Korea Times",
             "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdFVib3B5cEozeWw2SDJUck5sUEZ0bjNKYzdSM2lKa3RmYS1oVlgwMWJwR2JIN1V6dEVac2M0aEtrWkxHQk02UlVkRTUzdGNhOHBaQ0p4YUxNTkZTLWlpelRUWEE5RGxiZHpzempQVW1FNktTUjVVejJMUFNvY3JqNUl4MEpLcnI0UjJWLTBiR2c5ZmlSZDA0VXdHVmFrZTZXMmdHbWN6d2xpa1gzbjVXcE9R0gG3AUFVX3lxTE1ScEFMUWxDeWhJN003WE1IQjBmNHZ2Q0VCdm90SkQ0ejlJVmhMRzc1TWRuUmRvWUw3TWw3RVRQeVV3TnlESUY1UUZpUXV3WWxIajhNaWQ2NlhneDktQWdIQUVNWnN6aWR3YklpY0ZwWjhLM3F2eUhCTEVBWE1leVNDUnppWEJkZnJWX3FaMHRtSVQ3alY1RFpTWVZDRlV5blVGZUpramdJWV9hX1BTOHFtZVNEUTl0SQ?oc=5"
-          },
-          {
-            "headline": "China Claims Batanes Islands It Never Ruled - 조선일보",
-            "source": "조선일보",
-            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTEVicEdUcjFPTFR0cjdZOGdBTGQ4cXFmUUJ0ZEJMNHhjM1FvbElvR1Y5NDAzQzhaTzZ0N2F1TzJmY0tGOWozNkdQa2dsdFF2Ym4wOE0zZlp4RzdHUUk5dnljQWQwVWdtSzM1UUVjZ0VsX0F1RUtjLWVTd21sb3NLRXhsa3A?oc=5"
-          },
-          {
-            "headline": "America’s Taiwan strategy hinges on friendly Philippine politics - The Japan Times",
-            "source": "The Japan Times",
-            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPa2xNRURFYnpNc3JpQ3FySTExSzZwYjQyWGNCb3BRTjBPaTNuRzRsWFdYNmZnTEw4M0dnRElhZ2NIMHVva05FcTZ0NXNCcU54NlFDelBiaUxBVy1ReFlvQTVLNnNkWDdNODhkM3BDejNhUFo1ZjVzV1IzV0V6TlNvWm1jNlEzaURYUTB1Y0JOMkZrRmxhSlN2XzBrMXB2T1BXaC1WVg?oc=5"
-          },
-          {
-            "headline": "Japan on Edge Over 'Taiwan Crisis Next Year' Talk: Economic Shock Before Conflict - 파이낸셜뉴스",
-            "source": "파이낸셜뉴스",
-            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4yekpMVXZUbUVJbUhRbkRfYkVKbnVXQzJhWnE5cnNwQTVLQXNGcU5mcGNLci1SVmxaSGxWTld0bWplTjFwZlNKdFVvZUdvcWlxWF8zRWk4Vjc?oc=5"
           }
         ]
       },
@@ -3747,9 +3728,8 @@
         "region": "Africa",
         "status": "escalating",
         "trend_7d": "up",
-        "intensity_score": 16.0,
+        "intensity_score": 44.0,
         "intensity_series_14d": [
-          65.0,
           26.0,
           48.0,
           19.0,
@@ -3762,10 +3742,10 @@
           73.0,
           28.0,
           31.0,
-          16.0
+          23.0,
+          44.0
         ],
         "intensity_dates_14d": [
-          "2026-11-20",
           "2026-11-21",
           "2026-11-22",
           "2026-11-23",
@@ -3778,31 +3758,11 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ],
-        "summary": "The UAE **withdrew from the Sudan Quad alliance** amid diplomatic maneuvering at the UN, while **Yemen's southern separatists** sought an opening following reported Houthi strikes on Saudi-backed Yemeni forces. Separately, reports detailed **civilian casualties from covert UAE-U.S. drone strikes in Somalia**.",
-        "timeline_events": [
-          {
-            "headline": "How Djibouti became Saudi Arabia's anchor at Bab al-Mandab - The New Arab",
-            "source": "The New Arab",
-            "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY3RVYTZxZ1J6Y0VnNFE4Y3puVF9lNG8xNFl0OWpyZEt5cFg5ckt1RmFkM2RzZ3AtX00yb21idzdZU243SUJZWnd0LTA3bzJ3WjFZbW9FYUtGOElIVkdBeGF0YXctTkFUYUhfZHZKWHBGRjlxeW5aRHBXWm55RWNmQVRWWGpWSGZnUFA4MHhFOE7SAZYBQVVfeXFMTXVzbjE4aEc3RFFxUjlsU1Z0aUtPbzNkcjdvazVVeksxUEFLSll6N1MxVm4zUnVyYnlrS25MSmRhajdsX003V2t1YjVKSXBNcWV3VDNnYkZFNTl0YnY2NG5NcEVpblFuMUVodGZFcFB6bkZGQzNvY0NDU0pQUF9yTVM2TnpfSGJDTjNlUE5fOGhtZkRXamdB?oc=5"
-          },
-          {
-            "headline": "Yemen’s southern separatists see opening for resurgence after Houthi gains - Al Jazeera",
-            "source": "Al Jazeera",
-            "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONDBkMFVzR3dhNzN6dlJrdy1RT0xjaVpHX3htTDI4RjBDUFBoYkdheXdQUVp1MHZjYnBMWFRwOGRpMElXUGVlSGVwZnRIR3plUDFFRVVsc2MyR3dhejJlSFJqdGVwbk50TGpNd04ybkliR3ZDYmZ4SnMwWUthSTVVUEJlT1dYZkJpV2F4YWpHNFMzNjVMbkJ3c3hfQktDcHJLWGdqOFd3aWhEU1MzRktVWjEzOTI2RmxfRnZOWWwzbHrSAcYBQVVfeXFMTVp0czllNGVZQ3c3ODVaSGdwd3RsRlFJOXlfTDhvZWhKVmJWLU9iRjVUNXVOalhIcVhsd2JBaFJqRVNGaHRfa2xGYnFRXzFaeEhTTndvRFIxZy1OOG5raGJvMUtlS1M1UDVycWM3UXJ1OTlSYWI3anJTWXdzM3FZTzFSejNBbk1RSHhwN1dpMFpPWjlfQlhoSXBIMWN0UXJPTHphOXoxQ3UtXzdRaDhiLXRXWUQySGpIY1lUcFJlU3k1bzVKQUx3?oc=5"
-          },
-          {
-            "headline": "Houthi strike on Saudi Arabia reportedly kills 60 Yemeni soldiers - The Guardian",
-            "source": "The Guardian",
-            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUEdoMjRHSVVfalJ5UUNlQjkzaE41Y0ZxemcyLWk1R3J3OGVMakpUQV9rYVpvTU5BSF9kUENXLVgweVNsMXYtLVNEbk9rdHh1U2JtbHJ0MlpXZDY4Y0NsTVN3SmYxYmdNZmFVekNnYTZlODVaS29RRDFabnhTMEFuLW1LU0dvaUR6RUIwUXRBQVdQM2lLYjM2N0ExZHVsbXJacEphRWs3bDg?oc=5"
-          },
-          {
-            "headline": "Why haven’t the Houthis, Iran’s allies in Yemen, stepped into the war? - DD News",
-            "source": "DD News",
-            "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYzN3RGpmbjNPQzN6QmdlTW5ESEh5OXZlUG1abFRsc1c2dXpUZlVzaHBuam41cVFZUnNxWll1TjlXT0NzeUNyWTVBbGcyUXFmODhVa3d6eXdRTjVBUFlJQzUyamk4Z2tZaFhyMldFejB1T2VDNEMtclBvazdBR3pVNXY0LTJMZFFFMVhXdlJtYm1BdW85Y1E?oc=5"
-          }
-        ]
+        "summary": "Conflict signals **climbed to 44.0** following yesterday's UAE exit from the Sudan Quad alliance, with humanitarian group CARE reporting a **direct drone strike on its Nyala office in South Darfur** and U.S. senators urging an immediate ceasefire. Across the Red Sea corridor, **Houthi missile and drone threats against Saudi bases and shipping** continue to intersect with the wider Gulf escalation.",
+        "timeline_events": []
       },
       {
         "id": "sahel-global",
@@ -3810,9 +3770,8 @@
         "region": "Global Flashpoints",
         "status": "elevated",
         "trend_7d": "up",
-        "intensity_score": 3.0,
+        "intensity_score": 5.0,
         "intensity_series_14d": [
-          17.0,
           6.0,
           11.0,
           4.0,
@@ -3825,10 +3784,10 @@
           16.0,
           7.0,
           9.0,
-          3.0
+          3.0,
+          5.0
         ],
         "intensity_dates_14d": [
-          "2026-11-20",
           "2026-11-21",
           "2026-11-22",
           "2026-11-23",
@@ -3841,28 +3800,209 @@
           "2026-11-30",
           "2026-12-01",
           "2026-12-02",
-          "2026-12-03"
+          "2026-12-03",
+          "2026-12-04"
         ],
-        "summary": "Tracked conflict intensity ticked upward over the past week, though **no major new 24-hour flashpoints** emerged in the Sahel or Myanmar feeds. Humanitarian pressures and **displacement corridors across West and Central Africa** remain acute.",
+        "summary": "Flashpoint monitoring ticked **upward to 5.0** as fresh rebel advances in **eastern Democratic Republic of the Congo's South Kivu province** drove Burundi's largest three-day refugee influx in a year. Elsewhere, legal scrutiny intensified following the International Court of Justice's **genocide ruling against Myanmar's junta**, while Sahel insurgencies remain persistent.",
         "timeline_events": []
       }
     ]
   },
   "us_politics": {
-    "pulse_summary": "Washington's focus split between **Supreme Court oral arguments over state AR-15 bans** and a **unanimous Senate vote advancing a second *Jeffrey Epstein* transparency bill** to *Donald Trump*'s desk. Meanwhile, the administration unveiled **new school lunch sugar restrictions**, even as *Jensen Huang*'s Senate hearing and **ethics questions around cyber chief pick *Kirsten Davies*** drew sharp partisan scrutiny.",
+    "pulse_summary": "Washington is navigating **simultaneous institutional clashes over export controls, immigration detention, and post-election House margins** as weak November payroll data fuels debate over the economic outlook. Senate subpoenas targeting Nvidia and Commerce Secretary *Howard Lutnick* have sparked **rare friction between *Donald Trump* and Senate Republicans**, while federal courts and congressional recounts are reshaping key policy and partisan boundaries.",
     "prediction_markets": [
+      {
+        "question": "Will Chelsea Clinton win the 2028 Democratic presidential nomination?",
+        "yes_prob": 0.0125,
+        "delta_24h": 0.006,
+        "volume_usd": 1336128176.08,
+        "url": "https://polymarket.com/event/democratic-presidential-nominee-2028",
+        "source": "Polymarket",
+        "region": "us",
+        "history_30d": [
+          1.1,
+          1.1,
+          0.9,
+          0.9,
+          0.7,
+          0.7,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          1.1,
+          1.1,
+          1.0,
+          0.9,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.6,
+          0.6,
+          0.6,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.4,
+          0.4,
+          0.5,
+          0.5,
+          0.5,
+          0.8,
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.5,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          1.4,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          1.6,
+          1.3,
+          1.3,
+          1.2,
+          1.2,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.4,
+          0.9,
+          0.7,
+          1.2
+        ],
+        "history_dates_30d": [
+          "2026-11-05T00:00Z",
+          "2026-11-05T08:00Z",
+          "2026-11-05T16:00Z",
+          "2026-11-06T00:00Z",
+          "2026-11-06T08:00Z",
+          "2026-11-06T16:00Z",
+          "2026-11-07T00:00Z",
+          "2026-11-07T08:00Z",
+          "2026-11-07T16:00Z",
+          "2026-11-08T00:00Z",
+          "2026-11-08T08:00Z",
+          "2026-11-08T16:00Z",
+          "2026-11-09T00:00Z",
+          "2026-11-09T08:00Z",
+          "2026-11-09T16:00Z",
+          "2026-11-10T00:00Z",
+          "2026-11-10T08:00Z",
+          "2026-11-10T16:00Z",
+          "2026-11-11T00:00Z",
+          "2026-11-11T08:00Z",
+          "2026-11-11T16:00Z",
+          "2026-11-12T00:00Z",
+          "2026-11-12T08:00Z",
+          "2026-11-12T16:00Z",
+          "2026-11-13T00:00Z",
+          "2026-11-13T08:00Z",
+          "2026-11-13T16:00Z",
+          "2026-11-14T00:00Z",
+          "2026-11-14T08:00Z",
+          "2026-11-14T16:00Z",
+          "2026-11-15T08:00Z",
+          "2026-11-15T16:00Z",
+          "2026-11-16T00:00Z",
+          "2026-11-16T08:00Z",
+          "2026-11-16T16:00Z",
+          "2026-11-17T00:00Z",
+          "2026-11-17T08:00Z",
+          "2026-11-17T16:00Z",
+          "2026-11-18T00:00Z",
+          "2026-11-18T08:00Z",
+          "2026-11-18T16:00Z",
+          "2026-11-19T00:00Z",
+          "2026-11-19T08:00Z",
+          "2026-11-19T16:00Z",
+          "2026-11-20T00:00Z",
+          "2026-11-20T08:00Z",
+          "2026-11-20T16:00Z",
+          "2026-11-21T00:00Z",
+          "2026-11-21T08:00Z",
+          "2026-11-21T16:00Z",
+          "2026-11-22T00:00Z",
+          "2026-11-22T08:00Z",
+          "2026-11-22T16:00Z",
+          "2026-11-23T00:00Z",
+          "2026-11-23T08:00Z",
+          "2026-11-23T16:00Z",
+          "2026-11-24T00:00Z",
+          "2026-11-24T08:00Z",
+          "2026-11-24T16:00Z",
+          "2026-11-25T00:00Z",
+          "2026-11-25T08:00Z",
+          "2026-11-25T16:00Z",
+          "2026-11-26T00:00Z",
+          "2026-11-26T08:00Z",
+          "2026-11-26T16:00Z",
+          "2026-11-27T00:00Z",
+          "2026-11-27T08:00Z",
+          "2026-11-27T16:00Z",
+          "2026-11-28T00:00Z",
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z",
+          "2026-11-29T16:00Z",
+          "2026-11-30T08:00Z",
+          "2026-11-30T16:00Z",
+          "2026-12-01T00:00Z",
+          "2026-12-01T08:00Z",
+          "2026-12-01T16:00Z",
+          "2026-12-02T00:00Z",
+          "2026-12-02T08:00Z",
+          "2026-12-02T16:00Z",
+          "2026-12-03T00:00Z",
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
+        ]
+      },
       {
         "question": "Will JD Vance win the 2028 US Presidential Election?",
         "yes_prob": 0.1005,
         "delta_24h": 0.0,
-        "volume_usd": 749003123.31,
+        "volume_usd": 749461042.02,
         "url": "https://polymarket.com/event/presidential-election-winner-2028",
         "source": "Polymarket",
         "region": "us",
         "history_30d": [
-          17.7,
-          13.2,
-          15.2,
           17.1,
           16.7,
           16.6,
@@ -3945,12 +4085,11 @@
           10.0,
           10.1,
           10.1,
+          10.1,
+          10.1,
           10.1
         ],
         "history_dates_30d": [
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
-          "2026-11-04T16:00Z",
           "2026-11-05T00:00Z",
           "2026-11-05T08:00Z",
           "2026-11-05T16:00Z",
@@ -4033,206 +4172,20 @@
           "2026-12-02T08:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
-        ]
-      },
-      {
-        "question": "Will Raphael Warnock win the 2028 Democratic presidential nomination?",
-        "yes_prob": 0.033,
-        "delta_24h": 0.0005,
-        "volume_usd": 1335689582.52,
-        "url": "https://polymarket.com/event/democratic-presidential-nominee-2028",
-        "source": "Polymarket",
-        "region": "us",
-        "history_30d": [
-          2.9,
-          2.3,
-          2.1,
-          2.6,
-          2.9,
-          2.1,
-          2.4,
-          2.3,
-          2.2,
-          2.5,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.0,
-          3.8,
-          3.8,
-          3.5,
-          3.8,
-          3.5,
-          3.5,
-          3.6,
-          3.4,
-          3.5,
-          3.4,
-          3.2,
-          3.2,
-          3.2,
-          3.2,
-          3.1,
-          3.1,
-          3.1,
-          3.2,
-          3.2,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.4,
-          3.2,
-          3.2,
-          3.2,
-          3.2,
-          3.2,
-          3.2,
-          3.5,
-          3.5,
-          3.9,
-          4.0,
-          3.9,
-          3.9,
-          3.9,
-          3.9,
-          4.0,
-          3.9,
-          3.9,
-          3.9,
-          3.9,
-          3.9,
-          3.9,
-          3.9,
-          3.9,
-          3.5,
-          3.5,
-          3.5,
-          3.5,
-          3.5,
-          3.5,
-          3.6,
-          3.6,
-          3.6,
-          3.5,
-          3.1,
-          3.1,
-          3.1,
-          3.1,
-          3.0,
-          3.2,
-          3.2,
-          3.3,
-          3.3
-        ],
-        "history_dates_30d": [
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
-          "2026-11-04T16:00Z",
-          "2026-11-05T00:00Z",
-          "2026-11-05T08:00Z",
-          "2026-11-05T16:00Z",
-          "2026-11-06T00:00Z",
-          "2026-11-06T08:00Z",
-          "2026-11-06T16:00Z",
-          "2026-11-07T00:00Z",
-          "2026-11-07T08:00Z",
-          "2026-11-07T16:00Z",
-          "2026-11-08T00:00Z",
-          "2026-11-08T08:00Z",
-          "2026-11-08T16:00Z",
-          "2026-11-09T00:00Z",
-          "2026-11-09T08:00Z",
-          "2026-11-09T16:00Z",
-          "2026-11-10T00:00Z",
-          "2026-11-10T08:00Z",
-          "2026-11-10T16:00Z",
-          "2026-11-11T00:00Z",
-          "2026-11-11T08:00Z",
-          "2026-11-11T16:00Z",
-          "2026-11-12T00:00Z",
-          "2026-11-12T08:00Z",
-          "2026-11-12T16:00Z",
-          "2026-11-13T00:00Z",
-          "2026-11-13T08:00Z",
-          "2026-11-13T16:00Z",
-          "2026-11-14T00:00Z",
-          "2026-11-14T08:00Z",
-          "2026-11-14T16:00Z",
-          "2026-11-15T08:00Z",
-          "2026-11-15T16:00Z",
-          "2026-11-16T00:00Z",
-          "2026-11-16T08:00Z",
-          "2026-11-16T16:00Z",
-          "2026-11-17T00:00Z",
-          "2026-11-17T08:00Z",
-          "2026-11-17T16:00Z",
-          "2026-11-18T00:00Z",
-          "2026-11-18T08:00Z",
-          "2026-11-18T16:00Z",
-          "2026-11-19T00:00Z",
-          "2026-11-19T08:00Z",
-          "2026-11-19T16:00Z",
-          "2026-11-20T00:00Z",
-          "2026-11-20T08:00Z",
-          "2026-11-20T16:00Z",
-          "2026-11-21T00:00Z",
-          "2026-11-21T08:00Z",
-          "2026-11-21T16:00Z",
-          "2026-11-22T00:00Z",
-          "2026-11-22T08:00Z",
-          "2026-11-22T16:00Z",
-          "2026-11-23T00:00Z",
-          "2026-11-23T08:00Z",
-          "2026-11-23T16:00Z",
-          "2026-11-24T00:00Z",
-          "2026-11-24T08:00Z",
-          "2026-11-24T16:00Z",
-          "2026-11-25T00:00Z",
-          "2026-11-25T08:00Z",
-          "2026-11-25T16:00Z",
-          "2026-11-26T00:00Z",
-          "2026-11-26T08:00Z",
-          "2026-11-26T16:00Z",
-          "2026-11-27T00:00Z",
-          "2026-11-27T08:00Z",
-          "2026-11-27T16:00Z",
-          "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z",
-          "2026-11-29T00:00Z",
-          "2026-11-29T08:00Z",
-          "2026-11-29T16:00Z",
-          "2026-11-30T08:00Z",
-          "2026-11-30T16:00Z",
-          "2026-12-01T00:00Z",
-          "2026-12-01T08:00Z",
-          "2026-12-01T16:00Z",
-          "2026-12-02T00:00Z",
-          "2026-12-02T08:00Z",
-          "2026-12-02T16:00Z",
-          "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
         ]
       },
       {
         "question": "Will Ted Cruz win the 2028 Republican presidential nomination?",
         "yes_prob": 0.0285,
         "delta_24h": 0.0,
-        "volume_usd": 746659709.67,
+        "volume_usd": 746917856.49,
         "url": "https://polymarket.com/event/republican-presidential-nominee-2028",
         "source": "Polymarket",
         "region": "us",
         "history_30d": [
-          2.5,
-          2.5,
-          2.5,
           2.1,
           2.5,
           2.5,
@@ -4273,6 +4226,8 @@
           3.1,
           3.1,
           3.0,
+          2.9,
+          2.9,
           2.9,
           2.9,
           2.9,
@@ -4318,9 +4273,6 @@
           2.9
         ],
         "history_dates_30d": [
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
-          "2026-11-04T16:00Z",
           "2026-11-05T00:00Z",
           "2026-11-05T08:00Z",
           "2026-11-05T16:00Z",
@@ -4403,22 +4355,21 @@
           "2026-12-02T08:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
         ]
       },
       {
         "question": "Will Nick Fuentes become President of the United States before 2045?",
         "yes_prob": 0.2,
-        "delta_24h": 0.02,
+        "delta_24h": 0.0,
         "volume_usd": 60663.77,
         "url": "https://kalshi.com/markets/kxpersonpresfuentes",
         "source": "Kalshi",
         "region": "us",
         "history_30d": [
           22.0,
-          22.0,
-          22.0,
-          22.0,
           19.0,
           19.0,
           21.0,
@@ -4494,14 +4445,13 @@
           18.0,
           18.0,
           18.0,
+          20.0,
+          20.0,
           20.0,
           20.0,
           20.0
         ],
         "history_dates_30d": [
-          "2026-11-03T16:00Z",
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
           "2026-11-04T16:00Z",
           "2026-11-05T00:00Z",
           "2026-11-05T08:00Z",
@@ -4580,7 +4530,9 @@
           "2026-12-02T00:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-04T00:00Z",
+          "2026-12-04T08:00Z"
         ]
       },
       {
@@ -4592,9 +4544,6 @@
         "source": "Kalshi",
         "region": "us",
         "history_30d": [
-          12.0,
-          12.0,
-          15.0,
           13.0,
           15.0,
           15.0,
@@ -4670,15 +4619,14 @@
           13.0,
           13.0,
           13.0,
+          12.0,
+          12.0,
           12.0,
           12.0,
           12.0,
           12.0
         ],
         "history_dates_30d": [
-          "2026-11-03T16:00Z",
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
           "2026-11-04T16:00Z",
           "2026-11-05T00:00Z",
           "2026-11-05T08:00Z",
@@ -4757,7 +4705,9 @@
           "2026-12-02T00:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T00:00Z"
         ]
       },
       {
@@ -4819,6 +4769,9 @@
           46.0,
           46.0,
           46.0,
+          46.0,
+          46.0,
+          46.0,
           46.0
         ],
         "history_dates_30d": [
@@ -4872,206 +4825,21 @@
           "2026-12-02T08:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
-        ]
-      },
-      {
-        "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
-        "yes_prob": 0.0905,
-        "delta_24h": 0.0025,
-        "volume_usd": 100885073.46,
-        "url": "https://polymarket.com/event/who-will-be-the-next-prime-minister-of-israel-after-the-next-election",
-        "source": "Polymarket",
-        "region": "global",
-        "history_30d": [
-          35.4,
-          28.8,
-          28.7,
-          30.6,
-          28.1,
-          30.0,
-          23.6,
-          23.5,
-          20.5,
-          20.5,
-          20.8,
-          21.2,
-          19.5,
-          18.9,
-          17.9,
-          20.2,
-          19.4,
-          26.7,
-          26.2,
-          22.9,
-          23.4,
-          24.3,
-          23.5,
-          23.2,
-          22.9,
-          22.9,
-          21.4,
-          21.7,
-          20.0,
-          20.7,
-          20.9,
-          20.2,
-          20.3,
-          17.9,
-          20.3,
-          19.5,
-          20.2,
-          20.2,
-          19.7,
-          20.1,
-          23.3,
-          24.6,
-          23.5,
-          23.5,
-          22.8,
-          23.2,
-          24.1,
-          23.0,
-          21.2,
-          19.8,
-          19.8,
-          19.8,
-          20.3,
-          20.5,
-          22.2,
-          24.6,
-          30.4,
-          28.3,
-          27.9,
-          24.3,
-          24.1,
-          23.8,
-          24.2,
-          19.4,
-          20.5,
-          19.2,
-          18.4,
-          15.2,
-          11.5,
-          13.9,
-          11.8,
-          11.1,
-          14.4,
-          8.5,
-          8.2,
-          7.2,
-          8.2,
-          7.5,
-          8.2,
-          8.2,
-          5.3,
-          6.5,
-          6.6,
-          10.3,
-          17.1,
-          9.0
-        ],
-        "history_dates_30d": [
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
-          "2026-11-04T16:00Z",
-          "2026-11-05T00:00Z",
-          "2026-11-05T08:00Z",
-          "2026-11-05T16:00Z",
-          "2026-11-06T00:00Z",
-          "2026-11-06T08:00Z",
-          "2026-11-06T16:00Z",
-          "2026-11-07T00:00Z",
-          "2026-11-07T08:00Z",
-          "2026-11-07T16:00Z",
-          "2026-11-08T00:00Z",
-          "2026-11-08T08:00Z",
-          "2026-11-08T16:00Z",
-          "2026-11-09T00:00Z",
-          "2026-11-09T08:00Z",
-          "2026-11-09T16:00Z",
-          "2026-11-10T00:00Z",
-          "2026-11-10T08:00Z",
-          "2026-11-10T16:00Z",
-          "2026-11-11T00:00Z",
-          "2026-11-11T08:00Z",
-          "2026-11-11T16:00Z",
-          "2026-11-12T00:00Z",
-          "2026-11-12T08:00Z",
-          "2026-11-12T16:00Z",
-          "2026-11-13T00:00Z",
-          "2026-11-13T08:00Z",
-          "2026-11-13T16:00Z",
-          "2026-11-14T00:00Z",
-          "2026-11-14T08:00Z",
-          "2026-11-14T16:00Z",
-          "2026-11-15T08:00Z",
-          "2026-11-15T16:00Z",
-          "2026-11-16T00:00Z",
-          "2026-11-16T08:00Z",
-          "2026-11-16T16:00Z",
-          "2026-11-17T00:00Z",
-          "2026-11-17T08:00Z",
-          "2026-11-17T16:00Z",
-          "2026-11-18T00:00Z",
-          "2026-11-18T08:00Z",
-          "2026-11-18T16:00Z",
-          "2026-11-19T00:00Z",
-          "2026-11-19T08:00Z",
-          "2026-11-19T16:00Z",
-          "2026-11-20T00:00Z",
-          "2026-11-20T08:00Z",
-          "2026-11-20T16:00Z",
-          "2026-11-21T00:00Z",
-          "2026-11-21T08:00Z",
-          "2026-11-21T16:00Z",
-          "2026-11-22T00:00Z",
-          "2026-11-22T08:00Z",
-          "2026-11-22T16:00Z",
-          "2026-11-23T00:00Z",
-          "2026-11-23T08:00Z",
-          "2026-11-23T16:00Z",
-          "2026-11-24T00:00Z",
-          "2026-11-24T08:00Z",
-          "2026-11-24T16:00Z",
-          "2026-11-25T00:00Z",
-          "2026-11-25T08:00Z",
-          "2026-11-25T16:00Z",
-          "2026-11-26T00:00Z",
-          "2026-11-26T08:00Z",
-          "2026-11-26T16:00Z",
-          "2026-11-27T00:00Z",
-          "2026-11-27T08:00Z",
-          "2026-11-27T16:00Z",
-          "2026-11-28T00:00Z",
-          "2026-11-28T08:00Z",
-          "2026-11-29T00:00Z",
-          "2026-11-29T08:00Z",
-          "2026-11-29T16:00Z",
-          "2026-11-30T08:00Z",
-          "2026-11-30T16:00Z",
-          "2026-12-01T00:00Z",
-          "2026-12-01T08:00Z",
-          "2026-12-01T16:00Z",
-          "2026-12-02T00:00Z",
-          "2026-12-02T08:00Z",
-          "2026-12-02T16:00Z",
-          "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T00:00Z",
+          "2026-12-04T08:00Z"
         ]
       },
       {
         "question": "Will David Lisnard win the 2027 French presidential election?",
-        "yes_prob": 0.2435,
-        "delta_24h": -0.023,
-        "volume_usd": 192431597.29,
+        "yes_prob": 0.264,
+        "delta_24h": 0.0205,
+        "volume_usd": 193483469.12,
         "url": "https://polymarket.com/event/next-french-presidential-election",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          15.3,
-          14.5,
-          14.9,
           15.8,
           16.1,
           16.1,
@@ -5154,12 +4922,11 @@
           26.9,
           26.8,
           26.9,
-          24.3
+          26.7,
+          24.4,
+          26.4
         ],
         "history_dates_30d": [
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
-          "2026-11-04T16:00Z",
           "2026-11-05T00:00Z",
           "2026-11-05T08:00Z",
           "2026-11-05T16:00Z",
@@ -5242,93 +5009,117 @@
           "2026-12-02T08:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
         ]
       },
       {
-        "question": "US x Iran Effective Ceasefire by November 22?",
-        "yes_prob": 0.1465,
-        "delta_24h": -0.8085,
-        "volume_usd": 4269979.97,
-        "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+        "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
+        "yes_prob": 0.099,
+        "delta_24h": 0.0085,
+        "volume_usd": 101594230.46,
+        "url": "https://polymarket.com/event/who-will-be-the-next-prime-minister-of-israel-after-the-next-election",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          52.5,
-          49.0,
-          50.5,
-          48.0,
-          52.5,
-          52.5,
-          59.5,
-          59.5,
-          59.5,
-          64.0,
-          64.5,
-          62.5,
-          63.5,
-          63.5,
-          52.0,
-          53.5,
-          47.5,
-          47.5,
-          48.5,
-          54.5,
-          56.0,
-          59.5,
-          53.5,
-          56.5,
-          60.5,
-          71.5,
-          70.5,
-          44.0,
-          41.5,
-          38.5,
-          28.0,
-          33.5,
-          34.5,
-          33.5,
-          30.5,
-          32.5,
+          30.6,
+          28.1,
           30.0,
-          37.5,
-          41.5,
-          35.5,
+          23.6,
           23.5,
-          32.5,
-          32.5,
-          35.5,
-          37.5,
-          40.5,
-          42.5,
-          48.0,
-          51.5,
-          53.0,
-          57.5,
-          60.5,
-          60.0,
-          60.5,
-          55.5,
-          58.5,
-          63.0,
-          63.5,
-          68.0,
-          70.5,
-          74.5,
-          80.5,
-          80.5,
-          84.5,
-          88.5,
-          79.5,
-          90.0,
-          88.5,
-          95.5,
-          95.5,
-          95.5,
+          20.5,
+          20.5,
+          20.8,
+          21.2,
+          19.5,
+          18.9,
+          17.9,
+          20.2,
+          19.4,
+          26.7,
+          26.2,
+          22.9,
+          23.4,
+          24.3,
+          23.5,
+          23.2,
+          22.9,
+          22.9,
+          21.4,
+          21.7,
+          20.0,
+          20.7,
+          20.9,
+          20.2,
+          20.3,
+          17.9,
+          20.3,
+          19.5,
+          20.2,
+          20.2,
+          19.7,
+          20.1,
+          23.3,
+          24.6,
+          23.5,
+          23.5,
+          22.8,
+          23.2,
+          24.1,
+          23.0,
+          21.2,
+          19.8,
+          19.8,
+          19.8,
+          20.3,
+          20.5,
+          22.2,
+          24.6,
+          30.4,
+          28.3,
+          27.9,
+          24.3,
+          24.1,
+          23.8,
+          24.2,
+          19.4,
+          20.5,
+          19.2,
+          18.4,
+          15.2,
+          11.5,
+          13.9,
+          11.8,
+          11.1,
+          14.4,
+          8.5,
           8.2,
-          14.6
+          7.2,
+          8.2,
+          7.5,
+          8.2,
+          8.2,
+          5.3,
+          6.5,
+          6.6,
+          10.3,
+          17.1,
+          9.6,
+          8.4,
+          10.0
         ],
         "history_dates_30d": [
+          "2026-11-05T00:00Z",
+          "2026-11-05T08:00Z",
+          "2026-11-05T16:00Z",
+          "2026-11-06T00:00Z",
+          "2026-11-06T08:00Z",
+          "2026-11-06T16:00Z",
+          "2026-11-07T00:00Z",
+          "2026-11-07T08:00Z",
+          "2026-11-07T16:00Z",
+          "2026-11-08T00:00Z",
           "2026-11-08T08:00Z",
           "2026-11-08T16:00Z",
           "2026-11-09T00:00Z",
@@ -5401,21 +5192,20 @@
           "2026-12-02T08:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
         ]
       },
       {
         "question": "Will the U.S. invade Iran before 2027?",
-        "yes_prob": 0.033,
-        "delta_24h": -0.0015,
-        "volume_usd": 82371077.49,
+        "yes_prob": 0.034,
+        "delta_24h": 0.001,
+        "volume_usd": 82558647.14,
         "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
         "source": "Polymarket",
         "region": "global",
         "history_30d": [
-          18.5,
-          15.5,
-          12.5,
           10.5,
           12.5,
           12.5,
@@ -5499,12 +5289,11 @@
           3.6,
           3.5,
           3.2,
-          3.3
+          3.4,
+          3.3,
+          3.4
         ],
         "history_dates_30d": [
-          "2026-11-04T00:00Z",
-          "2026-11-04T08:00Z",
-          "2026-11-04T16:00Z",
           "2026-11-05T00:00Z",
           "2026-11-05T08:00Z",
           "2026-11-05T16:00Z",
@@ -5588,89 +5377,236 @@
           "2026-12-02T08:00Z",
           "2026-12-02T16:00Z",
           "2026-12-03T00:00Z",
-          "2026-12-03T08:00Z"
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
+        ]
+      },
+      {
+        "question": "US x Iran Effective Ceasefire by November 22?",
+        "yes_prob": 0.127,
+        "delta_24h": -0.0195,
+        "volume_usd": 4434691.03,
+        "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+        "source": "Polymarket",
+        "region": "global",
+        "history_30d": [
+          52.5,
+          49.0,
+          50.5,
+          48.0,
+          52.5,
+          52.5,
+          59.5,
+          59.5,
+          59.5,
+          64.0,
+          64.5,
+          62.5,
+          63.5,
+          63.5,
+          52.0,
+          53.5,
+          47.5,
+          47.5,
+          48.5,
+          54.5,
+          56.0,
+          59.5,
+          53.5,
+          56.5,
+          60.5,
+          71.5,
+          70.5,
+          44.0,
+          41.5,
+          38.5,
+          28.0,
+          33.5,
+          34.5,
+          33.5,
+          30.5,
+          32.5,
+          30.0,
+          37.5,
+          41.5,
+          35.5,
+          23.5,
+          32.5,
+          32.5,
+          35.5,
+          37.5,
+          40.5,
+          42.5,
+          48.0,
+          51.5,
+          53.0,
+          57.5,
+          60.5,
+          60.0,
+          60.5,
+          55.5,
+          58.5,
+          63.0,
+          63.5,
+          68.0,
+          70.5,
+          74.5,
+          80.5,
+          80.5,
+          84.5,
+          88.5,
+          79.5,
+          90.0,
+          88.5,
+          95.5,
+          95.5,
+          95.5,
+          8.2,
+          10.8,
+          14.9,
+          12.7
+        ],
+        "history_dates_30d": [
+          "2026-11-08T08:00Z",
+          "2026-11-08T16:00Z",
+          "2026-11-09T00:00Z",
+          "2026-11-09T08:00Z",
+          "2026-11-09T16:00Z",
+          "2026-11-10T00:00Z",
+          "2026-11-10T08:00Z",
+          "2026-11-10T16:00Z",
+          "2026-11-11T00:00Z",
+          "2026-11-11T08:00Z",
+          "2026-11-11T16:00Z",
+          "2026-11-12T00:00Z",
+          "2026-11-12T08:00Z",
+          "2026-11-12T16:00Z",
+          "2026-11-13T00:00Z",
+          "2026-11-13T08:00Z",
+          "2026-11-13T16:00Z",
+          "2026-11-14T00:00Z",
+          "2026-11-14T08:00Z",
+          "2026-11-14T16:00Z",
+          "2026-11-15T08:00Z",
+          "2026-11-15T16:00Z",
+          "2026-11-16T00:00Z",
+          "2026-11-16T08:00Z",
+          "2026-11-16T16:00Z",
+          "2026-11-17T00:00Z",
+          "2026-11-17T08:00Z",
+          "2026-11-17T16:00Z",
+          "2026-11-18T00:00Z",
+          "2026-11-18T08:00Z",
+          "2026-11-18T16:00Z",
+          "2026-11-19T00:00Z",
+          "2026-11-19T08:00Z",
+          "2026-11-19T16:00Z",
+          "2026-11-20T00:00Z",
+          "2026-11-20T08:00Z",
+          "2026-11-20T16:00Z",
+          "2026-11-21T00:00Z",
+          "2026-11-21T08:00Z",
+          "2026-11-21T16:00Z",
+          "2026-11-22T00:00Z",
+          "2026-11-22T08:00Z",
+          "2026-11-22T16:00Z",
+          "2026-11-23T00:00Z",
+          "2026-11-23T08:00Z",
+          "2026-11-23T16:00Z",
+          "2026-11-24T00:00Z",
+          "2026-11-24T08:00Z",
+          "2026-11-24T16:00Z",
+          "2026-11-25T00:00Z",
+          "2026-11-25T08:00Z",
+          "2026-11-25T16:00Z",
+          "2026-11-26T00:00Z",
+          "2026-11-26T08:00Z",
+          "2026-11-26T16:00Z",
+          "2026-11-27T00:00Z",
+          "2026-11-27T08:00Z",
+          "2026-11-27T16:00Z",
+          "2026-11-28T00:00Z",
+          "2026-11-28T08:00Z",
+          "2026-11-29T00:00Z",
+          "2026-11-29T08:00Z",
+          "2026-11-29T16:00Z",
+          "2026-11-30T08:00Z",
+          "2026-11-30T16:00Z",
+          "2026-12-01T00:00Z",
+          "2026-12-01T08:00Z",
+          "2026-12-01T16:00Z",
+          "2026-12-02T00:00Z",
+          "2026-12-02T08:00Z",
+          "2026-12-02T16:00Z",
+          "2026-12-03T00:00Z",
+          "2026-12-03T08:00Z",
+          "2026-12-03T16:00Z",
+          "2026-12-04T08:00Z"
         ]
       }
     ],
     "legislative_and_executive": [
       {
-        "title": "Second *Jeffrey Epstein* Transparency Bill Cleared for President's Desk",
-        "chamber_or_branch": "U.S. Senate",
-        "summary": "The Senate **unanimously passed a second *Jeffrey Epstein* transparency bill** enabling survivors to sue the Justice Department, sending the legislation to *Donald Trump*.",
-        "url": "https://www.npr.org/2026/12/02/nx-s1-6061936/jeffrey-epstein-transparency-house-congress"
-      },
-      {
-        "title": "Supreme Court Weighs State AR-15-Style Weapon Bans",
-        "chamber_or_branch": "U.S. Supreme Court",
-        "summary": "During oral arguments over Connecticut and Cook County, Illinois laws, the Court's conservative majority **appeared skeptical of state and local bans on semi-automatic rifles**.",
-        "url": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells"
-      },
-      {
-        "title": "Administration Proposes School Lunch Sugar Cuts and Ultraprocessed Food Rule",
-        "chamber_or_branch": "Executive Branch / USDA",
-        "summary": "The Trump administration **proposed cutting sugar limits and boosting protein** in student meals while establishing a **formal federal definition of ultraprocessed food**.",
-        "url": "https://www.npr.org/2026/12/02/nx-s1-6062911/trump-administration-proposes-new-school-lunch-rules-and-a-definition-of-ultraprocessed-food"
-      },
-      {
-        "title": "Advocates Invoke 1940s Statute to Sue Over Immigration Crackdown",
+        "title": "Federal Judge Orders Release of Detained Princeton Student *Eva Yi Xie*",
         "chamber_or_branch": "Federal Courts",
-        "summary": "People claiming harm from federal immigration enforcement are **turning to an obscure 1940s law** in an effort to **bring civil lawsuits against the federal government**.",
-        "url": "https://www.npr.org/2026/12/03/g-s1-156680/immigration-advocates-are-turning-to-an-obscure-law-to-try-to-sue-the-trump-administration"
+        "summary": "U.S. District Judge *Anthony Trenga* **ordered ICE to release** Princeton University doctoral student *Eva Yi Xie* after her November detention, barring authorities from returning her to custody while her case proceeds.",
+        "url": "https://thehill.com/homenews/education/6259241-princeton-student-ice-dhs-china/"
+      },
+      {
+        "title": "Planning Commission Advances *Donald Trump*'s East Potomac Golf Overhaul",
+        "chamber_or_branch": "Executive Agency / NCPC",
+        "summary": "The National Capital Planning Commission **voted 8–4 to advance *Donald Trump*'s plan** to convert Washington's East Potomac Park into a championship golf course despite hours of public opposition.",
+        "url": "https://thehill.com/homenews/administration/6259135-donald-trump-east-potomac-park-golf-course-overhaul-advances-national-capital-planning-commission/"
+      },
+      {
+        "title": "Former National Security Adviser *John Bolton* Faces Federal Sentencing",
+        "chamber_or_branch": "Federal Courts",
+        "summary": "*Donald Trump*'s former national security adviser *John Bolton*, 78, faces **Friday sentencing in federal court in Greenbelt, Maryland**, after pleading guilty in June to retaining national defense information.",
+        "url": "https://thehill.com/homenews/administration/6258707-live-updates-trump-nvidia-jensen-huang-john-bolton/"
+      },
+      {
+        "title": "Recount Confirms Democrat *Jake Johnson*'s Flip of Minnesota's 1st District",
+        "chamber_or_branch": "U.S. House / Elections",
+        "summary": "A hand recount confirmed Democrat *Jake Johnson* **defeated Republican incumbent** *Brad Finstad*, sealing Democrats' **260th U.S. House seat** in the final undecided race from November's midterms.",
+        "url": "https://www.politico.com/news/2026/12/03/minnesotas-jake-johnson-becomes-the-260th-house-democrat-after-recount-confirms-his-victory-01192813"
       }
     ],
     "trending_topics": [
       {
-        "topic": "Nvidia CEO *Jensen Huang* Senate Banking Hearing",
+        "topic": "Senate Subpoenas Over Nvidia Chip Flows and *Howard Lutnick*",
         "momentum": "rising",
-        "framing_note": "Both parties are pressing *Huang* on **how advanced AI chips reached China**, while Democrats including *Elizabeth Warren* highlight **questions over compliance and Megaspeed ties**."
+        "framing_note": "Senate Republicans and Democrats are **demanding records from Nvidia's board** and Commerce Secretary *Howard Lutnick*, while *Donald Trump* calls the *Lutnick* subpoena **\"somewhat insulting\"** and defends *Jensen Huang*."
       },
       {
-        "topic": "*Kirsten Davies* Oracle Stock Trade Ethics Scrutiny",
+        "topic": "Stalled November Payrolls and Federal Reserve Path",
         "momentum": "rising",
-        "framing_note": "Reports that *Donald Trump*'s cyber chief pick **bought Oracle shares before a $7 billion deal** despite six ethics warnings have **fueled conflict-of-interest criticism**."
+        "framing_note": "News that the U.S. economy **lost 6,000 jobs in November** is amplifying debate over whether **softening hiring warrants rate cuts or signals broader inflation-growth strains**."
       },
       {
-        "topic": "November Layoffs Surge and Credit Card Rate Cap Debate",
-        "momentum": "rising",
-        "framing_note": "Data showing a **71% jump in November layoffs** is intensifying economic anxiety, while conservative and business commentators warn **proposed credit card interest caps could restrict credit**."
-      },
-      {
-        "topic": "Democratic Governors Opting Out of Scholarship Tax Credit",
+        "topic": "*Jeffrey Epstein* Transparency Bill Signature Uncertainty",
         "momentum": "steady",
-        "framing_note": "The White House is **criticizing Democratic governors who declined to join** a federal school-choice scholarship tax credit program, framing the opt-outs as **blocking student options**."
+        "framing_note": "After Congress passed the *Jeffrey Epstein* files transparency legislation, *Donald Trump* told reporters Friday **he had not yet reviewed the bill or said whether he will sign it**."
+      },
+      {
+        "topic": "Louisiana Runoff Stakes and *Gavin Newsom*'s State AI Rules",
+        "momentum": "steady",
+        "framing_note": "Republicans are rallying to **defend a deep-red Louisiana congressional seat** ahead of a mid-December runoff, while California Gov. *Gavin Newsom* is **testing whether states can set AI \"speed limits\"**."
       }
     ]
   },
   "positive_news": [
     {
-      "id": "story-satellite-imagery-tracks-natural-recovery-of-degraded-ecosystems-ht-53b383",
+      "id": "story-infant-given-weeks-to-live-recovers-from-aggressive-brain-cancer-af-1d8027",
       "category": "Science",
-      "headline": "Satellite Imagery Tracks Natural Recovery of Degraded Ecosystems",
-      "summary": "Researchers demonstrated that **high-resolution satellite imagery can reliably measure the recovery of degraded lands**, offering conservationists a scalable way to monitor reforestation and habitat restoration. The technique allows scientists to **track ecosystem rebound across vast regions** without costly ground surveys.",
-      "why_it_matters": "Accurate remote monitoring helps **direct restoration funding toward projects delivering measurable ecological gains**.",
+      "headline": "Infant Given Weeks to Live Recovers From Aggressive Brain Cancer After St. Jude Trial",
+      "summary": "An infant girl diagnosed with an aggressive brain tumor and given only weeks to live has **made a full recovery following treatment at St. Jude Children's Research Hospital**. Her family sent her case to 15 institutions before reaching researchers who had **just completed a clinical study targeting her exact cancer type**.",
+      "why_it_matters": "Rapid translation of pediatric oncology research into **targeted clinical care can turn once-terminal diagnoses into full recoveries**.",
       "reader_text": "",
       "sources": [
         {
-          "name": "Phys.org",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUmFQT0NwbU1xOHJlaEk3RW1Rd1Rqa2tyRUdqdDYyakpvSVVMV2FsZ2ZfQ2VtaXlXZUlMNzFBRnh3RnlpVTJEMjhuV2dMeHhzcGhPcGhoSFVvRDFVWlJUVFB5Rk41eWt1TFh0WjRiV1pZMVh4UFZ4VGlwdk9zQWwxb0V3?oc=5"
-        }
-      ],
-      "sentiment": "positive",
-      "continued_from_prior": false,
-      "is_afternoon": false,
-      "entities": []
-    },
-    {
-      "id": "story-sei-whale-and-arabian-oryx-rebound-on-updated-iucn-red-list-https-n-6f14ec",
-      "category": "Science",
-      "headline": "Sei Whale and Arabian Oryx Rebound on Updated IUCN Red List",
-      "summary": "The latest International Union for Conservation of Nature Red List update highlighted **major population recoveries for both the sei whale and the Arabian oryx**. Decades of **international whaling protections and targeted reintroduction programs** have pulled both species back from steeper decline.",
-      "why_it_matters": "These conservation milestones show that **sustained legal protections and habitat management can reverse biodiversity loss**.",
-      "reader_text": "",
-      "sources": [
-        {
-          "name": "International Union for Conservation of Nature | IUCN",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYl9VYVBuVFlIM0djYkZHTHVuZmVxdnQ3WXJKZkQyeFhYQ3JJWHk3MDY0aUVWRXA2aDk4MF9rMXRxanp5VHBnWl9IMUlFdnhRU0lLa1NJVFZHR0Z2RnNWTTlnRl9ZV01GVzZnbkZJRU1VckNOQUp5MHdVWDBVeTZHQ085d1dNd1lSRHh2b0xyR0JEMVdYbGl0MTc2YWU5UE53aGM4OUZIUTJsVGUxODVpazd3?oc=5"
+          "name": "Good News Network",
+          "url": "https://www.goodnewsnetwork.org/girl-given-weeks-to-live-on-christmas-eve-makes-miracle-recovery-after-serendipitous-call-to-st-jude/"
         }
       ],
       "sentiment": "very_positive",
@@ -5679,16 +5615,34 @@
       "entities": []
     },
     {
-      "id": "story-new-ebola-vaccine-enters-human-trials-amid-drc-outbreak-https-www-a-3d4134",
+      "id": "story-peruvian-artisanal-free-divers-partner-with-scientists-to-protect-c-9289fa",
       "category": "Science",
-      "headline": "New Ebola Vaccine Enters Human Trials Amid DRC Outbreak",
-      "summary": "Health researchers have **launched human clinical trials for a new Ebola vaccine** in the Democratic Republic of the Congo amid an ongoing outbreak. International health advocacy groups welcomed the **rapid progression from lab development to field testing**.",
-      "why_it_matters": "Faster vaccine deployment strengthens **global preparedness against deadly hemorrhagic fever outbreaks**.",
+      "headline": "Peruvian Artisanal Free-Divers Partner With Scientists to Protect Coastal Reefs",
+      "summary": "A New England Aquarium conservation fellow worked directly with **artisanal free-divers in Piura, Peru**, to map small-scale reef fisheries inside the newly created marine reserve. Joint knowledge exchanges between divers and reserve managers are **shaping locally informed, adaptive conservation rules**.",
+      "why_it_matters": "Co-designing marine protections with local fishers **improves reef stewardship while safeguarding coastal livelihoods**.",
       "reader_text": "",
       "sources": [
         {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet?traffic_source=rss"
+          "name": "Google News Positive Science",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaS1kWnBSVUVmZE5lMFRzSXNpX0I3ekM0V2dEX2hvVktOVHNLeFdmYnRvRDhVN2dQNW9uVXh5c0JvZU5kSzJEZGIwaldIbmpFWl9XZWJwZjBCT0sxeUREOEtpY3ZnZ1BiMWNEeTJ2TXQwaGhObjZQQnU4My1DVmU0SGw0Q1ViaTA?oc=5"
+        }
+      ],
+      "sentiment": "positive",
+      "continued_from_prior": false,
+      "is_afternoon": false,
+      "entities": []
+    },
+    {
+      "id": "story-queens-zoo-welcomes-two-near-threatened-maned-wolves-to-support-con-f6264e",
+      "category": "Science",
+      "headline": "Queens Zoo Welcomes Two Near-Threatened Maned Wolves to Support Conservation",
+      "summary": "The Wildlife Conservation Society's Queens Zoo **welcomed two young male maned wolves** to a newly adapted grassland habitat in New York City. Native to South American savannas and classified as **Near Threatened by the IUCN**, the animals help connect urban visitors with WCS's global habitat-protection fieldwork.",
+      "why_it_matters": "Managed conservation programs and public education **bolster awareness and protection for threatened South American wildlife**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "Google News Positive Science",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOTTV2R3J0MWd2LURpRkRIVnU3d256WmMxLWV1dDhXN3BZQ0ZJVkNxYlVUa1lwYXdlNE9hYUFjRmJyR0dMTXV3eTg0ckxBX2FMeWVEYnUyZ3hQdjNGS3hNeFo4Y0toN1lGUi1VUXZYcE1wdUJnTVpWQVlZal9sb2JSdTRmMVNpMlZOVjVsMkxPTmdBQ28yLWcwWGsyR2hQTEYzakxRNkJjRnlKcmRKd3BPeXJ4WUFqU2sxeGRBVGJmM0VZNHUyMDhkd3YzcG5UM2NTTGhuSDhkSV9Rai03bFQ4TA?oc=5"
         }
       ],
       "sentiment": "positive",
@@ -5703,16 +5657,16 @@
       "name": "Bay Area",
       "stories": [
         {
-          "id": "story-silicon-valley-pushes-ahead-despite-growing-national-ai-backlash-ht-a18b86",
-          "category": "Tech",
-          "headline": "Silicon Valley Pushes Ahead Despite Growing National AI Backlash",
-          "summary": "Even as public skepticism toward artificial intelligence grows nationwide, **Bay Area tech leaders and investors are accelerating AI deployment**. Industry observers note that **local capital and talent concentration** keep Silicon Valley committed to rapid scaling.",
-          "why_it_matters": "The divide between **Silicon Valley's AI optimism and broader public concern** will shape future tech regulation and adoption.",
+          "id": "story-ghost-ship-memorials-mark-10th-anniversary-of-deadly-oakland-wareho-fb5c96",
+          "category": "Community",
+          "headline": "Ghost Ship Memorials Mark 10th Anniversary of Deadly Oakland Warehouse Fire",
+          "summary": "Bay Area artists, families, and survivors are **gathering for 10th-anniversary memorials** honoring the 36 people killed in Oakland's 2016 Ghost Ship warehouse fire. Commemorations include a **community altar and memorial symphony at Grace Cathedral** alongside plans for a permanent Oakland tribute.",
+          "why_it_matters": "A decade after the tragedy, East Bay communities continue **pushing for safe, affordable creative spaces**.",
           "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
-              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORE9YT1FQR1JvbkliNjREOFUtYjFyM0JpTVd4ZGY4aU0ydDJSWkxRWHp0Y1NyeTFvOWlYSG8tX1lhOXhlMWVoZHRoUGhlUndzU202MlBqbm9TaTJ4ZjVXbUN3N2ZkeXFPczhtd2ZRR09aUjJVbkdnbWtETm9sVWZwOEhTUU9EbldZVlFuT3llMlowVmFoZXRlMTVXMmtFWF93Q1BoM1RDLTg?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdG82U3BHNnNKcFN3SWpDWWVLN0VwMnRkaXZLZUVaWG1LYkJ1UGZwcjFEVUdMWWFvTS1UcnowRHVOVk4xOTRxazNRREJ0NlF2dHU2NlBoYmstRlVqeFVtWVBqdGxDcVJWLVhvVFFyalY2N3F6ajdqSFNRUVdkQVBiRU54TTdFOUNEN2FVN2JsMUdmQWE5TkVOdV93Y25JTGY1Q3JHbVFzS3BUWGNpMWZxRzE1ZmlQTHJtckgzOdIBwgFBVV95cUxOeVFWTzhUOFoyYzdMVlVzQWpXYmpPVUNVSlh6NnpwVVByX3llRkp1R1RQOVg1WmNtdWN0OHp3STQ3YjJXODRVWHBtbXZhZDF4YlRxSWoxcWE3TlQzejdJNWhiZFVPeWFTaGtON25XOFNJbWRKU3dfWmV6SWJBejZCWThIZzJVWXRNQVlYcGtyblNRdnNRU1VTVjBERmxSUUpZZmhyNHNtb3hiY01jbmNCLXFmWGVGRUhmUTZBd2VPZWVUUQ?oc=5"
             }
           ],
           "sentiment": "neutral",
@@ -5721,16 +5675,52 @@
           "entities": []
         },
         {
-          "id": "story-oakland-urged-to-reform-city-hall-ahead-of-sheng-thao-verdict-https-4b4186",
+          "id": "story-anthropic-commits-50-million-to-san-francisco-foundation-for-bay-ar-24ed97",
+          "category": "Economy",
+          "headline": "Anthropic Commits $50 Million to San Francisco Foundation for Bay Area Nonprofits",
+          "summary": "San Francisco-based AI company Anthropic partnered with the San Francisco Foundation to create a **$50 million donor-advised fund** serving Bay Area nonprofits through 2027. An **initial $500,000 in holiday grants** supports food banks, winter shelters, and family programs across San Francisco and Marin.",
+          "why_it_matters": "Large-scale philanthropy from local AI firms is becoming a **major support channel for Bay Area social safety-net groups**.",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "Google News Bay Area",
+              "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLTlmQ2lXeGNTakZpTTdNc1R1TjRGQUNDZHlyOHRoVFgyUDQ0bHpJZmlzdlkwRmRsZkhadk50amRCZVhaTXY3aTdaOEthTFBIbC1teExZQkRCajBSeWlfbVduM2tuSFZpN0lQbF9KNmt6dTNiV3VRSTdieUs5aWJyWk56V0ZmYjN6T0dqbGhlQ0g?oc=5"
+            }
+          ],
+          "sentiment": "positive",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "story-san-francisco-housing-and-transit-advocates-challenge-mayor-daniel-a5d862",
+          "category": "Housing",
+          "headline": "San Francisco Housing and Transit Advocates Challenge Mayor *Daniel Lurie*",
+          "summary": "Pro-housing and transit advocates in San Francisco are **publicly criticizing** Mayor *Daniel Lurie* over sluggish homebuilding totals and decisions such as scaling back paid parking in Golden Gate Park. Urbanists warn that **slow permitting and street-safety retreats** undercut city housing and transit targets.",
+          "why_it_matters": "Frictions between City Hall and urbanist coalitions could **shape San Francisco's 2027 zoning and transit policies**.",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "Google News Bay Area",
+              "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONF9SYkFNZU51VlFNSHZYLVowMHZJdmhKcXJhUm0tUGRvSWx6Ung0UkVQSTdrREU0NXJiSGZJTDV1MHBBVUwzN3VFVGhVbGtLZ0ZzejBuTTBBdmY0TjFRd0ROX2lId29uOTZhenNtbDNCMFZxRkMtSGh6OUdxMWJUUWVweUdSaUkwX081V0M0UjZMNmtBQlE?oc=5"
+            }
+          ],
+          "sentiment": "slightly_negative",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "story-san-francisco-federal-judge-questions-ice-arrest-tactics-https-news-1a2b73",
           "category": "Policy",
-          "headline": "Oakland Urged to Reform City Hall Ahead of *Sheng Thao* Verdict",
-          "summary": "Civic analysts argue that Oakland **must overhaul its City Hall governance structure** regardless of the outcome in former Mayor *Sheng Thao*'s federal trial. Proposals center on **strengthening ethics oversight and administrative accountability**.",
-          "why_it_matters": "Structural governance reforms are seen as **critical to restoring public trust and fiscal stability** in Oakland.",
+          "headline": "San Francisco Federal Judge Questions ICE Arrest Tactics",
+          "summary": "A federal judge in San Francisco **sharply scrutinized ICE arrest procedures** involving undocumented immigrants across the region. Court proceedings are examining **warrant practices and street-level enforcement tactics** challenged by immigrant advocates.",
+          "why_it_matters": "Federal rulings in San Francisco could **impose new legal limits on immigration enforcement across Northern California**.",
           "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
-              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaVNLNEgzYlVYREhFdHVtN294LTdrWVlGUTRUQmlORFlxSGtMU0sxM0pEbXpKU05pdlQ0bk1BWVQ4bjUxUjFiVUVnMEkxMk9qa3VKY1A5Uzc4MDBLY2oxX3l3OUR6NlVPeEo3aERfNFF3QUxMLUh2UHRfaWNmZS1MQUxZYU8tOWJRS2c0MGVGM2xLb05NeS0xVkxiTnlyamNjSnJwalZwcG9KLUZGLVlsLXBRTQ?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQa2JVVWV5UkROZ0ZhOEFqTGZaS2JwVUE5dHB1Tk9oTlFQcFptOXpzTTNfNGVNMk40RUExMG1Vbndja0NLY19pbFFnZVRhcXgxNE5JY2FJSU9BN1I4TmdjZlYyV3dEU0loeTYyQTl5blVjRm81dUUzdFJMdVBYdkJwcNIBiAFBVV95cUxNNjMtcko1U2VfSVFJVVBaUGVFSklqam9qZ2FSTzdYcjdqWEFQM0toTmR5X0FJRmZHRmloNU5vTzBodXBteTk2RDktcmlVZk9XTUo3TEpKcS1Zekd5SHg2VjVIZkRqcTV4M1VkSU1kcVhnX21NV3RxOU5ic3k5QVJ1WGdjRnI5NmYw?oc=5"
             }
           ],
           "sentiment": "neutral",
@@ -5739,37 +5729,19 @@
           "entities": []
         },
         {
-          "id": "story-san-jose-earthquakes-advance-to-mls-western-conference-semifinals-h-4d91b6",
-          "category": "Sports",
-          "headline": "San Jose Earthquakes Advance to MLS Western Conference Semifinals",
-          "summary": "The San Jose Earthquakes **secured a spot in the MLS Western Conference semifinals**, sparking celebrations across the South Bay. The club's **3-1 victory over Houston Dynamo FC** sealed the decisive postseason series win.",
-          "why_it_matters": "The playoff run marks a **major turnaround for San Jose's soccer fanbase** after years of rebuilding.",
+          "id": "story-bay-area-set-for-prolonged-dry-spell-after-recent-rain-https-news-g-2457e1",
+          "category": "Weather",
+          "headline": "Bay Area Set for Prolonged Dry Spell After Recent Rain",
+          "summary": "Meteorologists forecast a **prolonged dry spell across the Bay Area** following recent rainfall, bringing calm and rain-free conditions into mid-December. Forecasters note **persistent high pressure could delay the next Pacific storm system**.",
+          "why_it_matters": "Extended December dry stretches directly affect **regional water-supply storage, snowpack accumulation, and winter air quality**.",
           "reader_text": "",
           "sources": [
             {
               "name": "Google News Bay Area",
-              "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBiVnhrSWR6NDJ5RGQ3ODl2cWpDMnJ2Uzh0c3VFZzBHNWtMSG9HT09BOEhWUVJXME9UaXlOaExYVWhfSGtCSTBPODh0OXFBX1FIcUdmMEUzNnZic1VFNU5BdkhFczNvR09DTVJ6QnRBSkJBOENLUi1YaDlIUVpxZ9IBhgFBVV95cUxQZVRLWVA4VC1mMnlTSklzUlJSVUZaWndLbWF4MDNnU3NOblprLWI4SEZZemQxLWlCSEp5VlF0TDg1WVk2MkJkTTI4a0J5QTVTTkVGMjktVHEzZnl3UE9nZExfNTZjc2JWemQzZXMtM3lzMnRqdDN3ZEpKaFhtREN6cEZ2ejduQQ?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOLWdWYmg0RVdXbFhUUllTTlVhVGkyQ3dEUlV0UEJIUDNucHA4a1VzVnFob2JCa3pwOERKQlBLdmJWT1NGTDNGOVZ3dU5IeHNSNkZFUkFocmtsa1hMeUVTQ3plS3VERmN1WXNrYk9zNTR1X00yWGxGNFN0SldOaS1Pa3NhNmJodjNvcHZhVmRFcFIzekZ0V1dJQg?oc=5"
             }
           ],
-          "sentiment": "positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "story-east-oakland-buddha-shrine-sparks-grassroots-neighborhood-renewal-h-f30f7d",
-          "category": "Culture",
-          "headline": "East Oakland Buddha Shrine Sparks Grassroots Neighborhood Renewal",
-          "summary": "A community-built **Buddha shrine in East Oakland has inspired sustained neighborhood cleanup and beautification efforts**. Residents say the **grassroots landmark transformed a once-blighted corner** into a shared gathering space.",
-          "why_it_matters": "Small, resident-led cultural spaces can **catalyze visible neighborhood safety and civic pride**.",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "Google News Bay Area",
-              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ01lSzU0XzlWRGNQZVNDRUVIb0tRd0ljLWtmajFuc1dkMl9ncVNBcG5JYV9hZ2VPVkNDSVhoTkFKQXBsbTJUWEpuN29LQmFqbi1MSEZlMm5HUVNRLVJSQTBnTTRSaVBMdFAxeWtTdnpEZzY1aUVkWGFZWFhreHFmMk9yakp5VndUOUxjU0xWUXdmenJhSzQzamZNU0xFeDR5?oc=5"
-            }
-          ],
-          "sentiment": "positive",
+          "sentiment": "neutral",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
@@ -5782,34 +5754,16 @@
       "name": "China",
       "stories": [
         {
-          "id": "story-2027-https-www-chinanews-com-cn-cj-2026-12-03-10742374-shtml-4e7673",
-          "category": "Economy",
-          "headline": "2027“在上海定制你的新年”跨年迎新消费季活动启动",
-          "summary": "上海正式启动**2027“在上海定制你的新年”跨年迎新消费季活动**，联动商圈、文旅与数字消费场景推出系列促消费举措。活动旨在**借元旦与新春节点进一步释放城市消费潜力**。",
-          "why_it_matters": "超大城市的节庆促消费行动是**观察中国内需修复与服务消费活力的重要窗口**。",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "中新网",
-              "url": "https://www.chinanews.com.cn/cj/2026/12-03/10742374.shtml"
-            }
-          ],
-          "sentiment": "slightly_positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "story-20267300-https-www-chinanews-com-cn-cj-2026-12-03-10742372-shtml-d47939",
+          "id": "story-50-https-www-chinanews-com-cn-cj-2026-12-04-10743113-shtml-d157c9",
           "category": "Industry",
-          "headline": "2026年中国智能康复辅具产业规模突破7300亿元",
-          "summary": "最新数据显示，**2026年中国智能康复辅具产业规模已突破7300亿元**。在老龄化趋势与智能制造推动下，**外骨骼机器人及智慧康养设备正加速商业化落地**。",
-          "why_it_matters": "银发经济与智能硬件的结合正在**形成万亿级医疗健康产业新增长极**。",
+          "headline": "珠海奕源半导体材料产业基地二期开工，总投资约50亿元",
+          "summary": "珠海奕源半导体材料产业基地项目二期于12月4日正式开工，**项目总投资约50亿元**。项目规划建设**年产50万片石英基板和40万片空白掩膜版的纵向一体化工厂**，建成后将完善国内光刻材料产业链配套体系。",
+          "why_it_matters": "上游石英基板与空白掩膜版规模化投产将**增强中国半导体光刻核心材料的本土供给能力**。",
           "reader_text": "",
           "sources": [
             {
               "name": "中新网",
-              "url": "https://www.chinanews.com.cn/cj/2026/12-03/10742372.shtml"
+              "url": "https://www.chinanews.com.cn/cj/2026/12-04/10743113.shtml"
             }
           ],
           "sentiment": "positive",
@@ -5818,16 +5772,16 @@
           "entities": []
         },
         {
-          "id": "story-1800-https-www-chinanews-com-cn-dwq-2026-12-03-10742371-shtml-b3f1ca",
-          "category": "Public Safety",
-          "headline": "逾1800人参与大湾区超高层建筑火灾扑救演习",
-          "summary": "粤港澳大湾区近日举行大型应急演练，**超过1800名救援人员参与超高层建筑火灾扑救演习**。演习重点检验了**无人机灭火、高空救援及跨区域协同指挥能力**。",
-          "why_it_matters": "高密度城市群通过联合实战演练，**显著提升了应对极端高层建筑灾害的协同处置水平**。",
+          "id": "story-ai-https-www-ftchinese-com-story-c81744bc-15fc-43de-bed9-9b822589c6-45b9b4",
+          "category": "Finance",
+          "headline": "无人机芯片企业酷芯赴港招股，考验端侧AI估值",
+          "summary": "以无人机图传芯片为核心业务的**酷芯启动赴港招股程序**，面向港股投资者推介端侧AI增长潜力。随着芯片出货放量，公司收入持续增长，但**经调整盈利近乎持平，逾40亿港元估值仍需新业务支撑**。",
+          "why_it_matters": "酷芯的招股定价与市场反应将成为**检验港股对国产端侧AI芯片企业估值承受力的重要风向标**。",
           "reader_text": "",
           "sources": [
             {
-              "name": "中新网",
-              "url": "https://www.chinanews.com.cn/dwq/2026/12-03/10742371.shtml"
+              "name": "FT中文网",
+              "url": "https://www.ftchinese.com/story/c81744bc-15fc-43de-bed9-9b822589c650"
             }
           ],
           "sentiment": "neutral",
@@ -5836,19 +5790,37 @@
           "entities": []
         },
         {
-          "id": "story-1-4-https-news-google-com-rss-articles-cbmiyefvx3lxte9fnxzwr0nfduv4-8c6fac",
-          "category": "Policy",
-          "headline": "北京将更新改造1.4万公里地下管网",
-          "summary": "北京市部署城市基础设施升级计划，**将更新改造1.4万公里地下管网**，涵盖供水、燃气、供热及排水系统。工程旨在**消除老旧管线安全隐患并提升城市运行韧性**。",
-          "why_it_matters": "大规模地下“里子工程”投资既能**筑牢城市安全底线，也有助于拉动基建有效投资**。",
+          "id": "story-2026-https-www-chinanews-com-cn-dwq-2026-12-04-10743110-shtml-a1eb54",
+          "category": "Education",
+          "headline": "2026都会型大学全球联盟年会在澳门举行，共议城市治理创新",
+          "summary": "2026都会型大学全球联盟年会暨第27届亚洲大城市校际研讨会**在澳门城市大学正式开幕**。来自全球高校的**200余名管理者与专家学者**围绕城市规划与治理转型创新展开深入交流。",
+          "why_it_matters": "高水平高校与城市研究网络在澳门对接，有助于**推动大湾区都市治理经验与国际前沿实践互鉴**。",
           "reader_text": "",
           "sources": [
             {
-              "name": "澎湃/财新/一财/界面",
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fNXZWR0NFdUV4bEItM1BMbEhUVjNDR0VaNzk1aHpSYWhuRFNIb1pSeUJzTlF4eDVYLVZ4cFY0RENCVmFTR3p3VmJlYVZfOEE5dWVXQ0kyR2E3S3VxNzNwVw?oc=5"
+              "name": "中新网",
+              "url": "https://www.chinanews.com.cn/dwq/2026/12-04/10743110.shtml"
             }
           ],
           "sentiment": "slightly_positive",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "story-40-https-news-google-com-rss-articles-cbmigafbvv95cuxpsgdhnlphz0rkd-ed8c83",
+          "category": "Sports",
+          "headline": "中国女足4比0胜马拉维，三战全胜夺得永川四国赛冠军",
+          "summary": "在重庆举行的永川国际女足锦标赛第三轮比赛中，**中国女足4比0击败马拉维队**。凭借**三战全胜的战绩，中国队夺得本届永川四国赛冠军**，展现出稳定的攻防配合。",
+          "why_it_matters": "主场三连胜夺冠为中国女足在新周期备战国际赛事**积累了宝贵的比赛信心与阵容磨合经验**。",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "Google News 中国",
+              "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGdhNlphZ0RKdHNRV21iXzJmRWpFeFdZbnV4b19Rck1vYmhIUlRRREVnZlBaeDczdG5WN2xRYVJ3ZGM2SmxTUkpQeFVURm1wWEdMUmVtbEVaVTAyQ2ppUzBSNW54UnR2NFJSTm9Pb2E5Z1B0T2ZzSEp6TUd6TExGRQ?oc=5"
+            }
+          ],
+          "sentiment": "positive",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
@@ -5856,34 +5828,16 @@
       ],
       "stories_en": [
         {
-          "id": "story-2027-https-www-chinanews-com-cn-cj-2026-12-03-10742374-shtml-4e7673",
-          "category": "Economy",
-          "headline": "Shanghai Launches 2027 New Year Consumer Season Campaign",
-          "summary": "Shanghai officially launched its **2027 New Year consumer season campaign**, linking commercial districts, cultural tourism, and digital retail promotions. The initiative aims to **boost urban consumption momentum ahead of the New Year and Spring Festival holidays**.",
-          "why_it_matters": "Holiday retail drives in major hubs serve as a **key barometer for China's domestic demand and service-sector recovery**.",
-          "reader_text": "",
-          "sources": [
-            {
-              "name": "中新网",
-              "url": "https://www.chinanews.com.cn/cj/2026/12-03/10742374.shtml"
-            }
-          ],
-          "sentiment": "slightly_positive",
-          "continued_from_prior": false,
-          "is_afternoon": false,
-          "entities": []
-        },
-        {
-          "id": "story-20267300-https-www-chinanews-com-cn-cj-2026-12-03-10742372-shtml-d47939",
+          "id": "story-50-https-www-chinanews-com-cn-cj-2026-12-04-10743113-shtml-d157c9",
           "category": "Industry",
-          "headline": "China's Smart Rehabilitation Assistive Device Industry Surpasses 730 Billion Yuan",
-          "summary": "New industry figures show **China's smart rehabilitation assistive device market exceeded 730 billion yuan in 2026**. Driven by demographic aging and smart manufacturing, **exoskeletons and intelligent eldercare devices are rapidly commercializing**.",
-          "why_it_matters": "The convergence of the silver economy and robotics is **creating a major new growth pillar in healthcare technology**.",
+          "headline": "Phase II of Zhuhai Semiconductor Materials Base Breaks Ground With 5 Billion Yuan Investment",
+          "summary": "Construction began December 4 on Phase II of the Zhuhai Yiyuan semiconductor materials base with **total investment of roughly 5 billion yuan**. The facility will build a **vertically integrated plant producing 500,000 quartz substrates and 400,000 blank photomasks annually**, strengthening domestic lithography supply chains.",
+          "why_it_matters": "Scaled domestic production of quartz substrates and photomask blanks will **bolster China's self-sufficiency in critical semiconductor lithography materials**.",
           "reader_text": "",
           "sources": [
             {
               "name": "中新网",
-              "url": "https://www.chinanews.com.cn/cj/2026/12-03/10742372.shtml"
+              "url": "https://www.chinanews.com.cn/cj/2026/12-04/10743113.shtml"
             }
           ],
           "sentiment": "positive",
@@ -5892,16 +5846,16 @@
           "entities": []
         },
         {
-          "id": "story-1800-https-www-chinanews-com-cn-dwq-2026-12-03-10742371-shtml-b3f1ca",
-          "category": "Public Safety",
-          "headline": "Over 1,800 Personnel Join Greater Bay Area Supertall Building Fire Drill",
-          "summary": "Emergency services in the Greater Bay Area conducted a major drill involving **more than 1,800 personnel simulating a supertall skyscraper fire**. The exercise tested **firefighting drones, high-altitude rescue, and cross-regional command coordination**.",
-          "why_it_matters": "Joint drills in dense megacity clusters **strengthen preparedness for complex high-rise emergencies**.",
+          "id": "story-ai-https-www-ftchinese-com-story-c81744bc-15fc-43de-bed9-9b822589c6-45b9b4",
+          "category": "Finance",
+          "headline": "Drone Chipmaker Kuxin Launches Hong Kong IPO, Testing Edge-AI Valuations",
+          "summary": "Drone video-transmission chipmaker **Kuxin launched its Hong Kong IPO**, pitching edge-AI growth to equity investors. While rising chip shipments have lifted revenue, **adjusted earnings remain nearly flat, leaving its HK$4 billion-plus valuation dependent on new business lines**.",
+          "why_it_matters": "The offering's reception serves as an **important bellwether for Hong Kong investor appetite toward Chinese edge-AI chipmakers**.",
           "reader_text": "",
           "sources": [
             {
-              "name": "中新网",
-              "url": "https://www.chinanews.com.cn/dwq/2026/12-03/10742371.shtml"
+              "name": "FT中文网",
+              "url": "https://www.ftchinese.com/story/c81744bc-15fc-43de-bed9-9b822589c650"
             }
           ],
           "sentiment": "neutral",
@@ -5910,19 +5864,37 @@
           "entities": []
         },
         {
-          "id": "story-1-4-https-news-google-com-rss-articles-cbmiyefvx3lxte9fnxzwr0nfduv4-8c6fac",
-          "category": "Policy",
-          "headline": "Beijing to Upgrade 14,000 Kilometers of Underground Pipelines",
-          "summary": "Beijing rolled out an urban infrastructure plan to **renovate 14,000 kilometers of underground pipelines** across water, gas, heating, and drainage networks. The project aims to **eliminate aging-grid hazards and improve urban resilience**.",
-          "why_it_matters": "Large-scale subterranean upgrades **bolster municipal safety while supporting targeted infrastructure investment**.",
+          "id": "story-2026-https-www-chinanews-com-cn-dwq-2026-12-04-10743110-shtml-a1eb54",
+          "category": "Education",
+          "headline": "Global Coalition of Metropolitan Universities Convenes in Macao on Urban Governance",
+          "summary": "The 2026 Global Coalition of Metropolitan Universities annual meeting and 27th Inter-University Seminar on Asian Megacities **opened at the City University of Macau**. More than **200 university administrators and scholars worldwide** gathered to explore urban planning and governance transformation.",
+          "why_it_matters": "International academic dialogue in Macao helps **link Greater Bay Area urban governance practices with global megacity research**.",
           "reader_text": "",
           "sources": [
             {
-              "name": "澎湃/财新/一财/界面",
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fNXZWR0NFdUV4bEItM1BMbEhUVjNDR0VaNzk1aHpSYWhuRFNIb1pSeUJzTlF4eDVYLVZ4cFY0RENCVmFTR3p3VmJlYVZfOEE5dWVXQ0kyR2E3S3VxNzNwVw?oc=5"
+              "name": "中新网",
+              "url": "https://www.chinanews.com.cn/dwq/2026/12-04/10743110.shtml"
             }
           ],
           "sentiment": "slightly_positive",
+          "continued_from_prior": false,
+          "is_afternoon": false,
+          "entities": []
+        },
+        {
+          "id": "story-40-https-news-google-com-rss-articles-cbmigafbvv95cuxpsgdhnlphz0rkd-ed8c83",
+          "category": "Sports",
+          "headline": "China Women's Football Team Beats Malawi 4-0 to Sweep Yongchuan Four-Nations Title",
+          "summary": "In the final round of the Yongchuan International Women's Football Tournament in Chongqing, **China's women's national team defeated Malawi 4-0**. With **three straight victories, China claimed the four-nations title** behind cohesive attacking and defensive play.",
+          "why_it_matters": "An undefeated home tournament victory gives the squad **valuable confidence and tactical cohesion ahead of upcoming international fixtures**.",
+          "reader_text": "",
+          "sources": [
+            {
+              "name": "Google News 中国",
+              "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGdhNlphZ0RKdHNRV21iXzJmRWpFeFdZbnV4b19Rck1vYmhIUlRRREVnZlBaeDczdG5WN2xRYVJ3ZGM2SmxTUkpQeFVURm1wWEdMUmVtbEVaVTAyQ2ppUzBSNW54UnR2NFJSTm9Pb2E5Z1B0T2ZzSEp6TUd6TExGRQ?oc=5"
+            }
+          ],
+          "sentiment": "positive",
           "continued_from_prior": false,
           "is_afternoon": false,
           "entities": []
@@ -5931,6 +5903,30 @@
     }
   ],
   "entities": [
+    {
+      "mention": "Howard Lutnick",
+      "type": "person",
+      "canonical_name": "Howard Lutnick",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Howard Lutnick"
+    },
+    {
+      "mention": "Lutnick",
+      "type": "person",
+      "canonical_name": "Howard Lutnick",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Howard Lutnick"
+    },
+    {
+      "mention": "Donald Trump",
+      "type": "person",
+      "canonical_name": "Donald Trump",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Donald Trump"
+    },
     {
       "mention": "Jensen Huang",
       "type": "person",
@@ -5948,36 +5944,68 @@
       "wiki_title": "Jensen Huang"
     },
     {
-      "mention": "Alice Huang",
+      "mention": "Gavin Newsom",
       "type": "person",
-      "canonical_name": "Alice Huang",
+      "canonical_name": "Gavin Newsom",
       "domain": "",
       "country_code": "",
-      "wiki_title": ""
+      "wiki_title": "Gavin Newsom"
     },
     {
-      "mention": "Naftali Bennett",
+      "mention": "Edmundo González",
       "type": "person",
-      "canonical_name": "Naftali Bennett",
+      "canonical_name": "Edmundo González",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Naftali Bennett"
+      "wiki_title": "Edmundo González"
     },
     {
-      "mention": "Gadi Eisenkot",
+      "mention": "González",
       "type": "person",
-      "canonical_name": "Gadi Eisenkot",
+      "canonical_name": "Edmundo González",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Gadi Eisenkot"
+      "wiki_title": "Edmundo González"
     },
     {
-      "mention": "Benjamin Netanyahu",
+      "mention": "Nicolás Maduro",
       "type": "person",
-      "canonical_name": "Benjamin Netanyahu",
+      "canonical_name": "Nicolás Maduro",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Benjamin Netanyahu"
+      "wiki_title": "Nicolás Maduro"
+    },
+    {
+      "mention": "Muqtada al-Sadr",
+      "type": "person",
+      "canonical_name": "Muqtada al-Sadr",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Muqtada al-Sadr"
+    },
+    {
+      "mention": "al-Sadr",
+      "type": "person",
+      "canonical_name": "Muqtada al-Sadr",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Muqtada al-Sadr"
+    },
+    {
+      "mention": "Ali al-Zaidi",
+      "type": "person",
+      "canonical_name": "Ali al-Zaidi",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Ali al-Zaidi"
+    },
+    {
+      "mention": "al-Zaidi",
+      "type": "person",
+      "canonical_name": "Ali al-Zaidi",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Ali al-Zaidi"
     },
     {
       "mention": "Jeffrey Epstein",
@@ -5988,76 +6016,84 @@
       "wiki_title": "Jeffrey Epstein"
     },
     {
-      "mention": "Donald Trump",
+      "mention": "Anthony Trenga",
       "type": "person",
-      "canonical_name": "Donald Trump",
+      "canonical_name": "Anthony Trenga",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Donald Trump"
+      "wiki_title": "Anthony Trenga"
     },
     {
-      "mention": "Narendra Modi",
+      "mention": "Eva Yi Xie",
       "type": "person",
-      "canonical_name": "Narendra Modi",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "Narendra Modi"
-    },
-    {
-      "mention": "Modi",
-      "type": "person",
-      "canonical_name": "Narendra Modi",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "Narendra Modi"
-    },
-    {
-      "mention": "Jørgen Watne Frydnes",
-      "type": "person",
-      "canonical_name": "Jørgen Watne Frydnes",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "Jørgen Watne Frydnes"
-    },
-    {
-      "mention": "Lana Nusseibeh",
-      "type": "person",
-      "canonical_name": "Lana Nusseibeh",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "Lana Nusseibeh"
-    },
-    {
-      "mention": "Elizabeth Warren",
-      "type": "person",
-      "canonical_name": "Elizabeth Warren",
-      "domain": "",
-      "country_code": "",
-      "wiki_title": "Elizabeth Warren"
-    },
-    {
-      "mention": "Kirsten Davies",
-      "type": "person",
-      "canonical_name": "Kirsten Davies",
+      "canonical_name": "Eva Yi Xie",
       "domain": "",
       "country_code": "",
       "wiki_title": ""
     },
     {
-      "mention": "Sheng Thao",
+      "mention": "Jake Johnson",
       "type": "person",
-      "canonical_name": "Sheng Thao",
+      "canonical_name": "Jake Johnson (Minnesota politician)",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Sheng Thao"
+      "wiki_title": "Jake Johnson (Minnesota politician)"
     },
     {
-      "mention": "Kevin Warsh",
+      "mention": "Brad Finstad",
       "type": "person",
-      "canonical_name": "Kevin Warsh",
+      "canonical_name": "Brad Finstad",
       "domain": "",
       "country_code": "",
-      "wiki_title": "Kevin Warsh"
+      "wiki_title": "Brad Finstad"
+    },
+    {
+      "mention": "John Bolton",
+      "type": "person",
+      "canonical_name": "John Bolton",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "John Bolton"
+    },
+    {
+      "mention": "Nabih Berri",
+      "type": "person",
+      "canonical_name": "Nabih Berri",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Nabih Berri"
+    },
+    {
+      "mention": "Yoon Suk Yeol",
+      "type": "person",
+      "canonical_name": "Yoon Suk Yeol",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Yoon Suk Yeol"
+    },
+    {
+      "mention": "Daniel Lurie",
+      "type": "person",
+      "canonical_name": "Daniel Lurie",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Daniel Lurie"
+    },
+    {
+      "mention": "UBS",
+      "type": "company",
+      "canonical_name": "UBS",
+      "domain": "ubs.com",
+      "country_code": "",
+      "wiki_title": "UBS"
+    },
+    {
+      "mention": "DoorDash",
+      "type": "company",
+      "canonical_name": "DoorDash",
+      "domain": "doordash.com",
+      "country_code": "",
+      "wiki_title": "DoorDash"
     }
   ]
 }

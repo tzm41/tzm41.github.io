@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0",
-  "updated_at": "2026-12-04T11:06:47Z",
+  "updated_at": "2026-12-04T15:10:00Z",
   "companies": {
     "aa.com": {
       "name": "American Airlines",
@@ -452,7 +452,7 @@
       "country": "United Kingdom",
       "country_code": "gb",
       "valuation": "Public broadcaster",
-      "leader": "Tim Davie (Director-General)",
+      "leader": "Matt Brittin (Director-General)",
       "public": false,
       "bias": {
         "text": "Center-Left · Public",
@@ -462,7 +462,8 @@
       "aliases": [
         "BBC"
       ],
-      "refreshed_at": "2026-11-27T04:20:09Z"
+      "refreshed_at": "2026-12-04T15:10:00Z",
+      "leader_refreshed_at": "2026-12-04T15:10:00Z"
     },
     "bloomberg.com": {
       "name": "Bloomberg",
@@ -2845,6 +2846,9 @@
     "Yoon Suk Yeol",
     "Kim Jong Un",
     "Masoud Pezeshkian",
+    "Ali al-Zaidi",
+    "Delcy Rodríguez",
+    "Matt Brittin",
     "Ali Khamenei",
     "Khamenei",
     "Mohammed bin Salman",
