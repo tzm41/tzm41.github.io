@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../shared/tokens.css?v=755cb100">
   <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
   <link rel="stylesheet" href="../shared/briefing-base.css?v=f7265755">
-  <link rel="stylesheet" href="./styles.css?v=64f5d1db">
+  <link rel="stylesheet" href="./styles.css?v=8518b876">
 </head>
 <body class="genshin-page">
   <header class="masthead" id="top">
@@ -68,6 +68,11 @@
           <span>Wish Counter</span>
           <span class="gi-tab-badge" id="tab-badge-wishes">0</span>
         </button>
+        <button type="button" class="gi-nav-tab" data-gi-tab="characters" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="gi-tab-icon" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Characters</span>
+          <span class="gi-tab-badge" id="tab-badge-characters">0/0</span>
+        </button>
       </div>
     </div>
   </nav>
@@ -76,6 +81,7 @@
     <div id="gi-conflict-banner" class="gi-conflict-banner hidden" role="alert"></div>
     <div id="gi-view-achievements"></div>
     <div id="gi-view-wishes" class="hidden"></div>
+    <div id="gi-view-characters" class="hidden"></div>
   </main>
 
   <div id="gi-modal-backdrop" class="gi-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gi-modal-title">
@@ -102,6 +108,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=c17447f4"></script>
+  <script type="module" src="./app.js?v=32f0b943"></script>
 </body>
 </html>

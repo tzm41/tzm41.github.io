@@ -54,6 +54,7 @@ SPARSE_PATHS = [
     "/src/data/weapons.js",
     "/src/data/itemList.js",
     "/static/images/characters/*.png",
+    "/static/images/elements/*.png",
     "/static/images/weapons/*.png",
     "/static/images/primogem.png",
     "/static/images/intertwined_fate.png",
@@ -155,13 +156,21 @@ import { bannersDual } from './bannersDual.js';
 const compactChars = {};
 for (const [k, c] of Object.entries(characters)) {
   if (!c || !c.id || !c.name) continue;
-  compactChars[k] = {
+  const entry = {
     id: String(c.id),
     name: String(c.name),
     rarity: Number(c.rarity) || 4,
     element: c.element?.id ? String(c.element.id) : '',
     weapon: c.weapon?.id ? String(c.weapon.id) : '',
   };
+  if (c.stats && typeof c.stats === 'object') {
+    const hp = Number(c.stats.hp) || 0;
+    const atk = Number(c.stats.atk) || 0;
+    const def = Number(c.stats.def) || 0;
+    if (hp || atk || def) entry.stats = { hp, atk, def };
+  }
+  if (c.new === true) entry.new = true;
+  compactChars[k] = entry;
 }
 
 const compactWeapons = {};
@@ -295,6 +304,27 @@ def mirror_webp_icons(
         src = CACHE_DIR / "static" / "images" / f"{ui_name}.png"
         if src.is_file():
             raw_b, webp_b = convert_png_to_webp(src, OUT_IMG_DIR / f"{ui_name}.webp", max_px=UI_ICON_MAX_PX)
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
+
+    # Element icons (pyro, hydro, anemo, electro, dendro, cryo, geo)
+    elem_src_dir = CACHE_DIR / "static" / "images" / "elements"
+    elem_dst_dir = OUT_IMG_DIR / "elements"
+    elem_dst_dir.mkdir(parents=True, exist_ok=True)
+    for elem in ("pyro", "hydro", "anemo", "electro", "dendro", "cryo", "geo"):
+        src = elem_src_dir / f"{elem}.png"
+        if src.is_file():
+            raw_b, webp_b = convert_png_to_webp(src, elem_dst_dir / f"{elem}.webp", max_px=UI_ICON_MAX_PX)
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
+
+    # Weapon type icons (sword, claymore, polearm, catalyst, bow)
+    wtype_dst_dir = OUT_IMG_DIR / "weapon-types"
+    wtype_dst_dir.mkdir(parents=True, exist_ok=True)
+    for wtype in ("sword", "claymore", "polearm", "catalyst", "bow"):
+        src = weapon_src_dir / f"{wtype}.png"
+        if src.is_file():
+            raw_b, webp_b = convert_png_to_webp(src, wtype_dst_dir / f"{wtype}.webp", max_px=UI_ICON_MAX_PX)
             stats["raw_bytes"] += raw_b
             stats["webp_bytes"] += webp_b
 

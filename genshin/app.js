@@ -15,9 +15,11 @@ import {
   createGenshinStore,
   parsePaimonExportJson,
   summarizeAchievements,
+  summarizeCharacters,
 } from "./store.js";
 import { createWishController } from "./wishes.js";
 import { COMMISSION_OPTIONS, createAchievementsController, getDatasetMeta } from "./achievements.js";
+import { createCharactersController } from "./characters.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
 
@@ -30,9 +32,11 @@ const els = {
   authMount: document.getElementById("auth-mount"),
   tabWishesBadge: document.getElementById("tab-badge-wishes"),
   tabAchBadge: document.getElementById("tab-badge-achievements"),
+  tabCharsBadge: document.getElementById("tab-badge-characters"),
   conflictBanner: document.getElementById("gi-conflict-banner"),
   viewWishes: document.getElementById("gi-view-wishes"),
   viewAchievements: document.getElementById("gi-view-achievements"),
+  viewCharacters: document.getElementById("gi-view-characters"),
   modalBackdrop: document.getElementById("gi-modal-backdrop"),
   modalTitle: document.getElementById("gi-modal-title"),
   modalBody: document.getElementById("gi-modal-body"),
@@ -100,6 +104,13 @@ const achCtrl = createAchievementsController({
   onFilterStateChange: syncSettingsFilterBadge,
 });
 
+const charCtrl = createCharactersController({
+  container: els.viewCharacters,
+  store,
+  getCatalog: () => catalogData,
+  openModal,
+});
+
 syncSettingsFilterBadge(achCtrl.getFilterState());
 
 async function ensureAchievementsLoaded(locale = store.getLocale()) {
@@ -163,6 +174,12 @@ function updateHeaderAndBadges(snap) {
     if (els.tabAchBadge) {
       els.tabAchBadge.textContent = achTotalCount ? `${achDone}/${achTotalCount}` : String(achDone);
     }
+  }
+
+  if (els.tabCharsBadge) {
+    const cs = summarizeCharacters(catalogData?.characters, store.getCharactersMap());
+    const charTotal = cs.total || catalogData?.meta?.counts?.characters || 0;
+    els.tabCharsBadge.textContent = charTotal ? `${cs.owned}/${charTotal}` : String(cs.owned);
   }
 
   if (els.conflictBanner) {
@@ -367,7 +384,7 @@ els.btnSettings?.addEventListener("click", openSettingsModal);
 /* ---------- Tab Switching ---------- */
 
 async function switchTab(tab) {
-  activeTab = tab === "achievements" ? "achievements" : "wishes";
+  activeTab = tab === "wishes" ? "wishes" : tab === "characters" ? "characters" : "achievements";
   document.querySelectorAll("[data-gi-tab]").forEach((btn) => {
     const isAct = btn.dataset.giTab === activeTab;
     btn.classList.toggle("active", isAct);
@@ -375,6 +392,7 @@ async function switchTab(tab) {
   });
   els.viewWishes?.classList.toggle("hidden", activeTab !== "wishes");
   els.viewAchievements?.classList.toggle("hidden", activeTab !== "achievements");
+  els.viewCharacters?.classList.toggle("hidden", activeTab !== "characters");
 
   if (activeTab === "achievements") {
     achCtrl.render();
@@ -385,6 +403,8 @@ async function switchTab(tab) {
     } catch {
       els.viewAchievements.innerHTML = `<div class="gi-empty-callout"><p>Failed to load achievements dataset.</p></div>`;
     }
+  } else if (activeTab === "characters") {
+    charCtrl.render();
   } else {
     wishCtrl.render();
   }
@@ -529,6 +549,7 @@ function openDataModal() {
                 (Char ${s.perBanner["character-event"]}, Weapon ${s.perBanner["weapon-event"]}, Standard ${s.perBanner.standard}, Chronicled ${s.perBanner.chronicled}, Beginners ${s.perBanner.beginners})
               </li>
               <li>Achievements completed: <strong>${NUMBER_FMT.format(s.totalAchievements)}</strong></li>
+              <li>Characters tracked: <strong>${NUMBER_FMT.format(s.totalCharactersOwned)}</strong></li>
               <li>Passthrough Paimon.moe keys preserved losslessly: <strong>${s.passthroughCount}</strong></li>
             </ul>
           `;
@@ -573,7 +594,7 @@ function openDataModal() {
 
       modalEl.querySelector("#gi-clear-all")?.addEventListener("click", async () => {
         const confirmed = window.confirm(
-          "Reset all Genshin wishes and achievements stored in this browser (and cloud if signed in)? Export a backup first if needed."
+          "Reset all Genshin wishes, characters, and achievements stored in this browser (and cloud if signed in)? Export a backup first if needed."
         );
         if (!confirmed) return;
         await store.clearLocalAndCloud({ clearCloud: isSignedIn() });
@@ -592,6 +613,8 @@ store.subscribe((snap) => {
   updateHeaderAndBadges(snap);
   if (activeTab === "wishes") {
     wishCtrl.render();
+  } else if (activeTab === "characters") {
+    charCtrl.render();
   } else {
     if (!achievementsByLocale[snap.locale]) {
       ensureAchievementsLoaded(snap.locale)

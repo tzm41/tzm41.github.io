@@ -77,6 +77,18 @@ export const SERVERS = [
 
 export const SERVER_BY_VALUE = Object.fromEntries(SERVERS.map((s) => [s.value, s]));
 
+export const DEFAULT_CHARACTERS = Object.freeze({
+  amber: { default: 1, wish: 0, manual: 0 },
+  kaeya: { default: 1, wish: 0, manual: 0 },
+  lisa: { default: 1, wish: 0, manual: 0 },
+  traveler_geo: { default: 1, wish: 0, manual: 0 },
+  traveler_anemo: { default: 1, wish: 0, manual: 0 },
+  traveler_electro: { default: 1, wish: 0, manual: 0 },
+  traveler_dendro: { default: 1, wish: 0, manual: 0 },
+  barbara: { default: 1, wish: 0, manual: 0 },
+  xiangling: { default: 1, wish: 0, manual: 0 },
+});
+
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const MANAGED_KEY_SUFFIXES = [
   "wish-counter-character-event",
@@ -88,6 +100,8 @@ const MANAGED_KEY_SUFFIXES = [
   "wish-counter-setting",
   "achievement",
   "achievement-checklist",
+  "characters",
+  "collectables-updated",
   "server",
 ];
 const MANAGED_ROOT_KEYS = new Set(["accounts", "update-time", "converted", "locale"]);
@@ -214,6 +228,7 @@ export function parsePaimonExportJson(rawText) {
 
   let totalWishes = 0;
   let totalAchievements = 0;
+  let totalCharactersOwned = 0;
   const perBanner = {};
   for (const b of BANNER_LIST) perBanner[b.id] = 0;
 
@@ -235,6 +250,12 @@ export function parsePaimonExportJson(rawText) {
         }
       }
     }
+    const chars = cleaned[`${prefix}characters`];
+    if (chars && typeof chars === "object") {
+      for (const entry of Object.values(chars)) {
+        if (getCharacterEntryStats(entry).owned) totalCharactersOwned++;
+      }
+    }
   }
 
   const passthroughKeys = keys.filter((k) => !isManagedKey(k));
@@ -247,6 +268,7 @@ export function parsePaimonExportJson(rawText) {
       totalWishes,
       perBanner,
       totalAchievements,
+      totalCharactersOwned,
       passthroughKeys,
       passthroughCount: passthroughKeys.length,
       updateTime: typeof cleaned["update-time"] === "string" ? cleaned["update-time"] : null,
@@ -623,6 +645,194 @@ export function summarizeAchievements(achievementsData, checkList = {}) {
   return { total, finished, totalPrimos, obtainedPrimos, categories };
 }
 
+/* ---------- Character Ownership & Constellation Helpers (Paimon.moe 1:1) ---------- */
+
+/**
+ * Compute normalized copy & constellation counts from a Paimon.moe character record
+ * (`{ default, wish, manual }`).
+ * - copies = default + wish + manual
+ * - owned  = copies > 0
+ * - constellation = owned ? copies - 1 : -1  (C0 = 1 copy, C6 = 7 copies)
+ */
+export function getCharacterEntryStats(entry) {
+  if (!entry || typeof entry !== "object") {
+    return { owned: false, copies: 0, constellation: -1, defaultCount: 0, wishCount: 0, manualCount: 0 };
+  }
+  const defaultCount = Number(entry.default) || 0;
+  const wishCount = Number(entry.wish) || 0;
+  const manualCount = Number(entry.manual) || 0;
+  const copies = defaultCount + wishCount + manualCount;
+  const owned = copies > 0;
+  return {
+    owned,
+    copies: Math.max(0, copies),
+    constellation: owned ? copies - 1 : -1,
+    defaultCount,
+    wishCount,
+    manualCount,
+  };
+}
+
+/**
+ * Derive or refresh a Paimon.moe `${prefix}characters` map from wish banner records,
+ * preserving every character's `default` and `manual` values while recomputing `wish`.
+ */
+export function computeCharactersFromWishes(existingMap, bannerDataList) {
+  const wishCounts = {};
+  let totalWishPulls = 0;
+
+  for (const bd of bannerDataList || []) {
+    const pulls = Array.isArray(bd?.pulls) ? bd.pulls : [];
+    totalWishPulls += pulls.length;
+    for (const pull of pulls) {
+      if (pull?.type === "character" && typeof pull.id === "string" && pull.id) {
+        wishCounts[pull.id] = (wishCounts[pull.id] || 0) + 1;
+      }
+    }
+  }
+
+  const next = {};
+  const hasExisting = existingMap && typeof existingMap === "object" && Object.keys(existingMap).length > 0;
+
+  if (hasExisting) {
+    for (const [id, entry] of Object.entries(existingMap)) {
+      if (!entry || typeof entry !== "object" || FORBIDDEN_KEYS.has(id)) continue;
+      next[id] = {
+        default: Number(entry.default) || 0,
+        wish: 0,
+        manual: Number(entry.manual) || 0,
+      };
+    }
+  } else if (totalWishPulls > 0) {
+    for (const [id, def] of Object.entries(DEFAULT_CHARACTERS)) {
+      next[id] = { ...def };
+    }
+  }
+
+  for (const [id, count] of Object.entries(wishCounts)) {
+    if (FORBIDDEN_KEYS.has(id)) continue;
+    if (next[id]) {
+      next[id].wish = count;
+    } else {
+      next[id] = { default: 0, wish: count, manual: 0 };
+    }
+  }
+
+  for (const id of Object.keys(next)) {
+    const e = next[id];
+    if (e.default === 0 && e.wish === 0 && e.manual === 0) {
+      delete next[id];
+    }
+  }
+
+  return next;
+}
+
+/**
+ * Return a new Paimon.moe characters map after updating `charId`'s `manual` count.
+ * Matches Paimon.moe `[id].svelte`: clamps total copies >= 0 and deletes empty entries.
+ */
+export function applyCharacterManualEdit(existingMap, charId, nextManual) {
+  if (!charId || FORBIDDEN_KEYS.has(charId)) return existingMap && typeof existingMap === "object" ? { ...existingMap } : {};
+  const next = {};
+  for (const [id, entry] of Object.entries(existingMap || {})) {
+    if (!entry || typeof entry !== "object" || FORBIDDEN_KEYS.has(id)) continue;
+    next[id] = {
+      default: Number(entry.default) || 0,
+      wish: Number(entry.wish) || 0,
+      manual: Number(entry.manual) || 0,
+    };
+  }
+
+  const base = next[charId]
+    ? { ...next[charId] }
+    : DEFAULT_CHARACTERS[charId]
+      ? { ...DEFAULT_CHARACTERS[charId] }
+      : { default: 0, wish: 0, manual: 0 };
+
+  const minManual = -(base.default + base.wish);
+  const clampedManual = Math.max(minManual, Math.trunc(Number(nextManual) || 0));
+  base.manual = clampedManual;
+
+  if (base.default + base.wish === 0 && base.manual === 0) {
+    delete next[charId];
+  } else {
+    next[charId] = base;
+  }
+  return next;
+}
+
+/**
+ * Set a character directly to a target constellation (`-1` or `null` = unowned, `0` = C0, ..., `6` = C6+)
+ * by computing the required `manual` offset relative to `default + wish`.
+ */
+export function applyCharacterTargetConstellation(existingMap, charId, targetConstellation) {
+  if (!charId || FORBIDDEN_KEYS.has(charId)) return existingMap && typeof existingMap === "object" ? { ...existingMap } : {};
+  const existing = existingMap?.[charId];
+  const baseDefault = existing ? Number(existing.default) || 0 : DEFAULT_CHARACTERS[charId]?.default || 0;
+  const baseWish = existing ? Number(existing.wish) || 0 : 0;
+  const targetCopies =
+    targetConstellation === null || targetConstellation === undefined || Number(targetConstellation) < 0
+      ? 0
+      : Math.trunc(Number(targetConstellation)) + 1;
+  const nextManual = targetCopies - baseDefault - baseWish;
+  return applyCharacterManualEdit(existingMap, charId, nextManual);
+}
+
+/**
+ * Summarize owned characters, rarity breakdown, and constellation totals against catalog.
+ */
+export function summarizeCharacters(catalogCharacters, charactersMap) {
+  const entries = Object.entries(catalogCharacters || {});
+  let total = 0;
+  let owned = 0;
+  let total5 = 0;
+  let owned5 = 0;
+  let total4 = 0;
+  let owned4 = 0;
+  let c6Count = 0;
+  let c6Five = 0;
+  let c6Four = 0;
+  let totalConstellations = 0;
+  let totalCopies = 0;
+
+  for (const [id, char] of entries) {
+    if (!char) continue;
+    total++;
+    const isFive = Number(char.rarity) === 5;
+    if (isFive) total5++;
+    else total4++;
+
+    const st = getCharacterEntryStats(charactersMap?.[id]);
+    if (st.owned) {
+      owned++;
+      if (isFive) owned5++;
+      else owned4++;
+      totalCopies += st.copies;
+      totalConstellations += st.constellation;
+      if (st.constellation >= 6) {
+        c6Count++;
+        if (isFive) c6Five++;
+        else c6Four++;
+      }
+    }
+  }
+
+  return {
+    total,
+    owned,
+    total5,
+    owned5,
+    total4,
+    owned4,
+    c6Count,
+    c6Five,
+    c6Four,
+    totalConstellations,
+    totalCopies,
+  };
+}
+
 /* ---------- IndexedDB Persistence ---------- */
 
 function openDb() {
@@ -964,6 +1174,62 @@ export function createGenshinStore() {
       return entry && typeof entry === "object" ? entry : {};
     },
 
+    hasSavedCharacters() {
+      const entry = rawMap[`${getAccountPrefix(activeAccount)}characters`];
+      return Boolean(entry && typeof entry === "object" && Object.keys(entry).length > 0);
+    },
+
+    getCharactersMap() {
+      const prefix = getAccountPrefix(activeAccount);
+      const entry = rawMap[`${prefix}characters`];
+      if (entry && typeof entry === "object") {
+        return entry;
+      }
+      const banners = BANNER_LIST.map((b) => rawMap[`${prefix}wish-counter-${b.id}`]);
+      return computeCharactersFromWishes(null, banners);
+    },
+
+    syncCharactersFromWishes({ scheduleCloud = true } = {}) {
+      const prefix = getAccountPrefix(activeAccount);
+      const existing = rawMap[`${prefix}characters`];
+      const banners = BANNER_LIST.map((b) => rawMap[`${prefix}wish-counter-${b.id}`]);
+      const next = computeCharactersFromWishes(existing && typeof existing === "object" ? existing : null, banners);
+      rawMap[`${prefix}characters`] = next;
+      rawMap[`${prefix}collectables-updated`] = false;
+      touchLocal({ scheduleCloud });
+      return next;
+    },
+
+    setCharacterManual(charId, nextManual) {
+      const prefix = getAccountPrefix(activeAccount);
+      const existingRaw = rawMap[`${prefix}characters`];
+      const baseMap =
+        existingRaw && typeof existingRaw === "object"
+          ? existingRaw
+          : computeCharactersFromWishes(
+              null,
+              BANNER_LIST.map((b) => rawMap[`${prefix}wish-counter-${b.id}`])
+            );
+      rawMap[`${prefix}characters`] = applyCharacterManualEdit(baseMap, charId, nextManual);
+      rawMap[`${prefix}collectables-updated`] = false;
+      touchLocal();
+    },
+
+    setCharacterConstellation(charId, targetConstellation) {
+      const prefix = getAccountPrefix(activeAccount);
+      const existingRaw = rawMap[`${prefix}characters`];
+      const baseMap =
+        existingRaw && typeof existingRaw === "object"
+          ? existingRaw
+          : computeCharactersFromWishes(
+              null,
+              BANNER_LIST.map((b) => rawMap[`${prefix}wish-counter-${b.id}`])
+            );
+      rawMap[`${prefix}characters`] = applyCharacterTargetConstellation(baseMap, charId, targetConstellation);
+      rawMap[`${prefix}collectables-updated`] = false;
+      touchLocal();
+    },
+
     setActiveAccount(accountValue) {
       const accounts = getAccountsFromMap(rawMap);
       if (!accounts.some((a) => a.value === accountValue)) return;
@@ -1011,7 +1277,17 @@ export function createGenshinStore() {
     },
 
     setBannerData(bannerId, bannerData, { scheduleCloud = true } = {}) {
-      rawMap[`${getAccountPrefix(activeAccount)}wish-counter-${bannerId}`] = bannerData;
+      const prefix = getAccountPrefix(activeAccount);
+      rawMap[`${prefix}wish-counter-${bannerId}`] = bannerData;
+      const existingChars = rawMap[`${prefix}characters`];
+      const syncedChars = computeCharactersFromWishes(
+        existingChars && typeof existingChars === "object" ? existingChars : null,
+        BANNER_LIST.map((b) => rawMap[`${prefix}wish-counter-${b.id}`])
+      );
+      if (Object.keys(syncedChars).length > 0 || (existingChars && typeof existingChars === "object")) {
+        rawMap[`${prefix}characters`] = syncedChars;
+        rawMap[`${prefix}collectables-updated`] = false;
+      }
       touchLocal({ scheduleCloud });
     },
 
