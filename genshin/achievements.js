@@ -62,14 +62,48 @@ function entryMatchesFilters(entry, { query, version, commission, status, checke
   return true;
 }
 
+const ACH_FILTER_STORAGE_KEY = "genshin-ach-filters-v1";
+
+function loadSavedFilters() {
+  try {
+    if (typeof localStorage === "undefined") return {};
+    const raw = localStorage.getItem(ACH_FILTER_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveFilters(cfg) {
+  try {
+    if (typeof localStorage === "undefined") return;
+    localStorage.setItem(ACH_FILTER_STORAGE_KEY, JSON.stringify(cfg));
+  } catch {
+    // ignore storage quota / private mode errors
+  }
+}
+
 export function createAchievementsController({ container, store, getAchievements }) {
-  let activeCategoryId = "0";
+  const saved = loadSavedFilters();
+  let activeCategoryId = typeof saved.activeCategoryId === "string" && saved.activeCategoryId ? saved.activeCategoryId : "0";
   let searchQuery = "";
-  let versionFilter = "";
-  let commissionFilter = "";
-  let statusFilter = "all";
-  let sortIncompleteFirst = false;
+  let versionFilter = typeof saved.version === "string" ? saved.version : "";
+  let commissionFilter = typeof saved.commission === "string" ? saved.commission : "";
+  let statusFilter = ["all", "incomplete", "completed"].includes(saved.status) ? saved.status : "all";
+  let sortIncompleteFirst = Boolean(saved.sortIncompleteFirst);
   let cachedVersions = null;
+
+  function persistFilters() {
+    saveFilters({
+      activeCategoryId,
+      version: versionFilter,
+      commission: commissionFilter,
+      status: statusFilter,
+      sortIncompleteFirst,
+    });
+  }
 
   function filterCategoryItems(catId, cat, checkMap) {
     const query = searchQuery.trim().toLowerCase();
@@ -169,7 +203,7 @@ export function createAchievementsController({ container, store, getAchievements
       </section>
 
       <section class="gi-ach-filters" aria-label="Filter achievements">
-        <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="Search 1,900+ achievements by title or description…" value="${escapeHtml(searchQuery)}">
+        <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" aria-label="Search achievements" value="${escapeHtml(searchQuery)}">
         <select id="gi-ach-ver" class="gi-input gi-select-sm" aria-label="Filter by patch version">
           <option value="">All Versions</option>
           ${cachedVersions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
@@ -359,6 +393,7 @@ export function createAchievementsController({ container, store, getAchievements
     const action = btn.dataset.achAction;
     if (action === "select-cat") {
       activeCategoryId = btn.dataset.catId;
+      persistFilters();
       render();
       return;
     }
@@ -367,6 +402,7 @@ export function createAchievementsController({ container, store, getAchievements
       versionFilter = "";
       commissionFilter = "";
       statusFilter = "all";
+      persistFilters();
       render();
     }
   });
@@ -375,21 +411,25 @@ export function createAchievementsController({ container, store, getAchievements
     const el = e.target;
     if (el.id === "gi-ach-ver") {
       versionFilter = el.value;
+      persistFilters();
       render();
       return;
     }
     if (el.id === "gi-ach-comm") {
       commissionFilter = el.value;
+      persistFilters();
       render();
       return;
     }
     if (el.id === "gi-ach-status") {
       statusFilter = el.value;
+      persistFilters();
       render();
       return;
     }
     if (el.id === "gi-ach-sort") {
       sortIncompleteFirst = el.checked;
+      persistFilters();
       render();
       return;
     }
