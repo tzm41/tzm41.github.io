@@ -89,6 +89,8 @@ export function createAchievementsController({ container, store, getAchievements
   const saved = loadSavedFilters();
   let activeCategoryId = typeof saved.activeCategoryId === "string" && saved.activeCategoryId ? saved.activeCategoryId : "0";
   let searchQuery = "";
+  let catSearchQuery = "";
+  let catSearchVisible = false;
   let versionFilter = typeof saved.version === "string" ? saved.version : "";
   let commissionFilter = typeof saved.commission === "string" ? saved.commission : "";
   let statusFilter = ["all", "incomplete", "completed"].includes(saved.status) ? saved.status : "all";
@@ -97,6 +99,10 @@ export function createAchievementsController({ container, store, getAchievements
   let lastRenderCategories = [];
   let lastRenderMatchCounts = new Map();
   let lastRenderHasActiveFilter = false;
+
+  function getActiveCommissionFilter() {
+    return store.getShowTypesFilter() ? commissionFilter : "";
+  }
 
   function persistFilters() {
     saveFilters({
@@ -110,6 +116,7 @@ export function createAchievementsController({ container, store, getAchievements
 
   function filterCategoryItems(catId, cat, checkMap) {
     const query = searchQuery.trim().toLowerCase();
+    const activeCommission = getActiveCommissionFilter();
     const matched = [];
 
     for (const item of cat.achievements || []) {
@@ -119,7 +126,7 @@ export function createAchievementsController({ container, store, getAchievements
           entryMatchesFilters(sub, {
             query,
             version: versionFilter,
-            commission: commissionFilter,
+            commission: activeCommission,
             status: statusFilter,
             checked: isChecked(checkMap, catId, sub.id),
           })
@@ -133,7 +140,7 @@ export function createAchievementsController({ container, store, getAchievements
           entryMatchesFilters(item, {
             query,
             version: versionFilter,
-            commission: commissionFilter,
+            commission: activeCommission,
             status: statusFilter,
             checked,
           })
@@ -162,6 +169,57 @@ export function createAchievementsController({ container, store, getAchievements
           <span class="gi-mono">${cat.finished}/${cat.total}</span>
         </span>
       </button>`;
+  }
+
+  function renderSidebarCategoryListHtml(filterStr = catSearchQuery) {
+    const q = filterStr.trim().toLowerCase();
+    const list = q
+      ? lastRenderCategories.filter((c) => c.name.toLowerCase().includes(q))
+      : lastRenderCategories;
+    const html = list
+      .map((cat) => renderCategoryButton(cat, lastRenderMatchCounts, lastRenderHasActiveFilter))
+      .join("");
+    return html || `<p class="gi-muted-note" style="padding:10px 8px">No matching categories.</p>`;
+  }
+
+  function bindDesktopSidebarScrollReveal() {
+    const sidebar = container.querySelector(".gi-ach-sidebar");
+    const searchWrap = container.querySelector(".gi-cat-sidebar-search-wrap");
+    const searchInput = container.querySelector("#gi-cat-sidebar-search");
+    if (!sidebar || !searchWrap) return;
+
+    let lastScrollTop = sidebar.scrollTop;
+
+    const setVisible = (show) => {
+      catSearchVisible = show;
+      searchWrap.classList.toggle("is-visible", show);
+    };
+
+    sidebar.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.deltaY < 0) {
+          setVisible(true);
+        } else if (e.deltaY > 0 && !catSearchQuery && document.activeElement !== searchInput) {
+          setVisible(false);
+        }
+      },
+      { passive: true }
+    );
+
+    sidebar.addEventListener(
+      "scroll",
+      () => {
+        const cur = sidebar.scrollTop;
+        if (cur < lastScrollTop - 2) {
+          setVisible(true);
+        } else if (cur > lastScrollTop + 8 && !catSearchQuery && document.activeElement !== searchInput) {
+          setVisible(false);
+        }
+        lastScrollTop = cur;
+      },
+      { passive: true }
+    );
   }
 
   function openCategoryPickerModal() {
@@ -227,11 +285,13 @@ export function createAchievementsController({ container, store, getAchievements
       cachedVersions = extractUniqueVersions(achData);
     }
 
+    const showTypes = store.getShowTypesFilter();
+    const activeCommission = getActiveCommissionFilter();
     const checkMap = store.getAchievementsMap();
     const checklistMap = store.getAchievementChecklistMap();
     const summary = summarizeAchievements(achData, checkMap);
     const pct = summary.total > 0 ? ((summary.finished / summary.total) * 100).toFixed(1) : "0.0";
-    const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || commissionFilter || statusFilter !== "all");
+    const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || activeCommission || statusFilter !== "all");
 
     const matchCounts = new Map();
     let firstMatchingCat = null;
@@ -260,6 +320,9 @@ export function createAchievementsController({ container, store, getAchievements
       ? summary.categories.filter((c) => (matchCounts.get(c.id)?.length || 0) > 0).length
       : summary.categories.length;
 
+    const prevSidebarScroll = container.querySelector(".gi-ach-sidebar")?.scrollTop || 0;
+    const isCatSearchShown = catSearchVisible || Boolean(catSearchQuery);
+
     container.innerHTML = `
       <section class="gi-ach-header">
         <div class="gi-ach-progress-row">
@@ -286,9 +349,13 @@ export function createAchievementsController({ container, store, getAchievements
           <option value="">All Versions</option>
           ${cachedVersions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
         </select>
-        <select id="gi-ach-comm" class="gi-input gi-select-sm" aria-label="Filter by commission type">
-          ${COMMISSION_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === commissionFilter ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
-        </select>
+        ${
+          showTypes
+            ? `<select id="gi-ach-comm" class="gi-input gi-select-sm" aria-label="Filter by commission type">
+                 ${COMMISSION_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === commissionFilter ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
+               </select>`
+            : ""
+        }
         <select id="gi-ach-status" class="gi-input gi-select-sm" aria-label="Filter by completion status">
           <option value="all" ${statusFilter === "all" ? "selected" : ""}>All Status</option>
           <option value="incomplete" ${statusFilter === "incomplete" ? "selected" : ""}>Incomplete</option>
@@ -318,9 +385,12 @@ export function createAchievementsController({ container, store, getAchievements
         </button>
 
         <aside class="gi-ach-sidebar" aria-label="Achievement categories">
-          ${summary.categories
-            .map((cat) => renderCategoryButton(cat, matchCounts, hasActiveFilter))
-            .join("")}
+          <div class="gi-cat-sidebar-search-wrap ${isCatSearchShown ? "is-visible" : ""}">
+            <input type="search" id="gi-cat-sidebar-search" class="gi-input gi-cat-sidebar-search" placeholder="Search..." aria-label="Filter categories" value="${escapeHtml(catSearchQuery)}">
+          </div>
+          <div id="gi-cat-sidebar-list" class="gi-cat-sidebar-list">
+            ${renderSidebarCategoryListHtml(catSearchQuery)}
+          </div>
         </aside>
 
         <section class="gi-ach-main" aria-label="Achievement items">
@@ -347,6 +417,12 @@ export function createAchievementsController({ container, store, getAchievements
         </section>
       </div>
     `;
+
+    const sidebarEl = container.querySelector(".gi-ach-sidebar");
+    if (sidebarEl && prevSidebarScroll > 0) {
+      sidebarEl.scrollTop = prevSidebarScroll;
+    }
+    bindDesktopSidebarScrollReveal();
   }
 
   function renderAchievementEntry(entry, catId, checkMap, checklistMap) {
@@ -538,6 +614,13 @@ export function createAchievementsController({ container, store, getAchievements
   });
 
   container.addEventListener("input", (e) => {
+    if (e.target.id === "gi-cat-sidebar-search") {
+      catSearchQuery = e.target.value;
+      catSearchVisible = true;
+      const listEl = container.querySelector("#gi-cat-sidebar-list");
+      if (listEl) listEl.innerHTML = renderSidebarCategoryListHtml(catSearchQuery);
+      return;
+    }
     if (e.target.id === "gi-ach-search") {
       searchQuery = e.target.value;
       const pos = e.target.selectionStart;

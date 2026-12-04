@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../shared/tokens.css?v=755cb100">
   <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
   <link rel="stylesheet" href="../shared/briefing-base.css?v=f7265755">
-  <link rel="stylesheet" href="./styles.css?v=4f5a231b">
+  <link rel="stylesheet" href="./styles.css?v=65b34604">
 </head>
 <body class="genshin-page">
   <header class="masthead" id="top">
@@ -47,12 +47,11 @@
 
       <div class="masthead-controls">
         <select id="gi-account-select" class="gi-header-select hidden" aria-label="Active Genshin account"></select>
-        <div class="segmented gi-lang-switch" id="gi-lang-switch" role="group" aria-label="Game content language" title="Game content language (characters, weapons, achievements)">
-          <button type="button" class="seg-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="seg-btn" data-lang="zh" aria-pressed="false">中文</button>
-        </div>
         <button type="button" id="btn-gi-data" class="masthead-btn" title="Data &amp; Cloud Sync">
-          Data &amp; Cloud Sync
+          Data &amp; Sync
+        </button>
+        <button type="button" id="btn-gi-settings" class="masthead-icon-btn" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </button>
         <button type="button" id="theme-toggle" class="masthead-icon-btn" aria-label="Toggle color theme" title="Toggle color theme"></button>
         <div id="auth-mount" class="auth-mount"></div>
@@ -107,6 +106,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=b5fa4c63"></script>
+  <script type="module" src="./app.js?v=9e3022cb"></script>
 </body>
 </html>

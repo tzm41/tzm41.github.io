@@ -100,11 +100,13 @@ describe("Paimon.moe lossless JSON import/export round-trip", () => {
     assert.equal(parsed.summary.totalAchievements, 2);
     assert.equal(parsed.summary.passthroughCount, 5);
 
-    // Mutate achievements then export -> passthrough keys must remain 100% intact
+    // Mutate achievements + site-only UI prefs then export -> passthrough keys intact, site prefs omitted
     parsed.data.achievement["0"][80003] = true;
+    parsed.data["colintan-genshin-prefs"] = { showTypesFilter: true };
     const exportedStr = serializePaimonExportJson(parsed.data);
     const reimported = JSON.parse(exportedStr);
 
+    assert.equal(reimported["colintan-genshin-prefs"], undefined);
     assert.deepEqual(reimported.todos, samplePaimonJson.todos);
     assert.deepEqual(reimported.characters, samplePaimonJson.characters);
     assert.deepEqual(reimported.tcg, samplePaimonJson.tcg);

@@ -1042,8 +1042,39 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
   padding-right: 4px;
+}
+
+.gi-cat-sidebar-search-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: max-height 0.18s ease, opacity 0.16s ease, margin-bottom 0.18s ease;
+}
+
+.gi-cat-sidebar-search-wrap.is-visible {
+  max-height: 44px;
+  opacity: 1;
+  margin-bottom: 8px;
+  pointer-events: auto;
+}
+
+.gi-cat-sidebar-search {
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.gi-cat-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .gi-cat-btn {
@@ -1448,6 +1479,50 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.gi-import-file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gi-import-file-row .gi-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 6px 10px;
+}
+
+.gi-import-file-row .gi-btn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.gi-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gi-setting-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gi-setting-info h3 {
+  margin: 0 0 3px;
+}
+
+.gi-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
 /* ---------- Footer Sync Indicator ---------- */

@@ -24,8 +24,8 @@ const NUMBER_FMT = new Intl.NumberFormat();
 const els = {
   patchLabel: document.getElementById("gi-patch-label"),
   accountSelect: document.getElementById("gi-account-select"),
-  langSwitch: document.getElementById("gi-lang-switch"),
   btnData: document.getElementById("btn-gi-data"),
+  btnSettings: document.getElementById("btn-gi-settings"),
   themeToggle: document.getElementById("theme-toggle"),
   authMount: document.getElementById("auth-mount"),
   tabWishesBadge: document.getElementById("tab-badge-wishes"),
@@ -113,20 +113,9 @@ async function ensureAchievementsLoaded(locale = store.getLocale()) {
   return achievementsPromises[loc];
 }
 
-/* ---------- Header, Language Toggle, Conflict Banner & Footer Sync UI ---------- */
-
-function syncLangSwitchUi(locale) {
-  if (!els.langSwitch) return;
-  els.langSwitch.querySelectorAll(".seg-btn").forEach((btn) => {
-    const active = btn.dataset.lang === locale;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-}
+/* ---------- Header, Conflict Banner & Footer Sync UI ---------- */
 
 function updateHeaderAndBadges(snap) {
-  syncLangSwitchUi(snap.locale);
-
   if (els.accountSelect) {
     if (snap.accounts.length > 1) {
       els.accountSelect.classList.remove("hidden");
@@ -225,21 +214,71 @@ els.accountSelect?.addEventListener("change", (e) => {
   store.setActiveAccount(e.target.value);
 });
 
-els.langSwitch?.addEventListener("click", async (e) => {
-  const btn = e.target.closest(".seg-btn[data-lang]");
-  if (!btn) return;
-  const nextLang = btn.dataset.lang;
-  store.setLocale(nextLang);
-  if (activeTab === "achievements") {
-    try {
-      await ensureAchievementsLoaded(nextLang);
-      achCtrl.render();
-      updateHeaderAndBadges(store.getSnapshot());
-    } catch {
-      // keep fallback rendered
-    }
-  }
-});
+function openSettingsModal() {
+  const snap = store.getSnapshot();
+  const locale = snap.locale;
+  const showTypes = Boolean(snap.showTypesFilter);
+
+  openModal({
+    title: "Settings",
+    bodyHtml: `
+      <section class="gi-modal-section">
+        <div class="gi-setting-row">
+          <div class="gi-setting-info">
+            <h3>Game Content Language</h3>
+            <p class="gi-muted-note">Applies to character names, weapon names, and achievements.</p>
+          </div>
+          <div class="segmented gi-lang-switch" id="gi-settings-lang" role="group" aria-label="Game content language">
+            <button type="button" class="seg-btn ${locale === "en" ? "active" : ""}" data-lang="en" aria-pressed="${locale === "en"}">EN</button>
+            <button type="button" class="seg-btn ${locale === "zh" ? "active" : ""}" data-lang="zh" aria-pressed="${locale === "zh"}">中文</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="gi-modal-section">
+        <div class="gi-setting-row">
+          <div class="gi-setting-info">
+            <h3>Show Commission / Type Filter</h3>
+            <p class="gi-muted-note">Show the daily commission region dropdown in the Achievements filter bar.</p>
+          </div>
+          <label class="gi-switch-wrap">
+            <input type="checkbox" id="gi-settings-show-types" class="gi-ach-checkbox" ${showTypes ? "checked" : ""}>
+            <span class="sr-only">Show Commission / Type Filter</span>
+          </label>
+        </div>
+      </section>
+    `,
+    onMount(modalEl) {
+      const langGroup = modalEl.querySelector("#gi-settings-lang");
+      langGroup?.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".seg-btn[data-lang]");
+        if (!btn) return;
+        const nextLang = btn.dataset.lang;
+        langGroup.querySelectorAll(".seg-btn").forEach((b) => {
+          const act = b.dataset.lang === nextLang;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", String(act));
+        });
+        store.setLocale(nextLang);
+        if (activeTab === "achievements") {
+          try {
+            await ensureAchievementsLoaded(nextLang);
+            achCtrl.render();
+            updateHeaderAndBadges(store.getSnapshot());
+          } catch {
+            // keep fallback rendered
+          }
+        }
+      });
+
+      modalEl.querySelector("#gi-settings-show-types")?.addEventListener("change", (e) => {
+        store.setShowTypesFilter(e.target.checked);
+      });
+    },
+  });
+}
+
+els.btnSettings?.addEventListener("click", openSettingsModal);
 
 /* ---------- Tab Switching ---------- */
 
@@ -324,13 +363,11 @@ function openDataModal() {
       <section class="gi-modal-section">
         <h3>Import <code>paimon-moe-local-data.json</code></h3>
         <p class="gi-muted-note">Supports direct JSON backups exported from Paimon.moe Settings. Unrecognized Paimon.moe keys (Todo, Characters, TCG, Furnishing, etc.) are preserved losslessly for round-trip export.</p>
-        <div class="gi-inline-row" style="margin-top:10px">
-          <input type="file" id="gi-json-file-input" accept=".json,application/json" class="gi-input" style="flex:1">
-        </div>
-        <div id="gi-json-preview" class="gi-import-preview hidden"></div>
-        <div class="gi-modal-actions">
+        <div class="gi-import-file-row">
+          <input type="file" id="gi-json-file-input" accept=".json,application/json" class="gi-input">
           <button type="button" class="gi-btn gi-btn-primary gi-btn-sm" id="gi-apply-json-import" disabled>Apply Import</button>
         </div>
+        <div id="gi-json-preview" class="gi-import-preview hidden"></div>
       </section>
 
       <section class="gi-modal-section">
@@ -486,7 +523,6 @@ async function boot() {
     setPreference("theme", pref);
   });
   initPwa();
-  syncLangSwitchUi(store.getLocale());
 
   const [, catalog, banners] = await Promise.all([
     store.initLocal(),
