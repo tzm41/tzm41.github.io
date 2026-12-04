@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T15:00:32Z",
+  "generated_at": "2026-12-04T01:01:07Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -89,8 +89,154 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-12-04T01:01:07Z",
+    "bullets": [
+      {
+        "text": "Nvidia CEO *Jensen Huang* admitted in Senate testimony that advanced AI chips were smuggled into China as Sen. *Elizabeth Warren* moved toward a DOJ referral, while OpenAI faced a UN human rights complaint over data center emissions.",
+        "points": [
+          {
+            "text": "Nvidia CEO *Jensen Huang* **acknowledged for the first time that advanced AI chips were smuggled into China** during a bruising Senate Banking Committee hearing that also scrutinized his relationship with *Alice Huang*.",
+            "category": "Tech",
+            "sentiment": "negative"
+          },
+          {
+            "text": "Sen. *Elizabeth Warren* said she will **begin the process of referring *Jensen Huang* to the Justice Department**, alleging the Nvidia chief **\"demonstrably lied to Congress\"** during Thursday's testimony.",
+            "category": "Tech",
+            "sentiment": "negative"
+          },
+          {
+            "text": "OpenAI was hit with a **United Nations Human Rights Council complaint** alleging its energy-intensive AI data centers **fail to prevent climate-driven human rights harms**.",
+            "category": "Tech",
+            "sentiment": "slightly_negative"
+          }
+        ],
+        "category": "Tech",
+        "sentiment": "negative"
+      },
+      {
+        "text": "U.S. stocks clawed back morning losses to close mixed as Anthropic surged 8% above its $111.50 IPO debut price, while Bitcoin stayed down over 10% and *Donald Trump* said Fed Chair *Kevin Warsh* called ahead of the Fed meeting.",
+        "points": [
+          {
+            "text": "The **S&P 500 (+0.06% to 7,405.98)** and **Nasdaq (+0.34% to 24,773.02)** turned positive by the close while the **Dow (-0.20% to 51,156.87)** trimmed losses, and **Anthropic rallied 8%** above its **$111.50 IPO debut price**.",
+            "category": "Economy",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "**Bitcoin remained down 10.31% at $52,795.99** and **WTI Crude fell 3.08% to $84.31**, while **Gold climbed 2.24% to $3,761.90** and **10-year Treasury yields held at 5.08%**.",
+            "category": "Economy",
+            "sentiment": "slightly_negative"
+          },
+          {
+            "text": "*Donald Trump* said Fed Chair *Kevin Warsh* **called him to discuss jobs data and the economy** ahead of the upcoming Federal Reserve meeting, as *Donald Trump* renewed calls for **lower interest rates**.",
+            "category": "Economy",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "neutral"
+      },
+      {
+        "text": "Iran claimed an oil tanker is ablaze in the Strait of Hormuz after hitting a sea mine, Syria's naval chief was killed in a Houthi-claimed strike in Saudi Arabia, and Canadian PM *Mark Carney* abandoned Ottawa's 2030 climate target.",
+        "points": [
+          {
+            "text": "Iran's IRGC claimed an **oil tanker is ablaze in the Strait of Hormuz after striking a naval mine** during a covert exit, while **clashes in Beirut between Hezbollah supporters and Lebanese security forces** entered a third day.",
+            "category": "World",
+            "sentiment": "very_negative"
+          },
+          {
+            "text": "Syrian officials said **the country's naval chief was killed during a Saudi military exercise** in a strike claimed by Yemen's Houthis, who said they targeted **two Saudi bases**.",
+            "category": "World",
+            "sentiment": "very_negative"
+          },
+          {
+            "text": "Canadian Prime Minister *Mark Carney* **abandoned Canada's 2030 climate target** as **Bill C-39**, which accelerates approvals for major infrastructure projects, cleared a key House of Commons vote.",
+            "category": "World",
+            "sentiment": "slightly_negative"
+          }
+        ],
+        "category": "World",
+        "sentiment": "negative"
+      },
+      {
+        "text": "The Supreme Court rejected a religious challenge to Maine's school vaccine mandate, *Donald Trump* signed a permitting reform bill, and Democrat *Jake Johnson* flipped a Minnesota House seat.",
+        "points": [
+          {
+            "text": "The Supreme Court **denied a Maine parent's request for a religious exemption** from state-mandated school vaccinations.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          },
+          {
+            "text": "*Donald Trump* **signed a permitting bill** aimed at speeding up major infrastructure development **over objections from environmental groups**.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          },
+          {
+            "text": "Democrat *Jake Johnson* is **projected to defeat Republican incumbent *Brad Finstad*** in Minnesota's 1st Congressional District, flipping the southern Minnesota House seat.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          }
+        ],
+        "category": "Policy",
+        "sentiment": "neutral"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "story-anthropic-surges-8-to-close-above-111-50-debut-price-after-record-i-a4707a",
+      "category": "Economy",
+      "headline": "Anthropic Surges 8% to Close Above $111.50 Debut Price After Record IPO",
+      "summary": "Anthropic shares rallied 8% on Thursday to close above their $111.50 debut price, rebounding from volatile early trading following the AI lab's November public listing. The company completed the largest initial public offering on record last month amid intense investor demand for frontier AI exposure.",
+      "why_it_matters": "Closing decisively above its debut level signals stabilizing institutional demand for mega-cap AI equities even as broader tech names faced selling pressure.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "CNBC Top News",
+          "url": "https://www.cnbc.com/2026/12/03/anthropic-rises-8percent-closing-above-111point50-debut-price-.html"
+        }
+      ],
+      "sentiment": "positive",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-supreme-court-rejects-religious-challenge-to-maine-school-vaccine-m-91c358",
+      "category": "Policy",
+      "headline": "Supreme Court Rejects Religious Challenge to Maine School Vaccine Mandate",
+      "summary": "The U.S. Supreme Court denied a request from a Maine parent seeking a religious exemption for his son from state-mandated school vaccinations. The ruling leaves Maine's strict immunization requirements intact without a religious opt-out.",
+      "why_it_matters": "The decision reinforces states' broad authority to enforce public health vaccination mandates in schools even amid heightened legal challenges over religious exemptions.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
+    {
+      "id": "story-canadian-pm-mark-carney-abandons-2030-climate-target-as-permitting-463d35",
+      "category": "World",
+      "headline": "Canadian PM *Mark Carney* Abandons 2030 Climate Target as Permitting Bill Advances",
+      "summary": "Prime Minister *Mark Carney* announced that Canada is dropping its 2030 climate target, arguing previous emissions goals do not match the economic and strategic challenges facing the country. The shift came as Bill C-39, legislation designed to speed up approvals for major infrastructure projects, cleared a key House of Commons vote.",
+      "why_it_matters": "Ottawa's pivot prioritizes faster industrial and resource development over near-term emissions pledges, reshaping North American energy and climate policy.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": []
+    },
     {
       "id": "story-tech-giants-back-nsa-call-for-urgent-shift-to-post-quantum-encrypti-d8d396",
       "category": "Tech",
@@ -287,8 +433,8 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. equities traded lower as the **Dow fell 0.56% to 50,969.38**, the **S&P 500 slipped 0.34% to 7,375.84**, and the **Nasdaq eased 0.18% to 24,645.29**, while **Bitcoin tumbled 10.39% to $52,753.22** and the **VIX jumped 7.29% to 19.72**. Investors rotated toward safe-haven **Gold, which rallied 2.95% to $3,788.10**, even as **10-year Treasury yields dipped 0.39% to 5.06%** and **WTI Crude dropped 2.52% to $84.80**. Among mega-cap tech, **Meta (-2.43%)**, **Amazon (-1.86%)**, and **Nvidia (-1.81%)** led declines ahead of *Jensen Huang*'s Senate testimony, though **Technology (+0.88%)** and **Materials (+0.87%)** outperformed **Comm. Services (-1.68%)** and **Financials (-1.57%)**.",
-    "regime_tag": "Risk-Off",
+    "narrative": "U.S. equities recovered from morning declines to finish mixed at the close, with the **S&P 500 (+0.06% to 7,405.98)** and **Nasdaq (+0.34% to 24,773.02)** edging higher while the **Dow (-0.20% to 51,156.87)** and **Russell 2000 (-0.09% to 2,778.70)** dipped slightly. **VIX eased to 18.46 (+0.44%)** and **10-year Treasury yields held at 5.08%**, even as **Bitcoin tumbled 10.31% to $52,795.99**, **WTI Crude fell 3.08% to $84.31**, and safe-haven **Gold rose 2.24% to $3,761.90**. Defensive sectors led gains—**Health Care (+1.69%)**, **Utilities (+1.39%)**, and **Cons. Staples (+1.27%)**—while mega-cap tech lagged, led lower by **Meta (-2.77%)**, **Microsoft (-2.09%)**, **Amazon (-1.52%)**, and **Nvidia (-1.46%)**.",
+    "regime_tag": "Mixed",
     "watchlist": [
       {
         "symbol": "^GSPC",
