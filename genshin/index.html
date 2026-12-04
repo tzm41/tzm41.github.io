@@ -58,15 +58,15 @@
   <nav class="section-nav" aria-label="Genshin Tracker sections">
     <div class="container section-nav-inner">
       <div class="nav-links gi-nav-tabs" role="tablist" aria-label="Primary views">
-        <button type="button" class="gi-nav-tab active" data-gi-tab="wishes" role="tab" aria-selected="true">
-          <img src="./img/intertwined_fate.webp" alt="" width="16" height="16" class="gi-tab-icon">
-          <span>Wish Counter</span>
-          <span class="gi-tab-badge" id="tab-badge-wishes">0</span>
-        </button>
-        <button type="button" class="gi-nav-tab" data-gi-tab="achievements" role="tab" aria-selected="false">
+        <button type="button" class="gi-nav-tab active" data-gi-tab="achievements" role="tab" aria-selected="true">
           <img src="./img/primogem.webp" alt="" width="16" height="16" class="gi-tab-icon">
           <span>Achievements</span>
           <span class="gi-tab-badge" id="tab-badge-achievements">0/0</span>
+        </button>
+        <button type="button" class="gi-nav-tab" data-gi-tab="wishes" role="tab" aria-selected="false">
+          <img src="./img/intertwined_fate.webp" alt="" width="16" height="16" class="gi-tab-icon">
+          <span>Wish Counter</span>
+          <span class="gi-tab-badge" id="tab-badge-wishes">0</span>
         </button>
       </div>
     </div>
@@ -74,8 +74,8 @@
 
   <main class="container main-content" id="app-root">
     <div id="gi-conflict-banner" class="gi-conflict-banner hidden" role="alert"></div>
-    <div id="gi-view-wishes"></div>
-    <div id="gi-view-achievements" class="hidden"></div>
+    <div id="gi-view-achievements"></div>
+    <div id="gi-view-wishes" class="hidden"></div>
   </main>
 
   <div id="gi-modal-backdrop" class="gi-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gi-modal-title">
@@ -102,6 +102,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=f6f6a63d"></script>
+  <script type="module" src="./app.js?v=c17447f4"></script>
 </body>
 </html>

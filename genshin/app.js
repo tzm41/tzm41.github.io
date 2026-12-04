@@ -39,7 +39,7 @@ const els = {
   syncIndicator: document.getElementById("gi-sync-indicator"),
 };
 
-let activeTab = "wishes";
+let activeTab = "achievements";
 let catalogData = { meta: {}, characters: {}, weapons: {} };
 let bannersData = {};
 const achievementsByLocale = { en: null, zh: null };
@@ -264,7 +264,7 @@ function openSettingsModal() {
           </label>
 
           <label class="gi-setting-row">
-            <span class="gi-setting-label">Commission / Type</span>
+            <span class="gi-setting-label">Type</span>
             <select id="gi-settings-comm" class="gi-input gi-select-sm gi-setting-control">
               ${COMMISSION_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === f.commission ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
             </select>
@@ -472,7 +472,7 @@ function openDataModal() {
         <div class="gi-inline-row" style="margin-top:10px">
           <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-push" ${!isSignedIn() ? "disabled" : ""}>Push to Cloud</button>
           <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-pull" ${!isSignedIn() ? "disabled" : ""}>Pull from Cloud</button>
-          <button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-clear-all" style="margin-left:auto">Reset All Data</button>
+          <button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-clear-all" style="margin-left:auto">Reset Data</button>
         </div>
       </section>
     `,
@@ -624,7 +624,17 @@ async function boot() {
   }
 
   updateHeaderAndBadges(store.getSnapshot());
-  wishCtrl.render();
+  achCtrl.render();
+  ensureAchievementsLoaded(store.getLocale())
+    .then(() => {
+      if (activeTab === "achievements") achCtrl.render();
+      updateHeaderAndBadges(store.getSnapshot());
+    })
+    .catch(() => {
+      if (activeTab === "achievements" && els.viewAchievements) {
+        els.viewAchievements.innerHTML = `<div class="gi-empty-callout"><p>Failed to load achievements dataset.</p></div>`;
+      }
+    });
 
   initAuth({
     mountEl: els.authMount,
@@ -651,7 +661,8 @@ async function boot() {
 
 boot().catch((err) => {
   console.error("[genshin] Boot error:", err);
-  if (els.viewWishes) {
-    els.viewWishes.innerHTML = `<div class="gi-empty-callout"><h3>Failed to initialize Genshin Tracker</h3><p>${escapeHtml(err?.message || "Check network and refresh.")}</p></div>`;
+  const target = activeTab === "wishes" ? els.viewWishes : els.viewAchievements;
+  if (target) {
+    target.innerHTML = `<div class="gi-empty-callout"><h3>Failed to initialize Genshin Tracker</h3><p>${escapeHtml(err?.message || "Check network and refresh.")}</p></div>`;
   }
 });
