@@ -270,7 +270,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
       stats.totalWishes === 0
         ? `<div class="gi-empty-callout">
              <h3>No wishes tracked yet</h3>
-             <p>Import your existing <code>paimon-moe-local-data.json</code> from <strong>Data &amp; Cloud Sync</strong>, use <strong>Auto-Import URL</strong> from Genshin Impact, or log pulls manually.</p>
+             <p>Import your existing <code>paimon-moe-local-data.json</code> from <strong>Settings &rarr; Data &amp; Sync</strong>, use <strong>Auto-Import URL</strong> from Genshin Impact, or log pulls manually.</p>
            </div>`
         : "";
 
@@ -805,7 +805,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
         <div data-imp-pane="url">
           ${
             !isSignedIn()
-              ? `<div class="gi-warn-box">Sign in with Google first to use the authenticated <code>/user/genshin/gacha-proxy</code> endpoint (prevents open-proxy abuse). Or switch to <strong>Local Importer Text</strong> / <strong>Data &amp; Cloud Sync</strong> JSON import.</div>`
+              ? `<div class="gi-warn-box">Sign in with Google first to use the authenticated <code>/user/genshin/gacha-proxy</code> endpoint (prevents open-proxy abuse). Or switch to <strong>Local Importer Text</strong> / <strong>Settings &rarr; Data &amp; Sync</strong> JSON import.</div>`
               : ""
           }
           <ol class="gi-steps">

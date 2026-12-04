@@ -26,7 +26,6 @@ const NUMBER_FMT = new Intl.NumberFormat();
 const els = {
   patchLabel: document.getElementById("gi-patch-label"),
   accountSelect: document.getElementById("gi-account-select"),
-  btnData: document.getElementById("btn-gi-data"),
   btnSettings: document.getElementById("btn-gi-settings"),
   themeToggle: document.getElementById("theme-toggle"),
   authMount: document.getElementById("auth-mount"),
@@ -38,6 +37,7 @@ const els = {
   viewAchievements: document.getElementById("gi-view-achievements"),
   viewCharacters: document.getElementById("gi-view-characters"),
   modalBackdrop: document.getElementById("gi-modal-backdrop"),
+  modalBack: document.getElementById("gi-modal-back"),
   modalTitle: document.getElementById("gi-modal-title"),
   modalBody: document.getElementById("gi-modal-body"),
   syncIndicator: document.getElementById("gi-sync-indicator"),
@@ -48,18 +48,23 @@ let catalogData = { meta: {}, characters: {}, weapons: {} };
 let bannersData = {};
 const achievementsByLocale = { en: null, zh: null };
 const achievementsPromises = { en: null, zh: null };
+let activeModalBack = null;
 
 const store = createGenshinStore();
 
 /* ---------- Modal Helper ---------- */
 
 function closeModal() {
+  activeModalBack = null;
+  els.modalBack?.classList.add("hidden");
   els.modalBackdrop?.classList.add("hidden");
   if (els.modalBody) els.modalBody.innerHTML = "";
 }
 
-function openModal({ title, bodyHtml, onMount }) {
+function openModal({ title, bodyHtml, onMount, onBack = null }) {
   if (!els.modalBackdrop || !els.modalTitle || !els.modalBody) return;
+  activeModalBack = typeof onBack === "function" ? onBack : null;
+  els.modalBack?.classList.toggle("hidden", !activeModalBack);
   els.modalTitle.textContent = title;
   els.modalBody.innerHTML = bodyHtml;
   els.modalBackdrop.classList.remove("hidden");
@@ -67,6 +72,12 @@ function openModal({ title, bodyHtml, onMount }) {
     onMount(els.modalBackdrop);
   }
 }
+
+els.modalBack?.addEventListener("click", () => {
+  if (typeof activeModalBack === "function") {
+    activeModalBack();
+  }
+});
 
 els.modalBackdrop?.addEventListener("click", (e) => {
   if (e.target === els.modalBackdrop || e.target.closest("[data-close-modal]")) {
@@ -302,6 +313,16 @@ function openSettingsModal() {
           </label>
         </div>
       </section>
+
+      <section class="gi-modal-section">
+        <button type="button" class="gi-settings-submenu-btn" id="gi-open-data-submenu">
+          <span class="gi-setting-info">
+            <span class="gi-settings-submenu-title">Data &amp; Sync</span>
+            <span class="gi-muted-note">Account &amp; server, Paimon.moe JSON import/export, cloud sync</span>
+          </span>
+          <span class="gi-settings-submenu-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </section>
     `,
     onMount(modalEl) {
       const verSel = modalEl.querySelector("#gi-settings-ver");
@@ -309,6 +330,10 @@ function openSettingsModal() {
       const statusSel = modalEl.querySelector("#gi-settings-status");
       const sortBox = modalEl.querySelector("#gi-settings-sort");
       const resetBtn = modalEl.querySelector("#gi-settings-reset-filters");
+
+      modalEl.querySelector("#gi-open-data-submenu")?.addEventListener("click", () => {
+        openDataModal({ backToSettings: true });
+      });
 
       const syncResetDisabled = () => {
         if (resetBtn) resetBtn.disabled = !achCtrl.getFilterState().hasSettingsFilter;
@@ -428,7 +453,7 @@ function downloadTextFile(filename, content) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function openDataModal() {
+function openDataModal({ backToSettings = true } = {}) {
   const snap = store.getSnapshot();
   const isMainAccount = snap.activeAccount === "main";
   const activeAccountObj = snap.accounts.find((a) => a.value === snap.activeAccount);
@@ -436,7 +461,8 @@ function openDataModal() {
   let pendingParsed = null;
 
   openModal({
-    title: "Data & Cloud Sync",
+    title: "Data & Sync",
+    onBack: backToSettings ? openSettingsModal : null,
     bodyHtml: `
       <section class="gi-modal-section">
         <h3>Account &amp; Server</h3>
@@ -466,7 +492,7 @@ function openDataModal() {
 
       <section class="gi-modal-section">
         <h3>Import <code>paimon-moe-local-data.json</code></h3>
-        <p class="gi-muted-note">Supports direct JSON backups exported from Paimon.moe Settings. Unrecognized Paimon.moe keys (Todo, Characters, TCG, Furnishing, etc.) are preserved losslessly for round-trip export.</p>
+        <p class="gi-muted-note">Supports direct JSON backups exported from Paimon.moe Settings. Unrecognized Paimon.moe keys (Todo, TCG, Furnishing, etc.) are preserved losslessly for round-trip export.</p>
         <div class="gi-import-file-row">
           <input type="file" id="gi-json-file-input" accept=".json,application/json" class="gi-input">
           <button type="button" class="gi-btn gi-btn-primary gi-btn-sm" id="gi-apply-json-import" disabled>Apply Import</button>
@@ -476,7 +502,7 @@ function openDataModal() {
 
       <section class="gi-modal-section">
         <h3>Export <code>paimon-moe-local-data.json</code></h3>
-        <p class="gi-muted-note">Downloads a lossless Paimon.moe-compatible JSON backup containing all your wishes, achievements, accounts, and any preserved Paimon.moe passthrough keys.</p>
+        <p class="gi-muted-note">Downloads a lossless Paimon.moe-compatible JSON backup containing all your wishes, characters, achievements, accounts, and any preserved Paimon.moe passthrough keys.</p>
         <div style="margin-top:10px">
           <button type="button" class="gi-btn gi-btn-sm" id="gi-export-json">Download paimon-moe-local-data.json</button>
         </div>
@@ -499,13 +525,13 @@ function openDataModal() {
     onMount(modalEl) {
       modalEl.querySelector("#gi-modal-account")?.addEventListener("change", (e) => {
         store.setActiveAccount(e.target.value);
-        openDataModal();
+        openDataModal({ backToSettings });
       });
 
       modalEl.querySelector("#gi-add-account")?.addEventListener("click", () => {
         const added = store.addAccount();
         showToast(`Created and switched to ${added}.`);
-        openDataModal();
+        openDataModal({ backToSettings });
       });
 
       modalEl.querySelector("#gi-delete-account")?.addEventListener("click", () => {
@@ -516,7 +542,7 @@ function openDataModal() {
         if (!confirmed) return;
         if (store.deleteAccount(snap.activeAccount)) {
           showToast(`Deleted ${activeAccountLabel} and switched to Main.`);
-          openDataModal();
+          openDataModal({ backToSettings });
         }
       });
 
@@ -604,8 +630,6 @@ function openDataModal() {
     },
   });
 }
-
-els.btnData?.addEventListener("click", openDataModal);
 
 /* ---------- Store Subscription & Boot ---------- */
 
