@@ -1,14 +1,19 @@
 /**
  * Achievements Database View (/genshin/)
- * - Website UI stays in English; achievement categories, titles, descriptions,
- *   quest labels & sub-checklists follow the active EN / 中文 dataset
- * - Uses upstream Paimon.moe achievement IDs and category keys 1:1
+ * - Website UI stays in English; achievement datasets follow EN / 中文 content language
+ * - High-performance rendering for 1,000+ item categories (e.g. Wonders of the World):
+ *   1. Persistent shell (no destroying search input / sidebar on filter or checkbox toggle)
+ *   2. Progressive chunked rendering (80 cards/batch) via IntersectionObserver
+ *   3. O(1) in-place DOM patching on checkbox/tier/subcheck toggles (zero full re-renders)
+ *   4. Precomputed lowercase search haystacks (WeakMap per dataset) + 100ms debounced search
+ *   5. Safari-safe scroll-up reveal for desktop category search (rubber-band bounce protected)
  */
 
 import { escapeHtml, safeUrl } from "../shared/utils.js";
 import { summarizeAchievements } from "./store.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
+const BATCH_SIZE = 80;
 
 const COMMISSION_OPTIONS = [
   { value: "", label: "All Types" },
@@ -22,21 +27,35 @@ const COMMISSION_OPTIONS = [
   { value: "snezhnaya", label: "Commissions: Snezhnaya" },
 ];
 
-function extractUniqueVersions(achievementsData) {
-  const set = new Set();
-  for (const cat of Object.values(achievementsData || {})) {
+const ACH_FILTER_STORAGE_KEY = "genshin-ach-filters-v1";
+
+/** WeakMap<achData, { versions: string[], haystacks: WeakMap<object, string> }> */
+const datasetCache = new WeakMap();
+
+function getDatasetMeta(achData) {
+  let cached = datasetCache.get(achData);
+  if (cached) return cached;
+
+  const verSet = new Set();
+  const haystacks = new WeakMap();
+  for (const cat of Object.values(achData || {})) {
     for (const item of cat.achievements || []) {
       const entries = Array.isArray(item) ? item : [item];
       for (const e of entries) {
-        if (e.ver) set.add(String(e.ver));
+        if (e.ver) verSet.add(String(e.ver));
+        haystacks.set(e, `${e.name || ""} ${e.desc || ""}`.toLowerCase());
       }
     }
   }
-  return [...set].sort((a, b) => {
+  const versions = [...verSet].sort((a, b) => {
     const [am, an] = a.split(".").map(Number);
     const [bm, bn] = b.split(".").map(Number);
     return bm - am || bn - an;
   });
+
+  cached = { versions, haystacks };
+  datasetCache.set(achData, cached);
+  return cached;
 }
 
 function isChecked(checkMap, catId, achId) {
@@ -44,7 +63,7 @@ function isChecked(checkMap, catId, achId) {
   return Boolean(cat && (cat[achId] === true || cat[String(achId)] === true));
 }
 
-function entryMatchesFilters(entry, { query, version, commission, status, checked }) {
+function entryMatchesFilters(entry, haystacks, { query, version, commission, status, checked }) {
   if (version && String(entry.ver || "") !== version) return false;
   if (commission) {
     if (commission === "commissions") {
@@ -56,13 +75,11 @@ function entryMatchesFilters(entry, { query, version, commission, status, checke
   if (status === "incomplete" && checked) return false;
   if (status === "completed" && !checked) return false;
   if (query) {
-    const hay = `${entry.name || ""} ${entry.desc || ""}`.toLowerCase();
+    const hay = haystacks.get(entry) || `${entry.name || ""} ${entry.desc || ""}`.toLowerCase();
     if (!hay.includes(query)) return false;
   }
   return true;
 }
-
-const ACH_FILTER_STORAGE_KEY = "genshin-ach-filters-v1";
 
 function loadSavedFilters() {
   try {
@@ -95,10 +112,20 @@ export function createAchievementsController({ container, store, getAchievements
   let commissionFilter = typeof saved.commission === "string" ? saved.commission : "";
   let statusFilter = ["all", "incomplete", "completed"].includes(saved.status) ? saved.status : "all";
   let sortIncompleteFirst = Boolean(saved.sortIncompleteFirst);
-  let cachedVersions = null;
+
+  // Shell & incremental rendering state
+  let shellMountedForData = null;
+  let shellShowTypes = null;
+  let suppressNextStoreRender = false;
+  let searchDebounceTimer = null;
+
+  let lastSummary = null;
   let lastRenderCategories = [];
   let lastRenderMatchCounts = new Map();
   let lastRenderHasActiveFilter = false;
+  let currentVisibleItems = [];
+  let renderedItemCount = 0;
+  let listObserver = null;
 
   function getActiveCommissionFilter() {
     return store.getShowTypesFilter() ? commissionFilter : "";
@@ -114,7 +141,7 @@ export function createAchievementsController({ container, store, getAchievements
     });
   }
 
-  function filterCategoryItems(catId, cat, checkMap) {
+  function filterCategoryItems(catId, cat, checkMap, haystacks) {
     const query = searchQuery.trim().toLowerCase();
     const activeCommission = getActiveCommissionFilter();
     const matched = [];
@@ -123,7 +150,7 @@ export function createAchievementsController({ container, store, getAchievements
       if (Array.isArray(item)) {
         const tierDone = item.every((sub) => isChecked(checkMap, catId, sub.id));
         const anyMatch = item.some((sub) =>
-          entryMatchesFilters(sub, {
+          entryMatchesFilters(sub, haystacks, {
             query,
             version: versionFilter,
             commission: activeCommission,
@@ -137,7 +164,7 @@ export function createAchievementsController({ container, store, getAchievements
       } else {
         const checked = isChecked(checkMap, catId, item.id);
         if (
-          entryMatchesFilters(item, {
+          entryMatchesFilters(item, haystacks, {
             query,
             version: versionFilter,
             commission: activeCommission,
@@ -182,26 +209,45 @@ export function createAchievementsController({ container, store, getAchievements
     return html || `<p class="gi-muted-note" style="padding:10px 8px">No matching categories.</p>`;
   }
 
+  /**
+   * Safari-safe desktop category search reveal:
+   * - Guarded against macOS Safari's negative rubber-band overscroll bounce-back
+   * - Reveals on wheel-up anywhere over the sidebar (including scrollTop === 0) or scroll-up
+   * - Collapses only when scrolling meaningfully downward past 40px and outside a 600ms reveal window
+   */
   function bindDesktopSidebarScrollReveal() {
     const sidebar = container.querySelector(".gi-ach-sidebar");
     const searchWrap = container.querySelector(".gi-cat-sidebar-search-wrap");
     const searchInput = container.querySelector("#gi-cat-sidebar-search");
     if (!sidebar || !searchWrap) return;
 
-    let lastScrollTop = sidebar.scrollTop;
+    let lastScrollTop = Math.max(0, sidebar.scrollTop);
+    let lastRevealMs = 0;
 
-    const setVisible = (show) => {
-      catSearchVisible = show;
-      searchWrap.classList.toggle("is-visible", show);
+    const reveal = () => {
+      lastRevealMs = Date.now();
+      if (!catSearchVisible) {
+        catSearchVisible = true;
+        searchWrap.classList.add("is-visible");
+      }
+    };
+
+    const hide = () => {
+      if (catSearchQuery || document.activeElement === searchInput) return;
+      if (Date.now() - lastRevealMs < 600) return;
+      if (catSearchVisible) {
+        catSearchVisible = false;
+        searchWrap.classList.remove("is-visible");
+      }
     };
 
     sidebar.addEventListener(
       "wheel",
       (e) => {
         if (e.deltaY < 0) {
-          setVisible(true);
-        } else if (e.deltaY > 0 && !catSearchQuery && document.activeElement !== searchInput) {
-          setVisible(false);
+          reveal();
+        } else if (e.deltaY > 8 && sidebar.scrollTop > 40) {
+          hide();
         }
       },
       { passive: true }
@@ -210,13 +256,19 @@ export function createAchievementsController({ container, store, getAchievements
     sidebar.addEventListener(
       "scroll",
       () => {
-        const cur = sidebar.scrollTop;
-        if (cur < lastScrollTop - 2) {
-          setVisible(true);
-        } else if (cur > lastScrollTop + 8 && !catSearchQuery && document.activeElement !== searchInput) {
-          setVisible(false);
+        const rawCur = sidebar.scrollTop;
+        if (rawCur < 0) {
+          // Safari top rubber-band overscroll -> reveal search box
+          reveal();
+          lastScrollTop = 0;
+          return;
         }
-        lastScrollTop = cur;
+        if (rawCur < lastScrollTop - 2) {
+          reveal();
+        } else if (rawCur > 40 && rawCur > lastScrollTop + 12) {
+          hide();
+        }
+        lastScrollTop = rawCur;
       },
       { passive: true }
     );
@@ -269,58 +321,74 @@ export function createAchievementsController({ container, store, getAchievements
           activeCategoryId = btn.dataset.catId;
           persistFilters();
           if (typeof closeModal === "function") closeModal();
-          render();
+          updateView({ resetList: true });
         });
       },
     });
   }
 
-  function render() {
-    const achData = getAchievements();
-    if (!achData) {
-      container.innerHTML = `<div class="gi-loading-note">Loading achievement database…</div>`;
+  function disconnectObserver() {
+    if (listObserver) {
+      listObserver.disconnect();
+      listObserver = null;
+    }
+  }
+
+  function appendNextBatch() {
+    const listEl = container.querySelector("#gi-ach-list");
+    const sentinelEl = container.querySelector("#gi-ach-sentinel");
+    if (!listEl) return;
+
+    const total = currentVisibleItems.length;
+    if (renderedItemCount >= total) {
+      if (sentinelEl) sentinelEl.classList.add("hidden");
+      disconnectObserver();
       return;
     }
-    if (!cachedVersions) {
-      cachedVersions = extractUniqueVersions(achData);
-    }
 
-    const showTypes = store.getShowTypesFilter();
-    const activeCommission = getActiveCommissionFilter();
     const checkMap = store.getAchievementsMap();
     const checklistMap = store.getAchievementChecklistMap();
-    const summary = summarizeAchievements(achData, checkMap);
-    const pct = summary.total > 0 ? ((summary.finished / summary.total) * 100).toFixed(1) : "0.0";
-    const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || activeCommission || statusFilter !== "all");
+    const end = Math.min(total, renderedItemCount + BATCH_SIZE);
+    let html = "";
+    for (let i = renderedItemCount; i < end; i++) {
+      html += renderAchievementEntry(currentVisibleItems[i], activeCategoryId, checkMap, checklistMap);
+    }
+    listEl.insertAdjacentHTML("beforeend", html);
+    renderedItemCount = end;
 
-    const matchCounts = new Map();
-    let firstMatchingCat = null;
-    for (const cat of summary.categories) {
-      const items = filterCategoryItems(cat.id, achData[cat.id], checkMap);
-      matchCounts.set(cat.id, items);
-      if (firstMatchingCat === null && items.length > 0) {
-        firstMatchingCat = cat.id;
+    const remaining = total - renderedItemCount;
+    if (sentinelEl) {
+      if (remaining > 0) {
+        sentinelEl.classList.remove("hidden");
+        const btn = sentinelEl.querySelector("button");
+        if (btn) btn.textContent = `Load more (${NUMBER_FMT.format(remaining)} remaining)`;
+      } else {
+        sentinelEl.classList.add("hidden");
+        disconnectObserver();
       }
     }
+  }
 
-    if (!achData[activeCategoryId]) {
-      activeCategoryId = summary.categories[0]?.id || "0";
-    }
-    if (hasActiveFilter && (matchCounts.get(activeCategoryId)?.length || 0) === 0 && firstMatchingCat !== null) {
-      activeCategoryId = firstMatchingCat;
-    }
+  function setupInfiniteObserver() {
+    disconnectObserver();
+    if (renderedItemCount >= currentVisibleItems.length) return;
+    const sentinelEl = container.querySelector("#gi-ach-sentinel");
+    if (!sentinelEl || typeof IntersectionObserver === "undefined") return;
 
-    lastRenderCategories = summary.categories;
-    lastRenderMatchCounts = matchCounts;
-    lastRenderHasActiveFilter = hasActiveFilter;
+    listObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          appendNextBatch();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    listObserver.observe(sentinelEl);
+  }
 
-    const activeCatMeta = summary.categories.find((c) => c.id === activeCategoryId);
-    const visibleItems = matchCounts.get(activeCategoryId) || [];
-    const matchingCatTotal = hasActiveFilter
-      ? summary.categories.filter((c) => (matchCounts.get(c.id)?.length || 0) > 0).length
-      : summary.categories.length;
-
-    const prevSidebarScroll = container.querySelector(".gi-ach-sidebar")?.scrollTop || 0;
+  function mountShell(achData) {
+    const { versions } = getDatasetMeta(achData);
+    const showTypes = store.getShowTypesFilter();
     const isCatSearchShown = catSearchVisible || Boolean(catSearchQuery);
 
     container.innerHTML = `
@@ -328,18 +396,15 @@ export function createAchievementsController({ container, store, getAchievements
         <div class="gi-ach-progress-row">
           <div>
             <div class="gi-kpi-label">Overall Completion</div>
-            <div class="gi-ach-big-stat">
-              <strong>${NUMBER_FMT.format(summary.finished)}</strong>
-              <span class="gi-pity-cap">/ ${NUMBER_FMT.format(summary.total)} (${pct}%)</span>
-            </div>
+            <div class="gi-ach-big-stat" id="gi-ach-overall-stat"></div>
           </div>
           <div class="gi-ach-primo-stat">
             <img src="./img/primogem.webp" alt="" width="20" height="20">
-            <span><strong>${NUMBER_FMT.format(summary.obtainedPrimos)}</strong> / ${NUMBER_FMT.format(summary.totalPrimos)}</span>
+            <span id="gi-ach-primo-stat"></span>
           </div>
         </div>
         <div class="gi-progress-track">
-          <div class="gi-progress-fill is-ach" style="width:${pct}%"></div>
+          <div class="gi-progress-fill is-ach" id="gi-ach-overall-bar" style="width:0%"></div>
         </div>
       </section>
 
@@ -347,7 +412,7 @@ export function createAchievementsController({ container, store, getAchievements
         <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="Search..." aria-label="Search achievements" value="${escapeHtml(searchQuery)}">
         <select id="gi-ach-ver" class="gi-input gi-select-sm" aria-label="Filter by patch version">
           <option value="">All Versions</option>
-          ${cachedVersions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
+          ${versions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
         </select>
         ${
           showTypes
@@ -365,64 +430,196 @@ export function createAchievementsController({ container, store, getAchievements
           <input type="checkbox" id="gi-ach-sort" ${sortIncompleteFirst ? "checked" : ""}>
           <span>Incomplete first</span>
         </label>
-        ${
-          hasActiveFilter
-            ? `<button type="button" class="gi-btn gi-btn-sm" data-ach-action="clear-filters">Reset</button>`
-            : ""
-        }
+        <button type="button" class="gi-btn gi-btn-sm hidden" id="gi-ach-reset-btn" data-ach-action="clear-filters">Reset</button>
       </section>
 
       <div class="gi-ach-layout">
-        <button type="button" class="gi-cat-mobile-trigger" data-ach-action="open-cat-picker" aria-haspopup="dialog">
-          <span class="gi-cat-mobile-main">
-            <span class="gi-cat-mobile-kicker">Category (${matchingCatTotal})</span>
-            <span class="gi-cat-mobile-name">${escapeHtml(activeCatMeta?.name || "All Categories")}</span>
-          </span>
-          <span class="gi-cat-mobile-right">
-            ${activeCatMeta ? `<span class="gi-mono">${activeCatMeta.finished}/${activeCatMeta.total}</span>` : ""}
-            <span class="gi-cat-mobile-caret" aria-hidden="true">&#9662;</span>
-          </span>
-        </button>
+        <button type="button" class="gi-cat-mobile-trigger" id="gi-cat-mobile-trigger" data-ach-action="open-cat-picker" aria-haspopup="dialog"></button>
 
         <aside class="gi-ach-sidebar" aria-label="Achievement categories">
           <div class="gi-cat-sidebar-search-wrap ${isCatSearchShown ? "is-visible" : ""}">
             <input type="search" id="gi-cat-sidebar-search" class="gi-input gi-cat-sidebar-search" placeholder="Search..." aria-label="Filter categories" value="${escapeHtml(catSearchQuery)}">
           </div>
-          <div id="gi-cat-sidebar-list" class="gi-cat-sidebar-list">
-            ${renderSidebarCategoryListHtml(catSearchQuery)}
-          </div>
+          <div id="gi-cat-sidebar-list" class="gi-cat-sidebar-list"></div>
         </aside>
 
         <section class="gi-ach-main" aria-label="Achievement items">
-          ${
-            activeCatMeta
-              ? `<header class="gi-ach-cat-head">
-                   <div>
-                     <h2>${escapeHtml(activeCatMeta.name)}</h2>
-                     <p class="gi-muted-note">
-                       ${activeCatMeta.finished} / ${activeCatMeta.total} completed &middot;
-                       ${NUMBER_FMT.format(activeCatMeta.obtainedPrimos)} / ${NUMBER_FMT.format(activeCatMeta.totalPrimos)} primogems
-                     </p>
-                   </div>
-                 </header>`
-              : ""
-          }
-          <div class="gi-ach-list">
-            ${
-              visibleItems.length === 0
-                ? `<div class="gi-empty-callout"><p>No achievements match the active filter criteria.</p></div>`
-                : visibleItems.map((entry) => renderAchievementEntry(entry, activeCategoryId, checkMap, checklistMap)).join("")
-            }
+          <header class="gi-ach-cat-head" id="gi-ach-cat-head"></header>
+          <div class="gi-ach-list" id="gi-ach-list"></div>
+          <div class="gi-ach-sentinel hidden" id="gi-ach-sentinel">
+            <button type="button" class="gi-btn gi-btn-sm" data-ach-action="load-more">Load more</button>
           </div>
         </section>
       </div>
     `;
 
-    const sidebarEl = container.querySelector(".gi-ach-sidebar");
-    if (sidebarEl && prevSidebarScroll > 0) {
-      sidebarEl.scrollTop = prevSidebarScroll;
-    }
+    shellMountedForData = achData;
+    shellShowTypes = showTypes;
     bindDesktopSidebarScrollReveal();
+  }
+
+  function updateSummaryHeaderUi(summary, activeCatMeta, matchingCatTotal) {
+    const pct = summary.total > 0 ? ((summary.finished / summary.total) * 100).toFixed(1) : "0.0";
+
+    const overallEl = container.querySelector("#gi-ach-overall-stat");
+    if (overallEl) {
+      overallEl.innerHTML = `<strong>${NUMBER_FMT.format(summary.finished)}</strong> <span class="gi-pity-cap">/ ${NUMBER_FMT.format(summary.total)} (${pct}%)</span>`;
+    }
+    const primoEl = container.querySelector("#gi-ach-primo-stat");
+    if (primoEl) {
+      primoEl.innerHTML = `<strong>${NUMBER_FMT.format(summary.obtainedPrimos)}</strong> / ${NUMBER_FMT.format(summary.totalPrimos)}`;
+    }
+    const barEl = container.querySelector("#gi-ach-overall-bar");
+    if (barEl) {
+      barEl.style.width = `${pct}%`;
+    }
+
+    const mobileTrigger = container.querySelector("#gi-cat-mobile-trigger");
+    if (mobileTrigger) {
+      mobileTrigger.innerHTML = `
+        <span class="gi-cat-mobile-main">
+          <span class="gi-cat-mobile-kicker">Category (${matchingCatTotal})</span>
+          <span class="gi-cat-mobile-name">${escapeHtml(activeCatMeta?.name || "All Categories")}</span>
+        </span>
+        <span class="gi-cat-mobile-right">
+          ${activeCatMeta ? `<span class="gi-mono">${activeCatMeta.finished}/${activeCatMeta.total}</span>` : ""}
+          <span class="gi-cat-mobile-caret" aria-hidden="true">&#9662;</span>
+        </span>
+      `;
+    }
+
+    const catHead = container.querySelector("#gi-ach-cat-head");
+    if (catHead) {
+      catHead.innerHTML = activeCatMeta
+        ? `<div>
+             <h2>${escapeHtml(activeCatMeta.name)}</h2>
+             <p class="gi-muted-note">
+               ${activeCatMeta.finished} / ${activeCatMeta.total} completed &middot;
+               ${NUMBER_FMT.format(activeCatMeta.obtainedPrimos)} / ${NUMBER_FMT.format(activeCatMeta.totalPrimos)} primogems
+             </p>
+           </div>`
+        : "";
+    }
+  }
+
+  /**
+   * Fast O(1) incremental UI update after toggling a single achievement or tier group.
+   * Avoids re-rendering 1,000+ DOM cards!
+   */
+  function patchProgressAfterToggle(catId) {
+    const achData = getAchievements();
+    if (!achData) return;
+    const checkMap = store.getAchievementsMap();
+    const summary = summarizeAchievements(achData, checkMap);
+    lastSummary = summary;
+    lastRenderCategories = summary.categories;
+
+    const activeCatMeta = summary.categories.find((c) => c.id === activeCategoryId);
+    const matchingCatTotal = lastRenderHasActiveFilter
+      ? summary.categories.filter((c) => (lastRenderMatchCounts.get(c.id)?.length || 0) > 0).length
+      : summary.categories.length;
+
+    updateSummaryHeaderUi(summary, activeCatMeta, matchingCatTotal);
+
+    // Patch just the toggled category button in the desktop sidebar
+    const catMeta = summary.categories.find((c) => c.id === catId);
+    if (catMeta) {
+      const catBtn = container.querySelector(`.gi-cat-btn[data-cat-id="${CSS.escape(catId)}"]`);
+      if (catBtn) {
+        catBtn.classList.toggle("is-complete", catMeta.total > 0 && catMeta.finished === catMeta.total);
+        const mono = catBtn.querySelector(".gi-cat-counts .gi-mono");
+        if (mono) mono.textContent = `${catMeta.finished}/${catMeta.total}`;
+      }
+    }
+  }
+
+  function updateView({ resetList = true } = {}) {
+    const achData = getAchievements();
+    if (!achData) {
+      disconnectObserver();
+      shellMountedForData = null;
+      container.innerHTML = `<div class="gi-loading-note">Loading achievement database…</div>`;
+      return;
+    }
+
+    const showTypes = store.getShowTypesFilter();
+    if (shellMountedForData !== achData || shellShowTypes !== showTypes) {
+      mountShell(achData);
+    }
+
+    const { haystacks } = getDatasetMeta(achData);
+    const activeCommission = getActiveCommissionFilter();
+    const checkMap = store.getAchievementsMap();
+    const summary = summarizeAchievements(achData, checkMap);
+    const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || activeCommission || statusFilter !== "all");
+
+    const matchCounts = new Map();
+    let firstMatchingCat = null;
+    for (const cat of summary.categories) {
+      const items = filterCategoryItems(cat.id, achData[cat.id], checkMap, haystacks);
+      matchCounts.set(cat.id, items);
+      if (firstMatchingCat === null && items.length > 0) {
+        firstMatchingCat = cat.id;
+      }
+    }
+
+    if (!achData[activeCategoryId]) {
+      activeCategoryId = summary.categories[0]?.id || "0";
+    }
+    if (hasActiveFilter && (matchCounts.get(activeCategoryId)?.length || 0) === 0 && firstMatchingCat !== null) {
+      activeCategoryId = firstMatchingCat;
+    }
+
+    lastSummary = summary;
+    lastRenderCategories = summary.categories;
+    lastRenderMatchCounts = matchCounts;
+    lastRenderHasActiveFilter = hasActiveFilter;
+
+    const activeCatMeta = summary.categories.find((c) => c.id === activeCategoryId);
+    const matchingCatTotal = hasActiveFilter
+      ? summary.categories.filter((c) => (matchCounts.get(c.id)?.length || 0) > 0).length
+      : summary.categories.length;
+
+    updateSummaryHeaderUi(summary, activeCatMeta, matchingCatTotal);
+
+    const resetBtn = container.querySelector("#gi-ach-reset-btn");
+    if (resetBtn) resetBtn.classList.toggle("hidden", !hasActiveFilter);
+
+    const sidebarList = container.querySelector("#gi-cat-sidebar-list");
+    if (sidebarList) {
+      sidebarList.innerHTML = renderSidebarCategoryListHtml(catSearchQuery);
+    }
+
+    if (resetList) {
+      currentVisibleItems = matchCounts.get(activeCategoryId) || [];
+      renderedItemCount = 0;
+      const listEl = container.querySelector("#gi-ach-list");
+      const sentinelEl = container.querySelector("#gi-ach-sentinel");
+      disconnectObserver();
+
+      if (listEl) {
+        if (currentVisibleItems.length === 0) {
+          listEl.innerHTML = `<div class="gi-empty-callout"><p>No achievements match the active filter criteria.</p></div>`;
+          if (sentinelEl) sentinelEl.classList.add("hidden");
+        } else {
+          listEl.innerHTML = "";
+          appendNextBatch();
+          setupInfiniteObserver();
+        }
+      }
+    }
+  }
+
+  function render() {
+    updateView({ resetList: true });
+  }
+
+  function onStoreUpdate() {
+    if (suppressNextStoreRender) {
+      suppressNextStoreRender = false;
+      return;
+    }
+    updateView({ resetList: true });
   }
 
   function renderAchievementEntry(entry, catId, checkMap, checklistMap) {
@@ -436,7 +633,7 @@ export function createAchievementsController({ container, store, getAchievements
               const checked = isChecked(checkMap, catId, sub.id);
               const prevChecked = idx === 0 || isChecked(checkMap, catId, tiers[idx - 1].id);
               return `
-                <div class="gi-ach-row ${idx > 0 ? "is-subtier" : ""} ${!prevChecked ? "is-locked" : ""}">
+                <div class="gi-ach-row ${idx > 0 ? "is-subtier" : ""} ${!prevChecked ? "is-locked" : ""}" data-tier-row="${idx}">
                   <div class="gi-ach-body">
                     <div class="gi-ach-title-line">
                       <span class="gi-ach-title">${escapeHtml(sub.name)}</span>
@@ -448,7 +645,7 @@ export function createAchievementsController({ container, store, getAchievements
                   <div class="gi-ach-right">
                     <span class="gi-reward-pill">
                       <span>${Number(sub.reward) || 0}</span>
-                      <img src="./img/primogem.webp" alt="" width="16" height="16" loading="lazy">
+                      <img src="./img/primogem.webp" alt="" width="16" height="16" loading="lazy" decoding="async">
                     </span>
                     <label class="gi-ach-check-wrap">
                       <input type="checkbox" class="gi-ach-checkbox"
@@ -521,7 +718,7 @@ export function createAchievementsController({ container, store, getAchievements
           <div class="gi-ach-right">
             <span class="gi-reward-pill">
               <span>${Number(item.reward) || 0}</span>
-              <img src="./img/primogem.webp" alt="" width="16" height="16" loading="lazy">
+              <img src="./img/primogem.webp" alt="" width="16" height="16" loading="lazy" decoding="async">
             </span>
             <label class="gi-ach-check-wrap">
               <input type="checkbox" class="gi-ach-checkbox"
@@ -547,10 +744,14 @@ export function createAchievementsController({ container, store, getAchievements
       openCategoryPickerModal();
       return;
     }
+    if (action === "load-more") {
+      appendNextBatch();
+      return;
+    }
     if (action === "select-cat") {
       activeCategoryId = btn.dataset.catId;
       persistFilters();
-      render();
+      updateView({ resetList: true });
       return;
     }
     if (action === "clear-filters") {
@@ -558,8 +759,16 @@ export function createAchievementsController({ container, store, getAchievements
       versionFilter = "";
       commissionFilter = "";
       statusFilter = "all";
+      const searchEl = container.querySelector("#gi-ach-search");
+      if (searchEl) searchEl.value = "";
+      const verEl = container.querySelector("#gi-ach-ver");
+      if (verEl) verEl.value = "";
+      const commEl = container.querySelector("#gi-ach-comm");
+      if (commEl) commEl.value = "";
+      const statusEl = container.querySelector("#gi-ach-status");
+      if (statusEl) statusEl.value = "all";
       persistFilters();
-      render();
+      updateView({ resetList: true });
     }
   });
 
@@ -568,47 +777,79 @@ export function createAchievementsController({ container, store, getAchievements
     if (el.id === "gi-ach-ver") {
       versionFilter = el.value;
       persistFilters();
-      render();
+      updateView({ resetList: true });
       return;
     }
     if (el.id === "gi-ach-comm") {
       commissionFilter = el.value;
       persistFilters();
-      render();
+      updateView({ resetList: true });
       return;
     }
     if (el.id === "gi-ach-status") {
       statusFilter = el.value;
       persistFilters();
-      render();
+      updateView({ resetList: true });
       return;
     }
     if (el.id === "gi-ach-sort") {
       sortIncompleteFirst = el.checked;
       persistFilters();
-      render();
+      updateView({ resetList: true });
       return;
     }
 
     const action = el.dataset?.achAction;
     if (action === "toggle-single") {
-      store.setAchievementDone(el.dataset.catId, Number(el.dataset.achId), el.checked);
+      const catId = el.dataset.catId;
+      const achId = Number(el.dataset.achId);
+      const checked = el.checked;
+      // O(1) in-place DOM patch
+      el.closest(".gi-ach-card")?.classList.toggle("is-done", checked);
+      suppressNextStoreRender = true;
+      store.setAchievementDone(catId, achId, checked);
+      patchProgressAfterToggle(catId);
       return;
     }
     if (action === "toggle-tier") {
       const catId = el.dataset.catId;
       const tierIds = el.dataset.tierIds.split(",").map(Number);
       const tierIdx = Number(el.dataset.tierIndex);
+      const checked = el.checked;
       const updates = [];
-      if (el.checked) {
+      if (checked) {
         for (let i = 0; i <= tierIdx; i++) updates.push({ id: tierIds[i], done: true });
       } else {
         for (let i = tierIdx; i < tierIds.length; i++) updates.push({ id: tierIds[i], done: false });
       }
+      // O(1) in-place DOM patch for all tier rows inside this card
+      const card = el.closest(".gi-ach-card");
+      if (card) {
+        const boxes = [...card.querySelectorAll('input[data-ach-action="toggle-tier"]')];
+        const stateByIdx = boxes.map((b, idx) => {
+          if (checked && idx <= tierIdx) {
+            b.checked = true;
+            return true;
+          }
+          if (!checked && idx >= tierIdx) {
+            b.checked = false;
+            return false;
+          }
+          return b.checked;
+        });
+        card.querySelectorAll(".gi-ach-row[data-tier-row]").forEach((row, idx) => {
+          const prevDone = idx === 0 || stateByIdx[idx - 1];
+          row.classList.toggle("is-locked", !prevDone);
+        });
+        card.classList.toggle("is-done", stateByIdx.every(Boolean));
+      }
+      suppressNextStoreRender = true;
       store.setAchievementTierStates(catId, updates);
+      patchProgressAfterToggle(catId);
       return;
     }
     if (action === "toggle-subcheck") {
+      suppressNextStoreRender = true;
       store.toggleAchievementChecklistItem(Number(el.dataset.achId), Number(el.dataset.stepIndex), el.checked);
     }
   });
@@ -623,15 +864,13 @@ export function createAchievementsController({ container, store, getAchievements
     }
     if (e.target.id === "gi-ach-search") {
       searchQuery = e.target.value;
-      const pos = e.target.selectionStart;
-      render();
-      const input = container.querySelector("#gi-ach-search");
-      if (input) {
-        input.focus();
-        input.setSelectionRange(pos, pos);
-      }
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        searchDebounceTimer = null;
+        updateView({ resetList: true });
+      }, 100);
     }
   });
 
-  return { render };
+  return { render, onStoreUpdate };
 }

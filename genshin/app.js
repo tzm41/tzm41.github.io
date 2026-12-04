@@ -336,7 +336,7 @@ function openDataModal() {
     bodyHtml: `
       <section class="gi-modal-section">
         <h3>Account &amp; Server</h3>
-        <div class="gi-inline-row">
+        <div class="gi-inline-row gi-account-row">
           <select id="gi-modal-account" class="gi-input gi-select-sm" aria-label="Account">
             ${snap.accounts
               .map(
@@ -345,18 +345,18 @@ function openDataModal() {
               )
               .join("")}
           </select>
-          <button type="button" class="gi-btn gi-btn-sm" id="gi-add-account">+ Add Account</button>
-          <button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-delete-account" ${
-            isMainAccount ? 'disabled title="Main account cannot be deleted"' : ""
-          }>Delete Account</button>
-        </div>
-        <div class="gi-inline-row" style="margin-top:8px">
           <select id="gi-modal-server" class="gi-input gi-select-sm" aria-label="Server">
             ${SERVERS.map(
               (s) =>
                 `<option value="${escapeHtml(s.value)}" ${s.value === snap.server ? "selected" : ""}>${escapeHtml(s.label)}</option>`
             ).join("")}
           </select>
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-add-account">+ Add Account</button>
+          ${
+            snap.accounts.length > 1 && !isMainAccount
+              ? `<button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-delete-account">Delete Account</button>`
+              : ""
+          }
         </div>
       </section>
 
@@ -386,7 +386,7 @@ function openDataModal() {
             : `Sign in with Google in the header to sync your Genshin data privately across devices.`
         }</p>
         <div class="gi-inline-row" style="margin-top:10px">
-          <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-push" ${!isSignedIn() ? "disabled" : ""}>Push to Cloud Now</button>
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-push" ${!isSignedIn() ? "disabled" : ""}>Push to Cloud</button>
           <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-pull" ${!isSignedIn() ? "disabled" : ""}>Pull from Cloud</button>
           <button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-clear-all" style="margin-left:auto">Reset All Data</button>
         </div>
@@ -513,8 +513,9 @@ store.subscribe((snap) => {
       ensureAchievementsLoaded(snap.locale)
         .then(() => achCtrl.render())
         .catch(() => {});
+    } else {
+      achCtrl.onStoreUpdate(snap);
     }
-    achCtrl.render();
   }
 });
 
