@@ -85,6 +85,7 @@ describe("CSP & repository security hygiene", () => {
     "weekly/index.html",
     "bookmarks/index.html",
     "transit/index.html",
+    "genshin/index.html",
   ];
   const FORBIDDEN_ORIGINS = [
     "briefing-markets-proxy.tzm41.workers.dev",

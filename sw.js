@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "v-4ef57197";
+const SW_VERSION = "v-556b7d57";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   "/weekly/",
   "/bookmarks/",
   "/transit/",
+  "/genshin/",
   "/manifest.json",
   "/favicon.svg",
   "/apple-touch-icon.png",
@@ -30,12 +31,13 @@ const PRECACHE_URLS = [
   "/weekly/styles.css?v=1eda61b4",
   "/bookmarks/styles.css?v=0e266c50",
   "/transit/styles.css?v=87597bfa",
+  "/genshin/styles.css?v=206a3520",
 ];
 
 const BYPASS_PATH_RE = /^\/(?:auth|user|markets|s)(?:\/|$)/;
 const ARCHIVE_JSON_RE = /^\/(briefing|weekly)\/data\/archive\/[^/]+\.json$/;
 const MUTABLE_JSON_RE =
-  /^\/(?:(?:briefing|weekly)\/data\/(?:latest|index|markets_live|country_leaders)\.json|shared\/data\/(?:entities|places)\.json|transit\/data\/(?:index|region-prd)\.json|transit\/data\/(?:systems|reference)\/[^/]+\.json)$/;
+  /^\/(?:(?:briefing|weekly)\/data\/(?:latest|index|markets_live|country_leaders)\.json|shared\/data\/(?:entities|places)\.json|transit\/data\/(?:index|region-prd)\.json|transit\/data\/(?:systems|reference)\/[^/]+\.json|genshin\/data\/(?:catalog|banners|achievements)\.json)$/;
 const STATIC_ASSET_RE = /\.(?:css|js|svg|png|ico|webp|woff2)$/i;
 
 const OFFLINE_HTML = `<!DOCTYPE html>
