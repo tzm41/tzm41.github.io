@@ -91,6 +91,8 @@ const achCtrl = createAchievementsController({
   container: els.viewAchievements,
   store,
   getAchievements: () => achievementsByLocale[store.getLocale()] || achievementsByLocale.en,
+  openModal,
+  closeModal,
 });
 
 async function ensureAchievementsLoaded(locale = store.getLocale()) {

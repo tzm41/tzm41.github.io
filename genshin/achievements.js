@@ -85,7 +85,7 @@ function saveFilters(cfg) {
   }
 }
 
-export function createAchievementsController({ container, store, getAchievements }) {
+export function createAchievementsController({ container, store, getAchievements, openModal, closeModal }) {
   const saved = loadSavedFilters();
   let activeCategoryId = typeof saved.activeCategoryId === "string" && saved.activeCategoryId ? saved.activeCategoryId : "0";
   let searchQuery = "";
@@ -94,6 +94,9 @@ export function createAchievementsController({ container, store, getAchievements
   let statusFilter = ["all", "incomplete", "completed"].includes(saved.status) ? saved.status : "all";
   let sortIncompleteFirst = Boolean(saved.sortIncompleteFirst);
   let cachedVersions = null;
+  let lastRenderCategories = [];
+  let lastRenderMatchCounts = new Map();
+  let lastRenderHasActiveFilter = false;
 
   function persistFilters() {
     saveFilters({
@@ -146,6 +149,74 @@ export function createAchievementsController({ container, store, getAchievements
     return matched;
   }
 
+  function renderCategoryButton(cat, matchCounts, hasActiveFilter) {
+    const matchedCount = matchCounts.get(cat.id)?.length || 0;
+    if (hasActiveFilter && matchedCount === 0) return "";
+    const isDone = cat.total > 0 && cat.finished === cat.total;
+    const isActive = cat.id === activeCategoryId;
+    return `
+      <button type="button" class="gi-cat-btn ${isActive ? "active" : ""} ${isDone ? "is-complete" : ""}" data-ach-action="select-cat" data-cat-id="${escapeHtml(cat.id)}">
+        <span class="gi-cat-name">${escapeHtml(cat.name)}</span>
+        <span class="gi-cat-counts">
+          ${hasActiveFilter ? `<span class="gi-cat-hit">${matchedCount} hit${matchedCount === 1 ? "" : "s"}</span>` : ""}
+          <span class="gi-mono">${cat.finished}/${cat.total}</span>
+        </span>
+      </button>`;
+  }
+
+  function openCategoryPickerModal() {
+    if (typeof openModal !== "function") return;
+    const visibleCats = lastRenderCategories.filter((cat) => {
+      if (!lastRenderHasActiveFilter) return true;
+      return (lastRenderMatchCounts.get(cat.id)?.length || 0) > 0;
+    });
+
+    const renderListHtml = (filterStr = "") => {
+      const q = filterStr.trim().toLowerCase();
+      const filtered = q ? visibleCats.filter((c) => c.name.toLowerCase().includes(q)) : visibleCats;
+      if (filtered.length === 0) {
+        return `<p class="gi-muted-note" style="padding:12px 4px">No matching categories.</p>`;
+      }
+      return filtered
+        .map((cat) => renderCategoryButton(cat, lastRenderMatchCounts, lastRenderHasActiveFilter))
+        .join("");
+    };
+
+    openModal({
+      title: `Categories (${visibleCats.length})`,
+      bodyHtml: `
+        <div class="gi-cat-modal-wrap">
+          <input type="search" id="gi-cat-modal-search" class="gi-input gi-cat-modal-search" placeholder="Search..." aria-label="Filter categories">
+          <div id="gi-cat-modal-list" class="gi-cat-modal-list">
+            ${renderListHtml("")}
+          </div>
+        </div>
+      `,
+      onMount(modalEl) {
+        const listEl = modalEl.querySelector("#gi-cat-modal-list");
+        const inputEl = modalEl.querySelector("#gi-cat-modal-search");
+
+        const activeBtn = listEl?.querySelector(".gi-cat-btn.active");
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ block: "center" });
+        }
+
+        inputEl?.addEventListener("input", () => {
+          if (listEl) listEl.innerHTML = renderListHtml(inputEl.value);
+        });
+
+        listEl?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-ach-action='select-cat']");
+          if (!btn) return;
+          activeCategoryId = btn.dataset.catId;
+          persistFilters();
+          if (typeof closeModal === "function") closeModal();
+          render();
+        });
+      },
+    });
+  }
+
   function render() {
     const achData = getAchievements();
     if (!achData) {
@@ -179,8 +250,15 @@ export function createAchievementsController({ container, store, getAchievements
       activeCategoryId = firstMatchingCat;
     }
 
+    lastRenderCategories = summary.categories;
+    lastRenderMatchCounts = matchCounts;
+    lastRenderHasActiveFilter = hasActiveFilter;
+
     const activeCatMeta = summary.categories.find((c) => c.id === activeCategoryId);
     const visibleItems = matchCounts.get(activeCategoryId) || [];
+    const matchingCatTotal = hasActiveFilter
+      ? summary.categories.filter((c) => (matchCounts.get(c.id)?.length || 0) > 0).length
+      : summary.categories.length;
 
     container.innerHTML = `
       <section class="gi-ach-header">
@@ -203,7 +281,7 @@ export function createAchievementsController({ container, store, getAchievements
       </section>
 
       <section class="gi-ach-filters" aria-label="Filter achievements">
-        <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" aria-label="Search achievements" value="${escapeHtml(searchQuery)}">
+        <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="Search..." aria-label="Search achievements" value="${escapeHtml(searchQuery)}">
         <select id="gi-ach-ver" class="gi-input gi-select-sm" aria-label="Filter by patch version">
           <option value="">All Versions</option>
           ${cachedVersions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
@@ -228,22 +306,20 @@ export function createAchievementsController({ container, store, getAchievements
       </section>
 
       <div class="gi-ach-layout">
+        <button type="button" class="gi-cat-mobile-trigger" data-ach-action="open-cat-picker" aria-haspopup="dialog">
+          <span class="gi-cat-mobile-main">
+            <span class="gi-cat-mobile-kicker">Category (${matchingCatTotal})</span>
+            <span class="gi-cat-mobile-name">${escapeHtml(activeCatMeta?.name || "All Categories")}</span>
+          </span>
+          <span class="gi-cat-mobile-right">
+            ${activeCatMeta ? `<span class="gi-mono">${activeCatMeta.finished}/${activeCatMeta.total}</span>` : ""}
+            <span class="gi-cat-mobile-caret" aria-hidden="true">&#9662;</span>
+          </span>
+        </button>
+
         <aside class="gi-ach-sidebar" aria-label="Achievement categories">
           ${summary.categories
-            .map((cat) => {
-              const matchedCount = matchCounts.get(cat.id)?.length || 0;
-              if (hasActiveFilter && matchedCount === 0) return "";
-              const isDone = cat.total > 0 && cat.finished === cat.total;
-              const isActive = cat.id === activeCategoryId;
-              return `
-                <button type="button" class="gi-cat-btn ${isActive ? "active" : ""} ${isDone ? "is-complete" : ""}" data-ach-action="select-cat" data-cat-id="${escapeHtml(cat.id)}">
-                  <span class="gi-cat-name">${escapeHtml(cat.name)}</span>
-                  <span class="gi-cat-counts">
-                    ${hasActiveFilter ? `<span class="gi-cat-hit">${matchedCount} hit${matchedCount === 1 ? "" : "s"}</span>` : ""}
-                    <span class="gi-mono">${cat.finished}/${cat.total}</span>
-                  </span>
-                </button>`;
-            })
+            .map((cat) => renderCategoryButton(cat, matchCounts, hasActiveFilter))
             .join("")}
         </aside>
 
@@ -391,6 +467,10 @@ export function createAchievementsController({ container, store, getAchievements
     const btn = e.target.closest("[data-ach-action]");
     if (!btn) return;
     const action = btn.dataset.achAction;
+    if (action === "open-cat-picker") {
+      openCategoryPickerModal();
+      return;
+    }
     if (action === "select-cat") {
       activeCategoryId = btn.dataset.catId;
       persistFilters();
