@@ -33,7 +33,16 @@
   border: 0;
 }
 
+body.genshin-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 .genshin-page .main-content {
+  flex: 1 0 auto;
+  width: 100%;
   padding-top: 22px;
   padding-bottom: 48px;
 }
@@ -74,10 +83,10 @@
 
 .gi-header-select {
   height: 32px;
-  padding: 0 10px;
+  padding: 0 30px 0 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 12.5px;
@@ -214,7 +223,7 @@
   padding: 8px 11px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 13.5px;
@@ -235,8 +244,21 @@
 
 .gi-select-sm {
   width: auto;
-  padding: 7px 10px;
+  padding: 7px 32px 7px 10px;
   font-size: 13px;
+}
+
+select.gi-input,
+select.gi-header-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+    linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 
 /* ---------- Conflict Banner ---------- */
@@ -1547,9 +1569,10 @@
 }
 
 .gi-setting-control {
-  min-width: 190px;
+  width: 210px;
+  min-width: 210px;
   height: 34px;
-  padding: 0 10px;
+  padding: 0 32px 0 10px;
 }
 
 #btn-gi-settings {
@@ -1604,7 +1627,7 @@
 
 .gi-char-toolbar-row .gi-select-sm {
   height: 36px;
-  padding: 0 10px;
+  padding: 0 32px 0 10px;
 }
 
 .gi-char-sort-group {
@@ -2369,7 +2392,8 @@
     grid-template-columns: 1fr;
   }
   .gi-setting-control {
-    min-width: 150px;
+    width: 170px;
+    min-width: 170px;
   }
   .gi-char-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

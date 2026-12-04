@@ -3,7 +3,7 @@
  * Scope: / (Home, Daily Briefing, Weekly Briefing, Bookmarks)
  */
 
-const SW_VERSION = "v-8e98055f";
+const SW_VERSION = "v-60e39a09";
 const STATIC_CACHE = `briefings-static-${SW_VERSION}`;
 const DATA_CACHE = `briefings-data-${SW_VERSION}`;
 const ARCHIVE_CACHE = `briefings-archive-${SW_VERSION}`;
@@ -31,7 +31,7 @@ const PRECACHE_URLS = [
   "/weekly/styles.css?v=1eda61b4",
   "/bookmarks/styles.css?v=0e266c50",
   "/transit/styles.css?v=87597bfa",
-  "/genshin/styles.css?v=8d6bde2a",
+  "/genshin/styles.css?v=f0291328",
 ];
 
 const BYPASS_PATH_RE = /^\/(?:auth|user|markets|s)(?:\/|$)/;
