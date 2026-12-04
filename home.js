@@ -58,16 +58,19 @@ bindBookmarkCountBadge(countEl, { format: (n) => String(n) });
 initPwa();
 
 const familyTreeLink = document.getElementById("family-tree-link");
+const genshinLink = document.getElementById("genshin-link");
 
-function syncFamilyTreeLink(user) {
-  familyTreeLink?.classList.toggle("hidden", !user?.family);
+function syncFamilyLinks(user) {
+  const showFamily = Boolean(user?.family);
+  familyTreeLink?.classList.toggle("hidden", !showFamily);
+  genshinLink?.classList.toggle("hidden", !showFamily);
 }
 
 initAuth({
   mountEl: document.getElementById("auth-mount"),
   bookmarksHref: "/bookmarks/",
   onAuthChange(user) {
-    syncFamilyTreeLink(user);
+    syncFamilyLinks(user);
   },
   onPreferencesApplied(prefs) {
     if (prefs?.theme && ["system", "light", "dark"].includes(prefs.theme)) {
@@ -76,4 +79,4 @@ initAuth({
   },
 });
 
-syncFamilyTreeLink(getUser());
+syncFamilyLinks(getUser());

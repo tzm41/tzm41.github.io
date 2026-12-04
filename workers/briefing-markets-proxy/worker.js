@@ -39,6 +39,12 @@ import {
   handleGetUserTravel,
   handlePutUserTravel,
 } from "./user_travel.js";
+import {
+  handleDeleteUserGenshin,
+  handleGenshinGachaProxy,
+  handleGetUserGenshin,
+  handlePutUserGenshin,
+} from "./user_genshin.js";
 
 const AUTH_ALLOWED_ORIGINS = new Set([
   "https://colintan.dev",
@@ -764,6 +770,40 @@ async function handleAuthAndUserRoutes(request, env, url) {
         return await handleDeleteUserTravel(request, env, session, refreshed, cors);
       }
       return await handlePutUserTravel(request, env, session, refreshed, cors);
+    }
+
+    if (path === "/user/genshin") {
+      if (method !== "GET" && method !== "PUT" && method !== "DELETE") {
+        return authJsonResponse({ error: "method_not_allowed" }, 405, request, env);
+      }
+      const token = extractBearerToken(request);
+      if (!token) {
+        return authJsonResponse({ error: "unauthorized", message: "Missing Bearer token." }, 401, request, env);
+      }
+      const session = await verifySessionToken(token, env);
+      const refreshed = await maybeRefreshSession(session, env);
+      const cors = authCorsHeaders(request, env);
+      if (method === "GET") {
+        return await handleGetUserGenshin(request, env, session, refreshed, cors);
+      }
+      if (method === "DELETE") {
+        return await handleDeleteUserGenshin(request, env, session, refreshed, cors);
+      }
+      return await handlePutUserGenshin(request, env, session, refreshed, cors);
+    }
+
+    if (path === "/user/genshin/gacha-proxy") {
+      if (method !== "POST") {
+        return authJsonResponse({ error: "method_not_allowed" }, 405, request, env);
+      }
+      const token = extractBearerToken(request);
+      if (!token) {
+        return authJsonResponse({ error: "unauthorized", message: "Missing Bearer token." }, 401, request, env);
+      }
+      const session = await verifySessionToken(token, env);
+      const refreshed = await maybeRefreshSession(session, env);
+      const cors = authCorsHeaders(request, env);
+      return await handleGenshinGachaProxy(request, env, session, refreshed, cors);
     }
 
     return authJsonResponse({ error: "not_found" }, 404, request, env);

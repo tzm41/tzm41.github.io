@@ -7,3 +7,4 @@ __pycache__/
 .wrangler/
 workers/**/.wrangler/
 scripts/transit/.cache/
+scripts/genshin/.cache/

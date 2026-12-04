@@ -1,0 +1,456 @@
+"""Sync Genshin Impact reference datasets and compressed WebP icons from MadeBaruna/paimon-moe.
+
+Upstream source: https://github.com/MadeBaruna/paimon-moe (MIT License)
+Cache directory: scripts/genshin/.cache/paimon-moe (gitignored, sparse shallow clone)
+
+Outputs:
+  - genshin/data/catalog.json       Compact characters + weapons catalog + upstream metadata
+  - genshin/data/banners.json       Banner history (characters, weapons, chronicled, standard, beginners, dual)
+  - genshin/data/achievements.json  Achievement database (en.json) matching Paimon.moe IDs 1:1
+  - genshin/img/characters/*.webp   Compressed 96x96 WebP character portraits
+  - genshin/img/weapons/*.webp      Compressed 96x96 WebP weapon icons
+  - genshin/img/primogem.webp       Compressed 64x64 WebP primogem icon
+  - genshin/img/intertwined_fate.webp Compressed 64x64 WebP fate icon
+
+Usage:
+  python3 -m scripts.genshin.sync_paimon_data
+  python3 -m scripts.genshin.sync_paimon_data --no-fetch
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CACHE_DIR = REPO_ROOT / "scripts" / "genshin" / ".cache" / "paimon-moe"
+OUT_DATA_DIR = REPO_ROOT / "genshin" / "data"
+OUT_IMG_DIR = REPO_ROOT / "genshin" / "img"
+
+UPSTREAM_REPO = "MadeBaruna/paimon-moe"
+UPSTREAM_URL = f"https://github.com/{UPSTREAM_REPO}.git"
+
+SPARSE_PATHS = [
+    "/LICENSE",
+    "/src/data/achievement/en.json",
+    "/src/data/characters.js",
+    "/src/data/weaponList.js",
+    "/src/data/banners.js",
+    "/src/data/bannersDual.js",
+    "/src/data/bannerTypes.js",
+    "/src/data/elements.js",
+    "/src/data/weapons.js",
+    "/src/data/itemList.js",
+    "/static/images/characters/*.png",
+    "/static/images/weapons/*.png",
+    "/static/images/primogem.png",
+    "/static/images/intertwined_fate.png",
+]
+
+ICON_MAX_PX = 96
+UI_ICON_MAX_PX = 64
+WEBP_QUALITY = 80
+WEBP_METHOD = 6
+
+IMPORT_RE = re.compile(r"""(from\s+['"])(\./[^'"]+)(['"])""")
+
+
+def _run(cmd: list[str], *, cwd: Path | None = None, capture: bool = False) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        cmd,
+        cwd=str(cwd) if cwd else None,
+        check=True,
+        text=True,
+        capture_output=capture,
+    )
+
+
+def ensure_upstream_cache(*, no_fetch: bool = False) -> tuple[str, str]:
+    """Ensure sparse shallow checkout of MadeBaruna/paimon-moe exists and is up to date."""
+    if not (CACHE_DIR / ".git").exists():
+        if no_fetch:
+            raise FileNotFoundError(f"Cache not found at {CACHE_DIR}. Run without --no-fetch first.")
+        CACHE_DIR.parent.mkdir(parents=True, exist_ok=True)
+        gh_bin = shutil.which("gh")
+        if gh_bin:
+            _run(
+                [
+                    gh_bin,
+                    "repo",
+                    "clone",
+                    UPSTREAM_REPO,
+                    str(CACHE_DIR),
+                    "--",
+                    "--depth=1",
+                    "--filter=blob:none",
+                    "--no-checkout",
+                ]
+            )
+        else:
+            _run(["git", "clone", "--depth=1", "--filter=blob:none", "--no-checkout", UPSTREAM_URL, str(CACHE_DIR)])
+
+    _run(["git", "-C", str(CACHE_DIR), "sparse-checkout", "set", "--no-cone", *SPARSE_PATHS])
+
+    if not no_fetch:
+        _run(["git", "-C", str(CACHE_DIR), "fetch", "--depth=1", "origin", "main"])
+        _run(["git", "-C", str(CACHE_DIR), "checkout", "-B", "main", "origin/main"])
+    else:
+        _run(["git", "-C", str(CACHE_DIR), "checkout", "main"])
+
+    commit = _run(["git", "-C", str(CACHE_DIR), "rev-parse", "--short=12", "HEAD"], capture=True).stdout.strip()
+    commit_date = _run(["git", "-C", str(CACHE_DIR), "log", "-1", "--format=%cI"], capture=True).stdout.strip()
+    return commit, commit_date
+
+
+def _add_js_extensions(src: str) -> str:
+    def _repl(match: re.Match[str]) -> str:
+        spec = match.group(2)
+        if spec.endswith(".js") or spec.endswith(".json"):
+            return match.group(0)
+        return f"{match.group(1)}{spec}.js{match.group(3)}"
+
+    return IMPORT_RE.sub(_repl, src)
+
+
+def extract_upstream_js_data() -> dict:
+    """Evaluate upstream ES modules safely in Node after fixing extensionless relative imports."""
+    src_data = CACHE_DIR / "src" / "data"
+    js_files = [
+        "elements.js",
+        "weapons.js",
+        "itemList.js",
+        "characters.js",
+        "weaponList.js",
+        "banners.js",
+        "bannersDual.js",
+    ]
+
+    with tempfile.TemporaryDirectory(prefix="paimon-eval-") as tmp:
+        tmp_dir = Path(tmp)
+        (tmp_dir / "package.json").write_text('{"type":"module"}\n', encoding="utf-8")
+        for name in js_files:
+            raw = (src_data / name).read_text(encoding="utf-8")
+            (tmp_dir / name).write_text(_add_js_extensions(raw), encoding="utf-8")
+
+        driver = tmp_dir / "_extract.mjs"
+        driver.write_text(
+            """
+import { characters } from './characters.js';
+import { weaponList } from './weaponList.js';
+import { banners } from './banners.js';
+import { bannersDual } from './bannersDual.js';
+
+const compactChars = {};
+for (const [k, c] of Object.entries(characters)) {
+  if (!c || !c.id || !c.name) continue;
+  compactChars[k] = {
+    id: String(c.id),
+    name: String(c.name),
+    rarity: Number(c.rarity) || 4,
+    element: c.element?.id ? String(c.element.id) : '',
+    weapon: c.weapon?.id ? String(c.weapon.id) : '',
+  };
+}
+
+const compactWeapons = {};
+for (const [k, w] of Object.entries(weaponList)) {
+  if (!w || !w.id || !w.name) continue;
+  compactWeapons[k] = {
+    id: String(w.id),
+    name: String(w.name),
+    rarity: Number(w.rarity) || 3,
+    type: w.type?.id ? String(w.type.id) : '',
+    source: w.source ? String(w.source) : '',
+  };
+}
+
+function cleanBanner(b) {
+  const out = {
+    name: String(b.name || ''),
+    shortName: String(b.shortName || b.name || ''),
+    start: String(b.start || ''),
+    end: String(b.end || ''),
+  };
+  if (b.color) out.color = String(b.color);
+  if (Array.isArray(b.featured) && b.featured.length) out.featured = b.featured.map(String);
+  if (Array.isArray(b.featuredRare) && b.featuredRare.length) out.featuredRare = b.featuredRare.map(String);
+  if (b.timezoneDependent) out.timezoneDependent = true;
+  if (b.version) out.version = String(b.version);
+  return out;
+}
+
+const compactBanners = {};
+for (const [group, list] of Object.entries(banners)) {
+  if (Array.isArray(list)) {
+    compactBanners[group] = list.map(cleanBanner);
+  }
+}
+
+const compactDual = {};
+for (const [key, list] of Object.entries(bannersDual || {})) {
+  if (Array.isArray(list)) {
+    compactDual[key] = list.map(cleanBanner);
+  }
+}
+
+process.stdout.write(JSON.stringify({
+  characters: compactChars,
+  weapons: compactWeapons,
+  banners: compactBanners,
+  bannersDual: compactDual,
+}));
+""",
+            encoding="utf-8",
+        )
+        res = _run(["node", str(driver)], capture=True)
+        return json.loads(res.stdout)
+
+
+def convert_png_to_webp(src_path: Path, dst_path: Path, *, max_px: int) -> tuple[int, int]:
+    """Convert PNG icon to compressed WebP, preserving alpha channel."""
+    dst_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_bytes = src_path.stat().st_size
+    with Image.open(src_path) as img:
+        rgba = img.convert("RGBA")
+        if max(rgba.size) > max_px:
+            rgba.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
+        rgba.save(dst_path, format="WEBP", quality=WEBP_QUALITY, method=WEBP_METHOD)
+    return raw_bytes, dst_path.stat().st_size
+
+
+def mirror_webp_icons(
+    characters: dict,
+    weapons: dict,
+    *,
+    prune: bool = True,
+) -> dict[str, int]:
+    """Mirror character, weapon, and UI PNGs to compressed WebP under genshin/img/."""
+    stats = {
+        "char_icons": 0,
+        "char_missing": 0,
+        "weapon_icons": 0,
+        "weapon_missing": 0,
+        "raw_bytes": 0,
+        "webp_bytes": 0,
+        "pruned": 0,
+    }
+
+    char_src_dir = CACHE_DIR / "static" / "images" / "characters"
+    char_dst_dir = OUT_IMG_DIR / "characters"
+    char_dst_dir.mkdir(parents=True, exist_ok=True)
+    keep_char_files: set[str] = set()
+
+    for cid, entry in characters.items():
+        # Match paimon-moe filename convention: <id>.png (fallback to key)
+        src = char_src_dir / f"{entry['id']}.png"
+        if not src.is_file():
+            src = char_src_dir / f"{cid}.png"
+        if src.is_file():
+            dst = char_dst_dir / f"{entry['id']}.webp"
+            raw_b, webp_b = convert_png_to_webp(src, dst, max_px=ICON_MAX_PX)
+            entry["hasIcon"] = True
+            keep_char_files.add(dst.name)
+            stats["char_icons"] += 1
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
+        else:
+            entry["hasIcon"] = False
+            stats["char_missing"] += 1
+
+    weapon_src_dir = CACHE_DIR / "static" / "images" / "weapons"
+    weapon_dst_dir = OUT_IMG_DIR / "weapons"
+    weapon_dst_dir.mkdir(parents=True, exist_ok=True)
+    keep_weapon_files: set[str] = set()
+
+    for wid, entry in weapons.items():
+        src = weapon_src_dir / f"{entry['id']}.png"
+        if not src.is_file():
+            src = weapon_src_dir / f"{wid}.png"
+        if src.is_file():
+            dst = weapon_dst_dir / f"{entry['id']}.webp"
+            raw_b, webp_b = convert_png_to_webp(src, dst, max_px=ICON_MAX_PX)
+            entry["hasIcon"] = True
+            keep_weapon_files.add(dst.name)
+            stats["weapon_icons"] += 1
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
+        else:
+            entry["hasIcon"] = False
+            stats["weapon_missing"] += 1
+
+    # UI icons (primogem + intertwined fate)
+    for ui_name in ("primogem", "intertwined_fate"):
+        src = CACHE_DIR / "static" / "images" / f"{ui_name}.png"
+        if src.is_file():
+            raw_b, webp_b = convert_png_to_webp(src, OUT_IMG_DIR / f"{ui_name}.webp", max_px=UI_ICON_MAX_PX)
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
+
+    if prune:
+        for existing in char_dst_dir.glob("*.webp"):
+            if existing.name not in keep_char_files:
+                existing.unlink()
+                stats["pruned"] += 1
+        for existing in weapon_dst_dir.glob("*.webp"):
+            if existing.name not in keep_weapon_files:
+                existing.unlink()
+                stats["pruned"] += 1
+
+    return stats
+
+
+def _detect_latest_version(banners: dict, achievements: dict) -> str:
+    versions: list[tuple[int, int, str]] = []
+    ver_re = re.compile(r"^(\d+)\.(\d+)$")
+
+    for group in banners.values():
+        if not isinstance(group, list):
+            continue
+        for b in group:
+            v = str(b.get("version") or "").strip()
+            m = ver_re.match(v)
+            if m:
+                versions.append((int(m.group(1)), int(m.group(2)), v))
+
+    for cat in achievements.values():
+        for item in cat.get("achievements", []):
+            entries = item if isinstance(item, list) else [item]
+            for e in entries:
+                v = str(e.get("ver") or "").strip()
+                m = ver_re.match(v)
+                if m:
+                    versions.append((int(m.group(1)), int(m.group(2)), v))
+
+    if not versions:
+        return "unknown"
+    versions.sort()
+    return versions[-1][2]
+
+
+def _count_achievements(achievements: dict) -> tuple[int, int]:
+    total = 0
+    primos = 0
+    for cat in achievements.values():
+        for item in cat.get("achievements", []):
+            entries = item if isinstance(item, list) else [item]
+            for e in entries:
+                total += 1
+                primos += int(e.get("reward") or 0)
+    return total, primos
+
+
+def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
+    commit, commit_date = ensure_upstream_cache(no_fetch=no_fetch)
+    extracted = extract_upstream_js_data()
+
+    ach_src = CACHE_DIR / "src" / "data" / "achievement" / "en.json"
+    achievements = json.loads(ach_src.read_text(encoding="utf-8"))
+    if not isinstance(achievements, dict) or not achievements:
+        raise ValueError("Upstream achievement/en.json is empty or invalid.")
+
+    characters = dict(sorted(extracted["characters"].items()))
+    weapons = dict(sorted(extracted["weapons"].items()))
+    banners = extracted["banners"]
+    banners_dual = extracted["bannersDual"]
+
+    icon_stats = mirror_webp_icons(characters, weapons, prune=prune)
+
+    latest_version = _detect_latest_version(banners, achievements)
+    ach_count, ach_primos = _count_achievements(achievements)
+
+    OUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    meta = {
+        "source": f"https://github.com/{UPSTREAM_REPO}",
+        "license": "MIT",
+        "upstream_commit": commit,
+        "upstream_date": commit_date,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "latest_version": latest_version,
+        "counts": {
+            "characters": len(characters),
+            "weapons": len(weapons),
+            "achievement_categories": len(achievements),
+            "achievements": ach_count,
+            "achievement_primogems": ach_primos,
+            "character_banners": len(banners.get("characters", [])),
+            "weapon_banners": len(banners.get("weapons", [])),
+            "chronicled_banners": len(banners.get("chronicled", [])),
+        },
+    }
+
+    catalog_payload = {
+        "meta": meta,
+        "characters": characters,
+        "weapons": weapons,
+    }
+    banners_payload = {
+        "meta": {
+            "upstream_commit": commit,
+            "latest_version": latest_version,
+        },
+        **banners,
+        "dual": banners_dual,
+    }
+
+    (OUT_DATA_DIR / "catalog.json").write_text(
+        json.dumps(catalog_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    (OUT_DATA_DIR / "banners.json").write_text(
+        json.dumps(banners_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    (OUT_DATA_DIR / "achievements.json").write_text(
+        json.dumps(achievements, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
+    return {"meta": meta, "icons": icon_stats}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Sync Genshin data & compressed WebP icons from paimon-moe.")
+    parser.add_argument("--no-fetch", action="store_true", help="Rebuild from local sparse cache without git fetch.")
+    parser.add_argument("--no-prune", action="store_true", help="Do not delete stale WebP icons in genshin/img/.")
+    args = parser.parse_args(argv)
+
+    result = sync(no_fetch=args.no_fetch, prune=not args.no_prune)
+    m = result["meta"]
+    ic = result["icons"]
+    c = m["counts"]
+
+    raw_kb = ic["raw_bytes"] / 1024
+    webp_kb = ic["webp_bytes"] / 1024
+    ratio = (1 - (ic["webp_bytes"] / ic["raw_bytes"])) * 100 if ic["raw_bytes"] else 0
+
+    print(f"Synced MadeBaruna/paimon-moe @ {m['upstream_commit']} ({m['upstream_date']})")
+    print(f"Latest patch detected : {m['latest_version']}")
+    print(f"Characters            : {c['characters']} ({ic['char_icons']} webp, {ic['char_missing']} missing)")
+    print(f"Weapons               : {c['weapons']} ({ic['weapon_icons']} webp, {ic['weapon_missing']} missing)")
+    print(
+        f"Banners               : {c['character_banners']} char, {c['weapon_banners']} weapon, "
+        f"{c['chronicled_banners']} chronicled"
+    )
+    print(
+        f"Achievements          : {c['achievements']} across {c['achievement_categories']} categories "
+        f"({c['achievement_primogems']:,} primogems)"
+    )
+    print(
+        f"WebP compression      : {raw_kb:,.1f} KiB PNG -> {webp_kb:,.1f} KiB WebP "
+        f"({ratio:.1f}% smaller, {ic['pruned']} pruned)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

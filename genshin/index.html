@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Genshin Tracker — colintan.dev</title>
+  <meta name="description" content="Private Genshin Impact Wish Counter and Achievements Database with lossless Paimon.moe JSON import/export and cross-device cloud sync.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Genshin Tracker">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/briefing/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <script src="../shared/theme-boot.js?v=65897940"></script>
+  <link rel="stylesheet" href="../shared/tokens.css?v=755cb100">
+  <link rel="stylesheet" href="../shared/auth.css?v=fccad5b2">
+  <link rel="stylesheet" href="../shared/briefing-base.css?v=f7265755">
+  <link rel="stylesheet" href="./styles.css?v=206a3520">
+</head>
+<body class="genshin-page">
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <div class="masthead-brand">
+        <div class="masthead-crumb-row">
+          <a href="/" class="back-home" title="Back to main site">&larr; colintan.dev</a>
+          <span class="crumb-sep" aria-hidden="true">&middot;</span>
+          <a href="../briefing/?date=latest" class="back-home">Daily Briefing &rarr;</a>
+          <span class="crumb-sep" aria-hidden="true">&middot;</span>
+          <a href="../transit/" class="back-home">Transit Explorer &rarr;</a>
+        </div>
+        <div class="title-row">
+          <h1>Genshin Tracker</h1>
+          <span class="edition-label" id="gi-patch-label">Loading…</span>
+        </div>
+        <p class="masthead-sub">Wish Counter &amp; Achievements Database &middot; Lossless Paimon.moe JSON compatible</p>
+      </div>
+
+      <div class="masthead-controls">
+        <select id="gi-account-select" class="gi-header-select hidden" aria-label="Active Genshin account"></select>
+        <button type="button" id="btn-gi-data" class="masthead-btn" title="Import, export, and cloud sync settings">
+          Data &amp; Sync
+        </button>
+        <button type="button" id="theme-toggle" class="masthead-icon-btn" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <div id="auth-mount" class="auth-mount"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="Genshin Tracker sections">
+    <div class="container section-nav-inner">
+      <div class="nav-links gi-nav-tabs" role="tablist" aria-label="Primary views">
+        <button type="button" class="gi-nav-tab active" data-gi-tab="wishes" role="tab" aria-selected="true">
+          <img src="./img/intertwined_fate.webp" alt="" width="16" height="16" class="gi-tab-icon">
+          <span>Wish Counter</span>
+          <span class="gi-tab-badge" id="tab-badge-wishes">0</span>
+        </button>
+        <button type="button" class="gi-nav-tab" data-gi-tab="achievements" role="tab" aria-selected="false">
+          <img src="./img/primogem.webp" alt="" width="16" height="16" class="gi-tab-icon">
+          <span>Achievements</span>
+          <span class="gi-tab-badge" id="tab-badge-achievements">0/0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content" id="app-root">
+    <div id="gi-conflict-banner" class="gi-conflict-banner hidden" role="alert"></div>
+    <div id="gi-view-wishes"></div>
+    <div id="gi-view-achievements" class="hidden"></div>
+  </main>
+
+  <div id="gi-modal-backdrop" class="gi-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gi-modal-title">
+    <div class="gi-modal-dialog">
+      <header class="gi-modal-header">
+        <h2 id="gi-modal-title"></h2>
+        <button type="button" class="gi-modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+      </header>
+      <div class="gi-modal-body" id="gi-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="gi-footer-sync is-local" id="gi-sync-indicator" role="status" aria-live="polite">
+        <span class="gi-footer-sync-dot" aria-hidden="true"></span>
+        <span class="gi-footer-sync-text">Not signed in &middot; Stored locally in this browser</span>
+      </div>
+      <div class="gi-footer-links">
+        <span>Data via <a href="https://github.com/MadeBaruna/paimon-moe" target="_blank" rel="noopener noreferrer">paimon-moe</a> (MIT)</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js?v=af30fc44"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ HTML_FILES = (
     "weekly/index.html",
     "bookmarks/index.html",
     "transit/index.html",
+    "genshin/index.html",
 )
 SW_FILE = "sw.js"
 

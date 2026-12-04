@@ -1,0 +1,479 @@
+/**
+ * Genshin Tracker Main Controller (/genshin/)
+ * - Wires shared theme toggle, Google Auth, PWA, IndexedDB + Worker KV sync
+ * - Hosts Wish Counter & Achievements Database views + Lossless Paimon.moe JSON Data Modal
+ */
+
+import { escapeHtml, fetchJson, fmtLocalTimestamp } from "../shared/utils.js";
+import { initTheme, showToast } from "../shared/ui.js";
+import { initAuth, isSignedIn, setPreference } from "../shared/auth.js";
+import { initPwa } from "../shared/pwa.js";
+import {
+  BANNER_LIST,
+  SERVERS,
+  createGenshinStore,
+  parsePaimonExportJson,
+  summarizeAchievements,
+} from "./store.js";
+import { createWishController } from "./wishes.js";
+import { createAchievementsController } from "./achievements.js";
+
+const NUMBER_FMT = new Intl.NumberFormat();
+
+const els = {
+  patchLabel: document.getElementById("gi-patch-label"),
+  accountSelect: document.getElementById("gi-account-select"),
+  btnData: document.getElementById("btn-gi-data"),
+  themeToggle: document.getElementById("theme-toggle"),
+  authMount: document.getElementById("auth-mount"),
+  tabWishesBadge: document.getElementById("tab-badge-wishes"),
+  tabAchBadge: document.getElementById("tab-badge-achievements"),
+  conflictBanner: document.getElementById("gi-conflict-banner"),
+  viewWishes: document.getElementById("gi-view-wishes"),
+  viewAchievements: document.getElementById("gi-view-achievements"),
+  modalBackdrop: document.getElementById("gi-modal-backdrop"),
+  modalTitle: document.getElementById("gi-modal-title"),
+  modalBody: document.getElementById("gi-modal-body"),
+  syncIndicator: document.getElementById("gi-sync-indicator"),
+};
+
+let activeTab = "wishes"; // "wishes" | "achievements"
+let catalogData = { meta: {}, characters: {}, weapons: {} };
+let bannersData = {};
+let achievementsData = null;
+let achievementsLoading = null;
+
+const store = createGenshinStore();
+
+/* ---------- Modal Helper ---------- */
+
+function closeModal() {
+  els.modalBackdrop?.classList.add("hidden");
+  if (els.modalBody) els.modalBody.innerHTML = "";
+}
+
+function openModal({ title, bodyHtml, onMount }) {
+  if (!els.modalBackdrop || !els.modalTitle || !els.modalBody) return;
+  els.modalTitle.textContent = title;
+  els.modalBody.innerHTML = bodyHtml;
+  els.modalBackdrop.classList.remove("hidden");
+  if (typeof onMount === "function") {
+    onMount(els.modalBackdrop);
+  }
+}
+
+els.modalBackdrop?.addEventListener("click", (e) => {
+  if (e.target === els.modalBackdrop || e.target.closest("[data-close-modal]")) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !els.modalBackdrop?.classList.contains("hidden")) {
+    closeModal();
+  }
+});
+
+/* ---------- Sub-Controllers ---------- */
+
+const wishCtrl = createWishController({
+  container: els.viewWishes,
+  store,
+  getCatalog: () => catalogData,
+  getBanners: () => bannersData,
+  openModal,
+  closeModal,
+});
+
+const achCtrl = createAchievementsController({
+  container: els.viewAchievements,
+  store,
+  getAchievements: () => achievementsData,
+});
+
+async function ensureAchievementsLoaded() {
+  if (achievementsData) return achievementsData;
+  if (!achievementsLoading) {
+    achievementsLoading = fetchJson("./data/achievements.json")
+      .then((d) => {
+        achievementsData = d;
+        return d;
+      })
+      .catch((err) => {
+        achievementsLoading = null;
+        throw err;
+      });
+  }
+  return achievementsLoading;
+}
+
+/* ---------- Header, Tabs, Conflict Banner & Footer Sync UI ---------- */
+
+function updateHeaderAndBadges(snap) {
+  // Account dropdown (visible if >1 account)
+  if (els.accountSelect) {
+    if (snap.accounts.length > 1) {
+      els.accountSelect.classList.remove("hidden");
+      els.accountSelect.innerHTML = snap.accounts
+        .map(
+          (a) =>
+            `<option value="${escapeHtml(a.value)}" ${a.value === snap.activeAccount ? "selected" : ""}>${escapeHtml(a.label)}</option>`
+        )
+        .join("");
+    } else {
+      els.accountSelect.classList.add("hidden");
+    }
+  }
+
+  // Wish total badge
+  let totalWishes = 0;
+  for (const b of BANNER_LIST) {
+    const bd = store.getBannerData(b.id);
+    totalWishes += Array.isArray(bd.pulls) ? bd.pulls.length : Number(bd.total) || 0;
+  }
+  if (els.tabWishesBadge) {
+    els.tabWishesBadge.textContent = NUMBER_FMT.format(totalWishes);
+  }
+
+  // Achievement badge
+  const achTotalCount = catalogData?.meta?.counts?.achievements || 0;
+  const checkMap = store.getAchievementsMap();
+  let achDone = 0;
+  if (achievementsData) {
+    const s = summarizeAchievements(achievementsData, checkMap);
+    achDone = s.finished;
+    if (els.tabAchBadge) els.tabAchBadge.textContent = `${achDone}/${s.total}`;
+  } else {
+    for (const catObj of Object.values(checkMap || {})) {
+      if (catObj && typeof catObj === "object") {
+        for (const v of Object.values(catObj)) if (v === true) achDone++;
+      }
+    }
+    if (els.tabAchBadge) {
+      els.tabAchBadge.textContent = achTotalCount ? `${achDone}/${achTotalCount}` : String(achDone);
+    }
+  }
+
+  // Conflict banner
+  if (els.conflictBanner) {
+    if (snap.pendingConflict) {
+      const localTs = snap.pendingConflict.localUpdatedAt
+        ? fmtLocalTimestamp(snap.pendingConflict.localUpdatedAt)
+        : "unknown";
+      const cloudTs = snap.pendingConflict.cloudUpdatedAt
+        ? fmtLocalTimestamp(snap.pendingConflict.cloudUpdatedAt)
+        : "unknown";
+      els.conflictBanner.classList.remove("hidden");
+      els.conflictBanner.innerHTML = `
+        <div>
+          <strong>Cloud Sync Conflict:</strong> Local data (${escapeHtml(localTs)}) differs from Cloudflare KV (${escapeHtml(cloudTs)}). Choose which copy to keep:
+        </div>
+        <div class="gi-conflict-actions">
+          <button type="button" class="gi-btn gi-btn-sm gi-btn-primary" data-conflict-choice="cloud">Use Cloud Data</button>
+          <button type="button" class="gi-btn gi-btn-sm" data-conflict-choice="local">Keep Local &amp; Push</button>
+        </div>
+      `;
+    } else {
+      els.conflictBanner.classList.add("hidden");
+      els.conflictBanner.innerHTML = "";
+    }
+  }
+
+  // Footer sync indicator
+  if (els.syncIndicator) {
+    const textEl = els.syncIndicator.querySelector(".gi-footer-sync-text");
+    els.syncIndicator.className = `gi-footer-sync is-${snap.syncState}`;
+    if (!isSignedIn()) {
+      textEl.textContent = "Not signed in · Stored locally in IndexedDB";
+    } else if (snap.syncState === "syncing") {
+      textEl.textContent = "Syncing with Cloudflare KV…";
+    } else if (snap.syncState === "dirty") {
+      textEl.textContent = "Unsaved changes · Queued for cloud sync…";
+    } else if (snap.syncState === "conflict") {
+      textEl.textContent = "Sync conflict — resolve above";
+    } else if (snap.syncState === "error") {
+      textEl.textContent = `Cloud sync error: ${snap.syncError || "retrying later"}`;
+    } else {
+      const ts = snap.cloudUpdatedAt ? ` · ${fmtLocalTimestamp(snap.cloudUpdatedAt)}` : "";
+      textEl.textContent = `Synced to Cloudflare KV${ts}`;
+    }
+  }
+}
+
+els.conflictBanner?.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-conflict-choice]");
+  if (!btn) return;
+  const choice = btn.dataset.conflictChoice;
+  await store.resolveConflict(choice);
+  showToast(choice === "cloud" ? "Loaded cloud Genshin save." : "Kept local data and pushed to cloud.");
+});
+
+els.accountSelect?.addEventListener("change", (e) => {
+  store.setActiveAccount(e.target.value);
+});
+
+/* ---------- Tab Switching ---------- */
+
+async function switchTab(tab) {
+  activeTab = tab === "achievements" ? "achievements" : "wishes";
+  document.querySelectorAll("[data-gi-tab]").forEach((btn) => {
+    const isAct = btn.dataset.giTab === activeTab;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", String(isAct));
+  });
+  els.viewWishes?.classList.toggle("hidden", activeTab !== "wishes");
+  els.viewAchievements?.classList.toggle("hidden", activeTab !== "achievements");
+
+  if (activeTab === "achievements") {
+    achCtrl.render();
+    try {
+      await ensureAchievementsLoaded();
+      achCtrl.render();
+      updateHeaderAndBadges(store.getSnapshot());
+    } catch {
+      els.viewAchievements.innerHTML = `<div class="gi-empty-callout"><p>Failed to load achievements dataset.</p></div>`;
+    }
+  } else {
+    wishCtrl.render();
+  }
+}
+
+document.querySelectorAll("[data-gi-tab]").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.giTab));
+});
+
+/* ---------- Data Import / Export & Cloud Sync Modal ---------- */
+
+function downloadTextFile(filename, content) {
+  const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function openDataModal() {
+  const snap = store.getSnapshot();
+  let pendingParsed = null;
+
+  openModal({
+    title: "Data, Paimon.moe Import/Export & Cloud Sync",
+    bodyHtml: `
+      <section class="gi-modal-section">
+        <h3>Account &amp; Server</h3>
+        <div class="gi-inline-row">
+          <select id="gi-modal-account" class="gi-input gi-select-sm" aria-label="Account">
+            ${snap.accounts
+              .map(
+                (a) =>
+                  `<option value="${escapeHtml(a.value)}" ${a.value === snap.activeAccount ? "selected" : ""}>${escapeHtml(a.label)}</option>`
+              )
+              .join("")}
+          </select>
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-add-account">+ Add Account</button>
+          <select id="gi-modal-server" class="gi-input gi-select-sm" aria-label="Server">
+            ${SERVERS.map(
+              (s) =>
+                `<option value="${escapeHtml(s.value)}" ${s.value === snap.server ? "selected" : ""}>${escapeHtml(s.label)}</option>`
+            ).join("")}
+          </select>
+        </div>
+      </section>
+
+      <section class="gi-modal-section">
+        <h3>Import <code>paimon-moe-local-data.json</code></h3>
+        <p class="gi-muted-note">Supports direct JSON backups exported from Paimon.moe Settings. Unrecognized Paimon.moe keys (Todo, Characters, TCG, Furnishing, etc.) are preserved losslessly for round-trip export.</p>
+        <div class="gi-inline-row" style="margin-top:10px">
+          <input type="file" id="gi-json-file-input" accept=".json,application/json" class="gi-input" style="flex:1">
+        </div>
+        <div id="gi-json-preview" class="gi-import-preview hidden"></div>
+        <div class="gi-modal-actions">
+          <button type="button" class="gi-btn gi-btn-primary gi-btn-sm" id="gi-apply-json-import" disabled>Apply Import</button>
+        </div>
+      </section>
+
+      <section class="gi-modal-section">
+        <h3>Export <code>paimon-moe-local-data.json</code></h3>
+        <p class="gi-muted-note">Downloads a lossless Paimon.moe-compatible JSON backup containing all your wishes, achievements, accounts, and any preserved Paimon.moe passthrough keys.</p>
+        <div style="margin-top:10px">
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-export-json">Download paimon-moe-local-data.json</button>
+        </div>
+      </section>
+
+      <section class="gi-modal-section">
+        <h3>Cloud Sync (Cloudflare KV)</h3>
+        <p class="gi-muted-note">${
+          isSignedIn()
+            ? `Signed in · Automatic debounced sync to your private <code>USER_PREFS_KV</code> record.`
+            : `Sign in with Google in the header to sync your Genshin data privately across devices.`
+        }</p>
+        <div class="gi-inline-row" style="margin-top:10px">
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-push" ${!isSignedIn() ? "disabled" : ""}>Push to Cloud Now</button>
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-sync-pull" ${!isSignedIn() ? "disabled" : ""}>Pull from Cloud</button>
+          <button type="button" class="gi-btn gi-btn-sm gi-btn-danger" id="gi-clear-all" style="margin-left:auto">Reset All Data</button>
+        </div>
+      </section>
+    `,
+    onMount(modalEl) {
+      modalEl.querySelector("#gi-modal-account")?.addEventListener("change", (e) => {
+        store.setActiveAccount(e.target.value);
+      });
+
+      modalEl.querySelector("#gi-add-account")?.addEventListener("click", () => {
+        const added = store.addAccount();
+        showToast(`Created and switched to ${added}.`);
+        openDataModal();
+      });
+
+      modalEl.querySelector("#gi-modal-server")?.addEventListener("change", (e) => {
+        store.setServer(e.target.value);
+        showToast(`Server set to ${e.target.value}.`);
+      });
+
+      const fileInput = modalEl.querySelector("#gi-json-file-input");
+      const previewEl = modalEl.querySelector("#gi-json-preview");
+      const applyBtn = modalEl.querySelector("#gi-apply-json-import");
+
+      fileInput?.addEventListener("change", async () => {
+        const file = fileInput.files?.[0];
+        pendingParsed = null;
+        applyBtn.disabled = true;
+        if (!file) {
+          previewEl.classList.add("hidden");
+          return;
+        }
+        try {
+          const text = await file.text();
+          pendingParsed = parsePaimonExportJson(text);
+          const s = pendingParsed.summary;
+          previewEl.innerHTML = `
+            <strong>Valid Paimon.moe backup detected</strong> (${s.totalKeys} keys)
+            <ul>
+              <li>Accounts: ${escapeHtml(s.accounts.map((a) => a.label).join(", "))}</li>
+              <li>Wishes: <strong>${NUMBER_FMT.format(s.totalWishes)}</strong> total
+                (Char ${s.perBanner["character-event"]}, Weapon ${s.perBanner["weapon-event"]}, Standard ${s.perBanner.standard}, Chronicled ${s.perBanner.chronicled}, Beginners ${s.perBanner.beginners})
+              </li>
+              <li>Achievements completed: <strong>${NUMBER_FMT.format(s.totalAchievements)}</strong></li>
+              <li>Passthrough Paimon.moe keys preserved losslessly: <strong>${s.passthroughCount}</strong></li>
+            </ul>
+          `;
+          previewEl.classList.remove("hidden");
+          applyBtn.disabled = false;
+        } catch (err) {
+          previewEl.innerHTML = `<strong style="color:var(--neg)">Invalid file:</strong> ${escapeHtml(err?.message || "Could not parse JSON.")}`;
+          previewEl.classList.remove("hidden");
+        }
+      });
+
+      applyBtn?.addEventListener("click", () => {
+        if (!pendingParsed) return;
+        store.replaceAllFromPaimonImport(pendingParsed.data);
+        closeModal();
+        showToast(
+          `Imported ${NUMBER_FMT.format(pendingParsed.summary.totalWishes)} wishes & ${NUMBER_FMT.format(pendingParsed.summary.totalAchievements)} achievements.`
+        );
+      });
+
+      modalEl.querySelector("#gi-export-json")?.addEventListener("click", () => {
+        const json = store.exportPaimonJsonString();
+        downloadTextFile("paimon-moe-local-data.json", json);
+        showToast("Downloaded lossless paimon-moe-local-data.json.");
+      });
+
+      modalEl.querySelector("#gi-sync-push")?.addEventListener("click", async () => {
+        const res = await store.pushToCloud();
+        if (res.ok) showToast("Saved to Cloudflare KV.");
+        else showToast(res.error || "Cloud push failed.");
+      });
+
+      modalEl.querySelector("#gi-sync-pull")?.addEventListener("click", async () => {
+        const res = await store.pullFromCloud({ force: true, overwriteLocal: true });
+        if (res.ok) {
+          closeModal();
+          showToast("Loaded latest Genshin save from Cloudflare KV.");
+        } else {
+          showToast(res.error || "Cloud pull failed.");
+        }
+      });
+
+      modalEl.querySelector("#gi-clear-all")?.addEventListener("click", async () => {
+        const confirmed = window.confirm(
+          "Reset all Genshin wishes and achievements stored in this browser (and cloud if signed in)? Export a backup first if needed."
+        );
+        if (!confirmed) return;
+        await store.clearLocalAndCloud({ clearCloud: isSignedIn() });
+        closeModal();
+        showToast("All Genshin tracker data cleared.");
+      });
+    },
+  });
+}
+
+els.btnData?.addEventListener("click", openDataModal);
+
+/* ---------- Store Subscription & Boot ---------- */
+
+store.subscribe((snap) => {
+  updateHeaderAndBadges(snap);
+  if (activeTab === "wishes") wishCtrl.render();
+  else achCtrl.render();
+});
+
+async function boot() {
+  const themeCtrl = initTheme(els.themeToggle, (_resolved, pref) => {
+    setPreference("theme", pref);
+  });
+  initPwa();
+
+  // Load local IndexedDB + reference catalog & banners in parallel
+  const [, catalog, banners] = await Promise.all([
+    store.initLocal(),
+    fetchJson("./data/catalog.json"),
+    fetchJson("./data/banners.json"),
+  ]);
+
+  catalogData = catalog || { meta: {}, characters: {}, weapons: {} };
+  bannersData = banners || {};
+
+  if (els.patchLabel) {
+    const ver = catalogData?.meta?.latest_version || "—";
+    els.patchLabel.textContent = `Patch ${ver}`;
+  }
+
+  updateHeaderAndBadges(store.getSnapshot());
+  wishCtrl.render();
+
+  // Wire Google Auth -> automatic cloud sync with /user/genshin
+  initAuth({
+    mountEl: els.authMount,
+    bookmarksHref: "/bookmarks/",
+    signInHint: "Sign in to sync your Genshin wishes & achievements via Cloudflare KV.",
+    onAuthChange(user) {
+      if (user) {
+        store.pullFromCloud();
+      } else {
+        store.resetCloudSession();
+      }
+    },
+    onPreferencesApplied(prefs) {
+      if (prefs?.theme && ["system", "light", "dark"].includes(prefs.theme)) {
+        themeCtrl.apply(prefs.theme, { silent: true, persist: true });
+      }
+    },
+  });
+
+  if (isSignedIn()) {
+    store.pullFromCloud();
+  }
+}
+
+boot().catch((err) => {
+  console.error("[genshin] Boot error:", err);
+  if (els.viewWishes) {
+    els.viewWishes.innerHTML = `<div class="gi-empty-callout"><h3>Failed to initialize Genshin Tracker</h3><p>${escapeHtml(err?.message || "Check network and refresh.")}</p></div>`;
+  }
+});
