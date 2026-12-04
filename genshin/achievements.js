@@ -1,12 +1,14 @@
 /**
  * Achievements Database View (/genshin/)
  * - Website UI stays in English; achievement datasets follow EN / 中文 content language
+ * - Filter dropdowns (version, commission type, completion status, incomplete-first, reset)
+ *   live in the Settings modal; main bar shows a clean full-width search bar (up to 760px)
  * - High-performance rendering for 1,000+ item categories (e.g. Wonders of the World):
  *   1. Persistent shell (no destroying search input / sidebar on filter or checkbox toggle)
  *   2. Progressive chunked rendering (80 cards/batch) via IntersectionObserver
  *   3. O(1) in-place DOM patching on checkbox/tier/subcheck toggles (zero full re-renders)
  *   4. Precomputed lowercase search haystacks (WeakMap per dataset) + 100ms debounced search
- *   5. Safari-safe scroll-up reveal for desktop category search (rubber-band bounce protected)
+ *   5. Safari-safe scroll-up reveal for desktop category search (`display: block` avoids WebKit flex-shrink bug)
  */
 
 import { escapeHtml, safeUrl } from "../shared/utils.js";
@@ -15,7 +17,7 @@ import { summarizeAchievements } from "./store.js";
 const NUMBER_FMT = new Intl.NumberFormat();
 const BATCH_SIZE = 80;
 
-const COMMISSION_OPTIONS = [
+export const COMMISSION_OPTIONS = [
   { value: "", label: "All Types" },
   { value: "commissions", label: "Daily Commissions (Any)" },
   { value: "mondstadt", label: "Commissions: Mondstadt" },
@@ -32,7 +34,7 @@ const ACH_FILTER_STORAGE_KEY = "genshin-ach-filters-v1";
 /** WeakMap<achData, { versions: string[], haystacks: WeakMap<object, string> }> */
 const datasetCache = new WeakMap();
 
-function getDatasetMeta(achData) {
+export function getDatasetMeta(achData) {
   let cached = datasetCache.get(achData);
   if (cached) return cached;
 
@@ -102,7 +104,14 @@ function saveFilters(cfg) {
   }
 }
 
-export function createAchievementsController({ container, store, getAchievements, openModal, closeModal }) {
+export function createAchievementsController({
+  container,
+  store,
+  getAchievements,
+  openModal,
+  closeModal,
+  onFilterStateChange,
+}) {
   const saved = loadSavedFilters();
   let activeCategoryId = typeof saved.activeCategoryId === "string" && saved.activeCategoryId ? saved.activeCategoryId : "0";
   let searchQuery = "";
@@ -113,13 +122,10 @@ export function createAchievementsController({ container, store, getAchievements
   let statusFilter = ["all", "incomplete", "completed"].includes(saved.status) ? saved.status : "all";
   let sortIncompleteFirst = Boolean(saved.sortIncompleteFirst);
 
-  // Shell & incremental rendering state
   let shellMountedForData = null;
-  let shellShowTypes = null;
   let suppressNextStoreRender = false;
   let searchDebounceTimer = null;
 
-  let lastSummary = null;
   let lastRenderCategories = [];
   let lastRenderMatchCounts = new Map();
   let lastRenderHasActiveFilter = false;
@@ -127,8 +133,14 @@ export function createAchievementsController({ container, store, getAchievements
   let renderedItemCount = 0;
   let listObserver = null;
 
-  function getActiveCommissionFilter() {
-    return store.getShowTypesFilter() ? commissionFilter : "";
+  function getFilterState() {
+    return {
+      version: versionFilter,
+      commission: commissionFilter,
+      status: statusFilter,
+      sortIncompleteFirst,
+      hasSettingsFilter: Boolean(versionFilter || commissionFilter || statusFilter !== "all" || sortIncompleteFirst),
+    };
   }
 
   function persistFilters() {
@@ -139,11 +151,13 @@ export function createAchievementsController({ container, store, getAchievements
       status: statusFilter,
       sortIncompleteFirst,
     });
+    if (typeof onFilterStateChange === "function") {
+      onFilterStateChange(getFilterState());
+    }
   }
 
   function filterCategoryItems(catId, cat, checkMap, haystacks) {
     const query = searchQuery.trim().toLowerCase();
-    const activeCommission = getActiveCommissionFilter();
     const matched = [];
 
     for (const item of cat.achievements || []) {
@@ -153,7 +167,7 @@ export function createAchievementsController({ container, store, getAchievements
           entryMatchesFilters(sub, haystacks, {
             query,
             version: versionFilter,
-            commission: activeCommission,
+            commission: commissionFilter,
             status: statusFilter,
             checked: isChecked(checkMap, catId, sub.id),
           })
@@ -167,7 +181,7 @@ export function createAchievementsController({ container, store, getAchievements
           entryMatchesFilters(item, haystacks, {
             query,
             version: versionFilter,
-            commission: activeCommission,
+            commission: commissionFilter,
             status: statusFilter,
             checked,
           })
@@ -211,9 +225,10 @@ export function createAchievementsController({ container, store, getAchievements
 
   /**
    * Safari-safe desktop category search reveal:
-   * - Guarded against macOS Safari's negative rubber-band overscroll bounce-back
-   * - Reveals on wheel-up anywhere over the sidebar (including scrollTop === 0) or scroll-up
-   * - Collapses only when scrolling meaningfully downward past 40px and outside a 600ms reveal window
+   * - `.gi-ach-sidebar` uses `display: block` (not flex-column) so WebKit never flex-shrinks
+   *   the sticky search box to 0px height.
+   * - Reveals on upward wheel (`deltaY < 0`), upward scroll, or Safari negative overscroll.
+   * - Collapses only when scrolling meaningfully downward past 40px and outside a 600ms reveal window.
    */
   function bindDesktopSidebarScrollReveal() {
     const sidebar = container.querySelector(".gi-ach-sidebar");
@@ -258,7 +273,6 @@ export function createAchievementsController({ container, store, getAchievements
       () => {
         const rawCur = sidebar.scrollTop;
         if (rawCur < 0) {
-          // Safari top rubber-band overscroll -> reveal search box
           reveal();
           lastScrollTop = 0;
           return;
@@ -296,7 +310,7 @@ export function createAchievementsController({ container, store, getAchievements
       title: `Categories (${visibleCats.length})`,
       bodyHtml: `
         <div class="gi-cat-modal-wrap">
-          <input type="search" id="gi-cat-modal-search" class="gi-input gi-cat-modal-search" placeholder="Search..." aria-label="Filter categories">
+          <input type="search" id="gi-cat-modal-search" class="gi-input gi-cat-modal-search" placeholder="Search categories..." aria-label="Filter categories">
           <div id="gi-cat-modal-list" class="gi-cat-modal-list">
             ${renderListHtml("")}
           </div>
@@ -387,8 +401,6 @@ export function createAchievementsController({ container, store, getAchievements
   }
 
   function mountShell(achData) {
-    const { versions } = getDatasetMeta(achData);
-    const showTypes = store.getShowTypesFilter();
     const isCatSearchShown = catSearchVisible || Boolean(catSearchQuery);
 
     container.innerHTML = `
@@ -408,29 +420,8 @@ export function createAchievementsController({ container, store, getAchievements
         </div>
       </section>
 
-      <section class="gi-ach-filters" aria-label="Filter achievements">
+      <section class="gi-ach-filters" aria-label="Search achievements">
         <input type="search" id="gi-ach-search" class="gi-input gi-ach-search" placeholder="Search..." aria-label="Search achievements" value="${escapeHtml(searchQuery)}">
-        <select id="gi-ach-ver" class="gi-input gi-select-sm" aria-label="Filter by patch version">
-          <option value="">All Versions</option>
-          ${versions.map((v) => `<option value="${escapeHtml(v)}" ${v === versionFilter ? "selected" : ""}>v${escapeHtml(v)}</option>`).join("")}
-        </select>
-        ${
-          showTypes
-            ? `<select id="gi-ach-comm" class="gi-input gi-select-sm" aria-label="Filter by commission type">
-                 ${COMMISSION_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === commissionFilter ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
-               </select>`
-            : ""
-        }
-        <select id="gi-ach-status" class="gi-input gi-select-sm" aria-label="Filter by completion status">
-          <option value="all" ${statusFilter === "all" ? "selected" : ""}>All Status</option>
-          <option value="incomplete" ${statusFilter === "incomplete" ? "selected" : ""}>Incomplete</option>
-          <option value="completed" ${statusFilter === "completed" ? "selected" : ""}>Completed</option>
-        </select>
-        <label class="gi-check-inline gi-sort-toggle">
-          <input type="checkbox" id="gi-ach-sort" ${sortIncompleteFirst ? "checked" : ""}>
-          <span>Incomplete first</span>
-        </label>
-        <button type="button" class="gi-btn gi-btn-sm hidden" id="gi-ach-reset-btn" data-ach-action="clear-filters">Reset</button>
       </section>
 
       <div class="gi-ach-layout">
@@ -438,7 +429,7 @@ export function createAchievementsController({ container, store, getAchievements
 
         <aside class="gi-ach-sidebar" aria-label="Achievement categories">
           <div class="gi-cat-sidebar-search-wrap ${isCatSearchShown ? "is-visible" : ""}">
-            <input type="search" id="gi-cat-sidebar-search" class="gi-input gi-cat-sidebar-search" placeholder="Search..." aria-label="Filter categories" value="${escapeHtml(catSearchQuery)}">
+            <input type="search" id="gi-cat-sidebar-search" class="gi-input gi-cat-sidebar-search" placeholder="Search categories..." aria-label="Filter categories" value="${escapeHtml(catSearchQuery)}">
           </div>
           <div id="gi-cat-sidebar-list" class="gi-cat-sidebar-list"></div>
         </aside>
@@ -454,7 +445,6 @@ export function createAchievementsController({ container, store, getAchievements
     `;
 
     shellMountedForData = achData;
-    shellShowTypes = showTypes;
     bindDesktopSidebarScrollReveal();
   }
 
@@ -502,16 +492,11 @@ export function createAchievementsController({ container, store, getAchievements
     }
   }
 
-  /**
-   * Fast O(1) incremental UI update after toggling a single achievement or tier group.
-   * Avoids re-rendering 1,000+ DOM cards!
-   */
   function patchProgressAfterToggle(catId) {
     const achData = getAchievements();
     if (!achData) return;
     const checkMap = store.getAchievementsMap();
     const summary = summarizeAchievements(achData, checkMap);
-    lastSummary = summary;
     lastRenderCategories = summary.categories;
 
     const activeCatMeta = summary.categories.find((c) => c.id === activeCategoryId);
@@ -521,7 +506,6 @@ export function createAchievementsController({ container, store, getAchievements
 
     updateSummaryHeaderUi(summary, activeCatMeta, matchingCatTotal);
 
-    // Patch just the toggled category button in the desktop sidebar
     const catMeta = summary.categories.find((c) => c.id === catId);
     if (catMeta) {
       const catBtn = container.querySelector(`.gi-cat-btn[data-cat-id="${CSS.escape(catId)}"]`);
@@ -542,16 +526,14 @@ export function createAchievementsController({ container, store, getAchievements
       return;
     }
 
-    const showTypes = store.getShowTypesFilter();
-    if (shellMountedForData !== achData || shellShowTypes !== showTypes) {
+    if (shellMountedForData !== achData) {
       mountShell(achData);
     }
 
     const { haystacks } = getDatasetMeta(achData);
-    const activeCommission = getActiveCommissionFilter();
     const checkMap = store.getAchievementsMap();
     const summary = summarizeAchievements(achData, checkMap);
-    const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || activeCommission || statusFilter !== "all");
+    const hasActiveFilter = Boolean(searchQuery.trim() || versionFilter || commissionFilter || statusFilter !== "all");
 
     const matchCounts = new Map();
     let firstMatchingCat = null;
@@ -570,7 +552,6 @@ export function createAchievementsController({ container, store, getAchievements
       activeCategoryId = firstMatchingCat;
     }
 
-    lastSummary = summary;
     lastRenderCategories = summary.categories;
     lastRenderMatchCounts = matchCounts;
     lastRenderHasActiveFilter = hasActiveFilter;
@@ -581,9 +562,6 @@ export function createAchievementsController({ container, store, getAchievements
       : summary.categories.length;
 
     updateSummaryHeaderUi(summary, activeCatMeta, matchingCatTotal);
-
-    const resetBtn = container.querySelector("#gi-ach-reset-btn");
-    if (resetBtn) resetBtn.classList.toggle("hidden", !hasActiveFilter);
 
     const sidebarList = container.querySelector("#gi-cat-sidebar-list");
     if (sidebarList) {
@@ -620,6 +598,36 @@ export function createAchievementsController({ container, store, getAchievements
       return;
     }
     updateView({ resetList: true });
+  }
+
+  function setFilterState(patch = {}) {
+    if (typeof patch.version === "string") versionFilter = patch.version;
+    if (typeof patch.commission === "string") commissionFilter = patch.commission;
+    if (["all", "incomplete", "completed"].includes(patch.status)) statusFilter = patch.status;
+    if (typeof patch.sortIncompleteFirst === "boolean") sortIncompleteFirst = patch.sortIncompleteFirst;
+    persistFilters();
+    if (shellMountedForData) {
+      updateView({ resetList: true });
+    }
+  }
+
+  function resetFilters() {
+    searchQuery = "";
+    versionFilter = "";
+    commissionFilter = "";
+    statusFilter = "all";
+    sortIncompleteFirst = false;
+    const searchEl = container.querySelector("#gi-ach-search");
+    if (searchEl) searchEl.value = "";
+    persistFilters();
+    if (shellMountedForData) {
+      updateView({ resetList: true });
+    }
+  }
+
+  function getVersions() {
+    const achData = getAchievements();
+    return achData ? getDatasetMeta(achData).versions : [];
   }
 
   function renderAchievementEntry(entry, catId, checkMap, checklistMap) {
@@ -752,59 +760,16 @@ export function createAchievementsController({ container, store, getAchievements
       activeCategoryId = btn.dataset.catId;
       persistFilters();
       updateView({ resetList: true });
-      return;
-    }
-    if (action === "clear-filters") {
-      searchQuery = "";
-      versionFilter = "";
-      commissionFilter = "";
-      statusFilter = "all";
-      const searchEl = container.querySelector("#gi-ach-search");
-      if (searchEl) searchEl.value = "";
-      const verEl = container.querySelector("#gi-ach-ver");
-      if (verEl) verEl.value = "";
-      const commEl = container.querySelector("#gi-ach-comm");
-      if (commEl) commEl.value = "";
-      const statusEl = container.querySelector("#gi-ach-status");
-      if (statusEl) statusEl.value = "all";
-      persistFilters();
-      updateView({ resetList: true });
     }
   });
 
   container.addEventListener("change", (e) => {
     const el = e.target;
-    if (el.id === "gi-ach-ver") {
-      versionFilter = el.value;
-      persistFilters();
-      updateView({ resetList: true });
-      return;
-    }
-    if (el.id === "gi-ach-comm") {
-      commissionFilter = el.value;
-      persistFilters();
-      updateView({ resetList: true });
-      return;
-    }
-    if (el.id === "gi-ach-status") {
-      statusFilter = el.value;
-      persistFilters();
-      updateView({ resetList: true });
-      return;
-    }
-    if (el.id === "gi-ach-sort") {
-      sortIncompleteFirst = el.checked;
-      persistFilters();
-      updateView({ resetList: true });
-      return;
-    }
-
     const action = el.dataset?.achAction;
     if (action === "toggle-single") {
       const catId = el.dataset.catId;
       const achId = Number(el.dataset.achId);
       const checked = el.checked;
-      // O(1) in-place DOM patch
       el.closest(".gi-ach-card")?.classList.toggle("is-done", checked);
       suppressNextStoreRender = true;
       store.setAchievementDone(catId, achId, checked);
@@ -822,7 +787,6 @@ export function createAchievementsController({ container, store, getAchievements
       } else {
         for (let i = tierIdx; i < tierIds.length; i++) updates.push({ id: tierIds[i], done: false });
       }
-      // O(1) in-place DOM patch for all tier rows inside this card
       const card = el.closest(".gi-ach-card");
       if (card) {
         const boxes = [...card.querySelectorAll('input[data-ach-action="toggle-tier"]')];
@@ -872,5 +836,5 @@ export function createAchievementsController({ container, store, getAchievements
     }
   });
 
-  return { render, onStoreUpdate };
+  return { render, onStoreUpdate, getFilterState, setFilterState, resetFilters, getVersions };
 }

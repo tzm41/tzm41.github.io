@@ -90,13 +90,12 @@ const MANAGED_KEY_SUFFIXES = [
   "achievement-checklist",
   "server",
 ];
-const MANAGED_ROOT_KEYS = new Set(["accounts", "update-time", "converted", "locale", "colintan-genshin-prefs"]);
+const MANAGED_ROOT_KEYS = new Set(["accounts", "update-time", "converted", "locale"]);
 
 const IDB_NAME = "colintan-genshin-v1";
 const IDB_STORE = "kv";
 const IDB_RECORD_KEY = "paimon-save-v1";
 const LOCALE_STORAGE_KEY = "genshin-locale-v1";
-const UI_PREFS_STORAGE_KEY = "genshin-ui-prefs-v1";
 const SYNC_DEBOUNCE_MS = 4000;
 
 function normalizeLocaleValue(val) {
@@ -118,30 +117,6 @@ function writeLocalLocale(loc) {
   try {
     if (typeof localStorage !== "undefined") {
       localStorage.setItem(LOCALE_STORAGE_KEY, normalizeLocaleValue(loc));
-    }
-  } catch {
-    // ignore
-  }
-}
-
-function readLocalUiPrefs() {
-  try {
-    const raw = typeof localStorage !== "undefined" ? localStorage.getItem(UI_PREFS_STORAGE_KEY) : null;
-    if (!raw) return { showTypesFilter: false };
-    const parsed = JSON.parse(raw);
-    return { showTypesFilter: Boolean(parsed?.showTypesFilter) };
-  } catch {
-    return { showTypesFilter: false };
-  }
-}
-
-function writeLocalUiPrefs(prefs) {
-  try {
-    if (typeof localStorage !== "undefined") {
-      localStorage.setItem(
-        UI_PREFS_STORAGE_KEY,
-        JSON.stringify({ showTypesFilter: Boolean(prefs?.showTypesFilter) })
-      );
     }
   } catch {
     // ignore
@@ -704,7 +679,6 @@ export function createGenshinStore() {
   let rawMap = {};
   let activeAccount = "main";
   let locale = readLocalLocale();
-  let showTypesFilter = readLocalUiPrefs().showTypesFilter;
   let syncState = "local"; // "local" | "syncing" | "synced" | "dirty" | "conflict" | "error"
   let syncError = "";
   let cloudMeta = { updatedAt: null, etag: "", loadedForUid: null };
@@ -716,11 +690,6 @@ export function createGenshinStore() {
     if (typeof rawMap?.locale === "string" && rawMap.locale.trim()) {
       locale = normalizeLocaleValue(rawMap.locale);
       writeLocalLocale(locale);
-    }
-    const uiPrefs = rawMap?.["colintan-genshin-prefs"];
-    if (uiPrefs && typeof uiPrefs === "object" && typeof uiPrefs.showTypesFilter === "boolean") {
-      showTypesFilter = uiPrefs.showTypesFilter;
-      writeLocalUiPrefs({ showTypesFilter });
     }
   }
 
@@ -740,7 +709,6 @@ export function createGenshinStore() {
       rawMap,
       activeAccount,
       locale,
-      showTypesFilter,
       accounts: getAccountsFromMap(rawMap),
       prefix: getAccountPrefix(activeAccount),
       server: rawMap[`${getAccountPrefix(activeAccount)}server`] || "Asia",
@@ -971,20 +939,6 @@ export function createGenshinStore() {
       locale = normalized;
       writeLocalLocale(normalized);
       rawMap.locale = normalized;
-      touchLocal();
-    },
-
-    getShowTypesFilter() {
-      return showTypesFilter;
-    },
-
-    setShowTypesFilter(show) {
-      const next = Boolean(show);
-      const existing = rawMap["colintan-genshin-prefs"];
-      if (next === showTypesFilter && existing?.showTypesFilter === next) return;
-      showTypesFilter = next;
-      writeLocalUiPrefs({ showTypesFilter: next });
-      rawMap["colintan-genshin-prefs"] = { ...(existing && typeof existing === "object" ? existing : {}), showTypesFilter: next };
       touchLocal();
     },
 

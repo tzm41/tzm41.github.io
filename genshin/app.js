@@ -17,7 +17,7 @@ import {
   summarizeAchievements,
 } from "./store.js";
 import { createWishController } from "./wishes.js";
-import { createAchievementsController } from "./achievements.js";
+import { COMMISSION_OPTIONS, createAchievementsController, getDatasetMeta } from "./achievements.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
 
@@ -87,13 +87,20 @@ const wishCtrl = createWishController({
   closeModal,
 });
 
+function syncSettingsFilterBadge(filterState) {
+  els.btnSettings?.classList.toggle("has-active-filters", Boolean(filterState?.hasSettingsFilter));
+}
+
 const achCtrl = createAchievementsController({
   container: els.viewAchievements,
   store,
   getAchievements: () => achievementsByLocale[store.getLocale()] || achievementsByLocale.en,
   openModal,
   closeModal,
+  onFilterStateChange: syncSettingsFilterBadge,
 });
+
+syncSettingsFilterBadge(achCtrl.getFilterState());
 
 async function ensureAchievementsLoaded(locale = store.getLocale()) {
   const loc = locale === "zh" ? "zh" : "en";
@@ -188,7 +195,7 @@ function updateHeaderAndBadges(snap) {
     if (!isSignedIn()) {
       textEl.textContent = "Not signed in · Stored locally in IndexedDB";
     } else if (snap.syncState === "syncing") {
-      textEl.textContent = "Syncing with Cloudflare KV…";
+      textEl.textContent = "Syncing with cloud…";
     } else if (snap.syncState === "dirty") {
       textEl.textContent = "Unsaved changes · Queued for cloud sync…";
     } else if (snap.syncState === "conflict") {
@@ -197,7 +204,7 @@ function updateHeaderAndBadges(snap) {
       textEl.textContent = `Cloud sync error: ${snap.syncError || "retrying later"}`;
     } else {
       const ts = snap.cloudUpdatedAt ? ` · ${fmtLocalTimestamp(snap.cloudUpdatedAt)}` : "";
-      textEl.textContent = `Synced to Cloudflare KV${ts}`;
+      textEl.textContent = `Synced to cloud${ts}`;
     }
   }
 }
@@ -217,7 +224,14 @@ els.accountSelect?.addEventListener("change", (e) => {
 function openSettingsModal() {
   const snap = store.getSnapshot();
   const locale = snap.locale;
-  const showTypes = Boolean(snap.showTypesFilter);
+  const f = achCtrl.getFilterState();
+  const versions = achCtrl.getVersions();
+
+  const renderVersionOptions = (verList, selectedVer) =>
+    `<option value="">All Versions</option>` +
+    verList
+      .map((v) => `<option value="${escapeHtml(v)}" ${v === selectedVer ? "selected" : ""}>v${escapeHtml(v)}</option>`)
+      .join("");
 
   openModal({
     title: "Settings",
@@ -236,19 +250,64 @@ function openSettingsModal() {
       </section>
 
       <section class="gi-modal-section">
-        <div class="gi-setting-row">
-          <div class="gi-setting-info">
-            <h3>Show Commission / Type Filter</h3>
-            <p class="gi-muted-note">Show the daily commission region dropdown in the Achievements filter bar.</p>
-          </div>
-          <label class="gi-switch-wrap">
-            <input type="checkbox" id="gi-settings-show-types" class="gi-ach-checkbox" ${showTypes ? "checked" : ""}>
-            <span class="sr-only">Show Commission / Type Filter</span>
+        <div class="gi-settings-sec-head">
+          <h3>Achievements Filters</h3>
+          <button type="button" class="gi-btn gi-btn-sm" id="gi-settings-reset-filters" ${!f.hasSettingsFilter ? "disabled" : ""}>Reset</button>
+        </div>
+
+        <div class="gi-settings-fields">
+          <label class="gi-setting-row">
+            <span class="gi-setting-label">Patch Version</span>
+            <select id="gi-settings-ver" class="gi-input gi-select-sm gi-setting-control">
+              ${renderVersionOptions(versions, f.version)}
+            </select>
+          </label>
+
+          <label class="gi-setting-row">
+            <span class="gi-setting-label">Commission / Type</span>
+            <select id="gi-settings-comm" class="gi-input gi-select-sm gi-setting-control">
+              ${COMMISSION_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === f.commission ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
+            </select>
+          </label>
+
+          <label class="gi-setting-row">
+            <span class="gi-setting-label">Completion Status</span>
+            <select id="gi-settings-status" class="gi-input gi-select-sm gi-setting-control">
+              <option value="all" ${f.status === "all" ? "selected" : ""}>All Status</option>
+              <option value="incomplete" ${f.status === "incomplete" ? "selected" : ""}>Incomplete</option>
+              <option value="completed" ${f.status === "completed" ? "selected" : ""}>Completed</option>
+            </select>
+          </label>
+
+          <label class="gi-setting-row" style="cursor:pointer">
+            <span class="gi-setting-label">Incomplete first</span>
+            <input type="checkbox" id="gi-settings-sort" class="gi-ach-checkbox" ${f.sortIncompleteFirst ? "checked" : ""}>
           </label>
         </div>
       </section>
     `,
     onMount(modalEl) {
+      const verSel = modalEl.querySelector("#gi-settings-ver");
+      const commSel = modalEl.querySelector("#gi-settings-comm");
+      const statusSel = modalEl.querySelector("#gi-settings-status");
+      const sortBox = modalEl.querySelector("#gi-settings-sort");
+      const resetBtn = modalEl.querySelector("#gi-settings-reset-filters");
+
+      const syncResetDisabled = () => {
+        if (resetBtn) resetBtn.disabled = !achCtrl.getFilterState().hasSettingsFilter;
+      };
+
+      // If opened before switching to Achievements tab, populate versions lazily
+      if (versions.length === 0 && verSel) {
+        ensureAchievementsLoaded(locale)
+          .then((data) => {
+            if (!document.body.contains(verSel)) return;
+            const loadedVers = getDatasetMeta(data).versions;
+            verSel.innerHTML = renderVersionOptions(loadedVers, achCtrl.getFilterState().version);
+          })
+          .catch(() => {});
+      }
+
       const langGroup = modalEl.querySelector("#gi-settings-lang");
       langGroup?.addEventListener("click", async (e) => {
         const btn = e.target.closest(".seg-btn[data-lang]");
@@ -271,8 +330,33 @@ function openSettingsModal() {
         }
       });
 
-      modalEl.querySelector("#gi-settings-show-types")?.addEventListener("change", (e) => {
-        store.setShowTypesFilter(e.target.checked);
+      verSel?.addEventListener("change", () => {
+        achCtrl.setFilterState({ version: verSel.value });
+        syncResetDisabled();
+      });
+
+      commSel?.addEventListener("change", () => {
+        achCtrl.setFilterState({ commission: commSel.value });
+        syncResetDisabled();
+      });
+
+      statusSel?.addEventListener("change", () => {
+        achCtrl.setFilterState({ status: statusSel.value });
+        syncResetDisabled();
+      });
+
+      sortBox?.addEventListener("change", () => {
+        achCtrl.setFilterState({ sortIncompleteFirst: sortBox.checked });
+        syncResetDisabled();
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        achCtrl.resetFilters();
+        if (verSel) verSel.value = "";
+        if (commSel) commSel.value = "";
+        if (statusSel) statusSel.value = "all";
+        if (sortBox) sortBox.checked = false;
+        syncResetDisabled();
       });
     },
   });
