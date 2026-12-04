@@ -5,8 +5,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  DEFAULT_CHARACTERS,
+  applyCharacterManualEdit,
+  applyCharacterTargetConstellation,
+  computeCharactersFromWishes,
   deleteAccountFromMap,
   getAccountsFromMap,
+  getCharacterEntryStats,
   mergeWishPulls,
   parsePaimonExportJson,
   parsePclocalText,
@@ -14,7 +19,9 @@ import {
   resolveItemIdByName,
   serializePaimonExportJson,
   summarizeAchievements,
+  summarizeCharacters,
 } from "../genshin/store.js";
+import { ELEMENT_LIST, WEAPON_TYPE_LIST, toggleSmartFilterGroup } from "../genshin/characters.js";
 import { getItemDisplayName, normalizeLocale } from "../genshin/i18n.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -51,6 +58,21 @@ describe("Genshin reference datasets & compressed WebP mirror integrity", () => 
     }
     assert.ok(fs.existsSync(path.join(REPO_ROOT, "genshin/img/primogem.webp")));
     assert.ok(fs.existsSync(path.join(REPO_ROOT, "genshin/img/intertwined_fate.webp")));
+    for (const el of ELEMENT_LIST) {
+      assert.ok(
+        fs.existsSync(path.join(REPO_ROOT, "genshin/img/elements", `${el.id}.webp`)),
+        `Missing element webp: ${el.id}`
+      );
+    }
+    for (const wt of WEAPON_TYPE_LIST) {
+      assert.ok(
+        fs.existsSync(path.join(REPO_ROOT, "genshin/img/weapon-types", `${wt.id}.webp`)),
+        `Missing weapon-type webp: ${wt.id}`
+      );
+    }
+    assert.ok(catalog.characters.furina.stats?.hp > 0);
+    assert.ok(catalog.characters.furina.stats?.atk > 0);
+    assert.ok(catalog.characters.furina.stats?.def > 0);
   });
 });
 
@@ -82,9 +104,9 @@ describe("Paimon.moe lossless JSON import/export round-trip", () => {
       "achievement-checklist": {
         84500: { 0: true, 1: false },
       },
+      characters: { furina: { default: 0, wish: 2, manual: 0 } },
       // Unmanaged Paimon.moe keys from features we don't edit
       todos: [{ type: "character", id: "furina", amount: 1 }],
-      characters: { furina: { default: 0, wish: 2, manual: 0 } },
       tcg: { decks: [{ name: "Freeze" }] },
       furnishing: { 12345: 3 },
       "fishing-tracker": { mondstadt: true },
@@ -98,7 +120,8 @@ describe("Paimon.moe lossless JSON import/export round-trip", () => {
     );
     assert.equal(parsed.summary.totalWishes, 3);
     assert.equal(parsed.summary.totalAchievements, 2);
-    assert.equal(parsed.summary.passthroughCount, 5);
+    assert.equal(parsed.summary.totalCharactersOwned, 1);
+    assert.equal(parsed.summary.passthroughCount, 4);
 
     // Mutate achievements + site-only UI prefs then export -> passthrough keys intact, site prefs omitted
     parsed.data.achievement["0"][80003] = true;
@@ -232,5 +255,121 @@ describe("Wish pity, 50/50, guaranteed & incremental merge math", () => {
     assert.equal(resolveItemIdByName("狼的末路", "武器", catalog), "wolfs_gravestone");
     assert.equal(normalizeLocale("zh-CN"), "zh");
     assert.equal(normalizeLocale("en"), "en");
+  });
+});
+
+describe("Characters & Constellation tracking (Paimon.moe 1:1 schema)", () => {
+  it("computes copy counts, ownership, and constellations accurately including negative manual offsets", () => {
+    assert.deepEqual(getCharacterEntryStats(null), {
+      owned: false,
+      copies: 0,
+      constellation: -1,
+      defaultCount: 0,
+      wishCount: 0,
+      manualCount: 0,
+    });
+    const c1 = getCharacterEntryStats({ default: 0, wish: 2, manual: 0 });
+    assert.equal(c1.owned, true);
+    assert.equal(c1.copies, 2);
+    assert.equal(c1.constellation, 1);
+
+    const c6 = getCharacterEntryStats({ default: 1, wish: 4, manual: 2 });
+    assert.equal(c6.owned, true);
+    assert.equal(c6.constellation, 6);
+
+    const starterUnowned = getCharacterEntryStats({ default: 1, wish: 0, manual: -1 });
+    assert.equal(starterUnowned.owned, false);
+    assert.equal(starterUnowned.copies, 0);
+    assert.equal(starterUnowned.constellation, -1);
+  });
+
+  it("derives characters from wish banners, seeds starters, and preserves manual edits on re-sync", () => {
+    const bannersList = [
+      {
+        pulls: [
+          { type: "character", id: "furina" },
+          { type: "weapon", id: "debate_club" },
+          { type: "character", id: "furina" },
+          { type: "character", id: "amber" },
+        ],
+      },
+      {
+        pulls: [{ type: "character", id: "kazuha" }],
+      },
+    ];
+
+    const initial = computeCharactersFromWishes(null, bannersList);
+    assert.equal(initial.amber.default, 1);
+    assert.equal(initial.amber.wish, 1);
+    assert.equal(getCharacterEntryStats(initial.amber).constellation, 1);
+    assert.deepEqual(initial.furina, { default: 0, wish: 2, manual: 0 });
+    assert.deepEqual(initial.kazuha, { default: 0, wish: 1, manual: 0 });
+    for (const starterId of Object.keys(DEFAULT_CHARACTERS)) {
+      assert.ok(initial[starterId], `Expected starter ${starterId} seeded`);
+    }
+
+    // Apply manual adjustment (+1 to Furina -> C2, +3 to Xiangling -> C3)
+    let edited = applyCharacterManualEdit(initial, "furina", 1);
+    edited = applyCharacterTargetConstellation(edited, "xiangling", 3);
+    assert.equal(getCharacterEntryStats(edited.furina).constellation, 2);
+    assert.equal(edited.xiangling.manual, 3);
+
+    // Re-sync with one more Furina pull -> wish updates to 3, manual stays 1 (no double counting!)
+    const resynced = computeCharactersFromWishes(edited, [
+      { pulls: [...bannersList[0].pulls, { type: "character", id: "furina" }] },
+      bannersList[1],
+    ]);
+    assert.deepEqual(resynced.furina, { default: 0, wish: 3, manual: 1 });
+    assert.deepEqual(resynced.xiangling, { default: 1, wish: 0, manual: 3 });
+  });
+
+  it("sets target constellations, clamps at 0 copies, and removes empty non-starter entries", () => {
+    let map = applyCharacterTargetConstellation({}, "nahida", 2);
+    assert.deepEqual(map.nahida, { default: 0, wish: 0, manual: 3 });
+    assert.equal(getCharacterEntryStats(map.nahida).constellation, 2);
+
+    // Mark unowned -> deletes entry cleanly
+    map = applyCharacterTargetConstellation(map, "nahida", -1);
+    assert.equal(map.nahida, undefined);
+
+    // Starter character marked unowned retains default: 1 with manual: -1
+    map = applyCharacterTargetConstellation(map, "barbara", -1);
+    assert.deepEqual(map.barbara, { default: 1, wish: 0, manual: -1 });
+    assert.equal(getCharacterEntryStats(map.barbara).owned, false);
+
+    // Manual edit cannot push below 0 copies
+    map = applyCharacterManualEdit(map, "barbara", -5);
+    assert.equal(map.barbara.manual, -1);
+  });
+
+  it("summarizes owned 5*, 4*, C6, and total constellations against catalog", () => {
+    const map = {
+      furina: { default: 0, wish: 7, manual: 0 }, // 5* C6
+      nahida: { default: 0, wish: 2, manual: 0 }, // 5* C1
+      bennett: { default: 0, wish: 6, manual: 1 }, // 4* C6
+      amber: { default: 1, wish: 0, manual: -1 }, // unowned
+    };
+    const s = summarizeCharacters(catalog.characters, map);
+    assert.equal(s.total, Object.keys(catalog.characters).length);
+    assert.equal(s.owned, 3);
+    assert.equal(s.owned5, 2);
+    assert.equal(s.owned4, 1);
+    assert.equal(s.c6Count, 2);
+    assert.equal(s.c6Five, 1);
+    assert.equal(s.c6Four, 1);
+    assert.equal(s.totalConstellations, 6 + 1 + 6);
+    assert.equal(s.totalCopies, 7 + 2 + 7);
+  });
+
+  it("implements Paimon.moe smart solo/multi/reset filter toggling", () => {
+    const group = { pyro: true, hydro: true, cryo: true };
+    toggleSmartFilterGroup(group, "pyro");
+    assert.deepEqual(group, { pyro: true, hydro: false, cryo: false });
+    toggleSmartFilterGroup(group, "hydro");
+    assert.deepEqual(group, { pyro: true, hydro: true, cryo: false });
+    toggleSmartFilterGroup(group, "hydro");
+    assert.deepEqual(group, { pyro: true, hydro: false, cryo: false });
+    toggleSmartFilterGroup(group, "pyro");
+    assert.deepEqual(group, { pyro: true, hydro: true, cryo: true });
   });
 });
