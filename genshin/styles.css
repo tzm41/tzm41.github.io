@@ -103,17 +103,22 @@ body.genshin-page {
   font-size: 12px;
 }
 
+.genshin-page .section-nav-inner {
+  padding-right: 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.genshin-page .section-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
 .gi-nav-tabs {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.gi-nav-tabs::-webkit-scrollbar {
-  display: none;
+  flex-shrink: 0;
+  padding: 8px max(20px, env(safe-area-inset-right, 0px)) 8px 0;
 }
 
 .gi-nav-tab {
