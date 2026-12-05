@@ -101,6 +101,144 @@ export function resolveLocalStoryTag(story, fallbackBadge = "") {
   return rawCat && normCat !== "world" ? rawCat : "Local";
 }
 
+const BRIEF_MATCH_STOPWORDS = new Set([
+  "the", "and", "for", "that", "with", "from", "this", "have", "has", "had", "were", "was", "are", "its",
+  "his", "her", "their", "they", "them", "into", "over", "after", "before", "amid", "under", "while", "about",
+  "more", "than", "also", "been", "being", "will", "would", "could", "should", "may", "might", "must", "can",
+  "not", "but", "all", "new", "top", "two", "one", "three", "four", "five", "six", "first", "second", "last",
+  "next", "year", "years", "month", "months", "week", "weeks", "day", "days", "said", "says", "told", "reported",
+  "reports", "according", "including", "between", "through", "against", "during", "where", "when", "what",
+  "which", "who", "how", "why", "still", "even", "just", "only", "most", "many", "some", "other", "such",
+  "both", "each", "much", "very", "here", "there", "now", "then", "back", "down", "out", "off", "up", "near",
+  "around", "across", "within", "world", "news", "story", "stories", "brief", "update", "global", "united",
+  "states", "american", "percent", "million", "billion", "president", "former", "federal", "judge", "court",
+  "house", "senate", "state", "local", "national", "officials", "leaders",
+]);
+
+function tokenizeForCardMatch(text) {
+  const clean = String(text || "").replace(/\*\*|\*/g, "").toLowerCase();
+  const words = clean.match(/[a-z0-9\u4e00-\u9fff]{3,}/g) || [];
+  return [...new Set(words.filter((w) => !BRIEF_MATCH_STOPWORDS.has(w) && !/^\d+$/.test(w)))];
+}
+
+function stripMdMarkers(text) {
+  return String(text || "").replace(/\*\*|\*/g, "").trim();
+}
+
+/**
+ * Build a reusable matcher that links Morning/Afternoon Brief or Sunday Digest
+ * items to the corresponding story/section card(s) on the same edition page.
+ * Prefers explicit `item.card_ids` / `item.card_id` when present, and falls back
+ * to IDF-weighted greedy token coverage across card headlines & summaries.
+ */
+export function createBriefCardMatcher(cards = []) {
+  const validCards = (Array.isArray(cards) ? cards : []).filter((c) => c && c.id && (c.headline || c.title));
+  const byId = new Map();
+  const df = new Map();
+  const indexed = validCards.map((c) => {
+    const cleanHeadline = stripMdMarkers(c.headline || c.title || "");
+    const entry = {
+      id: String(c.id),
+      headline: cleanHeadline,
+      section: String(c.section || "Story"),
+      h: new Set(tokenizeForCardMatch(cleanHeadline)),
+      s: new Set(tokenizeForCardMatch(c.summary || "")),
+    };
+    byId.set(entry.id, entry);
+    const union = new Set([...entry.h, ...entry.s]);
+    for (const t of union) df.set(t, (df.get(t) || 0) + 1);
+    return entry;
+  });
+
+  const N = indexed.length;
+  const effN = Math.max(N, 25);
+  const idf = (t) => Math.log(1 + effN / (1 + (df.get(t) || 0)));
+
+  const scoreTokensAgainstCard = (tokens, entry) => {
+    let score = 0;
+    let headHits = 0;
+    let strongHits = 0;
+    const matched = [];
+    for (const t of tokens) {
+      const w = idf(t);
+      if (entry.h.has(t)) {
+        score += 3 * w;
+        headHits += 1;
+        if (w >= 1.4) strongHits += 1;
+        matched.push(t);
+      } else if (entry.s.has(t)) {
+        score += 1 * w;
+        if (w >= 1.8) strongHits += 0.5;
+        matched.push(t);
+      }
+    }
+    return { score, headHits, strongHits, matched };
+  };
+
+  return function matchBriefItemToCards(item, { maxLinks = 2 } = {}) {
+    if (!indexed.length) return [];
+    const explicitIds = [];
+    if (item && typeof item === "object") {
+      if (Array.isArray(item.card_ids)) explicitIds.push(...item.card_ids);
+      if (typeof item.card_id === "string" && item.card_id) explicitIds.push(item.card_id);
+    }
+    if (explicitIds.length) {
+      const resolved = [];
+      const seenIds = new Set();
+      for (const rawId of explicitIds) {
+        const hit = byId.get(String(rawId));
+        if (hit && !seenIds.has(hit.id)) {
+          seenIds.add(hit.id);
+          resolved.push({ id: hit.id, headline: hit.headline, section: hit.section });
+        }
+      }
+      if (resolved.length) return resolved.slice(0, maxLinks);
+    }
+
+    const text = typeof item === "string" ? item : item?.text || "";
+    let remaining = tokenizeForCardMatch(text);
+    if (remaining.length < 2) return [];
+
+    const picked = [];
+    const pickedIds = new Set();
+    for (let round = 0; round < maxLinks && remaining.length >= 2; round += 1) {
+      let best = null;
+      for (const entry of indexed) {
+        if (pickedIds.has(entry.id)) continue;
+        const res = scoreTokensAgainstCard(remaining, entry);
+        if (res.score >= 18 && (res.headHits >= 2 || res.strongHits >= 2)) {
+          if (!best || res.score > best.score) {
+            best = { entry, ...res };
+          }
+        }
+      }
+      if (!best) break;
+      picked.push({
+        id: best.entry.id,
+        headline: best.entry.headline,
+        section: best.entry.section,
+      });
+      pickedIds.add(best.entry.id);
+      const covered = new Set(best.matched);
+      remaining = remaining.filter((t) => !covered.has(t));
+    }
+    return picked;
+  };
+}
+
+const BRIEF_JUMP_ICON_SVG = `<svg class="brief-jump-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+
+function renderBriefJumpLinks(links = []) {
+  if (!Array.isArray(links) || !links.length) return "";
+  return links
+    .map((l) => {
+      const sec = l.section || "Story";
+      const title = l.headline ? `Jump to: ${l.headline}` : `Jump to ${sec}`;
+      return `<button type="button" class="brief-jump-link" data-jump-card-id="${escapeHtml(l.id)}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${BRIEF_JUMP_ICON_SVG}</button>`;
+    })
+    .join("");
+}
+
 /**
  * Render Morning/Afternoon Brief, Sunday Digest, or Week in Brief items.
  * Supports `bulletStyle: "regular"` (prose `text`) or `"bullets"` (LLM-generated `points[]`, one news item per line).
@@ -114,6 +252,7 @@ export function renderBriefBullets(
     bulletStyle = "regular",
     getTtsButtonHtml = null,
     getTtsId = null,
+    getCardLinks = null,
   } = {}
 ) {
   const isBulletMode = bulletStyle === "bullets";
@@ -127,6 +266,8 @@ export function renderBriefBullets(
         const ttsId = typeof getTtsId === "function" ? getTtsId(item, idx) : "";
         const ttsBtnHtml =
           typeof getTtsButtonHtml === "function" ? getTtsButtonHtml(item, idx, ttsId) : "";
+        const jumpHtml =
+          typeof getCardLinks === "function" ? renderBriefJumpLinks(getCardLinks(item, idx)) : "";
         const ttsAttr = ttsId ? ` data-tts-id="${escapeHtml(ttsId)}"` : "";
         return `
           <li${ttsAttr}>
@@ -134,6 +275,7 @@ export function renderBriefBullets(
               ${renderHashedTag(category)}
               ${renderSentimentRing(sentiment, useFallbackSentiment ? text : "")}
               ${ttsBtnHtml}
+              ${jumpHtml}
             </span>
             <span class="exec-text">${highlightSummaryHtml(text)}</span>
           </li>
@@ -169,10 +311,18 @@ export function renderBriefBullets(
           ptSentiment = inferred && inferred !== "neutral" ? inferred : parentSentiment;
         }
       }
-      const ptItem = { text: ptText, category: ptCategory, sentiment: ptSentiment };
+      const ptItem = {
+        text: ptText,
+        category: ptCategory,
+        sentiment: ptSentiment,
+        ...(isObj && Array.isArray(pt.card_ids) ? { card_ids: pt.card_ids } : {}),
+        ...(isObj && typeof pt.card_id === "string" ? { card_id: pt.card_id } : {}),
+      };
       const ttsId = typeof getTtsId === "function" ? getTtsId(ptItem, flatIdx) : "";
       const ttsBtnHtml =
         typeof getTtsButtonHtml === "function" ? getTtsButtonHtml(ptItem, flatIdx, ttsId) : "";
+      const jumpHtml =
+        typeof getCardLinks === "function" ? renderBriefJumpLinks(getCardLinks(ptItem, flatIdx)) : "";
       const ttsAttr = ttsId ? ` data-tts-id="${escapeHtml(ttsId)}"` : "";
       rows.push(`
         <li${ttsAttr}>
@@ -180,6 +330,7 @@ export function renderBriefBullets(
             ${renderHashedTag(ptCategory)}
             ${renderSentimentRing(ptSentiment, useFallbackSentiment ? ptText : "")}
             ${ttsBtnHtml}
+            ${jumpHtml}
           </span>
           <span class="exec-text">${highlightSummaryHtml(ptText)}</span>
         </li>

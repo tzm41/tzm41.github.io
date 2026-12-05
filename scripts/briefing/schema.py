@@ -228,17 +228,23 @@ class SourceHealth(BaseModel):
 
 class BriefPoint(BaseModel):
     text: str = Field(
-        description="Single concise, self-contained news bullet point preserving **bold** key takeaways and *italic* human names."
+        description="Strictly ONE standalone news item (never combine two separate stories with 'while', 'as', or 'and'), preserving **bold** key takeaways and *italic* human names."
     )
     category: NewsCategory = "World"
     sentiment: StorySentiment = "neutral"
+    card_ids: list[str] = Field(
+        default_factory=list,
+        description="Optional IDs of story/section cards on this edition linked to this bullet point.",
+    )
 
 
 class ExecutiveBriefItem(BaseModel):
-    text: str
+    text: str = Field(
+        description="Concise synthesis sentence covering 1 to 3 distinct developments within the same `category`."
+    )
     points: list[BriefPoint | str] = Field(
         min_length=1,
-        description="1 to 3 concise, self-contained single-news bullet points breaking down `text` as `{text, category, sentiment}` objects (one distinct news development per point, preserving **bold** key takeaways and *italic* human names). Every point in this item MUST belong to the item's `category`.",
+        description="Exact 1-to-1 breakdown of `text` into standalone `{text, category, sentiment}` bullet points — strictly ONE distinct news item per point (never merge two stories with 'while'/'as'/'and'), covering the exact same news items as `text` (never add extra stories absent from `text`, and never drop stories from `text`). Every point MUST match this item's `category`.",
     )
     category: NewsCategory = "World"
     sentiment: StorySentiment = "neutral"
@@ -254,7 +260,7 @@ AfternoonBrief = BriefSection
 
 class AfternoonSynthesis(BaseModel):
     bullets: list[ExecutiveBriefItem] = Field(
-        description="3 to 5 concise afternoon update bullets covering breaking developments since the morning briefing (limit to at most one item primarily about the stock market on US trading days; omit US stock market updates entirely on US weekends or market holidays when us_market_open_today is false), each with `text`, required `points` (1-3 standalone single-news lines), category, 7-level sentiment, **bold** takeaways, and *italic* human names."
+        description="3 to 5 concise afternoon update bullets covering breaking developments since the morning briefing (limit to at most one item primarily about the stock market on US trading days; omit US stock market updates entirely on US weekends or market holidays when us_market_open_today is false), each with `text` (1-3 same-category stories), required `points` (exact 1-to-1 breakdown of `text`, strictly ONE news item per point with no extra stories added and no two stories combined into one line), category, 7-level sentiment, **bold** takeaways, and *italic* human names."
     )
     market_narrative: str | None = Field(
         default=None,

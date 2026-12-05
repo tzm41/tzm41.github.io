@@ -23,9 +23,14 @@
             "sentiment": "slightly_positive"
           },
           {
-            "text": "Google Search head *Liz Reid* outlined a roadmap to **transform Search into a personal knowledge agent** capable of acting on users' behalf by 2027 and beyond, while OpenAI **rolled out its Dots agent to ChatGPT Plus**.",
+            "text": "Google Search head *Liz Reid* outlined a roadmap to **transform Search into a personal knowledge agent** capable of acting on users' behalf by 2027 and beyond.",
             "category": "Tech",
             "sentiment": "neutral"
+          },
+          {
+            "text": "OpenAI **rolled out its Dots agent to ChatGPT Plus**.",
+            "category": "Tech",
+            "sentiment": "slightly_positive"
           }
         ],
         "category": "Tech",
@@ -52,12 +57,17 @@
         "text": "*Xi Jinping* and *Kim Jong Un* pledge deeper China–North Korea cooperation during *Kim*'s Beijing visit, while the Pentagon reports a Chinese space-weapon test and an EU force boards a suspected Russian shadow-fleet tanker.",
         "points": [
           {
-            "text": "*Xi Jinping* and *Kim Jong Un* **pledged closer bilateral cooperation** on the second day of *Kim*'s first state visit to Beijing, even as the Pentagon reported that China **tested a new space-based weapon**.",
+            "text": "*Xi Jinping* and *Kim Jong Un* **pledged closer bilateral cooperation** on the second day of *Kim*'s first state visit to Beijing.",
             "category": "World",
             "sentiment": "slightly_negative"
           },
           {
-            "text": "An EU naval force **boarded a suspected Russian shadow-fleet tanker** with Iranian links in the Arabian Sea, while the UK prepared **sanctions against Russia's rival to Starlink**.",
+            "text": "The Pentagon reported that China **tested a new space-based weapon**.",
+            "category": "World",
+            "sentiment": "negative"
+          },
+          {
+            "text": "An EU naval force **boarded a suspected Russian shadow-fleet tanker** with Iranian links in the Arabian Sea.",
             "category": "World",
             "sentiment": "slightly_negative"
           }
@@ -74,7 +84,12 @@
             "sentiment": "neutral"
           },
           {
-            "text": "The House passed a **second Epstein transparency bill** allowing survivors to sue the Justice Department and sent a **sweeping energy permitting bill** to *Donald Trump*'s desk.",
+            "text": "The House passed a **second Epstein transparency bill** allowing survivors to sue the Justice Department.",
+            "category": "Policy",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "The House sent a **sweeping energy permitting overhaul** to *Donald Trump*'s desk.",
             "category": "Policy",
             "sentiment": "neutral"
           }

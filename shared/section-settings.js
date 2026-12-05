@@ -78,6 +78,8 @@ export function initSectionSettings({
   onShowListenChange = null,
   getShowWorldImages = null,
   onShowWorldImagesChange = null,
+  getShowBriefLinks = null,
+  onShowBriefLinksChange = null,
   sortConfig = null,
   actionRows = [],
   areAllExpanded = null,
@@ -159,6 +161,16 @@ export function initSectionSettings({
     const cur = enabledVal !== false;
     modalEl.querySelectorAll("[data-ss-show-world-images]").forEach((btn) => {
       const active = (btn.dataset.ssShowWorldImages === "on") === cur;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  const syncShowBriefLinksUi = (enabledVal) => {
+    if (!modalEl) return;
+    const cur = enabledVal !== false;
+    modalEl.querySelectorAll("[data-ss-show-brief-links]").forEach((btn) => {
+      const active = (btn.dataset.ssShowBriefLinks === "on") === cur;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
@@ -313,6 +325,22 @@ export function initSectionSettings({
           </div>
         `
         : "";
+    const curBriefLinks = typeof getShowBriefLinks === "function" ? getShowBriefLinks() !== false : true;
+    const showBriefLinksHtml =
+      typeof onShowBriefLinksChange === "function"
+        ? `
+          <div class="ss-pref-row">
+            <div class="ss-pref-meta">
+              <span class="ss-pref-label">Brief card links</span>
+              <span class="ss-pref-hint">Show jump-to-card icons on brief items</span>
+            </div>
+            <div class="ss-seg" role="group" aria-label="Brief card links">
+              <button type="button" class="ss-seg-btn${!curBriefLinks ? " active" : ""}" data-ss-show-brief-links="off" aria-pressed="${!curBriefLinks}">Off</button>
+              <button type="button" class="ss-seg-btn${curBriefLinks ? " active" : ""}" data-ss-show-brief-links="on" aria-pressed="${curBriefLinks}">On</button>
+            </div>
+          </div>
+        `
+        : "";
     const sortHtml =
       sortConfig && Array.isArray(sortConfig.options) && sortConfig.options.length
         ? `
@@ -352,6 +380,7 @@ export function initSectionSettings({
         ${sortHtml}
         ${briefStyleHtml}
         ${showListenHtml}
+        ${showBriefLinksHtml}
         ${showWorldImagesHtml}
         ${actionsSlotHtml}
         ${listHeadHtml}
@@ -419,6 +448,13 @@ export function initSectionSettings({
         onShowWorldImagesChange(nextOn);
         return;
       }
+      const briefLinksBtn = e.target.closest("[data-ss-show-brief-links]");
+      if (briefLinksBtn && typeof onShowBriefLinksChange === "function") {
+        const nextOn = briefLinksBtn.dataset.ssShowBriefLinks === "on";
+        syncShowBriefLinksUi(nextOn);
+        onShowBriefLinksChange(nextOn);
+        return;
+      }
       if (e.target.closest("[data-ss-reset]")) {
         if (sections.length) {
           current = normalizeSectionLayout(null, sections);
@@ -440,6 +476,10 @@ export function initSectionSettings({
         if (typeof onShowWorldImagesChange === "function") {
           syncShowWorldImagesUi(true);
           onShowWorldImagesChange(true);
+        }
+        if (typeof onShowBriefLinksChange === "function") {
+          syncShowBriefLinksUi(true);
+          onShowBriefLinksChange(true);
         }
         return;
       }
@@ -579,6 +619,9 @@ export function initSectionSettings({
     if (typeof getShowWorldImages === "function") {
       syncShowWorldImagesUi(getShowWorldImages());
     }
+    if (typeof getShowBriefLinks === "function") {
+      syncShowBriefLinksUi(getShowBriefLinks());
+    }
     if (sortConfig && typeof sortConfig.getValue === "function") {
       syncSortUi(sortConfig.getValue());
     }
@@ -631,6 +674,7 @@ export function initSectionSettings({
     syncBriefStyle: syncBriefStyleUi,
     syncShowListen: syncShowListenUi,
     syncShowWorldImages: syncShowWorldImagesUi,
+    syncShowBriefLinks: syncShowBriefLinksUi,
     syncSort: syncSortUi,
     syncExpandAll: syncExpandAllUi,
     getLayout: () => ({

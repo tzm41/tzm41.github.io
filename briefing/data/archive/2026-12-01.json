@@ -62,7 +62,12 @@
             "sentiment": "very_negative"
           },
           {
-            "text": "A Houthi cross-border strike **killed 60 Yemeni soldiers** near the Saudi border, while **Kabila-led rebels advanced in eastern DR Congo**, forcing thousands to flee into Burundi.",
+            "text": "A Houthi cross-border strike **killed 60 Yemeni soldiers** near the Saudi border.",
+            "category": "World",
+            "sentiment": "very_negative"
+          },
+          {
+            "text": "**Kabila-led rebels advanced in eastern DR Congo**, forcing thousands to flee into Burundi.",
             "category": "World",
             "sentiment": "very_negative"
           }
@@ -79,7 +84,7 @@
             "sentiment": "neutral"
           },
           {
-            "text": "House Speaker *Mike Johnson* and GOP leaders weigh another **short-term funding bill** ahead of the **December 11 shutdown deadline**, while Rep. *Thomas Massie* expects a floor vote on the Epstein Files Transparency Act II.",
+            "text": "House Speaker *Mike Johnson* and GOP leaders weigh another **short-term funding bill** ahead of the **December 11 shutdown deadline**.",
             "category": "Policy",
             "sentiment": "slightly_negative"
           }
@@ -130,9 +135,14 @@
             "sentiment": "neutral"
           },
           {
-            "text": "The House **sent a sweeping permitting reform bill to *Donald Trump*'s desk** and **passed legislation allowing Epstein survivors to sue the Justice Department**.",
+            "text": "The House **sent a sweeping permitting reform bill to *Donald Trump*'s desk**.",
             "category": "Policy",
             "sentiment": "neutral"
+          },
+          {
+            "text": "The House **passed legislation allowing Epstein survivors to sue the Justice Department**.",
+            "category": "Policy",
+            "sentiment": "slightly_positive"
           }
         ],
         "category": "Policy",

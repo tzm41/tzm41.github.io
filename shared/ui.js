@@ -289,6 +289,7 @@ function initStickyMasthead() {
     if (stuck) {
       const sh = Math.round(masthead.getBoundingClientRect().height);
       document.documentElement.style.setProperty("--sticky-masthead-h", `${sh}px`);
+      document.documentElement.style.setProperty("--sticky-masthead-stuck-h", `${sh}px`);
     } else {
       document.documentElement.style.setProperty("--sticky-masthead-h", "0px");
     }
@@ -348,10 +349,91 @@ function initStickyMasthead() {
   updateStuckState();
 }
 
-export function focusSharedCardFromUrl({ onBeforeFind = null } = {}) {
-  if (typeof window === "undefined") return false;
-  const cardId = new URLSearchParams(window.location.search).get("card");
-  if (!cardId) return false;
+let jumpReturnBtnEl = null;
+let jumpReturnObserver = null;
+let jumpReturnY = null;
+
+function dismissJumpReturn() {
+  if (jumpReturnObserver) {
+    jumpReturnObserver.disconnect();
+    jumpReturnObserver = null;
+  }
+  jumpReturnY = null;
+  if (jumpReturnBtnEl) {
+    jumpReturnBtnEl.classList.remove("is-visible");
+    jumpReturnBtnEl.setAttribute("aria-hidden", "true");
+    jumpReturnBtnEl.tabIndex = -1;
+  }
+}
+
+function getStickySectionHeaderHeight(el) {
+  const section = el?.closest?.(".section");
+  if (!section) return 0;
+  const header =
+    section.querySelector(":scope > .section-header") || section.querySelector(".section-header");
+  if (!header || header.contains(el)) return 0;
+  const style = getComputedStyle(header);
+  if (style.position !== "sticky" || style.display === "none") return 0;
+  return Math.round(header.getBoundingClientRect().height) || 0;
+}
+
+function showJumpReturn(targetEl, returnY, label = "Back to brief", stickyTop = 0) {
+  if (typeof document === "undefined" || !targetEl) return;
+  dismissJumpReturn();
+  jumpReturnY = Math.max(0, Number(returnY) || 0);
+
+  if (!jumpReturnBtnEl) {
+    jumpReturnBtnEl = document.createElement("button");
+    jumpReturnBtnEl.type = "button";
+    jumpReturnBtnEl.className = "jump-return-btn";
+    jumpReturnBtnEl.setAttribute("aria-hidden", "true");
+    jumpReturnBtnEl.tabIndex = -1;
+    jumpReturnBtnEl.addEventListener("click", () => {
+      const y = jumpReturnY;
+      dismissJumpReturn();
+      if (typeof y === "number") {
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    });
+    document.body.appendChild(jumpReturnBtnEl);
+  }
+
+  jumpReturnBtnEl.innerHTML = `<span class="jump-return-arrow" aria-hidden="true">&uarr;</span> ${escapeHtml(label)}`;
+  jumpReturnBtnEl.setAttribute("aria-label", label);
+  jumpReturnBtnEl.setAttribute("aria-hidden", "false");
+  jumpReturnBtnEl.tabIndex = 0;
+  window.requestAnimationFrame(() => {
+    jumpReturnBtnEl?.classList.add("is-visible");
+  });
+
+  if (typeof IntersectionObserver !== "undefined") {
+    let hasEnteredView = false;
+    const topInset = Math.max(
+      0,
+      Math.min(Math.round(Number(stickyTop) || 0), Math.floor((window.innerHeight || 800) * 0.45))
+    );
+    jumpReturnObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          hasEnteredView = true;
+        } else if (hasEnteredView) {
+          dismissJumpReturn();
+        }
+      },
+      { threshold: 0, rootMargin: `-${topInset}px 0px 0px 0px` }
+    );
+    jumpReturnObserver.observe(targetEl);
+  }
+}
+
+export function focusCardById(
+  cardId,
+  { onBeforeFind = null, showReturn = false, returnScrollY = null, returnLabel = "Back to brief" } = {}
+) {
+  if (typeof window === "undefined" || !cardId) return false;
+  const savedY = typeof returnScrollY === "number" ? returnScrollY : window.scrollY;
   if (typeof onBeforeFind === "function") onBeforeFind(cardId);
   const esc = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(cardId) : cardId.replace(/"/g, '\\"');
   const el = document.querySelector(`[data-card-id="${esc}"]`);
@@ -361,16 +443,75 @@ export function focusSharedCardFromUrl({ onBeforeFind = null } = {}) {
     const btn = el.querySelector(".card-toggle-btn");
     if (btn) {
       btn.setAttribute("aria-expanded", "true");
-      btn.innerHTML = "Collapse &#9652;";
+      btn.innerHTML = "Less &#9652;";
     }
   }
   el.classList.remove("is-shared-target");
   void el.offsetWidth;
   el.classList.add("is-shared-target");
   window.requestAnimationFrame(() => {
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    const rootStyle = getComputedStyle(document.documentElement);
+    const masthead = document.querySelector(".masthead");
+    const navEl = document.querySelector(".section-nav");
+    const navH =
+      parseFloat(rootStyle.getPropertyValue("--nav-height")) ||
+      (navEl ? Math.round(navEl.getBoundingClientRect().height) : 0);
+    const secHeaderH = getStickySectionHeaderHeight(el);
+
+    const elDocTop = window.scrollY + el.getBoundingClientRect().top;
+    const wasStuck = Boolean(masthead?.classList.contains("is-stuck"));
+    let mastheadH = 0;
+    if (wasStuck) {
+      mastheadH = Math.round(masthead.getBoundingClientRect().height);
+    } else if (masthead) {
+      const fullH = Math.round(masthead.getBoundingClientRect().height);
+      const enterThreshold = Math.max(28, fullH - 48);
+      const titleRowH = masthead.querySelector(".title-row")?.getBoundingClientRect().height || 38;
+      const estimatedStuckH =
+        parseFloat(rootStyle.getPropertyValue("--sticky-masthead-stuck-h")) ||
+        Math.round(titleRowH + 16);
+      if (elDocTop - (estimatedStuckH + navH + secHeaderH + 14) > enterThreshold) {
+        mastheadH = estimatedStuckH;
+      }
+    }
+
+    const stickyChromeH = mastheadH + navH + secHeaderH;
+    const totalOffset = stickyChromeH + 14;
+    const targetY = Math.max(0, elDocTop - totalOffset);
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+
+    if (showReturn) {
+      showJumpReturn(el, savedY, returnLabel, stickyChromeH);
+    }
+
+    // If masthead transitions into .is-stuck during smooth scroll and real sticky chrome height
+    // (e.g., with iOS PWA safe-area-inset-top) differs from our estimate, refine once.
+    if (!wasStuck && masthead && mastheadH > 0) {
+      const onScrollRefine = () => {
+        if (!masthead.classList.contains("is-stuck")) return;
+        window.removeEventListener("scroll", onScrollRefine);
+        const actualMastheadH = Math.round(masthead.getBoundingClientRect().height);
+        const actualNavH = navEl ? Math.round(navEl.getBoundingClientRect().height) : navH;
+        const actualSecH = getStickySectionHeaderHeight(el);
+        const actualOffset = actualMastheadH + actualNavH + actualSecH + 14;
+        if (Math.abs(actualOffset - totalOffset) > 3) {
+          const exactTop = window.scrollY + el.getBoundingClientRect().top;
+          const exactY = Math.max(0, exactTop - actualOffset);
+          window.scrollTo({ top: exactY, behavior: "smooth" });
+        }
+      };
+      window.addEventListener("scroll", onScrollRefine, { passive: true });
+      window.setTimeout(() => window.removeEventListener("scroll", onScrollRefine), 1500);
+    }
   });
   return true;
+}
+
+export function focusSharedCardFromUrl({ onBeforeFind = null } = {}) {
+  if (typeof window === "undefined") return false;
+  const cardId = new URLSearchParams(window.location.search).get("card");
+  if (!cardId) return false;
+  return focusCardById(cardId, { onBeforeFind });
 }
 
 export function renderSourceHealth(el, entries = []) {

@@ -23,7 +23,7 @@
             "sentiment": "negative"
           },
           {
-            "text": "DoorDash disclosed a November **data breach exposing user contact and delivery addresses** after attackers probed its systems with **automated AI tools**, while California Gov. *Gavin Newsom* **floated state AI \"speed limits\"**.",
+            "text": "DoorDash disclosed a November **data breach exposing user contact and delivery addresses** after attackers probed its systems with **automated AI tools**.",
             "category": "Tech",
             "sentiment": "negative"
           }
@@ -35,14 +35,19 @@
         "text": "Tech shares slide with Nvidia plunging 7.72% and the Nasdaq down 2.06% after U.S. payrolls unexpectedly shed 6,000 jobs in November, while global billionaire wealth nears $20 trillion.",
         "points": [
           {
-            "text": "The **Nasdaq tumbled 2.06% to 24,261.50** and the **S&P 500 fell 0.99% to 7,332.60** as **Nvidia dropped 7.72% to $138.95**, while **VIX jumped 8.88% to 20.10** and **Bitcoin slipped 2.57% to $51,405.91**.",
+            "text": "The **Nasdaq tumbled 2.06% to 24,261.50** and the **S&P 500 fell 0.99% to 7,332.60** as **Nvidia dropped 7.72% to $138.95**, while **VIX jumped 8.88% to 20.10**.",
             "category": "Economy",
             "sentiment": "negative"
           },
           {
-            "text": "U.S. nonfarm payrolls **unexpectedly contracted by 6,000 jobs in November** even as unemployment **edged down from 4.1% to 4.0%**, while UBS reported **global billionaires topped 3,000** with nearly **$20 trillion in combined wealth**.",
+            "text": "U.S. nonfarm payrolls **unexpectedly contracted by 6,000 jobs in November**, even as unemployment **edged down from 4.1% to 4.0%**.",
             "category": "Economy",
             "sentiment": "slightly_negative"
+          },
+          {
+            "text": "UBS reported that **global billionaires topped 3,000**, with combined wealth approaching **$20 trillion**.",
+            "category": "Economy",
+            "sentiment": "neutral"
           }
         ],
         "category": "Economy",
@@ -52,17 +57,17 @@
         "text": "Five workers die in an explosives accident at Russia's Sarov nuclear center as Strait of Hormuz mine strikes and Beirut clashes deepen Gulf tensions, while *Edmundo González* returns to Venezuela.",
         "points": [
           {
-            "text": "An explosives incident at **Russia's Sarov nuclear research center killed five staff** with no reported radiation threat, while Ukraine estimated **Russia lost 68,000 troops in November** for marginal territorial gains.",
+            "text": "An explosives incident at **Russia's Sarov nuclear research center killed five staff**, with no radiation threat reported.",
             "category": "World",
             "sentiment": "very_negative"
           },
           {
-            "text": "Escalating **Strait of Hormuz mine attacks** and a **grenade blast injuring Lebanese soldiers amid Hezbollah protests** heightened Middle East tensions as a **U.S. general warned 500 troops could deploy to Gaza within 60 days**.",
+            "text": "Escalating **Strait of Hormuz mine attacks** and a **grenade blast injuring Lebanese soldiers amid Hezbollah protests in Beirut** deepened Gulf and Middle East tensions.",
             "category": "World",
             "sentiment": "very_negative"
           },
           {
-            "text": "Venezuelan opposition leader *Edmundo González* **returned from more than two years of exile in Spain**, while massive Baghdad crowds **answered *Muqtada al-Sadr*'s reform prayer call** backing Prime Minister *Ali al-Zaidi*.",
+            "text": "Venezuelan opposition leader *Edmundo González* **returned to Venezuela** after more than two years of exile in Spain.",
             "category": "World",
             "sentiment": "slightly_positive"
           }
@@ -74,12 +79,22 @@
         "text": "President *Donald Trump* declines to commit on the *Jeffrey Epstein* files bill as a federal judge frees detained Princeton student *Eva Yi Xie*, while *Jake Johnson* seals a House seat flip and *John Bolton* faces sentencing.",
         "points": [
           {
-            "text": "President *Donald Trump* **offered noncommittal remarks on the *Jeffrey Epstein* transparency bill** passed by Congress, while U.S. District Judge *Anthony Trenga* **ordered ICE to release** detained Princeton doctoral student *Eva Yi Xie*.",
+            "text": "President *Donald Trump* **offered noncommittal remarks on the *Jeffrey Epstein* transparency bill** passed by Congress.",
             "category": "Policy",
             "sentiment": "neutral"
           },
           {
-            "text": "A recount confirmed Democrat *Jake Johnson* defeated Republican incumbent *Brad Finstad* in Minnesota's 1st District, **securing Democrats' 260th House seat**, as former national security adviser *John Bolton* **faced federal sentencing**.",
+            "text": "U.S. District Judge *Anthony Trenga* **ordered ICE to release** detained Princeton doctoral student *Eva Yi Xie*.",
+            "category": "Policy",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "A recount confirmed Democrat *Jake Johnson* defeated Republican incumbent *Brad Finstad* in Minnesota's 1st District, **securing Democrats' 260th House seat**.",
+            "category": "Policy",
+            "sentiment": "neutral"
+          },
+          {
+            "text": "Former national security adviser *John Bolton* **faced federal sentencing**.",
             "category": "Policy",
             "sentiment": "neutral"
           }

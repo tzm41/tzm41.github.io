@@ -15,6 +15,7 @@ import {
   initMasthead,
   renderEditionDate,
   initScrollSpy,
+  focusCardById,
   focusSharedCardFromUrl,
   createCollapsibleManager,
   showToast,
@@ -47,6 +48,7 @@ import { initSectionSettings } from "../shared/section-settings.js";
 import { createArchiveController } from "../shared/archive-nav.js";
 import { initPwa } from "../shared/pwa.js";
 import {
+  createBriefCardMatcher,
   renderBriefBullets as renderSharedBriefBullets,
   renderWeeklyStoryCard,
   renderAroundTheWorldCard,
@@ -212,7 +214,29 @@ function renderHeader(ed) {
   });
 }
 
-function renderBriefBullets(bullets = [], sectionId = "digest") {
+function collectWeeklyDigestCards(ed) {
+  if (!ed) return [];
+  const cards = [];
+  for (const s of ed.science?.items || []) {
+    if (s?.id) cards.push({ id: s.id, section: "Science", headline: s.headline, summary: s.summary });
+  }
+  for (const s of ed.culture?.items || []) {
+    if (s?.id) cards.push({ id: s.id, section: "Culture", headline: s.headline, summary: s.summary });
+  }
+  for (const s of ed.history?.items || []) {
+    if (s?.id) cards.push({ id: s.id, section: "History", headline: s.headline, summary: s.summary });
+  }
+  for (const s of ed.long_reads || []) {
+    if (s?.id) cards.push({ id: s.id, section: "Long Reads", headline: s.headline || s.title, summary: s.summary });
+  }
+  (ed.this_week_in_history || []).forEach((m, idx) => {
+    const id = m.id || makeShareSlug(`${m.year || ""}-${m.headline || idx + 1}`, "milestone");
+    cards.push({ id, section: "History", headline: m.headline, summary: m.summary });
+  });
+  return cards;
+}
+
+function renderBriefBullets(bullets = [], sectionId = "digest", cardMatcher = null) {
   ttsRegistry.clearSection(sectionId);
   return renderSharedBriefBullets(bullets, {
     highlightSummaryHtml,
@@ -225,6 +249,7 @@ function renderBriefBullets(bullets = [], sectionId = "digest") {
       ttsRegistry.register(sectionId, ttsId, built);
       return renderTtsCardButton(ttsId, { title: built.title, variant: "inline" });
     },
+    getCardLinks: cardMatcher ? (item) => cardMatcher(item) : null,
   });
 }
 
@@ -236,7 +261,8 @@ function renderDigest(ed) {
     ensurePanelShareButton(els.digestPanel, { date: ed.date, id: "sunday-digest", title: "Sunday Digest", enabled: false });
     return;
   }
-  els.digestList.innerHTML = renderBriefBullets(bullets, "digest");
+  const cardMatcher = createBriefCardMatcher(collectWeeklyDigestCards(ed));
+  els.digestList.innerHTML = renderBriefBullets(bullets, "digest", cardMatcher);
   ensurePanelShareButton(els.digestPanel, { date: ed.date, id: "sunday-digest", title: "Sunday Digest", enabled: true });
   tts.syncUi();
 }
@@ -1078,23 +1104,31 @@ function renderEdition(ed) {
   showBanner("");
 
   focusSharedCardFromUrl({
-    onBeforeFind(cardId) {
-      const expand = (bodyId, btnId) => {
-        document.getElementById(bodyId)?.classList.remove("hidden");
-        document.getElementById(btnId)?.setAttribute("aria-expanded", "true");
-      };
-      if (cardId === "sunday-digest" || cardId === "featured-quote") {
-        expand("overview-body", "btn-toggle-overview");
-      } else if (
-        cardId.startsWith("milestone-") ||
-        (ed.this_week_in_history || []).some((m) => m?.id === cardId)
-      ) {
-        expand("history-body", "btn-toggle-history");
-      } else if ((ed.long_reads || []).some((it) => it?.id === cardId)) {
-        expand("longreads-body", "btn-toggle-longreads");
-      }
-    },
+    onBeforeFind: (cardId) => prepareWeeklyCardForFocus(cardId, ed),
   });
+}
+
+function prepareWeeklyCardForFocus(cardId, ed) {
+  if (!ed || !cardId) return;
+  const expand = (bodyId, btnId) => {
+    document.getElementById(bodyId)?.classList.remove("hidden");
+    document.getElementById(btnId)?.setAttribute("aria-expanded", "true");
+  };
+  if (cardId === "sunday-digest" || cardId === "featured-quote") {
+    expand("overview-body", "btn-toggle-overview");
+  } else if ((ed.science?.items || []).some((it) => it?.id === cardId)) {
+    expand("science-body", "btn-toggle-science");
+  } else if ((ed.culture?.items || []).some((it) => it?.id === cardId)) {
+    expand("culture-body", "btn-toggle-culture");
+  } else if (
+    cardId.startsWith("milestone-") ||
+    (ed.history?.items || []).some((it) => it?.id === cardId) ||
+    (ed.this_week_in_history || []).some((m) => m?.id === cardId)
+  ) {
+    expand("history-body", "btn-toggle-history");
+  } else if ((ed.long_reads || []).some((it) => it?.id === cardId)) {
+    expand("longreads-body", "btn-toggle-longreads");
+  }
 }
 
 /* ---------- Archive Navigation & Data Loading ---------- */
@@ -1153,6 +1187,8 @@ async function bootstrap() {
   setTtsEnabled(state.showListen);
   state.showWorldImages = initialPrefs?.show_world_images !== false;
   document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
+  state.showBriefLinks = initialPrefs?.show_brief_links !== false;
+  document.documentElement.classList.toggle("hide-brief-links", !state.showBriefLinks);
   els.navBookmarksCount = document.getElementById("nav-bookmarks-count");
   const themeCtrl = initTheme(els.themeToggle, (_resolved, pref) => {
     setPreference("theme", pref);
@@ -1208,6 +1244,12 @@ async function bootstrap() {
       state.showWorldImages = Boolean(nextOn);
       setPreference("show_world_images", state.showWorldImages);
       document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
+    },
+    getShowBriefLinks: () => state.showBriefLinks,
+    onShowBriefLinksChange: (nextOn) => {
+      state.showBriefLinks = Boolean(nextOn);
+      setPreference("show_brief_links", state.showBriefLinks);
+      document.documentElement.classList.toggle("hide-brief-links", !state.showBriefLinks);
     },
     sections: [
       { id: "overview", label: "Sunday Digest", defaultCollapsed: false, setOpen: setOverviewOpen },
@@ -1272,10 +1314,27 @@ async function bootstrap() {
         sectionSettings.syncShowWorldImages(state.showWorldImages);
         document.documentElement.classList.toggle("hide-world-images", !state.showWorldImages);
       }
+      if (typeof prefs.show_brief_links === "boolean" && prefs.show_brief_links !== state.showBriefLinks) {
+        state.showBriefLinks = prefs.show_brief_links;
+        sectionSettings.syncShowBriefLinks(state.showBriefLinks);
+        document.documentElement.classList.toggle("hide-brief-links", !state.showBriefLinks);
+      }
     },
   });
 
   archiveNav.bind();
+
+  els.digestList?.addEventListener("click", (e) => {
+    const btn = e.target.closest?.(".brief-jump-link");
+    const cardId = btn?.dataset?.jumpCardId;
+    if (!cardId) return;
+    focusCardById(cardId, {
+      onBeforeFind: (id) => prepareWeeklyCardForFocus(id, state.edition),
+      showReturn: true,
+      returnScrollY: window.scrollY,
+      returnLabel: "Back to digest",
+    });
+  });
 
   // Load shared company facts + country leaders + weekly index in parallel
   const [entityData, idxRes] = await Promise.all([

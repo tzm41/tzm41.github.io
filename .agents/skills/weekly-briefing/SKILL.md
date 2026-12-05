@@ -28,7 +28,7 @@ This fetches live RSS feeds across **Science & Discovery** (Quanta, Nature, Scie
 Read `/tmp/raw_weekly.json`, inspect the `instructions`, `synthesis_schema`, and fetched candidates, and write a strictly valid JSON file to `/tmp/weekly_synthesis.json` matching `WeeklySynthesis`:
 
 - `theme_title`: Evocative 2–5 word thematic title capturing the connecting thread across this Sunday's edition.
-- `digest`: 4–6 high-signal weekly takeaway bullets (`{text, points, category, sentiment}`) spanning Science, Culture & Arts, History, and Long Reads, where **`points` is required** (1–3 standalone `{text, category, sentiment}` objects per item).
+- `digest`: 4–6 high-signal weekly takeaway bullets (`{text, points, category, sentiment}`) spanning Science, Culture & Arts, History, and Long Reads, where each item's `text` covers 1–3 same-category stories and **`points` is required** as an exact 1-to-1 breakdown of `text` into standalone `{text, category, sentiment}` objects — strictly ONE story per point (never combine two stories into one point, never introduce extra stories absent from `text`, and never drop stories from `text`).
 - `featured_quote`: A real, accurately attributed quote (`{quote, author, context}`) from a scientist, artist, writer, or historian resonating with the week's theme.
 - `science`: `{narrative, items}` with **4–5** grounded discoveries (`id`, `category`, `discipline`, `headline`, `summary`, `takeaway`, `sentiment`, `sources`).
 - `culture`: `{narrative, items}` with **4–5** grounded art, architecture, literature, film, music, or cultural stories.

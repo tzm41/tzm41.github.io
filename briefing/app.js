@@ -15,6 +15,7 @@ import {
   initMasthead,
   renderEditionDate,
   initScrollSpy,
+  focusCardById,
   focusSharedCardFromUrl,
   attachCollapseToHeading,
   anchorCollapsedSection,
@@ -47,6 +48,7 @@ import { initSectionSettings } from "../shared/section-settings.js";
 import { createArchiveController } from "../shared/archive-nav.js";
 import { initPwa } from "../shared/pwa.js";
 import {
+  createBriefCardMatcher,
   renderBriefBullets as renderSharedBriefBullets,
   renderDailyStoryCard,
   resolveLocalStoryTag,
@@ -417,7 +419,37 @@ function fmtLocalTimeOnly(isoStr) {
   });
 }
 
-function renderBriefBullets(bullets = [], sectionId = "morning_brief") {
+function collectDailyBriefCards(briefing) {
+  if (!briefing) return [];
+  const cards = [];
+  for (const s of briefing.top_news || []) {
+    if (s?.id) cards.push({ id: s.id, section: "Top News", headline: s.headline, summary: s.summary });
+  }
+  for (const s of briefing.positive_news || []) {
+    if (s?.id) cards.push({ id: s.id, section: "Positive", headline: s.headline, summary: s.summary });
+  }
+  (briefing.conflicts?.theaters || []).forEach((t, idx) => {
+    const id = t.id || makeShareSlug(t.name || `theater-${idx + 1}`, "conflict");
+    cards.push({ id, section: "Conflicts", headline: t.name, summary: t.summary });
+  });
+  (briefing.us_politics?.legislative_and_executive || []).forEach((p, idx) => {
+    const id = p.id || makeShareSlug(p.title || `policy-${idx + 1}`, "policy");
+    cards.push({ id, section: "Politics", headline: p.title, summary: p.summary });
+  });
+  (briefing.us_politics?.trending_topics || []).forEach((t, idx) => {
+    const id = t.id || makeShareSlug(t.topic || `topic-${idx + 1}`, "topic");
+    cards.push({ id, section: "Politics", headline: t.topic, summary: t.framing_note });
+  });
+  for (const reg of briefing.local_news || []) {
+    const list = reg?.stories || [];
+    for (const s of list) {
+      if (s?.id) cards.push({ id: s.id, section: reg.name || "Local", headline: s.headline, summary: s.summary });
+    }
+  }
+  return cards;
+}
+
+function renderBriefBullets(bullets = [], sectionId = "morning_brief", cardMatcher = null) {
   ttsRegistry.clearSection(sectionId);
   return renderSharedBriefBullets(bullets, {
     highlightSummaryHtml,
@@ -430,6 +462,7 @@ function renderBriefBullets(bullets = [], sectionId = "morning_brief") {
       ttsRegistry.register(sectionId, ttsId, built);
       return renderTtsCardButton(ttsId, { title: built.title, variant: "inline" });
     },
+    getCardLinks: cardMatcher ? (item) => cardMatcher(item) : null,
   });
 }
 
@@ -456,13 +489,14 @@ function renderExecutiveBrief(briefing) {
   els.synthesisModeTag.textContent = fmtLocalTimeOnly(morningTs);
   els.synthesisModeTag.title = `Generated ${fmtLocalTimestamp(morningTs)}`;
 
+  const cardMatcher = createBriefCardMatcher(collectDailyBriefCards(briefing));
   const bullets = morning.bullets || [];
   if (!bullets.length) {
     ttsRegistry.clearSection("morning_brief");
     els.executiveList.innerHTML = `<li>No executive summary items available for this edition.</li>`;
     ensurePanelShareButton(els.morningPanel, { date: briefing.date, id: "morning-brief", title: "Morning Brief", enabled: false });
   } else {
-    els.executiveList.innerHTML = renderBriefBullets(bullets, "morning_brief");
+    els.executiveList.innerHTML = renderBriefBullets(bullets, "morning_brief", cardMatcher);
     ensurePanelShareButton(els.morningPanel, { date: briefing.date, id: "morning-brief", title: "Morning Brief", enabled: true });
   }
 
@@ -474,7 +508,7 @@ function renderExecutiveBrief(briefing) {
         els.afternoonTimeTag.textContent = fmtLocalTimeOnly(afternoon.generated_at);
         els.afternoonTimeTag.title = `Generated ${fmtLocalTimestamp(afternoon.generated_at)}`;
       }
-      els.afternoonList.innerHTML = renderBriefBullets(afternoon.bullets, "afternoon_brief");
+      els.afternoonList.innerHTML = renderBriefBullets(afternoon.bullets, "afternoon_brief", cardMatcher);
       ensurePanelShareButton(els.afternoonPanel, { date: briefing.date, id: "afternoon-brief", title: "Afternoon Brief", enabled: true });
     } else {
       ttsRegistry.clearSection("afternoon_brief");
@@ -1130,50 +1164,63 @@ function renderAll(briefing) {
   renderLocalNews(briefing.local_news);
 
   focusSharedCardFromUrl({
-    onBeforeFind(cardId) {
-      const expand = (bodyId, btnId) => {
-        document.getElementById(bodyId)?.classList.remove("hidden");
-        document.getElementById(btnId)?.setAttribute("aria-expanded", "true");
-      };
-      if (state.newsCategory !== "All" && (briefing.top_news || []).some((s) => s?.id === cardId)) {
-        state.newsCategory = "All";
-        renderNews(briefing.top_news);
-      }
-      if (cardId === "morning-brief" || cardId === "afternoon-brief") {
-        expand("executive-body", "btn-toggle-executive");
-      } else if (cardId.startsWith("conflict-")) {
-        expand("conflicts-body", "btn-toggle-conflicts");
-      } else if (cardId.startsWith("poly-") || cardId.startsWith("policy-") || cardId.startsWith("topic-")) {
-        expand("politics-body", "btn-toggle-politics");
-        const nonUsList = document.getElementById("poly-nonus-list");
-        if (nonUsList?.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`)) {
-          nonUsList.classList.remove("hidden");
-          els.polymarketList?.querySelector(".poly-nonus-toggle")?.setAttribute("aria-expanded", "true");
-        }
-      } else if (cardId.startsWith("quote-")) {
-        expand("markets-body", "btn-toggle-markets");
-        const qCard = document.querySelector(`.quote-card[data-card-id="${CSS.escape(cardId)}"]`);
-        if (qCard?.dataset?.symbol) {
-          state.expandedQuoteSymbol = qCard.dataset.symbol;
-          document.querySelectorAll("#markets-body .quote-card").forEach((el) => {
-            const expanded = el.dataset.symbol === state.expandedQuoteSymbol;
-            el.classList.toggle("is-expanded", expanded);
-            el.setAttribute("aria-expanded", String(expanded));
-          });
-        }
-      }
-      const localReg = (briefing.local_news || []).find(
-        (r) =>
-          (r?.stories || []).some((s) => s?.id === cardId) ||
-          (r?.stories_en || []).some((s) => s?.id === cardId)
-      );
-      if (localReg) {
-        state.localRegionId = localReg.id;
-        state.localExpanded = true;
-        renderLocalNews(briefing.local_news);
-      }
-    },
+    onBeforeFind: (cardId) => prepareDailyCardForFocus(cardId, briefing),
   });
+}
+
+function prepareDailyCardForFocus(cardId, briefing) {
+  if (!briefing || !cardId) return;
+  const expand = (bodyId, btnId) => {
+    document.getElementById(bodyId)?.classList.remove("hidden");
+    const btn = document.getElementById(btnId);
+    if (btn) {
+      btn.setAttribute("aria-expanded", "true");
+      const lbl = btn.querySelector(".collapse-label");
+      if (lbl) lbl.textContent = "Collapse";
+    }
+  };
+  if ((briefing.top_news || []).some((s) => s?.id === cardId)) {
+    expand("news-body", "btn-toggle-news");
+    if (state.newsCategory !== "All") {
+      state.newsCategory = "All";
+      renderNews(briefing.top_news);
+    }
+  } else if ((briefing.positive_news || []).some((s) => s?.id === cardId)) {
+    expand("positive-news-slot", "btn-toggle-positive");
+  }
+  if (cardId === "morning-brief" || cardId === "afternoon-brief") {
+    expand("executive-body", "btn-toggle-executive");
+  } else if (cardId.startsWith("conflict-")) {
+    expand("conflicts-body", "btn-toggle-conflicts");
+  } else if (cardId.startsWith("poly-") || cardId.startsWith("policy-") || cardId.startsWith("topic-")) {
+    expand("politics-body", "btn-toggle-politics");
+    const nonUsList = document.getElementById("poly-nonus-list");
+    if (nonUsList?.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`)) {
+      nonUsList.classList.remove("hidden");
+      els.polymarketList?.querySelector(".poly-nonus-toggle")?.setAttribute("aria-expanded", "true");
+    }
+  } else if (cardId.startsWith("quote-")) {
+    expand("markets-body", "btn-toggle-markets");
+    const qCard = document.querySelector(`.quote-card[data-card-id="${CSS.escape(cardId)}"]`);
+    if (qCard?.dataset?.symbol) {
+      state.expandedQuoteSymbol = qCard.dataset.symbol;
+      document.querySelectorAll("#markets-body .quote-card").forEach((el) => {
+        const expanded = el.dataset.symbol === state.expandedQuoteSymbol;
+        el.classList.toggle("is-expanded", expanded);
+        el.setAttribute("aria-expanded", String(expanded));
+      });
+    }
+  }
+  const localReg = (briefing.local_news || []).find(
+    (r) =>
+      (r?.stories || []).some((s) => s?.id === cardId) ||
+      (r?.stories_en || []).some((s) => s?.id === cardId)
+  );
+  if (localReg) {
+    state.localRegionId = localReg.id;
+    state.localExpanded = true;
+    renderLocalNews(briefing.local_news);
+  }
 }
 
 /* ---------- Archive Navigation & Data Loading ---------- */
@@ -1262,6 +1309,8 @@ async function bootstrap() {
   initTts();
   state.showListen = Boolean(initialPrefs?.show_listen);
   setTtsEnabled(state.showListen);
+  state.showBriefLinks = initialPrefs?.show_brief_links !== false;
+  document.documentElement.classList.toggle("hide-brief-links", !state.showBriefLinks);
   els.navBookmarksCount = document.getElementById("nav-bookmarks-count");
   const themeCtrl = initTheme(els.themeToggle, (_resolved, pref) => {
     setPreference("theme", pref);
@@ -1361,6 +1410,12 @@ async function bootstrap() {
       state.showListen = Boolean(nextOn);
       setPreference("show_listen", state.showListen);
       setTtsEnabled(state.showListen);
+    },
+    getShowBriefLinks: () => state.showBriefLinks,
+    onShowBriefLinksChange: (nextOn) => {
+      state.showBriefLinks = Boolean(nextOn);
+      setPreference("show_brief_links", state.showBriefLinks);
+      document.documentElement.classList.toggle("hide-brief-links", !state.showBriefLinks);
     },
     sections: [
       { id: "executive", label: "Overview & Briefs", defaultCollapsed: false, setOpen: setExecutiveOpen },
@@ -1552,6 +1607,11 @@ async function bootstrap() {
         sectionSettings.syncShowListen(state.showListen);
         setTtsEnabled(state.showListen);
       }
+      if (typeof prefs.show_brief_links === "boolean" && prefs.show_brief_links !== state.showBriefLinks) {
+        state.showBriefLinks = prefs.show_brief_links;
+        sectionSettings.syncShowBriefLinks(state.showBriefLinks);
+        document.documentElement.classList.toggle("hide-brief-links", !state.showBriefLinks);
+      }
       if (
         ["1d", "5d", "30d"].includes(prefs.market_tf) &&
         prefs.market_tf !== state.marketTimeframe
@@ -1564,6 +1624,18 @@ async function bootstrap() {
   });
 
   archiveNav.bind();
+
+  document.getElementById("executive")?.addEventListener("click", (e) => {
+    const btn = e.target.closest?.(".brief-jump-link");
+    const cardId = btn?.dataset?.jumpCardId;
+    if (!cardId) return;
+    focusCardById(cardId, {
+      onBeforeFind: (id) => prepareDailyCardForFocus(id, state.briefing),
+      showReturn: true,
+      returnScrollY: window.scrollY,
+      returnLabel: "Back to brief",
+    });
+  });
 
   // Fetch company facts, country leaders & archive manifest in parallel
   const [entityData, idxRes] = await Promise.all([

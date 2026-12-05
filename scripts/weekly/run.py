@@ -117,7 +117,7 @@ def _build_synthesis_instructions(target_date: str, week_label: str) -> str:
         "2. Avoid repeating any story, place, dish, or quote listed in recently_shown_3_editions (items featured in the last 3 weekly editions).\n"
         "3. Use **double asterisks** around the single most illuminating takeaway/finding in each bullet or summary, "
         "and *single asterisks* around human names (scientists, artists, historians, authors, leaders) and named creative/titled works (books, films, games, albums, artworks, missions), giving every distinct italic mention one top-level `entities` entry {mention, type: person|work, canonical_name, wiki_title}. "
-        "For every item in 'digest', populate the required 'points' array with 1-3 standalone `{text, category, sentiment}` bullet objects.\n"
+        "For every item in 'digest', cover 1-3 same-category stories in 'text' and populate the required 'points' array as an exact 1-to-1 breakdown of 'text' — strictly ONE story per `{text, category, sentiment}` object, never combining two stories into one point and never adding extra stories absent from 'text'.\n"
         "4. Populate 'this_week_in_history' with 4 genuine, well-verified historical, scientific, or artistic anniversaries "
         f"that occurred during the calendar dates covered by {week_label}.\n"
         "5. Populate 'around_the_world' with 12-14 geographically well-spaced entries across all continents: "

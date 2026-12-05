@@ -31,6 +31,8 @@ const PREF_KEYS = new Set([
   "world_kind_filter",
   "brief_style",
   "show_listen",
+  "show_world_images",
+  "show_brief_links",
   "daily_sections",
   "weekly_sections",
   "updated_at",
@@ -320,11 +322,13 @@ function validatePreferences(raw) {
         out.brief_style = val;
         break;
       case "show_listen":
+      case "show_world_images":
+      case "show_brief_links":
         if (val === null) continue;
         if (typeof val !== "boolean") {
-          return { ok: false, message: "Invalid preferences.show_listen." };
+          return { ok: false, message: `Invalid preferences.${key}.` };
         }
-        out.show_listen = val;
+        out[key] = val;
         break;
       case "daily_sections":
       case "weekly_sections": {

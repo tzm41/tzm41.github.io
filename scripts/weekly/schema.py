@@ -41,19 +41,23 @@ class EntityIdentity(BaseModel):
 
 class WeeklyDigestPoint(BaseModel):
     text: str = Field(
-        description="Single standalone story bullet point preserving **bold** takeaways and *italic* human names."
+        description="Strictly ONE standalone story bullet point (never combine two separate stories with 'while', 'as', or 'and'), preserving **bold** takeaways and *italic* human names."
     )
     category: Literal["Science", "Culture & Arts", "History", "Long Reads", "World"] = "Science"
     sentiment: SentimentTag = "positive"
+    card_ids: list[str] = Field(
+        default_factory=list,
+        description="Optional IDs of story/long-read cards on this edition linked to this digest point.",
+    )
 
 
 class WeeklyDigestBullet(BaseModel):
     text: str = Field(
-        description="Concise 1-2 sentence weekly synthesis bullet with **bold** key insight and *italic* person names."
+        description="Concise 1-2 sentence weekly synthesis bullet covering 1 to 3 same-category stories, with **bold** key insight and *italic* person names."
     )
     points: list[WeeklyDigestPoint | str] = Field(
         min_length=1,
-        description="1 to 3 standalone single-story bullet points breaking down `text` as `{text, category, sentiment}` objects (one distinct discovery/work per point, preserving **bold** takeaways and *italic* human names).",
+        description="Exact 1-to-1 breakdown of `text` into standalone `{text, category, sentiment}` bullet points — strictly ONE distinct story per point (never combine two stories into one point, never add extra stories absent from `text`, and never drop stories from `text`).",
     )
     category: Literal["Science", "Culture & Arts", "History", "Long Reads", "World"] = "Science"
     sentiment: SentimentTag = "positive"
@@ -161,7 +165,7 @@ class LongReadItem(BaseModel):
 
 class PulsePoint(BaseModel):
     text: str = Field(
-        description="Single standalone world/macro bullet point preserving **bold** takeaways and *italic* human names."
+        description="Strictly ONE standalone world/macro news item (never combine two stories), preserving **bold** takeaways and *italic* human names."
     )
     category: Literal["World", "Economy", "Tech", "Policy", "Climate"] = "World"
     sentiment: SentimentTag = "neutral"
@@ -171,7 +175,7 @@ class PulseBullet(BaseModel):
     text: str
     points: list[PulsePoint | str] = Field(
         min_length=1,
-        description="1 to 3 standalone single-news bullet points breaking down `text` as `{text, category, sentiment}` objects (one distinct development per point, preserving **bold** takeaways and *italic* human names).",
+        description="Exact 1-to-1 breakdown of `text` into standalone `{text, category, sentiment}` bullet points — strictly ONE distinct development per point, matching the exact stories in `text`.",
     )
     category: Literal["World", "Economy", "Tech", "Policy", "Climate"] = "World"
     sentiment: SentimentTag = "neutral"

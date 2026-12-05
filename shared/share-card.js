@@ -23,7 +23,7 @@ const CJK_CHAR_RE = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900
 const NO_LINE_START_RE = /^[.,;:!?%)\]}'"”’»…—–\-。，、；：！？）》】」』〉〕〗〙〛·・]+$/;
 const NO_LINE_END_RE = /^[(\[{“‘«（《【「『〈〔〖〘〚]$/;
 const SKIP_EL_SEL =
-  ".bookmark-btn, .share-btn, .tts-btn, .card-toggle-btn, .bm-lang-btn, .geo-fact-close, .sentiment-gauge, .spark-tooltip";
+  ".bookmark-btn, .share-btn, .tts-btn, .card-toggle-btn, .bm-lang-btn, .geo-fact-close, .sentiment-gauge, .spark-tooltip, .brief-jump-link";
 
 const FONT_SERIF = 'Newsreader, Georgia, "Times New Roman", serif';
 const FONT_SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';

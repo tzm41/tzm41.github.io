@@ -35,12 +35,12 @@
         "text": "U.S. equities open lower alongside a 10.39% drop in Bitcoin to $52,753 and a 2.95% surge in Gold to $3,788.10, as reports show November layoffs jumping to a multi-year high.",
         "points": [
           {
-            "text": "The **Dow fell 0.56% to 50,969.38**, the **S&P 500 dipped 0.34% to 7,375.84**, and the **Nasdaq eased 0.18% to 24,645.29**, while **VIX climbed 7.29% to 19.72**.",
+            "text": "U.S. equities opened lower (**Dow -0.56%**, **S&P 500 -0.34%**, **Nasdaq -0.18%**), while **Bitcoin tumbled 10.39% to $52,753.22** and **Gold rallied 2.95% to $3,788.10**.",
             "category": "Economy",
-            "sentiment": "slightly_negative"
+            "sentiment": "negative"
           },
           {
-            "text": "**Bitcoin tumbled 10.39% to $52,753.22** and **WTI Crude fell 2.52% to $84.80**, while **Gold rallied 2.95% to $3,788.10** amid risk-off positioning and a **71% spike in November layoffs**.",
+            "text": "New labor reports showed **November layoffs jumped 71%** to a multi-year high.",
             "category": "Economy",
             "sentiment": "negative"
           }
@@ -79,7 +79,12 @@
             "sentiment": "neutral"
           },
           {
-            "text": "The Senate **unanimously passed a second *Jeffrey Epstein* transparency bill** allowing survivors to sue the Justice Department, sending the measure to *Donald Trump*'s desk alongside **new USDA school lunch sugar-cut proposals**.",
+            "text": "The Senate **unanimously passed a second *Jeffrey Epstein* transparency bill** allowing survivors to sue the Justice Department, sending the measure to *Donald Trump*'s desk.",
+            "category": "Policy",
+            "sentiment": "slightly_positive"
+          },
+          {
+            "text": "The USDA proposed **stricter school lunch sugar limits**.",
             "category": "Policy",
             "sentiment": "slightly_positive"
           }
@@ -118,17 +123,17 @@
         "text": "U.S. stocks clawed back morning losses to close mixed as Anthropic surged 8% above its $111.50 IPO debut price, while Bitcoin stayed down over 10% and *Donald Trump* said Fed Chair *Kevin Warsh* called ahead of the Fed meeting.",
         "points": [
           {
-            "text": "The **S&P 500 (+0.06% to 7,405.98)** and **Nasdaq (+0.34% to 24,773.02)** turned positive by the close while the **Dow (-0.20% to 51,156.87)** trimmed losses, and **Anthropic rallied 8%** above its **$111.50 IPO debut price**.",
+            "text": "U.S. stocks clawed back morning losses to close mixed (**S&P 500 +0.06%**, **Nasdaq +0.34%**, **Dow -0.20%**), while **Bitcoin remained down 10.31% at $52,795.99**.",
             "category": "Economy",
-            "sentiment": "slightly_positive"
+            "sentiment": "neutral"
           },
           {
-            "text": "**Bitcoin remained down 10.31% at $52,795.99** and **WTI Crude fell 3.08% to $84.31**, while **Gold climbed 2.24% to $3,761.90** and **10-year Treasury yields held at 5.08%**.",
+            "text": "**Anthropic surged 8%** to close above its **$111.50 IPO debut price**.",
             "category": "Economy",
-            "sentiment": "slightly_negative"
+            "sentiment": "positive"
           },
           {
-            "text": "*Donald Trump* said Fed Chair *Kevin Warsh* **called him to discuss jobs data and the economy** ahead of the upcoming Federal Reserve meeting, as *Donald Trump* renewed calls for **lower interest rates**.",
+            "text": "*Donald Trump* said Fed Chair *Kevin Warsh* **called him to discuss jobs data and the economy** ahead of the upcoming Federal Reserve meeting, renewing calls for **lower interest rates**.",
             "category": "Economy",
             "sentiment": "neutral"
           }
@@ -140,7 +145,7 @@
         "text": "Iran claimed an oil tanker is ablaze in the Strait of Hormuz after hitting a sea mine, Syria's naval chief was killed in a Houthi-claimed strike in Saudi Arabia, and Canadian PM *Mark Carney* abandoned Ottawa's 2030 climate target.",
         "points": [
           {
-            "text": "Iran's IRGC claimed an **oil tanker is ablaze in the Strait of Hormuz after striking a naval mine** during a covert exit, while **clashes in Beirut between Hezbollah supporters and Lebanese security forces** entered a third day.",
+            "text": "Iran's IRGC claimed an **oil tanker is ablaze in the Strait of Hormuz after striking a naval mine** during a covert exit.",
             "category": "World",
             "sentiment": "very_negative"
           },
