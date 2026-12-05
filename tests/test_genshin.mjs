@@ -31,8 +31,11 @@ import {
   WEAPON_TYPE_LIST,
   buildBirthdayCalendar,
   compareBirthdays,
+  filterVisibleCatalogCharacters,
   formatBirthday,
   formatObtainedDate,
+  isCollabChar,
+  isTravelerChar,
   parseBirthday,
   toggleSmartFilterGroup,
 } from "../genshin/characters.js";
@@ -582,5 +585,28 @@ describe("Characters & Constellation tracking (Paimon.moe 1:1 schema)", () => {
     );
     assert.deepEqual(deleted["character-obtained"], { amber: "2020-09-28" });
     assert.equal(deleted["account2-character-obtained"], undefined);
+  });
+
+  it("filters Travelers and Aloy cleanly from visible character catalog and identifies collab Aloy", () => {
+    const total = Object.keys(catalog.characters).length;
+    assert.equal(isTravelerChar("traveler_cryo"), true);
+    assert.equal(isTravelerChar("furina"), false);
+    assert.equal(isCollabChar("aloy"), true);
+    assert.equal(isCollabChar("furina"), false);
+
+    const noTravelers = filterVisibleCatalogCharacters(catalog.characters, { hideTravelers: true });
+    assert.equal(Object.keys(noTravelers).length, total - 7);
+    assert.equal(noTravelers.traveler_anemo, undefined);
+    assert.ok(noTravelers.aloy);
+
+    const noAloy = filterVisibleCatalogCharacters(catalog.characters, { hideAloy: true });
+    assert.equal(Object.keys(noAloy).length, total - 1);
+    assert.equal(noAloy.aloy, undefined);
+    assert.ok(noAloy.traveler_pyro);
+
+    const neither = filterVisibleCatalogCharacters(catalog.characters, { hideTravelers: true, hideAloy: true });
+    assert.equal(Object.keys(neither).length, total - 8);
+    assert.equal(neither.aloy, undefined);
+    assert.equal(neither.traveler_hydro, undefined);
   });
 });

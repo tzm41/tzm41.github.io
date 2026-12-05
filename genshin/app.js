@@ -19,7 +19,7 @@ import {
 } from "./store.js";
 import { createWishController } from "./wishes.js";
 import { COMMISSION_OPTIONS, createAchievementsController, getDatasetMeta } from "./achievements.js";
-import { createCharactersController } from "./characters.js";
+import { createCharactersController, filterVisibleCatalogCharacters } from "./characters.js";
 
 const NUMBER_FMT = new Intl.NumberFormat();
 
@@ -136,6 +136,7 @@ const charCtrl = createCharactersController({
   store,
   getCatalog: () => catalogData,
   openModal,
+  onSettingsChange: () => updateHeaderAndBadges(store.getSnapshot()),
 });
 
 syncSettingsFilterBadge(achCtrl.getFilterState());
@@ -204,7 +205,8 @@ function updateHeaderAndBadges(snap) {
   }
 
   if (els.tabCharsBadge) {
-    const cs = summarizeCharacters(catalogData?.characters, store.getCharactersMap());
+    const visibleChars = filterVisibleCatalogCharacters(catalogData?.characters, charCtrl.getSettings());
+    const cs = summarizeCharacters(visibleChars, store.getCharactersMap());
     const charTotal = cs.total || catalogData?.meta?.counts?.characters || 0;
     els.tabCharsBadge.textContent = charTotal ? `${cs.owned}/${charTotal}` : String(cs.owned);
   }
@@ -338,7 +340,31 @@ function openSettingsModal() {
               <span class="gi-setting-label">Quick edit mode</span>
               <span class="gi-muted-note">Show inline &minus;/+ constellation buttons on every character</span>
             </span>
-            <input type="checkbox" id="gi-settings-quick-edit" class="gi-ach-checkbox" ${charCtrl.getQuickEdit() ? "checked" : ""}>
+            <input type="checkbox" id="gi-settings-quick-edit" class="gi-ach-checkbox" ${charCtrl.getSettings().quickEdit ? "checked" : ""}>
+          </label>
+
+          <label class="gi-setting-row" style="cursor:pointer">
+            <span class="gi-setting-info">
+              <span class="gi-setting-label">Highlight new characters</span>
+              <span class="gi-muted-note">Show NEW badge and accent border on newly released characters</span>
+            </span>
+            <input type="checkbox" id="gi-settings-highlight-new" class="gi-ach-checkbox" ${charCtrl.getSettings().highlightNew ? "checked" : ""}>
+          </label>
+
+          <label class="gi-setting-row" style="cursor:pointer">
+            <span class="gi-setting-info">
+              <span class="gi-setting-label">Hide Travelers</span>
+              <span class="gi-muted-note">Exclude elemental Traveler entries from the character list</span>
+            </span>
+            <input type="checkbox" id="gi-settings-hide-travelers" class="gi-ach-checkbox" ${charCtrl.getSettings().hideTravelers ? "checked" : ""}>
+          </label>
+
+          <label class="gi-setting-row" style="cursor:pointer">
+            <span class="gi-setting-info">
+              <span class="gi-setting-label">Hide Aloy</span>
+              <span class="gi-muted-note">Exclude Aloy from the character list</span>
+            </span>
+            <input type="checkbox" id="gi-settings-hide-aloy" class="gi-ach-checkbox" ${charCtrl.getSettings().hideAloy ? "checked" : ""}>
           </label>
         </div>
       </section>
@@ -359,10 +385,25 @@ function openSettingsModal() {
       const statusSel = modalEl.querySelector("#gi-settings-status");
       const sortBox = modalEl.querySelector("#gi-settings-sort");
       const quickEditBox = modalEl.querySelector("#gi-settings-quick-edit");
+      const highlightNewBox = modalEl.querySelector("#gi-settings-highlight-new");
+      const hideTravelersBox = modalEl.querySelector("#gi-settings-hide-travelers");
+      const hideAloyBox = modalEl.querySelector("#gi-settings-hide-aloy");
       const resetBtn = modalEl.querySelector("#gi-settings-reset-filters");
 
       quickEditBox?.addEventListener("change", () => {
-        charCtrl.setQuickEdit(quickEditBox.checked);
+        charCtrl.setSettings({ quickEdit: quickEditBox.checked });
+      });
+
+      highlightNewBox?.addEventListener("change", () => {
+        charCtrl.setSettings({ highlightNew: highlightNewBox.checked });
+      });
+
+      hideTravelersBox?.addEventListener("change", () => {
+        charCtrl.setSettings({ hideTravelers: hideTravelersBox.checked });
+      });
+
+      hideAloyBox?.addEventListener("change", () => {
+        charCtrl.setSettings({ hideAloy: hideAloyBox.checked });
       });
 
       modalEl.querySelector("#gi-open-data-submenu")?.addEventListener("click", () => {

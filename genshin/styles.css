@@ -10,6 +10,8 @@
   --gi-r4-soft: rgba(123, 75, 183, 0.12);
   --gi-r3: #4b7399;
   --gi-r3-soft: rgba(75, 115, 153, 0.1);
+  --gi-collab: #b84a52;
+  --gi-collab-soft: rgba(184, 74, 82, 0.15);
 }
 
 [data-theme="dark"] {
@@ -19,6 +21,8 @@
   --gi-r4-soft: rgba(185, 148, 244, 0.16);
   --gi-r3: #78a8d8;
   --gi-r3-soft: rgba(120, 168, 216, 0.14);
+  --gi-collab: #d4626a;
+  --gi-collab-soft: rgba(212, 98, 106, 0.2);
 }
 
 .sr-only {
@@ -2239,6 +2243,10 @@ a.gi-pull-chip.is-link:focus-visible {
   border-color: color-mix(in srgb, var(--gi-r4) 40%, var(--border));
 }
 
+.gi-char-card.is-collab.is-owned {
+  border-color: color-mix(in srgb, var(--gi-collab) 48%, var(--border));
+}
+
 .gi-char-card.is-new {
   box-shadow: 0 0 0 2px var(--accent);
 }
@@ -2259,6 +2267,10 @@ a.gi-pull-chip.is-link:focus-visible {
 
 .gi-char-card.is-r4 .gi-char-card-top {
   background: linear-gradient(160deg, color-mix(in srgb, var(--gi-r4) 36%, var(--surface)) 0%, color-mix(in srgb, var(--gi-r4) 68%, #221536) 100%);
+}
+
+.gi-char-card.is-collab .gi-char-card-top {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gi-collab) 42%, var(--surface)) 0%, color-mix(in srgb, var(--gi-collab) 72%, #3a1218) 100%);
 }
 
 .gi-char-portrait {
@@ -2477,6 +2489,11 @@ a.gi-pull-chip.is-link:focus-visible {
   border-color: color-mix(in srgb, var(--gi-r4) 55%, transparent);
 }
 
+.gi-char-table-img.is-collab {
+  background: var(--gi-collab-soft);
+  border-color: color-mix(in srgb, var(--gi-collab) 60%, transparent);
+}
+
 .gi-char-table-name {
   font-weight: 600;
   color: var(--ink);
@@ -2561,6 +2578,10 @@ a.gi-pull-chip.is-link:focus-visible {
 
 .gi-char-modal-portrait.is-r4 {
   background: linear-gradient(160deg, color-mix(in srgb, var(--gi-r4) 36%, var(--surface)) 0%, color-mix(in srgb, var(--gi-r4) 70%, #221536) 100%);
+}
+
+.gi-char-modal-portrait.is-collab {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gi-collab) 42%, var(--surface)) 0%, color-mix(in srgb, var(--gi-collab) 72%, #3a1218) 100%);
 }
 
 .gi-char-modal-portrait img {
@@ -3161,6 +3182,11 @@ a.gi-pull-chip.is-link:focus-visible {
   background: var(--gi-r4-soft);
 }
 
+.gi-bday-cell-img.is-collab {
+  border-color: var(--gi-collab);
+  background: var(--gi-collab-soft);
+}
+
 .gi-bday-cell-img.is-focus-char {
   box-shadow: 0 0 0 2px var(--accent);
 }
@@ -3284,6 +3310,11 @@ a.gi-pull-chip.is-link:focus-visible {
 .gi-bday-card-avatar.is-r4 {
   border-color: var(--gi-r4);
   background: var(--gi-r4-soft);
+}
+
+.gi-bday-card-avatar.is-collab {
+  border-color: var(--gi-collab);
+  background: var(--gi-collab-soft);
 }
 
 .gi-bday-card-avatar img {

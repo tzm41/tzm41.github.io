@@ -156,6 +156,25 @@ const VALID_SORT_KEYS = new Set([
   "def",
 ]);
 
+export function isTravelerChar(id) {
+  return String(id || "").startsWith("traveler_");
+}
+
+export function isCollabChar(id) {
+  return String(id || "") === "aloy";
+}
+
+export function filterVisibleCatalogCharacters(catalogCharacters, { hideTravelers = false, hideAloy = false } = {}) {
+  const out = {};
+  for (const [id, char] of Object.entries(catalogCharacters || {})) {
+    if (!char) continue;
+    if (hideTravelers && isTravelerChar(id)) continue;
+    if (hideAloy && isCollabChar(id)) continue;
+    out[id] = char;
+  }
+  return out;
+}
+
 function makeAllTrue(keys) {
   return Object.fromEntries(keys.map((k) => [k, true]));
 }
@@ -169,6 +188,9 @@ function defaultFilterConfig() {
     elements: makeAllTrue(ELEMENT_LIST.map((e) => e.id)),
     weapons: makeAllTrue(WEAPON_TYPE_LIST.map((w) => w.id)),
     rarities: { 5: true, 4: true },
+    hideTravelers: false,
+    hideAloy: false,
+    highlightNew: false,
   };
 }
 
@@ -188,6 +210,9 @@ function loadSavedFilters() {
     if (parsed.ownership === "all" || parsed.ownership === "owned" || parsed.ownership === "unowned") {
       next.ownership = parsed.ownership;
     }
+    if (typeof parsed.hideTravelers === "boolean") next.hideTravelers = parsed.hideTravelers;
+    if (typeof parsed.hideAloy === "boolean") next.hideAloy = parsed.hideAloy;
+    if (typeof parsed.highlightNew === "boolean") next.highlightNew = parsed.highlightNew;
     if (parsed.elements && typeof parsed.elements === "object") {
       for (const e of ELEMENT_LIST) {
         if (typeof parsed.elements[e.id] === "boolean") next.elements[e.id] = parsed.elements[e.id];
@@ -227,6 +252,9 @@ function saveFilters(state) {
         elements: state.elements,
         weapons: state.weapons,
         rarities: state.rarities,
+        hideTravelers: Boolean(state.hideTravelers),
+        hideAloy: Boolean(state.hideAloy),
+        highlightNew: Boolean(state.highlightNew),
       })
     );
   } catch {
@@ -262,7 +290,7 @@ function defaultAscForSortKey(sortBy) {
   return false; // rarity, constellation, hp, atk, def default high -> low
 }
 
-export function createCharactersController({ container, store, getCatalog, openModal }) {
+export function createCharactersController({ container, store, getCatalog, openModal, onSettingsChange }) {
   const saved = loadSavedFilters();
   let state = {
     ...saved,
@@ -289,7 +317,7 @@ export function createCharactersController({ container, store, getCatalog, openM
 
   function getFilteredAndSortedChars() {
     const catalog = getCatalog();
-    const charsDict = catalog?.characters || {};
+    const charsDict = filterVisibleCatalogCharacters(catalog?.characters, state);
     const charMap = store.getCharactersMap();
     const wishObtainedMap = store.getCharacterWishObtainedMap();
     const obtainedOverrides = store.getCharacterObtainedOverrides();
@@ -452,7 +480,7 @@ export function createCharactersController({ container, store, getCatalog, openM
 
       return `
         <div class="gi-char-modal-hero">
-          <div class="gi-char-modal-portrait is-r${rarity}">
+          <div class="gi-char-modal-portrait is-r${rarity} ${isCollabChar(charId) ? "is-collab" : ""}">
             ${
               char.hasIcon
                 ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="${escapeHtml(displayName)}" width="84" height="84">`
@@ -740,7 +768,7 @@ export function createCharactersController({ container, store, getCatalog, openM
           title="Open ${escapeHtml(displayName)} (${escapeHtml(formatBirthday([month, day], "long"))})"
         >
           <span class="gi-bday-date-pill gi-mono ${isToday ? "is-today" : ""}">${escapeHtml(MONTH_SHORT[month - 1])} ${day}</span>
-          <span class="gi-bday-card-avatar is-r${rarity}">
+          <span class="gi-bday-card-avatar is-r${rarity} ${isCollabChar(id) ? "is-collab" : ""}">
             ${
               char.hasIcon
                 ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="" width="34" height="34" loading="lazy" decoding="async">`
@@ -852,7 +880,7 @@ export function createCharactersController({ container, store, getCatalog, openM
               const r = Number(e.char.rarity) === 5 ? 5 : 4;
               const nm = getItemDisplayName(e.char, e.id, locale);
               return e.char.hasIcon
-                ? `<img src="./img/characters/${escapeHtml(e.char.id)}.webp" alt="${escapeHtml(nm)}" width="28" height="28" loading="lazy" decoding="async" class="gi-bday-cell-img is-r${r} ${e.id === focusedId ? "is-focus-char" : ""}">`
+                ? `<img src="./img/characters/${escapeHtml(e.char.id)}.webp" alt="${escapeHtml(nm)}" width="28" height="28" loading="lazy" decoding="async" class="gi-bday-cell-img is-r${r} ${isCollabChar(e.id) ? "is-collab" : ""} ${e.id === focusedId ? "is-focus-char" : ""}">`
                 : `<span class="gi-bday-cell-fallback is-r${r}">${escapeHtml(nm.slice(0, 1))}</span>`;
             })
             .join("");
@@ -1013,7 +1041,8 @@ export function createCharactersController({ container, store, getCatalog, openM
     if (!kpiEl) return;
     const catalog = getCatalog();
     const charMap = store.getCharactersMap();
-    const s = summarizeCharacters(catalog?.characters, charMap);
+    const visibleCatalog = filterVisibleCatalogCharacters(catalog?.characters, state);
+    const s = summarizeCharacters(visibleCatalog, charMap);
     const pct = s.total > 0 ? Math.round((s.owned / s.total) * 100) : 0;
 
     kpiEl.innerHTML = `
@@ -1094,12 +1123,14 @@ export function createCharactersController({ container, store, getCatalog, openM
   function renderCardHtml(row) {
     const { id, char, displayName, rarity, elem, stats } = row;
     const isC6 = stats.owned && stats.constellation >= 6;
+    const showNew = Boolean(state.highlightNew && char.new);
     const cls = [
       "gi-char-card",
       `is-r${rarity}`,
+      isCollabChar(id) ? "is-collab" : "",
       stats.owned ? "is-owned" : "is-unowned",
       isC6 ? "is-c6" : "",
-      char.new ? "is-new" : "",
+      showNew ? "is-new" : "",
       state.quickEdit ? "is-quick-edit" : "",
     ]
       .filter(Boolean)
@@ -1115,7 +1146,7 @@ export function createCharactersController({ container, store, getCatalog, openM
           }
           <div class="gi-char-card-pill ${isC6 ? "is-c6" : ""}">
             ${stats.owned ? `<span class="gi-char-const-txt">C${stats.constellation}</span>` : ""}
-            ${char.new ? `<span class="gi-char-new-txt">NEW</span>` : ""}
+            ${showNew ? `<span class="gi-char-new-txt">NEW</span>` : ""}
             ${
               elem
                 ? `<img src="./img/elements/${escapeHtml(elem)}.webp" alt="${escapeHtml(ELEMENT_LABEL_MAP[elem] || elem)}" width="16" height="16" class="gi-char-elem-icon">`
@@ -1235,13 +1266,13 @@ export function createCharactersController({ container, store, getCatalog, openM
                     <td class="gi-td-avatar">
                       ${
                         char.hasIcon
-                          ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="" width="38" height="38" loading="lazy" decoding="async" class="gi-char-table-img is-r${rarity}">`
+                          ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="" width="38" height="38" loading="lazy" decoding="async" class="gi-char-table-img is-r${rarity} ${isCollabChar(id) ? "is-collab" : ""}">`
                           : ""
                       }
                     </td>
                     <td class="gi-td-name">
                       <span class="gi-char-table-name">${escapeHtml(displayName)}</span>
-                      ${char.new ? `<span class="gi-char-new-pill">NEW</span>` : ""}
+                      ${state.highlightNew && char.new ? `<span class="gi-char-new-pill">NEW</span>` : ""}
                     </td>
                     <td class="gi-td-center">
                       ${
@@ -1544,16 +1575,54 @@ export function createCharactersController({ container, store, getCatalog, openM
     renderList();
   }
 
-  function setQuickEdit(enabled) {
-    state.quickEdit = Boolean(enabled);
+  function getSettings() {
+    return {
+      quickEdit: Boolean(state.quickEdit),
+      hideTravelers: Boolean(state.hideTravelers),
+      hideAloy: Boolean(state.hideAloy),
+      highlightNew: Boolean(state.highlightNew),
+    };
+  }
+
+  function setSettings(patch = {}) {
+    let persistChanged = false;
+    let rosterChanged = false;
+    if (typeof patch.quickEdit === "boolean") {
+      state.quickEdit = patch.quickEdit;
+    }
+    if (typeof patch.hideTravelers === "boolean" && state.hideTravelers !== patch.hideTravelers) {
+      state.hideTravelers = patch.hideTravelers;
+      persistChanged = true;
+      rosterChanged = true;
+    }
+    if (typeof patch.hideAloy === "boolean" && state.hideAloy !== patch.hideAloy) {
+      state.hideAloy = patch.hideAloy;
+      persistChanged = true;
+      rosterChanged = true;
+    }
+    if (typeof patch.highlightNew === "boolean" && state.highlightNew !== patch.highlightNew) {
+      state.highlightNew = patch.highlightNew;
+      persistChanged = true;
+    }
+    if (persistChanged) saveFilters(state);
     if (shellBuilt) {
+      if (rosterChanged) renderKpi();
       renderList();
     }
+    if (rosterChanged && typeof onSettingsChange === "function") {
+      onSettingsChange(getSettings());
+    }
+  }
+
+  function setQuickEdit(enabled) {
+    setSettings({ quickEdit: Boolean(enabled) });
   }
 
   return {
     render,
     getQuickEdit: () => state.quickEdit,
     setQuickEdit,
+    getSettings,
+    setSettings,
   };
 }
