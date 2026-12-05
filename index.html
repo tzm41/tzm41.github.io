@@ -206,6 +206,10 @@
       flex: 1;
     }
 
+    .lead-short {
+      display: none;
+    }
+
     .primary-cta {
       display: inline-flex;
       align-items: center;
@@ -237,6 +241,14 @@
 
       .hub-grid {
         grid-template-columns: 1fr;
+      }
+
+      .lead-full {
+        display: none;
+      }
+
+      .lead-short {
+        display: inline;
       }
     }
 
@@ -293,7 +305,8 @@
         <section class="nav-card" aria-label="Daily Edition">
           <h1>Daily Edition</h1>
           <p class="lead">
-            Top news &amp; stock markets
+            <span class="lead-full">Top world news, stock markets &amp; Magnificent 7 trends, global conflict tracker, US politics pulse, local news, and daily bright spots.</span>
+            <span class="lead-short" aria-hidden="true">Top news &amp; stock markets</span>
           </p>
           <a class="primary-cta" href="/briefing/?date=latest">
             Open Daily Briefing &rarr;
@@ -303,7 +316,8 @@
         <section class="nav-card nav-card--weekly" aria-label="Weekly Edition">
           <h2>Weekly Edition</h2>
           <p class="lead">
-            Curated learnings
+            <span class="lead-full">Curated learnings across science, discovery, arts, architecture, culture, history, and long-form essays — published every Sunday morning.</span>
+            <span class="lead-short" aria-hidden="true">Curated learnings</span>
           </p>
           <a class="primary-cta" href="/weekly/?date=latest">
             Open Weekly Briefing &rarr;
@@ -323,8 +337,8 @@
 
   <footer class="site-footer" aria-label="Additional tools">
     <a class="footer-link" href="/transit/">Transit Explorer &rarr;</a>
-    <a class="footer-link hidden" id="family-tree-link" href="https://family.colintan.dev/">Family Tree &rarr;</a>
     <a class="footer-link hidden" id="genshin-link" href="/genshin/">Genshin Tracker &rarr;</a>
+    <a class="footer-link hidden" id="family-tree-link" href="https://family.colintan.dev/">Family Tree &rarr;</a>
   </footer>
 
   <script type="module" src="./home.js?v=e4319557"></script>
