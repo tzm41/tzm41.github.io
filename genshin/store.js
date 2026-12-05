@@ -101,6 +101,7 @@ const MANAGED_KEY_SUFFIXES = [
   "achievement",
   "achievement-checklist",
   "characters",
+  "character-obtained",
   "collectables-updated",
   "server",
 ];
@@ -793,6 +794,92 @@ export function applyCharacterTargetConstellation(existingMap, charId, targetCon
 }
 
 /**
+ * Validate and extract a canonical `YYYY-MM-DD` date string from a date or game timestamp.
+ */
+export function normalizeIsoDate(raw) {
+  if (typeof raw !== "string") return null;
+  const m = raw.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() + 1 !== mo || check.getUTCDate() !== d) {
+    return null;
+  }
+  return `${m[1]}-${m[2]}-${m[3]}`;
+}
+
+/**
+ * Derive each character's earliest wish-pull date (`YYYY-MM-DD`) across all banners.
+ */
+export function computeCharacterObtainedDatesFromWishes(bannerDataList) {
+  const earliest = {};
+  for (const bd of bannerDataList || []) {
+    const pulls = Array.isArray(bd?.pulls) ? bd.pulls : [];
+    for (const pull of pulls) {
+      if (pull?.type !== "character" || typeof pull.id !== "string" || !pull.id || FORBIDDEN_KEYS.has(pull.id)) {
+        continue;
+      }
+      const dateStr = normalizeIsoDate(pull.time);
+      if (!dateStr) continue;
+      const ms = parseGameTimeMs(pull.time);
+      const prev = earliest[pull.id];
+      if (!prev) {
+        earliest[pull.id] = { date: dateStr, ms };
+      } else {
+        const isEarlier =
+          Number.isFinite(ms) && Number.isFinite(prev.ms) ? ms < prev.ms : dateStr < prev.date;
+        if (isEarlier) {
+          earliest[pull.id] = { date: dateStr, ms };
+        }
+      }
+    }
+  }
+  const out = {};
+  for (const [id, info] of Object.entries(earliest)) {
+    out[id] = info.date;
+  }
+  return out;
+}
+
+/**
+ * Resolve a character's effective "obtained on" date and source (`"override" | "wish" | "none"`).
+ * Characters with `default > 0` (starters / free base) or unowned characters cannot have their
+ * first-obtained date reliably calculated from wish records, though user overrides are always respected.
+ */
+export function resolveCharacterObtainedInfo(charId, charEntry, wishObtainedMap, overridesMap) {
+  const stats = getCharacterEntryStats(charEntry);
+  const overrideDate = normalizeIsoDate(overridesMap?.[charId]);
+  const rawWishDate = normalizeIsoDate(wishObtainedMap?.[charId]);
+  const wishDate = stats.owned && stats.defaultCount === 0 ? rawWishDate : null;
+  const date = overrideDate || wishDate || null;
+  const source = overrideDate ? "override" : wishDate ? "wish" : "none";
+  return { date, source, wishDate, overrideDate };
+}
+
+/**
+ * Return a new `${prefix}character-obtained` override map after setting or clearing `charId`.
+ */
+export function applyCharacterObtainedOverride(existingOverrides, charId, nextDate) {
+  const next = {};
+  for (const [id, val] of Object.entries(existingOverrides || {})) {
+    if (FORBIDDEN_KEYS.has(id)) continue;
+    const clean = normalizeIsoDate(val);
+    if (clean) next[id] = clean;
+  }
+  if (!charId || FORBIDDEN_KEYS.has(charId)) return next;
+  const cleanNext = normalizeIsoDate(nextDate);
+  if (cleanNext) {
+    next[charId] = cleanNext;
+  } else {
+    delete next[charId];
+  }
+  return next;
+}
+
+/**
  * Summarize owned characters, rarity breakdown, and constellation totals against catalog.
  */
 export function summarizeCharacters(catalogCharacters, charactersMap) {
@@ -1240,6 +1327,30 @@ export function createGenshinStore() {
             );
       rawMap[`${prefix}characters`] = applyCharacterTargetConstellation(baseMap, charId, targetConstellation);
       rawMap[`${prefix}collectables-updated`] = false;
+      touchLocal();
+    },
+
+    getCharacterObtainedOverrides() {
+      const entry = rawMap[`${getAccountPrefix(activeAccount)}character-obtained`];
+      return entry && typeof entry === "object" && !Array.isArray(entry) ? entry : {};
+    },
+
+    getCharacterWishObtainedMap() {
+      const prefix = getAccountPrefix(activeAccount);
+      const banners = BANNER_LIST.map((b) => rawMap[`${prefix}wish-counter-${b.id}`]);
+      return computeCharacterObtainedDatesFromWishes(banners);
+    },
+
+    setCharacterObtainedOverride(charId, nextDate) {
+      const prefix = getAccountPrefix(activeAccount);
+      const key = `${prefix}character-obtained`;
+      const existing = rawMap[key];
+      const next = applyCharacterObtainedOverride(existing && typeof existing === "object" ? existing : {}, charId, nextDate);
+      if (Object.keys(next).length > 0) {
+        rawMap[key] = next;
+      } else {
+        delete rawMap[key];
+      }
       touchLocal();
     },
 

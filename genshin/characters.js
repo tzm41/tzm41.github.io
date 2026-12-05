@@ -17,6 +17,8 @@ import {
   DEFAULT_CHARACTERS,
   getCharacterEntryStats,
   getNanokaUrl,
+  normalizeIsoDate,
+  resolveCharacterObtainedInfo,
   summarizeCharacters,
 } from "./store.js";
 
@@ -124,6 +126,13 @@ export function buildBirthdayCalendar(characters) {
   return { months, byMonthDay, total };
 }
 
+export function formatObtainedDate(isoDate) {
+  const clean = normalizeIsoDate(isoDate);
+  if (!clean) return "";
+  const [y, m, d] = clean.split("-").map(Number);
+  return `${MONTH_SHORT[m - 1]} ${d}, ${y}`;
+}
+
 const SORT_OPTIONS = [
   { value: "element", label: "Element" },
   { value: "constellation", label: "Constellation" },
@@ -131,9 +140,21 @@ const SORT_OPTIONS = [
   { value: "name", label: "Name" },
   { value: "weapon", label: "Weapon" },
   { value: "birthday", label: "Birthday" },
+  { value: "obtained", label: "Obtained Date" },
 ];
 
-const VALID_SORT_KEYS = new Set(["element", "constellation", "rarity", "name", "weapon", "birthday", "hp", "atk", "def"]);
+const VALID_SORT_KEYS = new Set([
+  "element",
+  "constellation",
+  "rarity",
+  "name",
+  "weapon",
+  "birthday",
+  "obtained",
+  "hp",
+  "atk",
+  "def",
+]);
 
 function makeAllTrue(keys) {
   return Object.fromEntries(keys.map((k) => [k, true]));
@@ -270,6 +291,8 @@ export function createCharactersController({ container, store, getCatalog, openM
     const catalog = getCatalog();
     const charsDict = catalog?.characters || {};
     const charMap = store.getCharactersMap();
+    const wishObtainedMap = store.getCharacterWishObtainedMap();
+    const obtainedOverrides = store.getCharacterObtainedOverrides();
     const locale = store.getLocale();
     const q = state.search.trim().toLowerCase();
 
@@ -294,7 +317,8 @@ export function createCharactersController({ container, store, getCatalog, openM
         if (!hay.includes(q)) continue;
       }
 
-      rows.push({ id, char, displayName, rarity, elem, weapon, stats });
+      const obtained = resolveCharacterObtainedInfo(id, charMap[id], wishObtainedMap, obtainedOverrides);
+      rows.push({ id, char, displayName, rarity, elem, weapon, stats, obtained });
     }
 
     const dir = state.sortAsc ? 1 : -1;
@@ -325,6 +349,15 @@ export function createCharactersController({ container, store, getCatalog, openM
           else if (!ba) return 1;
           else if (!bb) return -1;
           else cmp = ba[0] * 100 + ba[1] - (bb[0] * 100 + bb[1]);
+          break;
+        }
+        case "obtained": {
+          const da = a.obtained?.date || null;
+          const db = b.obtained?.date || null;
+          if (!da && !db) cmp = 0;
+          else if (!da) return 1;
+          else if (!db) return -1;
+          else cmp = da.localeCompare(db);
           break;
         }
         case "constellation":
@@ -371,11 +404,26 @@ export function createCharactersController({ container, store, getCatalog, openM
     const baseStats = char.stats || {};
     const birthdayShort = formatBirthday(char.birthday, "short");
     const birthdayLong = formatBirthday(char.birthday, "long");
+    let editingObtained = false;
+
+    const getTodayIso = () => {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    };
 
     const renderBody = () => {
       const charMap = store.getCharactersMap();
       const rawEntry = charMap[charId];
       const st = getCharacterEntryStats(rawEntry);
+      const obtained = resolveCharacterObtainedInfo(
+        charId,
+        rawEntry,
+        store.getCharacterWishObtainedMap(),
+        store.getCharacterObtainedOverrides()
+      );
       const effectiveDefault = rawEntry
         ? Number(rawEntry.default) || 0
         : DEFAULT_CHARACTERS[charId]?.default || 0;
@@ -395,6 +443,12 @@ export function createCharactersController({ container, store, getCatalog, openM
       ];
 
       const nanokaUrl = getNanokaUrl("character", char);
+      const obtainedBadge =
+        obtained.source === "wish"
+          ? `<span class="gi-obtained-badge">From wishes</span>`
+          : obtained.source === "override"
+            ? `<span class="gi-obtained-badge is-custom">Custom</span>`
+            : "";
 
       return `
         <div class="gi-char-modal-hero">
@@ -470,6 +524,42 @@ export function createCharactersController({ container, store, getCatalog, openM
 
         <section class="gi-modal-section">
           <div class="gi-settings-sec-head">
+            <div class="gi-obtained-title-group">
+              <h3>Obtained On</h3>
+              ${obtainedBadge}
+            </div>
+            ${
+              !editingObtained && obtained.overrideDate
+                ? `<button type="button" class="gi-btn gi-btn-sm" id="gi-obtained-reset" title="${obtained.wishDate ? `Revert to wish record date (${escapeHtml(formatObtainedDate(obtained.wishDate))})` : "Clear custom date"}">${obtained.wishDate ? "Reset" : "Clear"}</button>`
+                : ""
+            }
+          </div>
+          ${
+            editingObtained
+              ? `
+                <div class="gi-obtained-edit-row">
+                  <input type="date" id="gi-obtained-input" class="gi-input gi-obtained-input" value="${escapeHtml(obtained.date || "")}" min="2020-09-01" max="${escapeHtml(getTodayIso())}" aria-label="Obtained on date">
+                  <button type="button" class="gi-btn gi-btn-sm gi-btn-primary" id="gi-obtained-save">Save</button>
+                  <button type="button" class="gi-btn gi-btn-sm" id="gi-obtained-cancel">Cancel</button>
+                </div>
+              `
+              : `
+                <div class="gi-obtained-row">
+                  <span class="gi-obtained-val ${obtained.date ? "gi-mono" : "is-empty"}">
+                    ${obtained.date ? escapeHtml(formatObtainedDate(obtained.date)) : st.owned ? "Not in wish history" : "Not owned"}
+                  </span>
+                  ${
+                    st.owned || obtained.overrideDate
+                      ? `<button type="button" class="gi-btn gi-btn-sm" id="gi-obtained-edit">${obtained.overrideDate ? "Edit" : obtained.date ? "Override" : "Set date"}</button>`
+                      : ""
+                  }
+                </div>
+              `
+          }
+        </section>
+
+        <section class="gi-modal-section">
+          <div class="gi-settings-sec-head">
             <h3>Copy Breakdown</h3>
             <button type="button" class="gi-btn gi-btn-sm" id="gi-char-reset-manual" ${effectiveManual === 0 ? "disabled" : ""}>Reset Manual</button>
           </div>
@@ -514,6 +604,43 @@ export function createCharactersController({ container, store, getCatalog, openM
           rootEl.innerHTML = renderBody();
         };
 
+        const commitObtainedInput = () => {
+          const input = rootEl.querySelector("#gi-obtained-input");
+          const rawVal = input ? input.value.trim() : "";
+          const clean = normalizeIsoDate(rawVal);
+          if (rawVal && !clean) {
+            showToast("Please enter a valid date (YYYY-MM-DD).", "error");
+            return;
+          }
+          const currentWish = resolveCharacterObtainedInfo(
+            charId,
+            store.getCharactersMap()[charId],
+            store.getCharacterWishObtainedMap(),
+            {}
+          ).wishDate;
+          if (!clean || (currentWish && clean === currentWish)) {
+            store.setCharacterObtainedOverride(charId, null);
+          } else {
+            store.setCharacterObtainedOverride(charId, clean);
+          }
+          editingObtained = false;
+          refreshModal();
+        };
+
+        rootEl.addEventListener("keydown", (e) => {
+          if (!editingObtained) return;
+          if (e.target?.id !== "gi-obtained-input") return;
+          if (e.key === "Enter") {
+            e.preventDefault();
+            commitObtainedInput();
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            editingObtained = false;
+            refreshModal();
+          }
+        });
+
         rootEl.addEventListener("click", (e) => {
           const bdayBtn = e.target.closest("[data-open-bday]");
           if (bdayBtn) {
@@ -521,6 +648,31 @@ export function createCharactersController({ container, store, getCatalog, openM
               focusCharId: bdayBtn.dataset.openBday || charId,
               onBack: () => openCharacterModal(charId, { onBack }),
             });
+            return;
+          }
+
+          if (e.target.closest("#gi-obtained-edit")) {
+            editingObtained = true;
+            refreshModal();
+            rootEl.querySelector("#gi-obtained-input")?.focus();
+            return;
+          }
+
+          if (e.target.closest("#gi-obtained-cancel")) {
+            editingObtained = false;
+            refreshModal();
+            return;
+          }
+
+          if (e.target.closest("#gi-obtained-save")) {
+            commitObtainedInput();
+            return;
+          }
+
+          if (e.target.closest("#gi-obtained-reset")) {
+            store.setCharacterObtainedOverride(charId, null);
+            editingObtained = false;
+            refreshModal();
             return;
           }
 
@@ -1063,6 +1215,7 @@ export function createCharactersController({ container, store, getCatalog, openM
               ${thBtn("rarity", "Rarity", "center")}
               ${thBtn("weapon", "Weapon", "center")}
               ${thBtn("birthday", "Birthday", "center")}
+              ${thBtn("obtained", "Obtained", "center")}
               ${thBtn("hp", "HP", "right")}
               ${thBtn("atk", "ATK", "right")}
               ${thBtn("def", "DEF", "right")}
@@ -1071,11 +1224,18 @@ export function createCharactersController({ container, store, getCatalog, openM
           <tbody>
             ${rows
               .map((row) => {
-                const { id, char, displayName, rarity, elem, weapon, stats } = row;
+                const { id, char, displayName, rarity, elem, weapon, stats, obtained } = row;
                 const isC6 = stats.owned && stats.constellation >= 6;
                 const bs = char.stats || {};
                 const bdayShort = formatBirthday(char.birthday, "short");
                 const bdayLong = formatBirthday(char.birthday, "long");
+                const obtainedFmt = obtained?.date ? formatObtainedDate(obtained.date) : "";
+                const obtainedTitle =
+                  obtained?.source === "override"
+                    ? `Custom obtained date (${obtainedFmt})`
+                    : obtained?.source === "wish"
+                      ? `From wish records (${obtainedFmt})`
+                      : "";
                 return `
                   <tr class="gi-char-row is-r${rarity} ${stats.owned ? "" : "is-unowned"}" data-char-id="${escapeHtml(id)}">
                     <td class="gi-td-avatar">
@@ -1123,6 +1283,13 @@ export function createCharactersController({ container, store, getCatalog, openM
                       ${
                         bdayShort
                           ? `<button type="button" class="gi-bday-table-btn" data-open-bday="${escapeHtml(id)}" title="Open Birthday Calendar (${escapeHtml(bdayLong)})">${escapeHtml(bdayShort)}</button>`
+                          : `<span class="gi-muted-dash">—</span>`
+                      }
+                    </td>
+                    <td class="gi-td-center">
+                      ${
+                        obtainedFmt
+                          ? `<span class="gi-obtained-cell gi-mono ${obtained.source === "override" ? "is-custom" : ""}" title="${escapeHtml(obtainedTitle)}">${escapeHtml(obtainedFmt)}</span>`
                           : `<span class="gi-muted-dash">—</span>`
                       }
                     </td>

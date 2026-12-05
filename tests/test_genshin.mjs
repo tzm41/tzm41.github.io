@@ -7,16 +7,20 @@ import { fileURLToPath } from "node:url";
 import {
   DEFAULT_CHARACTERS,
   applyCharacterManualEdit,
+  applyCharacterObtainedOverride,
   applyCharacterTargetConstellation,
+  computeCharacterObtainedDatesFromWishes,
   computeCharactersFromWishes,
   deleteAccountFromMap,
   getAccountsFromMap,
   getCharacterEntryStats,
   getNanokaUrl,
   mergeWishPulls,
+  normalizeIsoDate,
   parsePaimonExportJson,
   parsePclocalText,
   recalculateBannerData,
+  resolveCharacterObtainedInfo,
   resolveItemIdByName,
   serializePaimonExportJson,
   summarizeAchievements,
@@ -28,6 +32,7 @@ import {
   buildBirthdayCalendar,
   compareBirthdays,
   formatBirthday,
+  formatObtainedDate,
   parseBirthday,
   toggleSmartFilterGroup,
 } from "../genshin/characters.js";
@@ -458,5 +463,107 @@ describe("Characters & Constellation tracking (Paimon.moe 1:1 schema)", () => {
     assert.deepEqual(group, { pyro: true, hydro: false, cryo: false });
     toggleSmartFilterGroup(group, "pyro");
     assert.deepEqual(group, { pyro: true, hydro: true, cryo: true });
+  });
+
+  it("derives obtained-on dates from earliest wish pulls, excludes uncalculable starters/manual-only chars, and supports user overrides", () => {
+    assert.equal(normalizeIsoDate("2023-11-08 14:32:10"), "2023-11-08");
+    assert.equal(normalizeIsoDate("2024-02-29"), "2024-02-29");
+    assert.equal(normalizeIsoDate("2023-02-29"), null);
+    assert.equal(normalizeIsoDate("not-a-date"), null);
+    assert.equal(formatObtainedDate("2023-11-08"), "Nov 8, 2023");
+
+    const bannersList = [
+      {
+        pulls: [
+          { type: "character", id: "furina", time: "2024-06-25 18:10:00" },
+          { type: "character", id: "furina", time: "2023-11-08 09:05:12" },
+          { type: "weapon", id: "favonius_sword", time: "2021-01-01 00:00:00" },
+        ],
+      },
+      {
+        pulls: [
+          { type: "character", id: "amber", time: "2022-03-15 11:00:00" },
+          { type: "character", id: "keqing", time: "2022-01-02 20:00:00" },
+          { type: "character", id: "bad_time_char", time: "invalid" },
+        ],
+      },
+    ];
+
+    const wishDates = computeCharacterObtainedDatesFromWishes(bannersList);
+    assert.equal(wishDates.furina, "2023-11-08");
+    assert.equal(wishDates.keqing, "2022-01-02");
+    assert.equal(wishDates.amber, "2022-03-15");
+    assert.equal(wishDates.favonius_sword, undefined);
+    assert.equal(wishDates.bad_time_char, undefined);
+
+    const charMap = computeCharactersFromWishes(null, bannersList);
+    charMap.aloy = { default: 0, wish: 0, manual: 1 };
+
+    // Wish-pulled non-starter -> calculated from wish records
+    assert.deepEqual(resolveCharacterObtainedInfo("furina", charMap.furina, wishDates, {}), {
+      date: "2023-11-08",
+      source: "wish",
+      wishDate: "2023-11-08",
+      overrideDate: null,
+    });
+
+    // Starter (default > 0) -> cannot be calculated from wish records even if pulled later on Standard
+    assert.deepEqual(resolveCharacterObtainedInfo("amber", charMap.amber, wishDates, {}), {
+      date: null,
+      source: "none",
+      wishDate: null,
+      overrideDate: null,
+    });
+
+    // Manual-only owned character (no wish pulls) -> cannot be calculated
+    assert.deepEqual(resolveCharacterObtainedInfo("aloy", charMap.aloy, wishDates, {}), {
+      date: null,
+      source: "none",
+      wishDate: null,
+      overrideDate: null,
+    });
+
+    // Unowned character -> none
+    assert.deepEqual(resolveCharacterObtainedInfo("nahida", undefined, wishDates, {}), {
+      date: null,
+      source: "none",
+      wishDate: null,
+      overrideDate: null,
+    });
+
+    // User overrides work for both wish-derived and starter/manual-only characters
+    let overrides = applyCharacterObtainedOverride({}, "furina", "2023-11-07");
+    overrides = applyCharacterObtainedOverride(overrides, "amber", "2020-09-28");
+    assert.deepEqual(resolveCharacterObtainedInfo("furina", charMap.furina, wishDates, overrides), {
+      date: "2023-11-07",
+      source: "override",
+      wishDate: "2023-11-08",
+      overrideDate: "2023-11-07",
+    });
+    assert.deepEqual(resolveCharacterObtainedInfo("amber", charMap.amber, wishDates, overrides), {
+      date: "2020-09-28",
+      source: "override",
+      wishDate: null,
+      overrideDate: "2020-09-28",
+    });
+
+    // Clearing override restores wish date for furina and clears amber back to none
+    overrides = applyCharacterObtainedOverride(overrides, "furina", null);
+    overrides = applyCharacterObtainedOverride(overrides, "amber", "");
+    assert.deepEqual(overrides, {});
+    assert.equal(resolveCharacterObtainedInfo("furina", charMap.furina, wishDates, overrides).source, "wish");
+    assert.equal(resolveCharacterObtainedInfo("amber", charMap.amber, wishDates, overrides).date, null);
+
+    // Secondary account deletion removes account2-character-obtained
+    const deleted = deleteAccountFromMap(
+      {
+        accounts: "account2",
+        "character-obtained": { amber: "2020-09-28" },
+        "account2-character-obtained": { amber: "2021-01-01" },
+      },
+      "account2"
+    );
+    assert.deepEqual(deleted["character-obtained"], { amber: "2020-09-28" });
+    assert.equal(deleted["account2-character-obtained"], undefined);
   });
 });
