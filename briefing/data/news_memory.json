@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T15:09:30Z",
+  "updated_at": "2026-12-05T01:08:40Z",
   "window_days": 7,
   "editions": [
     "2026-12-04",
@@ -31,6 +31,47 @@
         "opposition",
         "returns",
         "venezuelan"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-uk-and-france-condemn-moscow-over-purported-andy-burnham-emmanuel-m-8023eb",
+      "headline": "UK and France Condemn Moscow Over Purported *Andy Burnham*–*Emmanuel Macron* Call",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ck987p066nllo"
+      ],
+      "tokens": [
+        "andy",
+        "burnham",
+        "call",
+        "condemn",
+        "emmanuel",
+        "france",
+        "macron",
+        "moscow",
+        "purported"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-u-s-f-16-fighter-jet-goes-down-near-strait-of-hormuz-pilot-rescued-229472",
+      "headline": "U.S. F-16 Fighter Jet Goes Down Near Strait of Hormuz; Pilot Rescued by Drone Boat",
+      "urls": [
+        "https://thehill.com/policy/defense/6260770-us-f16-pilot-rescued-hormuz"
+      ],
+      "tokens": [
+        "boat",
+        "down",
+        "drone",
+        "fighter",
+        "goes",
+        "hormuz",
+        "near",
+        "pilot",
+        "rescued",
+        "strait"
       ]
     },
     {
@@ -99,6 +140,27 @@
     {
       "date": "2026-12-04",
       "section": "top_news",
+      "id": "story-openai-urges-staff-to-prepare-for-public-company-discipline-ahead-o-60f6ae",
+      "headline": "OpenAI Urges Staff to Prepare for Public-Company Discipline Ahead of Expected IPO",
+      "urls": [
+        "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html",
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOXpuV0lKaThFQlVfZnhQZ255LXB2NlJMVm1OdnRiUzBtc2R5Z3FYOVoyeFd5MTdIYXZLeGRxSE4wSGl6UzdaSlR6a3NMbW5obHlKQUVvbmo1c1VJUFc3c1NsOUV2RGJjOVNWVkRaeGJuOG0xNzNaamFTYUpLVUlkOUVIejRzenc2bTNSNEVVWDlHU09KYmNQd2dDMS1xcV9yWDdIdlA5Zk95b3E5TFJvand4ei1FZ9IBuwFBVV95cUxQVHJNTHVVN09DYnVnY2hnMm0zWllpWFVjb1dfLXE3R1Z5YWFNbTVjTTE1Y0xXajRjd0VBQU1oVFQzSkVwa3pmTUdYdmZwSHl2UVNIT2taWXpDcXdGNnhwbFZkejA5em8tTzdGYzlhMWVBNGhGWFB3OUs3a2FIaHhQdXBVQWJWTUVIVlBhOS1xdFM4cWU1TWI1WC0xeTJRQUlfYUk0NERSNElBa3NLUGtkbVlQMHo5WGIyT3BB"
+      ],
+      "tokens": [
+        "ahead",
+        "company",
+        "discipline",
+        "expected",
+        "openai",
+        "prepare",
+        "public",
+        "staff",
+        "urges"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
       "id": "story-global-billionaire-ranks-top-3-000-as-combined-wealth-nears-20-tril-82a2cc",
       "headline": "Global Billionaire Ranks Top 3,000 as Combined Wealth Nears $20 Trillion",
       "urls": [
@@ -131,6 +193,28 @@
         "specimens",
         "spillover",
         "viral"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "section": "top_news",
+      "id": "story-former-trump-adviser-john-bolton-sentenced-to-six-months-in-prison-17bcd3",
+      "headline": "Former Trump Adviser *John Bolton* Sentenced to Six Months in Prison Over Classified Records",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o",
+        "https://www.npr.org/2026/12/04/nx-s1-6065515/john-bolton-sentenced-prison-classified-material"
+      ],
+      "tokens": [
+        "adviser",
+        "bolton",
+        "classified",
+        "former",
+        "john",
+        "months",
+        "prison",
+        "records",
+        "sentenced",
+        "trump"
       ]
     },
     {

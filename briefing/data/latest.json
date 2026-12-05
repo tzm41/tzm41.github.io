@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "archive_ttl_days": 30,
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T15:01:14Z",
+  "generated_at": "2026-12-05T01:08:40Z",
   "synthesis_mode": "gemini",
   "source_health": {
     "news": "ok",
@@ -20,12 +20,14 @@
           {
             "text": "Senators **moved to subpoena Nvidia's board** and Commerce Secretary *Howard Lutnick* following *Jensen Huang*'s testimony on AI chip flows to China, as President *Donald Trump* **defended *Huang* and called the *Lutnick* subpoena \"insulting\"**.",
             "category": "Tech",
-            "sentiment": "negative"
+            "sentiment": "negative",
+            "card_ids": []
           },
           {
             "text": "DoorDash disclosed a November **data breach exposing user contact and delivery addresses** after attackers probed its systems with **automated AI tools**.",
             "category": "Tech",
-            "sentiment": "negative"
+            "sentiment": "negative",
+            "card_ids": []
           }
         ],
         "category": "Tech",
@@ -37,17 +39,20 @@
           {
             "text": "The **Nasdaq tumbled 2.06% to 24,261.50** and the **S&P 500 fell 0.99% to 7,332.60** as **Nvidia dropped 7.72% to $138.95**, while **VIX jumped 8.88% to 20.10**.",
             "category": "Economy",
-            "sentiment": "negative"
+            "sentiment": "negative",
+            "card_ids": []
           },
           {
             "text": "U.S. nonfarm payrolls **unexpectedly contracted by 6,000 jobs in November**, even as unemployment **edged down from 4.1% to 4.0%**.",
             "category": "Economy",
-            "sentiment": "slightly_negative"
+            "sentiment": "slightly_negative",
+            "card_ids": []
           },
           {
             "text": "UBS reported that **global billionaires topped 3,000**, with combined wealth approaching **$20 trillion**.",
             "category": "Economy",
-            "sentiment": "neutral"
+            "sentiment": "neutral",
+            "card_ids": []
           }
         ],
         "category": "Economy",
@@ -59,17 +64,20 @@
           {
             "text": "An explosives incident at **Russia's Sarov nuclear research center killed five staff**, with no radiation threat reported.",
             "category": "World",
-            "sentiment": "very_negative"
+            "sentiment": "very_negative",
+            "card_ids": []
           },
           {
             "text": "Escalating **Strait of Hormuz mine attacks** and a **grenade blast injuring Lebanese soldiers amid Hezbollah protests in Beirut** deepened Gulf and Middle East tensions.",
             "category": "World",
-            "sentiment": "very_negative"
+            "sentiment": "very_negative",
+            "card_ids": []
           },
           {
             "text": "Venezuelan opposition leader *Edmundo González* **returned to Venezuela** after more than two years of exile in Spain.",
             "category": "World",
-            "sentiment": "slightly_positive"
+            "sentiment": "slightly_positive",
+            "card_ids": []
           }
         ],
         "category": "World",
@@ -81,22 +89,26 @@
           {
             "text": "President *Donald Trump* **offered noncommittal remarks on the *Jeffrey Epstein* transparency bill** passed by Congress.",
             "category": "Policy",
-            "sentiment": "neutral"
+            "sentiment": "neutral",
+            "card_ids": []
           },
           {
             "text": "U.S. District Judge *Anthony Trenga* **ordered ICE to release** detained Princeton doctoral student *Eva Yi Xie*.",
             "category": "Policy",
-            "sentiment": "slightly_positive"
+            "sentiment": "slightly_positive",
+            "card_ids": []
           },
           {
             "text": "A recount confirmed Democrat *Jake Johnson* defeated Republican incumbent *Brad Finstad* in Minnesota's 1st District, **securing Democrats' 260th House seat**.",
             "category": "Policy",
-            "sentiment": "neutral"
+            "sentiment": "neutral",
+            "card_ids": []
           },
           {
             "text": "Former national security adviser *John Bolton* **faced federal sentencing**.",
             "category": "Policy",
-            "sentiment": "neutral"
+            "sentiment": "neutral",
+            "card_ids": []
           }
         ],
         "category": "Policy",
@@ -104,8 +116,254 @@
       }
     ]
   },
-  "afternoon_brief": null,
+  "afternoon_brief": {
+    "generated_at": "2026-12-05T01:08:40Z",
+    "bullets": [
+      {
+        "text": "OpenAI President *Greg Brockman* **urged employees to embrace public-company discipline** ahead of a potential IPO, while a **reported missed internal revenue target** added to broader AI investor caution.",
+        "points": [
+          {
+            "text": "OpenAI President *Greg Brockman* **told staff to prepare for public-company scrutiny** and prioritize products customers will pay for ahead of an expected 2027 IPO.",
+            "category": "Tech",
+            "sentiment": "neutral",
+            "card_ids": []
+          },
+          {
+            "text": "A **reported missed internal revenue target at OpenAI** weighed on AI market sentiment ahead of Friday's selloff.",
+            "category": "Tech",
+            "sentiment": "slightly_negative",
+            "card_ids": []
+          }
+        ],
+        "category": "Tech",
+        "sentiment": "slightly_negative"
+      },
+      {
+        "text": "U.S. equities closed **sharply lower on tech selling** with the S&P 500 down 1.47%, the Nasdaq off 2.37%, and VIX up 17.39% to 21.67, **Nvidia extended losses to -11.25% after hours**, and **Bitcoin plunged 16.49% to $44,058.52** alongside higher Gold and lower WTI Crude.",
+        "points": [
+          {
+            "text": "U.S. stocks closed sharply lower (**S&P 500 -1.47% to 7,297.07**, **Nasdaq -2.37% to 24,186.78**, **Dow -0.77% to 50,760.79**) as **VIX jumped 17.39% to 21.67** and **Technology fell 3.78%**.",
+            "category": "Economy",
+            "sentiment": "negative",
+            "card_ids": []
+          },
+          {
+            "text": "**Nvidia closed down 7.93% at $138.63** and **slid 11.25% to $133.63 in extended trading**, alongside after-hours declines in **Tesla (-4.58%)** and **Microsoft (-4.41%)**.",
+            "category": "Economy",
+            "sentiment": "negative",
+            "card_ids": []
+          },
+          {
+            "text": "**Bitcoin tumbled 16.49% to $44,058.52**, while safe-haven **Gold climbed 1.30% to $3,820.10** and **WTI Crude dropped 1.53% to $83.07**.",
+            "category": "Economy",
+            "sentiment": "negative",
+            "card_ids": []
+          }
+        ],
+        "category": "Economy",
+        "sentiment": "negative"
+      },
+      {
+        "text": "A **U.S. F-16 fighter jet went down near the Strait of Hormuz** before a drone boat rescued the pilot, the UK and France condemned **Moscow's claim of a leaked *Andy Burnham*–*Emmanuel Macron* call** as fake, and **planes dropped pro-democracy leaflets over Havana**.",
+        "points": [
+          {
+            "text": "A **U.S. F-16 fighter jet crashed near the Strait of Hormuz**, with the pilot **safely rescued from the water by a U.S. drone boat**.",
+            "category": "World",
+            "sentiment": "slightly_negative",
+            "card_ids": []
+          },
+          {
+            "text": "Britain and France condemned Russia after Moscow summoned their envoys over a **fabricated transcript of a call** between British Prime Minister *Andy Burnham* and French President *Emmanuel Macron*.",
+            "category": "World",
+            "sentiment": "negative",
+            "card_ids": []
+          },
+          {
+            "text": "Two small planes **dropped leaflets calling for free elections over Havana**, prompting Cuban President *Miguel Díaz-Canel* to denounce an airspace violation while Washington denied involvement.",
+            "category": "World",
+            "sentiment": "slightly_negative",
+            "card_ids": []
+          }
+        ],
+        "category": "World",
+        "sentiment": "negative"
+      },
+      {
+        "text": "Former Trump adviser *John Bolton* was **sentenced to six months in prison** for mishandling classified records, a federal judge **allowed the Kennedy Center's main building to close for renovations**, and the Supreme Court **cleared Fort Hood shooter *Nidal Hasan*'s execution** to proceed.",
+        "points": [
+          {
+            "text": "Former national security adviser *John Bolton* was **sentenced to six months in prison** by U.S. District Judge *Theodore Chuang* for unlawfully sharing classified diary records.",
+            "category": "Policy",
+            "sentiment": "negative",
+            "card_ids": []
+          },
+          {
+            "text": "U.S. District Judge *Christopher Cooper* **allowed the Kennedy Center's main facility to close for renovations**, noting finances worsened after *Donald Trump* reshaped its board.",
+            "category": "Policy",
+            "sentiment": "neutral",
+            "card_ids": []
+          },
+          {
+            "text": "The U.S. Supreme Court **denied an emergency stay for Fort Hood shooter *Nidal Hasan***, allowing his execution to move forward.",
+            "category": "Policy",
+            "sentiment": "neutral",
+            "card_ids": []
+          }
+        ],
+        "category": "Policy",
+        "sentiment": "neutral"
+      }
+    ]
+  },
   "top_news": [
+    {
+      "id": "story-openai-urges-staff-to-prepare-for-public-company-discipline-ahead-o-60f6ae",
+      "category": "Tech",
+      "headline": "OpenAI Urges Staff to Prepare for Public-Company Discipline Ahead of Expected IPO",
+      "summary": "OpenAI President *Greg Brockman* sent a staff memo warning employees to **brace for heightened public-company scrutiny** and focus on model capabilities that **\"help people do work they'd pay for.\"** The internal directive comes as the company prepares for a **potentially massive IPO next year**, following rival Anthropic's record November public debut.",
+      "why_it_matters": "Preparing staff for Wall Street quarterly discipline underscores **growing investor pressure on frontier AI labs to prove durable enterprise revenue**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "CNBC Top News",
+          "url": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html"
+        },
+        {
+          "name": "Google News AI",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPOXpuV0lKaThFQlVfZnhQZ255LXB2NlJMVm1OdnRiUzBtc2R5Z3FYOVoyeFd5MTdIYXZLeGRxSE4wSGl6UzdaSlR6a3NMbW5obHlKQUVvbmo1c1VJUFc3c1NsOUV2RGJjOVNWVkRaeGJuOG0xNzNaamFTYUpLVUlkOUVIejRzenc2bTNSNEVVWDlHU09KYmNQd2dDMS1xcV9yWDdIdlA5Zk95b3E5TFJvand4ei1FZ9IBuwFBVV95cUxQVHJNTHVVN09DYnVnY2hnMm0zWllpWFVjb1dfLXE3R1Z5YWFNbTVjTTE1Y0xXajRjd0VBQU1oVFQzSkVwa3pmTUdYdmZwSHl2UVNIT2taWXpDcXdGNnhwbFZkejA5em8tTzdGYzlhMWVBNGhGWFB3OUs3a2FIaHhQdXBVQWJWTUVIVlBhOS1xdFM4cWU1TWI1WC0xeTJRQUlfYUk0NERSNElBa3NLUGtkbVlQMHo5WGIyT3BB?oc=5"
+        }
+      ],
+      "sentiment": "neutral",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "Greg Brockman",
+          "type": "person",
+          "canonical_name": "Greg Brockman",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "Greg Brockman"
+        }
+      ]
+    },
+    {
+      "id": "story-u-s-f-16-fighter-jet-goes-down-near-strait-of-hormuz-pilot-rescued-229472",
+      "category": "World",
+      "headline": "U.S. F-16 Fighter Jet Goes Down Near Strait of Hormuz; Pilot Rescued by Drone Boat",
+      "summary": "A U.S. military F-16 fighter jet **went down near the Strait of Hormuz on Friday**, with the pilot **safely rescued from the water by a U.S. Saronic Corsair unmanned surface vessel**. President *Donald Trump* told reporters the pilot was in \"great shape,\" while the cause of the incident remains unclear.",
+      "why_it_matters": "Any U.S. military aviation loss near the Strait of Hormuz highlights **operational risks amid heightened Gulf hostilities and naval blockades**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/policy/defense/6260770-us-f16-pilot-rescued-hormuz/"
+        }
+      ],
+      "sentiment": "slightly_negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "Donald Trump",
+          "type": "person",
+          "canonical_name": "Donald Trump",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "Donald Trump"
+        }
+      ]
+    },
+    {
+      "id": "story-uk-and-france-condemn-moscow-over-purported-andy-burnham-emmanuel-m-8023eb",
+      "category": "World",
+      "headline": "UK and France Condemn Moscow Over Purported *Andy Burnham*–*Emmanuel Macron* Call",
+      "summary": "Britain and France jointly condemned Russia as **hitting \"a new low\"** after Moscow summoned UK ambassador *Nigel Casey* and France's envoy over a **fabricated transcript of a call** between British Prime Minister *Andy Burnham* and French President *Emmanuel Macron*. Both governments rejected the alleged 2029 Ukraine war plot as **\"a crude attempt at disinformation\"** meant to distract from peace talks.",
+      "why_it_matters": "Diplomatic summonses built around forged leader transcripts signal **intensifying Kremlin information warfare targeting European unity over Ukraine**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "Andy Burnham",
+          "type": "person",
+          "canonical_name": "Andy Burnham",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "Andy Burnham"
+        },
+        {
+          "mention": "Emmanuel Macron",
+          "type": "person",
+          "canonical_name": "Emmanuel Macron",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "Emmanuel Macron"
+        },
+        {
+          "mention": "Nigel Casey",
+          "type": "person",
+          "canonical_name": "Nigel Casey",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "Nigel Casey"
+        }
+      ]
+    },
+    {
+      "id": "story-former-trump-adviser-john-bolton-sentenced-to-six-months-in-prison-17bcd3",
+      "category": "Policy",
+      "headline": "Former Trump Adviser *John Bolton* Sentenced to Six Months in Prison Over Classified Records",
+      "summary": "U.S. District Judge *Theodore Chuang* **sentenced former national security adviser *John Bolton* to six months in prison** after he pleaded guilty in June to unlawfully retaining classified defense information. Prosecutors had sought a five-year sentence for *Bolton*, 78, who sent **top-secret White House diary entries to family members using personal accounts**.",
+      "why_it_matters": "The custodial sentence for a former cabinet-level national security official sets a **strict precedent for handling classified records outside government channels**.",
+      "reader_text": "",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "NPR News",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6065515/john-bolton-sentenced-prison-classified-material"
+        }
+      ],
+      "sentiment": "negative",
+      "continued_from_prior": false,
+      "is_afternoon": true,
+      "entities": [
+        {
+          "mention": "John Bolton",
+          "type": "person",
+          "canonical_name": "John Bolton",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "John Bolton"
+        },
+        {
+          "mention": "Bolton",
+          "type": "person",
+          "canonical_name": "John Bolton",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "John Bolton"
+        },
+        {
+          "mention": "Theodore Chuang",
+          "type": "person",
+          "canonical_name": "Theodore D. Chuang",
+          "domain": "",
+          "country_code": "",
+          "wiki_title": "Theodore D. Chuang"
+        }
+      ]
+    },
     {
       "id": "story-doordash-discloses-data-breach-after-automated-ai-cyberattack-https-50405c",
       "category": "Tech",
@@ -308,7 +566,7 @@
     }
   ],
   "markets": {
-    "narrative": "U.S. equities opened with sharp tech selling as **the Nasdaq dropped 2.06% to 24,261.50** and **the S&P 500 slipped 0.99% to 7,332.60**, weighed down by a **7.72% plunge in Nvidia ($138.95)** after Senate subpoenas and an unexpected **6,000-job November payroll contraction**. Value and defensive rotation lifted the **Dow (+0.09% to 51,201.00)** and **Russell 2000 (+0.34% to 2,788.10)** alongside **Health Care (+1.50%)** and **Materials (+0.94%)**, even as **Technology slumped 3.27%** and **VIX climbed 8.88% to 20.10**. Elsewhere, **10-year Treasury yields eased 1.18% to 5.02%**, **WTI Crude fell 2.50% to $82.25**, **Gold edged down 0.42% to $3,755.00**, and **Bitcoin slid 2.57% to $51,405.91**, keeping CNN's Fear & Greed Index in **Fear at 43.0**.",
+    "narrative": "U.S. equities closed sharply lower Friday as AI sustainability jitters and weak November payrolls drove the **Nasdaq down 2.37% to 24,186.78** and the **S&P 500 down 1.47% to 7,297.07**, alongside declines in the **Dow (-0.77% to 50,760.79)** and **Russell 2000 (-0.21% to 2,772.90)**. **Technology (-3.78%)** led losses while **Nvidia (-7.93% regular close to $138.63)** sank **11.25% to $133.63 in extended trading**, dragging **Tesla (-4.58%)**, **Microsoft (-4.41%)**, **Alphabet (-3.37%)**, and **Amazon (-2.62%)** lower as defensive **Health Care (+1.56%)**, **Real Estate (+1.07%)**, and **Cons. Staples (+1.00%)** outperformed. Volatility surged with the **VIX jumping 17.39% to 21.67** and **Bitcoin plunging 16.49% to $44,058.52**, while safe-haven **Gold climbed 1.30% to $3,820.10**, **WTI Crude fell 1.53% to $83.07**, **10-year Treasury yields held down 1.18% at 5.02%**, and CNN's Fear & Greed Index slipped to **39.8 (Fear)**.",
     "regime_tag": "Risk-Off",
     "watchlist": [
       {
@@ -6109,6 +6367,78 @@
       "domain": "doordash.com",
       "country_code": "",
       "wiki_title": "DoorDash"
+    },
+    {
+      "mention": "Greg Brockman",
+      "type": "person",
+      "canonical_name": "Greg Brockman",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Greg Brockman"
+    },
+    {
+      "mention": "Andy Burnham",
+      "type": "person",
+      "canonical_name": "Andy Burnham",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Andy Burnham"
+    },
+    {
+      "mention": "Emmanuel Macron",
+      "type": "person",
+      "canonical_name": "Emmanuel Macron",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Emmanuel Macron"
+    },
+    {
+      "mention": "Nigel Casey",
+      "type": "person",
+      "canonical_name": "Nigel Casey",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Nigel Casey"
+    },
+    {
+      "mention": "Miguel Díaz-Canel",
+      "type": "person",
+      "canonical_name": "Miguel Díaz-Canel",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Miguel Díaz-Canel"
+    },
+    {
+      "mention": "Theodore Chuang",
+      "type": "person",
+      "canonical_name": "Theodore D. Chuang",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Theodore D. Chuang"
+    },
+    {
+      "mention": "Christopher Cooper",
+      "type": "person",
+      "canonical_name": "Christopher R. Cooper",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Christopher R. Cooper"
+    },
+    {
+      "mention": "Nidal Hasan",
+      "type": "person",
+      "canonical_name": "Nidal Hasan",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "Nidal Hasan"
+    },
+    {
+      "mention": "Bolton",
+      "type": "person",
+      "canonical_name": "John Bolton",
+      "domain": "",
+      "country_code": "",
+      "wiki_title": "John Bolton"
     }
   ]
 }
