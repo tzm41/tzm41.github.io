@@ -14,6 +14,7 @@ import {
   BANNER_LIST,
   SERVER_BY_VALUE,
   formatGameTimeNow,
+  getNanokaUrl,
   lookupCatalogItem,
   mergeWishPulls,
   parseGameTimeMs,
@@ -327,12 +328,18 @@ export function createWishController({ container, store, getCatalog, getBanners,
                     : pull.rate === 2
                     ? `<span class="gi-dot is-guar" title="Guaranteed"></span>`
                     : "";
-                return `<span class="gi-pull-chip ${tone}" title="${escapeHtml(name)} · Pity ${pity} · ${escapeHtml(pull.time || "")}">
+                const nanokaUrl = getNanokaUrl(pull.type, item);
+                const chipInner = `
                   ${getItemIconHtml(pull, catalog, locale, 24)}
                   <span class="gi-pull-chip-name">${escapeHtml(name)}</span>
                   <span class="gi-pull-chip-pity">${pity}</span>
                   ${rateDot}
-                </span>`;
+                `;
+                const chipTitle = `${name} · Pity ${pity}${pull.time ? ` · ${pull.time}` : ""}${nanokaUrl ? " · Open on gi.nanoka.cc" : ""}`;
+                if (nanokaUrl) {
+                  return `<a href="${escapeHtml(nanokaUrl)}" target="_blank" rel="noopener noreferrer" class="gi-pull-chip ${tone} is-link" title="${escapeHtml(chipTitle)}">${chipInner}</a>`;
+                }
+                return `<span class="gi-pull-chip ${tone}" title="${escapeHtml(chipTitle)}">${chipInner}</span>`;
               })
               .join("")}
             ${fiveStars.length > 10 ? `<span class="gi-more-chip">+${fiveStars.length - 10} more</span>` : ""}
@@ -458,14 +465,18 @@ export function createWishController({ container, store, getCatalog, getBanners,
                   </thead>
                   <tbody>
                     ${shown
-                      .map(
-                        ({ idx, rollNum, pull, rarity, name }) => `
+                      .map(({ idx, rollNum, pull, item, rarity, name }) => {
+                        const nanokaUrl = getNanokaUrl(pull.type, item);
+                        const nameHtml = nanokaUrl
+                          ? `<a href="${escapeHtml(nanokaUrl)}" target="_blank" rel="noopener noreferrer" class="gi-item-link" title="Open ${escapeHtml(name)} on gi.nanoka.cc">${escapeHtml(name)}</a>`
+                          : `<span>${escapeHtml(name)}</span>`;
+                        return `
                       <tr class="is-row-r${rarity}">
                         <td class="gi-mono">${rollNum}</td>
                         <td>
                           <div class="gi-table-item">
                             ${getItemIconHtml(pull, catalog, locale, 28)}
-                            <span>${escapeHtml(name)}</span>
+                            ${nameHtml}
                             ${pull.manualInput ? `<span class="gi-tiny-tag">Manual</span>` : ""}
                           </div>
                         </td>
@@ -480,8 +491,8 @@ export function createWishController({ container, store, getCatalog, getBanners,
                         <td class="gi-row-actions">
                           <button type="button" class="gi-icon-del" title="Remove pull" aria-label="Remove ${escapeHtml(name)}" data-wish-action="delete-pull" data-banner="${cfg.id}" data-index="${idx}">&times;</button>
                         </td>
-                      </tr>`
-                      )
+                      </tr>`;
+                      })
                       .join("")}
                   </tbody>
                 </table>

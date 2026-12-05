@@ -16,6 +16,7 @@ import { getItemDisplayName } from "./i18n.js";
 import {
   DEFAULT_CHARACTERS,
   getCharacterEntryStats,
+  getNanokaUrl,
   summarizeCharacters,
 } from "./store.js";
 
@@ -301,6 +302,8 @@ export function createCharactersController({ container, store, getCatalog, openM
         { val: 6, label: "C6" },
       ];
 
+      const nanokaUrl = getNanokaUrl("character", char);
+
       return `
         <div class="gi-char-modal-hero">
           <div class="gi-char-modal-portrait is-r${rarity}">
@@ -316,6 +319,11 @@ export function createCharactersController({ container, store, getCatalog, openM
               <span class="gi-char-modal-badge ${st.owned ? (st.constellation >= 6 ? "is-c6" : "is-owned") : ""}">
                 ${st.owned ? `C${st.constellation}` : "Not Owned"}
               </span>
+              ${
+                nanokaUrl
+                  ? `<a href="${escapeHtml(nanokaUrl)}" target="_blank" rel="noopener noreferrer" class="gi-nanoka-link" title="Open ${escapeHtml(displayName)} on gi.nanoka.cc">Nanoka &#8599;</a>`
+                  : ""
+              }
             </div>
             ${altName ? `<div class="gi-char-modal-alt">${escapeHtml(altName)}</div>` : ""}
             <div class="gi-char-modal-tags">

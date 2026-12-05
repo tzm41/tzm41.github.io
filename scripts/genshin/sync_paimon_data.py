@@ -92,6 +92,18 @@ CHARACTER_ICON_FALLBACKS: dict[str, str] = {
     "traveler_cryo": "traveler",
 }
 
+NANOKA_MANIFEST_URL = "https://static.nanoka.cc/manifest.json"
+NANOKA_GI_BASE_URL = "https://static.nanoka.cc/gi"
+AETHER_TRAVELER_NANOKA_IDS: dict[str, str] = {
+    "traveler_pyro": "10000005-2",
+    "traveler_hydro": "10000005-3",
+    "traveler_anemo": "10000005-4",
+    "traveler_cryo": "10000005-5",
+    "traveler_geo": "10000005-6",
+    "traveler_electro": "10000005-7",
+    "traveler_dendro": "10000005-8",
+}
+
 IMPORT_RE = re.compile(r"""(from\s+['"])(\./[^'"]+)(['"])""")
 
 
@@ -412,6 +424,113 @@ def _count_achievements(achievements: dict) -> tuple[int, int]:
     return total, primos
 
 
+def _load_existing_nanoka_ids() -> tuple[dict[str, str], dict[str, str]]:
+    """Read previously cached nanokaId mappings from genshin/data/catalog.json as offline fallback."""
+    cat_path = OUT_DATA_DIR / "catalog.json"
+    if not cat_path.is_file():
+        return {}, {}
+    try:
+        existing = json.loads(cat_path.read_text(encoding="utf-8"))
+        c_ids = {
+            cid: str(entry["nanokaId"])
+            for cid, entry in (existing.get("characters") or {}).items()
+            if isinstance(entry, dict) and entry.get("nanokaId")
+        }
+        w_ids = {
+            wid: str(entry["nanokaId"])
+            for wid, entry in (existing.get("weapons") or {}).items()
+            if isinstance(entry, dict) and entry.get("nanokaId")
+        }
+        return c_ids, w_ids
+    except Exception:
+        return {}, {}
+
+
+def _curl_json(url: str) -> dict:
+    res = _run(["curl", "-fsSL", "--max-time", "15", url], capture=True)
+    return json.loads(res.stdout)
+
+
+def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False) -> dict[str, int]:
+    """Attach gi.nanoka.cc numeric IDs (`nanokaId`) to characters and weapons.
+
+    Uses https://static.nanoka.cc/manifest.json -> gi/<live>/{character,weapon}.json,
+    maps Traveler variants to Aether (10000005-*), and falls back to cached IDs when
+    --no-fetch is passed or static.nanoka.cc is temporarily unreachable.
+    """
+    cached_chars, cached_weapons = _load_existing_nanoka_ids()
+    char_by_en: dict[str, str] = {}
+    char_by_zh: dict[str, str] = {}
+    weap_by_en: dict[str, str] = {}
+    weap_by_zh: dict[str, str] = {}
+
+    if not no_fetch:
+        try:
+            manifest = _curl_json(NANOKA_MANIFEST_URL)
+            gi_meta = manifest.get("gi") or {}
+            ver = str(gi_meta.get("live") or gi_meta.get("latest") or "").strip()
+            if ver:
+                n_chars = _curl_json(f"{NANOKA_GI_BASE_URL}/{ver}/character.json")
+                for nid, meta in n_chars.items():
+                    if not isinstance(meta, dict):
+                        continue
+                    nid_str = str(nid)
+                    if nid_str.startswith("10000005-") or nid_str.startswith("10000007-"):
+                        continue
+                    en = str(meta.get("en") or "").strip().lower()
+                    zh = str(meta.get("zh") or "").strip()
+                    if en and en not in char_by_en:
+                        char_by_en[en] = nid_str
+                    if zh and zh not in char_by_zh:
+                        char_by_zh[zh] = nid_str
+
+                n_weaps = _curl_json(f"{NANOKA_GI_BASE_URL}/{ver}/weapon.json")
+                for nid, meta in n_weaps.items():
+                    if not isinstance(meta, dict):
+                        continue
+                    nid_str = str(nid)
+                    en = str(meta.get("en") or "").strip().lower()
+                    zh = str(meta.get("zh") or "").strip()
+                    if en and en not in weap_by_en:
+                        weap_by_en[en] = nid_str
+                    if zh and zh not in weap_by_zh:
+                        weap_by_zh[zh] = nid_str
+        except Exception as exc:
+            print(f"[warn] Nanoka ID lookup skipped ({exc}); using cached IDs.", file=sys.stderr)
+
+    char_matched = 0
+    for cid, entry in characters.items():
+        en = str(entry.get("name") or "").strip().lower()
+        zh = str(entry.get("name_zh") or "").strip()
+        nid = (
+            AETHER_TRAVELER_NANOKA_IDS.get(entry["id"])
+            or AETHER_TRAVELER_NANOKA_IDS.get(cid)
+            or char_by_en.get(en)
+            or (char_by_zh.get(zh) if zh else None)
+            or cached_chars.get(cid)
+            or cached_chars.get(entry["id"])
+        )
+        if nid:
+            entry["nanokaId"] = str(nid)
+            char_matched += 1
+
+    weap_matched = 0
+    for wid, entry in weapons.items():
+        en = str(entry.get("name") or "").strip().lower()
+        zh = str(entry.get("name_zh") or "").strip()
+        nid = (
+            weap_by_en.get(en)
+            or (weap_by_zh.get(zh) if zh else None)
+            or cached_weapons.get(wid)
+            or cached_weapons.get(entry["id"])
+        )
+        if nid:
+            entry["nanokaId"] = str(nid)
+            weap_matched += 1
+
+    return {"characters": char_matched, "weapons": weap_matched}
+
+
 def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
     commit, commit_date = ensure_upstream_cache(no_fetch=no_fetch)
     extracted = extract_upstream_js_data()
@@ -448,6 +567,8 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
         zh_name = (weapons_zh.get(entry["id"]) or weapons_zh.get(wid) or {}).get("name") or items_zh.get(entry["name"])
         if zh_name:
             entry["name_zh"] = str(zh_name)
+
+    nanoka_stats = attach_nanoka_ids(characters, weapons, no_fetch=no_fetch)
 
     banners = extracted["banners"]
     banners_dual = extracted["bannersDual"]
@@ -509,7 +630,7 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
         encoding="utf-8",
     )
 
-    return {"meta": meta, "icons": icon_stats}
+    return {"meta": meta, "icons": icon_stats, "nanoka": nanoka_stats}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -521,6 +642,7 @@ def main(argv: list[str] | None = None) -> int:
     result = sync(no_fetch=args.no_fetch, prune=not args.no_prune)
     m = result["meta"]
     ic = result["icons"]
+    nk = result["nanoka"]
     c = m["counts"]
 
     raw_kb = ic["raw_bytes"] / 1024
@@ -529,8 +651,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"Synced MadeBaruna/paimon-moe @ {m['upstream_commit']} ({m['upstream_date']})")
     print(f"Latest patch detected : {m['latest_version']}")
-    print(f"Characters            : {c['characters']} ({ic['char_icons']} webp, {ic['char_missing']} missing)")
-    print(f"Weapons               : {c['weapons']} ({ic['weapon_icons']} webp, {ic['weapon_missing']} missing)")
+    print(f"Characters            : {c['characters']} ({ic['char_icons']} webp, {nk['characters']} nanoka)")
+    print(f"Weapons               : {c['weapons']} ({ic['weapon_icons']} webp, {nk['weapons']} nanoka)")
     print(
         f"Banners               : {c['character_banners']} char, {c['weapon_banners']} weapon, "
         f"{c['chronicled_banners']} chronicled"

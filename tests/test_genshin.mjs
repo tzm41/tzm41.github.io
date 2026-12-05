@@ -12,6 +12,7 @@ import {
   deleteAccountFromMap,
   getAccountsFromMap,
   getCharacterEntryStats,
+  getNanokaUrl,
   mergeWishPulls,
   parsePaimonExportJson,
   parsePclocalText,
@@ -74,6 +75,29 @@ describe("Genshin reference datasets & compressed WebP mirror integrity", () => 
     assert.ok(catalog.characters.furina.stats?.hp > 0);
     assert.ok(catalog.characters.furina.stats?.atk > 0);
     assert.ok(catalog.characters.furina.stats?.def > 0);
+  });
+
+  it("maps every character and weapon to a valid gi.nanoka.cc ID and builds safe out-links", () => {
+    const idRe = /^[0-9]+(?:-[0-9]+)?$/;
+    for (const c of Object.values(catalog.characters)) {
+      assert.match(String(c.nanokaId || ""), idRe, `Missing/invalid nanokaId for character ${c.id}`);
+    }
+    for (const w of Object.values(catalog.weapons)) {
+      assert.match(String(w.nanokaId || ""), idRe, `Missing/invalid nanokaId for weapon ${w.id}`);
+    }
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_pyro), "https://gi.nanoka.cc/character/10000005-2");
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_hydro), "https://gi.nanoka.cc/character/10000005-3");
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_anemo), "https://gi.nanoka.cc/character/10000005-4");
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_cryo), "https://gi.nanoka.cc/character/10000005-5");
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_geo), "https://gi.nanoka.cc/character/10000005-6");
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_electro), "https://gi.nanoka.cc/character/10000005-7");
+    assert.equal(getNanokaUrl("character", catalog.characters.traveler_dendro), "https://gi.nanoka.cc/character/10000005-8");
+    assert.match(getNanokaUrl("character", catalog.characters.furina), /^https:\/\/gi\.nanoka\.cc\/character\/\d+$/);
+    assert.match(getNanokaUrl("weapon", catalog.weapons.wolfs_gravestone), /^https:\/\/gi\.nanoka\.cc\/weapon\/\d+$/);
+    assert.equal(getNanokaUrl("character", { nanokaId: "../evil" }), null);
+    assert.equal(getNanokaUrl("weapon", { nanokaId: "" }), null);
+    assert.equal(getNanokaUrl("other", { nanokaId: "10000089" }), null);
+    assert.equal(getNanokaUrl("character", null), null);
   });
 });
 

@@ -298,6 +298,19 @@ export function lookupCatalogItem(pull, catalog) {
   return null;
 }
 
+const NANOKA_ID_RE = /^[0-9]+(?:-[0-9]+)?$/;
+
+/**
+ * Build a validated external gi.nanoka.cc URL for a character or weapon catalog entry.
+ */
+export function getNanokaUrl(type, item) {
+  const id = typeof item?.nanokaId === "string" ? item.nanokaId.trim() : "";
+  if (!id || !NANOKA_ID_RE.test(id)) return null;
+  if (type === "character") return `https://gi.nanoka.cc/character/${id}`;
+  if (type === "weapon") return `https://gi.nanoka.cc/weapon/${id}`;
+  return null;
+}
+
 /**
  * Resolve item ID by exact name (case-insensitive fallback) for HoYoverse / pclocal imports.
  */
