@@ -49,27 +49,43 @@ let bannersData = {};
 const achievementsByLocale = { en: null, zh: null };
 const achievementsPromises = { en: null, zh: null };
 let activeModalBack = null;
+let activeModalCleanup = null;
 
 const store = createGenshinStore();
 
 /* ---------- Modal Helper ---------- */
 
+function runModalCleanup() {
+  if (typeof activeModalCleanup === "function") {
+    const fn = activeModalCleanup;
+    activeModalCleanup = null;
+    fn();
+  }
+}
+
 function closeModal() {
+  runModalCleanup();
   activeModalBack = null;
   els.modalBack?.classList.add("hidden");
+  els.modalBackdrop?.querySelector(".gi-modal-dialog")?.classList.remove("is-wide");
   els.modalBackdrop?.classList.add("hidden");
   if (els.modalBody) els.modalBody.innerHTML = "";
 }
 
-function openModal({ title, bodyHtml, onMount, onBack = null }) {
+function openModal({ title, bodyHtml, onMount, onBack = null, wide = false }) {
   if (!els.modalBackdrop || !els.modalTitle || !els.modalBody) return;
+  runModalCleanup();
   activeModalBack = typeof onBack === "function" ? onBack : null;
   els.modalBack?.classList.toggle("hidden", !activeModalBack);
+  els.modalBackdrop.querySelector(".gi-modal-dialog")?.classList.toggle("is-wide", Boolean(wide));
   els.modalTitle.textContent = title;
   els.modalBody.innerHTML = bodyHtml;
   els.modalBackdrop.classList.remove("hidden");
   if (typeof onMount === "function") {
-    onMount(els.modalBackdrop);
+    const cleanup = onMount(els.modalBackdrop);
+    if (typeof cleanup === "function") {
+      activeModalCleanup = cleanup;
+    }
   }
 }
 

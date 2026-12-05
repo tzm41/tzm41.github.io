@@ -1606,7 +1606,15 @@ a.gi-pull-chip.is-link:focus-visible {
   box-shadow: var(--shadow-md);
 }
 
+.gi-modal-dialog.is-wide {
+  max-width: 780px;
+}
+
 .gi-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2744,6 +2752,465 @@ a.gi-pull-chip.is-link:focus-visible {
   color: var(--accent);
 }
 
+/* ---------- Character Birthdays & Birthday Calendar Modal ---------- */
+
+.gi-bday-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.gi-bday-chip:hover,
+.gi-bday-chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.gi-bday-table-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.gi-bday-table-btn:hover,
+.gi-bday-table-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.gi-muted-dash {
+  color: var(--ink-muted);
+}
+
+.gi-bday-modal-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gi-bday-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gi-bday-nav-left,
+.gi-bday-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gi-bday-step-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.gi-bday-month-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 136px;
+  justify-content: center;
+}
+
+.gi-bday-month-heading h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gi-bday-count-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+}
+
+.gi-bday-view-seg .seg-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.gi-bday-month-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.gi-bday-month-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.gi-bday-month-pill:hover,
+.gi-bday-month-pill:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.gi-bday-month-pill.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gi-bday-month-pill.has-focus::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gi-bday-month-pill.is-today:not(.is-active) {
+  border-color: var(--border-strong);
+}
+
+.gi-bday-month-cnt {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1;
+}
+
+.gi-bday-month-pill.is-active .gi-bday-month-cnt {
+  color: var(--accent);
+}
+
+.gi-bday-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.gi-bday-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 5px 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+}
+
+.gi-bday-cell.is-empty {
+  opacity: 0.52;
+}
+
+.gi-bday-cell.is-today {
+  opacity: 1;
+  border-color: var(--border-strong);
+}
+
+.gi-bday-cell.is-today .gi-bday-day-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gi-bday-cell.has-bday {
+  cursor: pointer;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.gi-bday-cell.has-bday:hover,
+.gi-bday-cell.has-bday:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.gi-bday-cell.has-bday.is-focused {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.gi-bday-day-num {
+  align-self: flex-start;
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.gi-bday-cell-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.gi-bday-cell.is-multi .gi-bday-cell-img {
+  width: 24px;
+  height: 24px;
+}
+
+.gi-bday-cell-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.gi-bday-cell-img.is-r5 {
+  border-color: var(--gi-r5);
+  background: var(--gi-r5-soft);
+}
+
+.gi-bday-cell-img.is-r4 {
+  border-color: var(--gi-r4);
+  background: var(--gi-r4-soft);
+}
+
+.gi-bday-cell-img.is-focus-char {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.gi-bday-cell-fallback {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+}
+
+.gi-bday-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gi-bday-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.gi-bday-list-head .gi-muted-note {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.gi-bday-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gi-bday-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.gi-bday-card:hover,
+.gi-bday-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.gi-bday-card.is-focused {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.gi-bday-card.is-unowned:not(.is-focused) .gi-bday-card-avatar {
+  opacity: 0.72;
+}
+
+.gi-bday-date-pill {
+  flex-shrink: 0;
+  min-width: 50px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+
+.gi-bday-date-pill.is-today {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gi-bday-card.is-focused .gi-bday-date-pill {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.gi-bday-card-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+
+.gi-bday-card-avatar.is-r5 {
+  border-color: var(--gi-r5);
+  background: var(--gi-r5-soft);
+}
+
+.gi-bday-card-avatar.is-r4 {
+  border-color: var(--gi-r4);
+  background: var(--gi-r4-soft);
+}
+
+.gi-bday-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gi-bday-card-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gi-bday-card-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gi-bday-card-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.gi-bday-year-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gi-bday-year-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gi-bday-year-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 2px 6px 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gi-bday-year-head:hover {
+  color: var(--accent);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
@@ -2777,6 +3244,14 @@ a.gi-pull-chip.is-link:focus-visible {
   .gi-kpi-wrapper.is-expanded > .gi-kpi-collapsible {
     margin-top: 10px;
   }
+
+  .gi-bday-month-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .gi-bday-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {
@@ -2799,5 +3274,20 @@ a.gi-pull-chip.is-link:focus-visible {
   }
   .gi-char-reset-btn {
     margin-left: 0;
+  }
+  .gi-bday-grid {
+    gap: 3px;
+  }
+  .gi-bday-cell {
+    min-height: 48px;
+    padding: 4px 2px;
+  }
+  .gi-bday-cell-img {
+    width: 24px;
+    height: 24px;
+  }
+  .gi-bday-cell.is-multi .gi-bday-cell-img {
+    width: 18px;
+    height: 18px;
   }
 }

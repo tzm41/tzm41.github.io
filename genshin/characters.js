@@ -44,15 +44,96 @@ export const WEAPON_TYPE_LIST = [
 ];
 const WEAPON_LABEL_MAP = Object.fromEntries(WEAPON_TYPE_LIST.map((w) => [w.id, w.label]));
 
+export const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const MONTH_LONG = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+export const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+const CAKE_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>`;
+
+export function parseBirthday(raw) {
+  if (!Array.isArray(raw) || raw.length !== 2) return null;
+  const m = Number(raw[0]);
+  const d = Number(raw[1]);
+  if (!Number.isInteger(m) || !Number.isInteger(d) || m < 1 || m > 12 || d < 1 || d > MONTH_DAYS[m - 1]) {
+    return null;
+  }
+  return [m, d];
+}
+
+export function formatBirthday(raw, style = "short") {
+  const b = parseBirthday(raw);
+  if (!b) return "";
+  const [m, d] = b;
+  const monthName = style === "long" ? MONTH_LONG[m - 1] : MONTH_SHORT[m - 1];
+  return `${monthName} ${d}`;
+}
+
+export function compareBirthdays(a, b) {
+  const ba = parseBirthday(a);
+  const bb = parseBirthday(b);
+  if (!ba && !bb) return 0;
+  if (!ba) return 1;
+  if (!bb) return -1;
+  return ba[0] * 100 + ba[1] - (bb[0] * 100 + bb[1]);
+}
+
+export function buildBirthdayCalendar(characters) {
+  const months = MONTH_SHORT.map((shortName, idx) => ({
+    month: idx + 1,
+    shortName,
+    longName: MONTH_LONG[idx],
+    daysInMonth: MONTH_DAYS[idx],
+    entries: [],
+  }));
+  const byMonthDay = new Map();
+  let total = 0;
+
+  for (const [id, char] of Object.entries(characters || {})) {
+    if (!char || typeof char !== "object") continue;
+    const b = parseBirthday(char.birthday);
+    if (!b) continue;
+    const [month, day] = b;
+    const entry = { id, char, month, day };
+    months[month - 1].entries.push(entry);
+    const key = `${month}-${day}`;
+    if (!byMonthDay.has(key)) byMonthDay.set(key, []);
+    byMonthDay.get(key).push(entry);
+    total++;
+  }
+
+  for (const m of months) {
+    m.entries.sort((a, b) => a.day - b.day || String(a.char.name || a.id).localeCompare(String(b.char.name || b.id)));
+  }
+  for (const list of byMonthDay.values()) {
+    list.sort((a, b) => String(a.char.name || a.id).localeCompare(String(b.char.name || b.id)));
+  }
+
+  return { months, byMonthDay, total };
+}
+
 const SORT_OPTIONS = [
   { value: "element", label: "Element" },
   { value: "constellation", label: "Constellation" },
   { value: "rarity", label: "Rarity" },
   { value: "name", label: "Name" },
   { value: "weapon", label: "Weapon" },
+  { value: "birthday", label: "Birthday" },
 ];
 
-const VALID_SORT_KEYS = new Set(["element", "constellation", "rarity", "name", "weapon", "hp", "atk", "def"]);
+const VALID_SORT_KEYS = new Set(["element", "constellation", "rarity", "name", "weapon", "birthday", "hp", "atk", "def"]);
 
 function makeAllTrue(keys) {
   return Object.fromEntries(keys.map((k) => [k, true]));
@@ -156,7 +237,7 @@ export function toggleSmartFilterGroup(group, key) {
 }
 
 function defaultAscForSortKey(sortBy) {
-  if (sortBy === "element" || sortBy === "name" || sortBy === "weapon") return true;
+  if (sortBy === "element" || sortBy === "name" || sortBy === "weapon" || sortBy === "birthday") return true;
   return false; // rarity, constellation, hp, atk, def default high -> low
 }
 
@@ -237,6 +318,15 @@ export function createCharactersController({ container, store, getCatalog, openM
         case "weapon":
           cmp = (WEAPON_LABEL_MAP[a.weapon] || a.weapon).localeCompare(WEAPON_LABEL_MAP[b.weapon] || b.weapon);
           break;
+        case "birthday": {
+          const ba = parseBirthday(a.char.birthday);
+          const bb = parseBirthday(b.char.birthday);
+          if (!ba && !bb) cmp = 0;
+          else if (!ba) return 1;
+          else if (!bb) return -1;
+          else cmp = ba[0] * 100 + ba[1] - (bb[0] * 100 + bb[1]);
+          break;
+        }
         case "constellation":
           cmp = a.stats.constellation - b.stats.constellation;
           break;
@@ -263,7 +353,7 @@ export function createCharactersController({ container, store, getCatalog, openM
     return `C${stats.constellation}`;
   }
 
-  function openCharacterModal(charId) {
+  function openCharacterModal(charId, { onBack = null } = {}) {
     const catalog = getCatalog();
     const char = catalog?.characters?.[charId];
     if (!char) return;
@@ -279,6 +369,8 @@ export function createCharactersController({ container, store, getCatalog, openM
     const weaponLabel = WEAPON_LABEL_MAP[char.weapon] || char.weapon || "—";
     const rarity = Number(char.rarity) === 5 ? 5 : 4;
     const baseStats = char.stats || {};
+    const birthdayShort = formatBirthday(char.birthday, "short");
+    const birthdayLong = formatBirthday(char.birthday, "long");
 
     const renderBody = () => {
       const charMap = store.getCharactersMap();
@@ -336,6 +428,11 @@ export function createCharactersController({ container, store, getCatalog, openM
               ${
                 char.weapon
                   ? `<span class="gi-char-meta-chip"><img src="./img/weapon-types/${escapeHtml(char.weapon)}.webp" alt="" width="15" height="15" class="gi-weapon-type-icon">${escapeHtml(weaponLabel)}</span>`
+                  : ""
+              }
+              ${
+                birthdayShort
+                  ? `<button type="button" class="gi-bday-chip" data-open-bday="${escapeHtml(charId)}" title="Open Birthday Calendar (${escapeHtml(birthdayLong)})">${CAKE_ICON_SVG}<span>${escapeHtml(birthdayShort)}</span></button>`
                   : ""
               }
             </div>
@@ -399,7 +496,7 @@ export function createCharactersController({ container, store, getCatalog, openM
             </div>
           </div>
           <p class="gi-muted-note" style="margin-top:10px">
-            Matches Paimon.moe's <code>characters</code> save format (<code>default + wish + manual</code>). Wish counts auto-update when you import wishes without losing your manual offset.
+            Matches Paimon.moe's <code>characters</code> save format (<code>default + wish + manual</code>).
           </p>
         </section>
       `;
@@ -407,6 +504,7 @@ export function createCharactersController({ container, store, getCatalog, openM
 
     openModal({
       title: displayName,
+      onBack,
       bodyHtml: `<div class="gi-char-modal-root">${renderBody()}</div>`,
       onMount(modalEl) {
         const rootEl = modalEl.querySelector(".gi-char-modal-root");
@@ -417,6 +515,15 @@ export function createCharactersController({ container, store, getCatalog, openM
         };
 
         rootEl.addEventListener("click", (e) => {
+          const bdayBtn = e.target.closest("[data-open-bday]");
+          if (bdayBtn) {
+            openBirthdayCalendarModal({
+              focusCharId: bdayBtn.dataset.openBday || charId,
+              onBack: () => openCharacterModal(charId, { onBack }),
+            });
+            return;
+          }
+
           const pill = e.target.closest("[data-set-const]");
           if (pill) {
             const target = Number(pill.dataset.setConst);
@@ -440,6 +547,312 @@ export function createCharactersController({ container, store, getCatalog, openM
             refreshModal();
           }
         });
+      },
+    });
+  }
+
+  function openBirthdayCalendarModal({ focusCharId = null, onBack = null } = {}) {
+    const catalog = getCatalog();
+    const characters = catalog?.characters || {};
+    const cal = buildBirthdayCalendar(characters);
+    const locale = store.getLocale();
+    const charMap = store.getCharactersMap();
+
+    const now = new Date();
+    const todayMonth = now.getMonth() + 1;
+    const todayDay = now.getDate();
+
+    const focusChar = focusCharId ? characters[focusCharId] : null;
+    const focusBday = focusChar ? parseBirthday(focusChar.birthday) : null;
+
+    let activeMonth = focusBday ? focusBday[0] : todayMonth;
+    let selectedDay = focusBday ? focusBday[1] : null;
+    let focusedId = focusBday ? focusCharId : null;
+    let viewMode = "month"; // "month" | "year"
+
+    const renderEntryCard = (entry, { highlightDay = false } = {}) => {
+      const { id, char, month, day } = entry;
+      const displayName = getItemDisplayName(char, id, locale);
+      const rarity = Number(char.rarity) === 5 ? 5 : 4;
+      const st = getCharacterEntryStats(charMap[id]);
+      const isC6 = st.owned && st.constellation >= 6;
+      const isFocused = id === focusedId || (highlightDay && selectedDay === day && activeMonth === month);
+      const isToday = month === todayMonth && day === todayDay;
+
+      return `
+        <button
+          type="button"
+          class="gi-bday-card is-r${rarity} ${isFocused ? "is-focused" : ""} ${st.owned ? "is-owned" : "is-unowned"}"
+          data-bday-char="${escapeHtml(id)}"
+          ${id === focusedId ? `data-bday-focus-target="1"` : ""}
+          title="Open ${escapeHtml(displayName)} (${escapeHtml(formatBirthday([month, day], "long"))})"
+        >
+          <span class="gi-bday-date-pill gi-mono ${isToday ? "is-today" : ""}">${escapeHtml(MONTH_SHORT[month - 1])} ${day}</span>
+          <span class="gi-bday-card-avatar is-r${rarity}">
+            ${
+              char.hasIcon
+                ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="" width="34" height="34" loading="lazy" decoding="async">`
+                : `<span>${escapeHtml(displayName.slice(0, 2))}</span>`
+            }
+          </span>
+          <span class="gi-bday-card-info">
+            <span class="gi-bday-card-name">${escapeHtml(displayName)}</span>
+            <span class="gi-bday-card-sub">
+              ${
+                char.element
+                  ? `<img src="./img/elements/${escapeHtml(char.element)}.webp" alt="" width="13" height="13">`
+                  : ""
+              }
+              <span class="gi-char-const-cell ${isC6 ? "is-c6" : st.owned ? "is-owned" : ""}">${st.owned ? `C${st.constellation}` : "Unowned"}</span>
+            </span>
+          </span>
+        </button>
+      `;
+    };
+
+    const renderBody = () => {
+      const mData = cal.months[activeMonth - 1];
+      const focusMonth = focusBday ? focusBday[0] : null;
+
+      const monthNavHtml = `
+        <div class="gi-bday-toolbar">
+          <div class="gi-bday-nav-left">
+            ${
+              viewMode === "month"
+                ? `
+                  <button type="button" class="gi-btn gi-btn-sm gi-bday-step-btn" data-bday-step="-1" aria-label="Previous month" title="Previous month (&larr;)">&lsaquo;</button>
+                  <div class="gi-bday-month-heading">
+                    <h3>${escapeHtml(mData.longName)}</h3>
+                    <span class="gi-bday-count-pill gi-mono">${mData.entries.length}</span>
+                  </div>
+                  <button type="button" class="gi-btn gi-btn-sm gi-bday-step-btn" data-bday-step="1" aria-label="Next month" title="Next month (&rarr;)">&rsaquo;</button>
+                `
+                : `
+                  <div class="gi-bday-month-heading">
+                    <h3>Full Year</h3>
+                    <span class="gi-bday-count-pill gi-mono">${cal.total}</span>
+                  </div>
+                `
+            }
+          </div>
+          <div class="gi-bday-nav-right">
+            <button type="button" class="gi-btn gi-btn-sm" data-bday-today title="Jump to today (${escapeHtml(MONTH_SHORT[todayMonth - 1])} ${todayDay})">Today</button>
+            <div class="segmented gi-bday-view-seg" role="group" aria-label="Calendar view">
+              <button type="button" class="seg-btn ${viewMode === "month" ? "active" : ""}" data-bday-mode="month" aria-pressed="${viewMode === "month"}">Month</button>
+              <button type="button" class="seg-btn ${viewMode === "year" ? "active" : ""}" data-bday-mode="year" aria-pressed="${viewMode === "year"}">All Year</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gi-bday-month-strip" role="tablist" aria-label="Select month">
+          ${cal.months
+            .map((m) => {
+              const isActive = viewMode === "month" && m.month === activeMonth;
+              const isFocusM = m.month === focusMonth;
+              const isTodayM = m.month === todayMonth;
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  class="gi-bday-month-pill ${isActive ? "is-active" : ""} ${isFocusM ? "has-focus" : ""} ${isTodayM ? "is-today" : ""}"
+                  data-bday-month="${m.month}"
+                  title="${escapeHtml(m.longName)} (${m.entries.length} birthdays)"
+                >
+                  <span>${escapeHtml(m.shortName)}</span>
+                  <span class="gi-bday-month-cnt gi-mono">${m.entries.length}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+
+      if (viewMode === "year") {
+        const yearHtml = cal.months
+          .map(
+            (m) => `
+              <section class="gi-bday-year-section">
+                <button type="button" class="gi-bday-year-head" data-bday-month="${m.month}">
+                  <span>${escapeHtml(m.longName)}</span>
+                  <span class="gi-bday-count-pill gi-mono">${m.entries.length}</span>
+                </button>
+                <div class="gi-bday-list">
+                  ${m.entries.map((entry) => renderEntryCard(entry)).join("")}
+                </div>
+              </section>
+            `
+          )
+          .join("");
+        return `${monthNavHtml}<div class="gi-bday-year-wrap">${yearHtml}</div>`;
+      }
+
+      const dayCells = [];
+      for (let d = 1; d <= mData.daysInMonth; d++) {
+        const list = cal.byMonthDay.get(`${activeMonth}-${d}`) || [];
+        const isFocusedDay = selectedDay === d;
+        const isToday = activeMonth === todayMonth && d === todayDay;
+
+        if (list.length > 0) {
+          const names = list.map((e) => getItemDisplayName(e.char, e.id, locale)).join(", ");
+          const avatars = list
+            .map((e) => {
+              const r = Number(e.char.rarity) === 5 ? 5 : 4;
+              const nm = getItemDisplayName(e.char, e.id, locale);
+              return e.char.hasIcon
+                ? `<img src="./img/characters/${escapeHtml(e.char.id)}.webp" alt="${escapeHtml(nm)}" width="28" height="28" loading="lazy" decoding="async" class="gi-bday-cell-img is-r${r} ${e.id === focusedId ? "is-focus-char" : ""}">`
+                : `<span class="gi-bday-cell-fallback is-r${r}">${escapeHtml(nm.slice(0, 1))}</span>`;
+            })
+            .join("");
+
+          dayCells.push(`
+            <button
+              type="button"
+              class="gi-bday-cell has-bday ${isFocusedDay ? "is-focused" : ""} ${isToday ? "is-today" : ""} ${list.length > 1 ? "is-multi" : ""}"
+              data-bday-day="${d}"
+              title="${escapeHtml(mData.shortName)} ${d}: ${escapeHtml(names)}"
+              aria-label="${escapeHtml(mData.longName)} ${d}: ${escapeHtml(names)}"
+            >
+              <span class="gi-bday-day-num gi-mono">${d}</span>
+              <span class="gi-bday-cell-avatars">${avatars}</span>
+            </button>
+          `);
+        } else {
+          dayCells.push(`
+            <div class="gi-bday-cell is-empty ${isToday ? "is-today" : ""}" aria-hidden="true">
+              <span class="gi-bday-day-num gi-mono">${d}</span>
+            </div>
+          `);
+        }
+      }
+
+      return `
+        ${monthNavHtml}
+        <div class="gi-bday-grid" role="region" aria-label="${escapeHtml(mData.longName)} birthday calendar">
+          ${dayCells.join("")}
+        </div>
+        <div class="gi-bday-list-section">
+          <div class="gi-bday-list-head">
+            <span>${escapeHtml(mData.longName)} Birthdays</span>
+            ${
+              activeMonth === 2
+                ? `<span class="gi-muted-note">Includes Feb 29 (Leap Day)</span>`
+                : `<span class="gi-muted-note">Click a character to view details</span>`
+            }
+          </div>
+          <div class="gi-bday-list">
+            ${mData.entries.map((entry) => renderEntryCard(entry, { highlightDay: true })).join("")}
+          </div>
+        </div>
+      `;
+    };
+
+    openModal({
+      title: "Birthday Calendar",
+      wide: true,
+      onBack,
+      bodyHtml: `<div class="gi-bday-modal-root">${renderBody()}</div>`,
+      onMount(modalEl) {
+        const rootEl = modalEl.querySelector(".gi-bday-modal-root");
+        if (!rootEl) return;
+
+        const scrollFocusTarget = (selector = "[data-bday-focus-target]") => {
+          const target = rootEl.querySelector(selector);
+          if (target && typeof target.scrollIntoView === "function") {
+            target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+        };
+
+        const rerender = (scrollSelector = null) => {
+          rootEl.innerHTML = renderBody();
+          if (scrollSelector) {
+            requestAnimationFrame(() => scrollFocusTarget(scrollSelector));
+          }
+        };
+
+        const modalDialog = modalEl.querySelector(".gi-modal-dialog");
+        if (modalDialog) modalDialog.scrollTop = 0;
+
+        const stepMonth = (delta) => {
+          viewMode = "month";
+          activeMonth = ((activeMonth - 1 + delta + 12) % 12) + 1;
+          selectedDay = focusBday && focusBday[0] === activeMonth ? focusBday[1] : null;
+          rerender();
+        };
+
+        rootEl.addEventListener("click", (e) => {
+          const stepBtn = e.target.closest("[data-bday-step]");
+          if (stepBtn) {
+            stepMonth(Number(stepBtn.dataset.bdayStep));
+            return;
+          }
+
+          const monthBtn = e.target.closest("[data-bday-month]");
+          if (monthBtn) {
+            const nextM = Number(monthBtn.dataset.bdayMonth);
+            if (nextM >= 1 && nextM <= 12) {
+              viewMode = "month";
+              activeMonth = nextM;
+              selectedDay = focusBday && focusBday[0] === activeMonth ? focusBday[1] : null;
+              rerender();
+            }
+            return;
+          }
+
+          if (e.target.closest("[data-bday-today]")) {
+            viewMode = "month";
+            activeMonth = todayMonth;
+            selectedDay = todayDay;
+            rerender(".gi-bday-card.is-focused");
+            return;
+          }
+
+          const modeBtn = e.target.closest("[data-bday-mode]");
+          if (modeBtn) {
+            const nextMode = modeBtn.dataset.bdayMode === "year" ? "year" : "month";
+            if (viewMode !== nextMode) {
+              viewMode = nextMode;
+              rerender(focusedId ? "[data-bday-focus-target]" : null);
+            }
+            return;
+          }
+
+          const dayBtn = e.target.closest("[data-bday-day]");
+          if (dayBtn) {
+            const d = Number(dayBtn.dataset.bdayDay);
+            selectedDay = d;
+            const list = cal.byMonthDay.get(`${activeMonth}-${d}`) || [];
+            if (list.length > 0 && !list.some((x) => x.id === focusedId)) {
+              focusedId = list[0].id;
+            }
+            rerender(".gi-bday-card.is-focused");
+            return;
+          }
+
+          const charBtn = e.target.closest("[data-bday-char]");
+          if (charBtn) {
+            const cid = charBtn.dataset.bdayChar;
+            if (cid) {
+              openCharacterModal(cid, {
+                onBack: () => openBirthdayCalendarModal({ focusCharId: cid, onBack }),
+              });
+            }
+          }
+        });
+
+        const onKeyDown = (e) => {
+          if (viewMode !== "month") return;
+          if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            stepMonth(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stepMonth(1);
+          }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
       },
     });
   }
@@ -649,6 +1062,7 @@ export function createCharactersController({ container, store, getCatalog, openM
               ${thBtn("constellation", "Const.", "center")}
               ${thBtn("rarity", "Rarity", "center")}
               ${thBtn("weapon", "Weapon", "center")}
+              ${thBtn("birthday", "Birthday", "center")}
               ${thBtn("hp", "HP", "right")}
               ${thBtn("atk", "ATK", "right")}
               ${thBtn("def", "DEF", "right")}
@@ -660,6 +1074,8 @@ export function createCharactersController({ container, store, getCatalog, openM
                 const { id, char, displayName, rarity, elem, weapon, stats } = row;
                 const isC6 = stats.owned && stats.constellation >= 6;
                 const bs = char.stats || {};
+                const bdayShort = formatBirthday(char.birthday, "short");
+                const bdayLong = formatBirthday(char.birthday, "long");
                 return `
                   <tr class="gi-char-row is-r${rarity} ${stats.owned ? "" : "is-unowned"}" data-char-id="${escapeHtml(id)}">
                     <td class="gi-td-avatar">
@@ -701,6 +1117,13 @@ export function createCharactersController({ container, store, getCatalog, openM
                         weapon
                           ? `<img src="./img/weapon-types/${escapeHtml(weapon)}.webp" alt="${escapeHtml(WEAPON_LABEL_MAP[weapon] || weapon)}" title="${escapeHtml(WEAPON_LABEL_MAP[weapon] || weapon)}" width="22" height="22" class="gi-table-icon gi-weapon-type-icon">`
                           : "—"
+                      }
+                    </td>
+                    <td class="gi-td-center">
+                      ${
+                        bdayShort
+                          ? `<button type="button" class="gi-bday-table-btn" data-open-bday="${escapeHtml(id)}" title="Open Birthday Calendar (${escapeHtml(bdayLong)})">${escapeHtml(bdayShort)}</button>`
+                          : `<span class="gi-muted-dash">—</span>`
                       }
                     </td>
                     <td class="gi-td-right gi-mono">${bs.hp ? NUMBER_FMT.format(bs.hp) : "—"}</td>
@@ -930,6 +1353,13 @@ export function createCharactersController({ container, store, getCatalog, openM
       if (quickBtn) {
         e.stopPropagation();
         applyQuickDelta(quickBtn.dataset.quickId, Number(quickBtn.dataset.quickDelta));
+        return;
+      }
+
+      const bdayBtn = e.target.closest("[data-open-bday]");
+      if (bdayBtn) {
+        e.stopPropagation();
+        openBirthdayCalendarModal({ focusCharId: bdayBtn.dataset.openBday });
         return;
       }
 

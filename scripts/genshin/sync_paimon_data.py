@@ -1,20 +1,30 @@
-"""Sync Genshin Impact reference datasets and compressed WebP icons from MadeBaruna/paimon-moe.
+"""Sync Genshin Impact reference datasets, gi.nanoka.cc metadata, and WebP icons.
 
-Upstream source: https://github.com/MadeBaruna/paimon-moe (MIT License)
-Cache directory: scripts/genshin/.cache/paimon-moe (gitignored, sparse shallow clone)
+Upstream sources:
+  - https://github.com/MadeBaruna/paimon-moe (MIT License)
+      Characters, weapons, banners, achievements (EN + Simplified Chinese), and PNG icons.
+  - https://static.nanoka.cc/manifest.json -> gi/<live>/{character,weapon}.json (gi.nanoka.cc)
+      Numeric `nanokaId` out-links (Aether 10000005-* for Traveler variants) and
+      character `birthday` ([month, day], omitted for player-chosen Travelers).
+
+Cache directory:
+  scripts/genshin/.cache/paimon-moe (gitignored, sparse shallow clone)
 
 Outputs:
-  - genshin/data/catalog.json       Compact characters + weapons catalog + upstream metadata
-  - genshin/data/banners.json       Banner history (characters, weapons, chronicled, standard, beginners, dual)
-  - genshin/data/achievements.json  Achievement database (en.json) matching Paimon.moe IDs 1:1
-  - genshin/img/characters/*.webp   Compressed 96x96 WebP character portraits
-  - genshin/img/weapons/*.webp      Compressed 96x96 WebP weapon icons
-  - genshin/img/primogem.webp       Compressed 64x64 WebP primogem icon
+  - genshin/data/catalog.json         Compact characters + weapons catalog (EN/ZH names, stats, nanokaId, birthday) + metadata
+  - genshin/data/banners.json         Banner history (characters, weapons, chronicled, standard, beginners, dual)
+  - genshin/data/achievements.json    Achievement database (en.json) matching Paimon.moe IDs 1:1
+  - genshin/data/achievements.zh.json Achievement database (zh.json) matching Paimon.moe IDs 1:1
+  - genshin/img/characters/*.webp     Compressed 96x96 WebP character portraits
+  - genshin/img/weapons/*.webp        Compressed 96x96 WebP weapon icons
+  - genshin/img/elements/*.webp       Compressed 64x64 WebP element icons
+  - genshin/img/weapon-types/*.webp   Compressed 64x64 WebP weapon-type icons
+  - genshin/img/primogem.webp         Compressed 64x64 WebP primogem icon
   - genshin/img/intertwined_fate.webp Compressed 64x64 WebP fate icon
 
 Usage:
   python3 -m scripts.genshin.sync_paimon_data
-  python3 -m scripts.genshin.sync_paimon_data --no-fetch
+  python3 -m scripts.genshin.sync_paimon_data --no-fetch   # Offline rebuild using cached clone & catalog nanokaId/birthday
 """
 
 from __future__ import annotations
@@ -424,11 +434,23 @@ def _count_achievements(achievements: dict) -> tuple[int, int]:
     return total, primos
 
 
-def _load_existing_nanoka_ids() -> tuple[dict[str, str], dict[str, str]]:
-    """Read previously cached nanokaId mappings from genshin/data/catalog.json as offline fallback."""
+def _valid_birthday(raw: object) -> list[int] | None:
+    if not isinstance(raw, (list, tuple)) or len(raw) != 2:
+        return None
+    try:
+        m, d = int(raw[0]), int(raw[1])
+    except (TypeError, ValueError):
+        return None
+    if 1 <= m <= 12 and 1 <= d <= 31:
+        return [m, d]
+    return None
+
+
+def _load_existing_nanoka_cache() -> tuple[dict[str, str], dict[str, str], dict[str, list[int]]]:
+    """Read previously cached nanokaId and birthday mappings from genshin/data/catalog.json."""
     cat_path = OUT_DATA_DIR / "catalog.json"
     if not cat_path.is_file():
-        return {}, {}
+        return {}, {}, {}
     try:
         existing = json.loads(cat_path.read_text(encoding="utf-8"))
         c_ids = {
@@ -441,9 +463,15 @@ def _load_existing_nanoka_ids() -> tuple[dict[str, str], dict[str, str]]:
             for wid, entry in (existing.get("weapons") or {}).items()
             if isinstance(entry, dict) and entry.get("nanokaId")
         }
-        return c_ids, w_ids
+        c_bdays: dict[str, list[int]] = {}
+        for cid, entry in (existing.get("characters") or {}).items():
+            if isinstance(entry, dict):
+                b = _valid_birthday(entry.get("birthday"))
+                if b:
+                    c_bdays[cid] = b
+        return c_ids, w_ids, c_bdays
     except Exception:
-        return {}, {}
+        return {}, {}, {}
 
 
 def _curl_json(url: str) -> dict:
@@ -452,15 +480,17 @@ def _curl_json(url: str) -> dict:
 
 
 def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False) -> dict[str, int]:
-    """Attach gi.nanoka.cc numeric IDs (`nanokaId`) to characters and weapons.
+    """Attach gi.nanoka.cc numeric IDs (`nanokaId`) and character birthdays (`birthday`).
 
     Uses https://static.nanoka.cc/manifest.json -> gi/<live>/{character,weapon}.json,
-    maps Traveler variants to Aether (10000005-*), and falls back to cached IDs when
-    --no-fetch is passed or static.nanoka.cc is temporarily unreachable.
+    maps Traveler variants to Aether (10000005-*), omits Traveler placeholder [1, 1]
+    birthdays, and falls back to cached catalog values when --no-fetch is passed or
+    static.nanoka.cc is temporarily unreachable.
     """
-    cached_chars, cached_weapons = _load_existing_nanoka_ids()
+    cached_chars, cached_weapons, cached_bdays = _load_existing_nanoka_cache()
     char_by_en: dict[str, str] = {}
     char_by_zh: dict[str, str] = {}
+    birth_by_nid: dict[str, list[int]] = {}
     weap_by_en: dict[str, str] = {}
     weap_by_zh: dict[str, str] = {}
 
@@ -483,6 +513,9 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
                         char_by_en[en] = nid_str
                     if zh and zh not in char_by_zh:
                         char_by_zh[zh] = nid_str
+                    b = _valid_birthday(meta.get("birth"))
+                    if b:
+                        birth_by_nid[nid_str] = b
 
                 n_weaps = _curl_json(f"{NANOKA_GI_BASE_URL}/{ver}/weapon.json")
                 for nid, meta in n_weaps.items():
@@ -496,12 +529,14 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
                     if zh and zh not in weap_by_zh:
                         weap_by_zh[zh] = nid_str
         except Exception as exc:
-            print(f"[warn] Nanoka ID lookup skipped ({exc}); using cached IDs.", file=sys.stderr)
+            print(f"[warn] Nanoka metadata lookup skipped ({exc}); using cached catalog values.", file=sys.stderr)
 
     char_matched = 0
+    bday_matched = 0
     for cid, entry in characters.items():
         en = str(entry.get("name") or "").strip().lower()
         zh = str(entry.get("name_zh") or "").strip()
+        is_traveler = cid in AETHER_TRAVELER_NANOKA_IDS or entry["id"] in AETHER_TRAVELER_NANOKA_IDS
         nid = (
             AETHER_TRAVELER_NANOKA_IDS.get(entry["id"])
             or AETHER_TRAVELER_NANOKA_IDS.get(cid)
@@ -513,6 +548,15 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
         if nid:
             entry["nanokaId"] = str(nid)
             char_matched += 1
+        if not is_traveler:
+            bday = (
+                (birth_by_nid.get(str(nid)) if nid else None)
+                or cached_bdays.get(cid)
+                or cached_bdays.get(entry["id"])
+            )
+            if bday:
+                entry["birthday"] = bday
+                bday_matched += 1
 
     weap_matched = 0
     for wid, entry in weapons.items():
@@ -528,7 +572,7 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
             entry["nanokaId"] = str(nid)
             weap_matched += 1
 
-    return {"characters": char_matched, "weapons": weap_matched}
+    return {"characters": char_matched, "weapons": weap_matched, "birthdays": bday_matched}
 
 
 def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
@@ -651,7 +695,10 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"Synced MadeBaruna/paimon-moe @ {m['upstream_commit']} ({m['upstream_date']})")
     print(f"Latest patch detected : {m['latest_version']}")
-    print(f"Characters            : {c['characters']} ({ic['char_icons']} webp, {nk['characters']} nanoka)")
+    print(
+        f"Characters            : {c['characters']} "
+        f"({ic['char_icons']} webp, {nk['characters']} nanoka, {nk['birthdays']} birthdays)"
+    )
     print(f"Weapons               : {c['weapons']} ({ic['weapon_icons']} webp, {nk['weapons']} nanoka)")
     print(
         f"Banners               : {c['character_banners']} char, {c['weapon_banners']} weapon, "

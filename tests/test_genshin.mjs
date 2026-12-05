@@ -22,7 +22,15 @@ import {
   summarizeAchievements,
   summarizeCharacters,
 } from "../genshin/store.js";
-import { ELEMENT_LIST, WEAPON_TYPE_LIST, toggleSmartFilterGroup } from "../genshin/characters.js";
+import {
+  ELEMENT_LIST,
+  WEAPON_TYPE_LIST,
+  buildBirthdayCalendar,
+  compareBirthdays,
+  formatBirthday,
+  parseBirthday,
+  toggleSmartFilterGroup,
+} from "../genshin/characters.js";
 import { buildFullMonthlySeries } from "../genshin/wishes.js";
 import { getItemDisplayName, normalizeLocale } from "../genshin/i18n.js";
 
@@ -98,6 +106,38 @@ describe("Genshin reference datasets & compressed WebP mirror integrity", () => 
     assert.equal(getNanokaUrl("weapon", { nanokaId: "" }), null);
     assert.equal(getNanokaUrl("other", { nanokaId: "10000089" }), null);
     assert.equal(getNanokaUrl("character", null), null);
+  });
+
+  it("imports valid birthdays for all non-Traveler characters and groups Birthday Calendar across the year", () => {
+    let nonTravelers = 0;
+    for (const [cid, c] of Object.entries(catalog.characters)) {
+      if (cid.startsWith("traveler_")) {
+        assert.equal(c.birthday, undefined, `Traveler ${cid} should not have a placeholder birthday`);
+      } else {
+        nonTravelers++;
+        assert.ok(parseBirthday(c.birthday), `Missing/invalid birthday for ${cid}: ${JSON.stringify(c.birthday)}`);
+      }
+    }
+    assert.ok(nonTravelers >= 120);
+    assert.deepEqual(catalog.characters.bennett.birthday, [2, 29]);
+    assert.equal(formatBirthday([2, 29], "short"), "Feb 29");
+    assert.equal(formatBirthday([9, 28], "long"), "September 28");
+    assert.equal(formatBirthday([2, 30]), "");
+    assert.ok(compareBirthdays([1, 3], [2, 29]) < 0);
+    assert.ok(compareBirthdays([12, 31], null) < 0);
+
+    const cal = buildBirthdayCalendar(catalog.characters);
+    assert.equal(cal.total, nonTravelers);
+    assert.equal(cal.months.length, 12);
+    assert.equal(cal.months[1].daysInMonth, 29);
+    for (const m of cal.months) {
+      assert.ok(m.entries.length > 0, `Month ${m.longName} should have birthdays`);
+      for (let i = 1; i < m.entries.length; i++) {
+        assert.ok(m.entries[i].day >= m.entries[i - 1].day, `Month ${m.longName} entries must be sorted by day`);
+      }
+    }
+    const feb29 = cal.byMonthDay.get("2-29") || [];
+    assert.ok(feb29.some((e) => e.id === "bennett"), "Expected Bennett on Feb 29");
   });
 });
 
