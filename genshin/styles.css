@@ -2827,9 +2827,14 @@ a.gi-pull-chip.is-link:focus-visible {
   gap: 8px;
 }
 
+.gi-bday-nav-right .gi-btn-sm {
+  height: 32px;
+  padding: 0 11px;
+}
+
 .gi-bday-step-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -2863,8 +2868,12 @@ a.gi-pull-chip.is-link:focus-visible {
   color: var(--ink-muted);
 }
 
+.gi-bday-view-seg {
+  height: 32px;
+}
+
 .gi-bday-view-seg .seg-btn {
-  padding: 4px 10px;
+  padding: 0 10px;
   font-size: 12px;
 }
 
