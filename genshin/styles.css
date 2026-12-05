@@ -2674,6 +2674,7 @@ a.gi-pull-chip.is-link:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 22px;
   font-size: 13px;
   color: var(--ink-secondary);
 }
@@ -2692,11 +2693,12 @@ a.gi-pull-chip.is-link:focus-visible {
 }
 
 .gi-step-btn {
-  width: 30px;
-  height: 28px;
+  width: 24px;
+  height: 22px;
   padding: 0;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .gi-step-val {
