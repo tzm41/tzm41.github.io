@@ -16,12 +16,12 @@ All commands run from the `tzm41.github.io` repo root.
 | Nanoka out-link IDs (`nanokaId`) & character `birthday` (`[m, d]`) | `gi.nanoka.cc`: `https://static.nanoka.cc/manifest.json` → `gi/<live>/{character,weapon}.json` (Aether `10000005-*` for Travelers; Traveler placeholder birthdays omitted) | same | `genshin/data/catalog.json` |
 | Banner schedule & featured pools | `MadeBaruna/paimon-moe`: `src/data/banners.js`, `src/data/bannersDual.js` | same | `genshin/data/banners.json` |
 | Achievements database (EN & Simplified Chinese) | `MadeBaruna/paimon-moe`: `src/data/achievement/en.json`, `src/data/achievement/zh.json` | same | `genshin/data/achievements.json`, `genshin/data/achievements.zh.json` |
-| Character icons (96×96 WebP) | `MadeBaruna/paimon-moe`: `static/images/characters/*.png` | same | `genshin/img/characters/*.webp` |
+| Character icons (256×256 WebP) | `gi.nanoka.cc`: `static.nanoka.cc/assets/gi/<icon>.webp` (fallback: `MadeBaruna/paimon-moe` `static/images/characters/*.png`) | same | `genshin/img/characters/*.webp` |
 | Weapon icons (96×96 WebP) | `MadeBaruna/paimon-moe`: `static/images/weapons/*.png` | same | `genshin/img/weapons/*.webp` |
 | Element & weapon-type icons (64×64 WebP) | `MadeBaruna/paimon-moe`: `static/images/elements/*.png`, `static/images/weapons/*.png` | same | `genshin/img/elements/*.webp`, `genshin/img/weapon-types/*.webp` |
 | UI currency icons (64×64 WebP) | `MadeBaruna/paimon-moe`: `static/images/primogem.png`, `intertwined_fate.png` | same | `genshin/img/*.webp` |
 
-The upstream sparse shallow checkout is cached in `scripts/genshin/.cache/paimon-moe` (gitignored). Running `sync_paimon_data.py` fetches only the sparse paths listed above (~10 MB instead of the full 550+ MB upstream repo), queries `static.nanoka.cc` via `curl` for `nanokaId` and `birthday` fields, and converts PNGs to compressed RGBA WebP (max 96×96, quality 80, method 6) via Pillow.
+The upstream sparse shallow checkout is cached in `scripts/genshin/.cache/paimon-moe` and downloaded Nanoka avatars in `scripts/genshin/.cache/nanoka-icons` (both gitignored). Running `sync_paimon_data.py` fetches only the sparse paths listed above (~10 MB instead of the full 550+ MB upstream repo), queries `static.nanoka.cc` via `curl` for `nanokaId`, `birthday`, and `256×256` character portraits, and compresses icons to RGBA WebP (256×256 quality 84 for characters; 96×96 quality 80 for weapons; 64×64 for UI/element/weapon-type icons) via Pillow.
 
 ## Workflow
 
@@ -40,13 +40,13 @@ curl -fsSL "https://static.nanoka.cc/manifest.json" | python3 -c 'import json,sy
 If both `paimon-moe` and `gi.nanoka.cc` are already reflected in `catalog.json` (and no missing `nanokaId` or `birthday` entries exist), tell the user it is already up to date and stop.
 
 ### 3. Pull upstream patch data, Nanoka IDs/birthdays & mirror compressed WebP icons
-Prerequisites: Python 3 with `Pillow` (WebP support), `node` (for evaluating upstream JS modules without `npm install`), and `curl` (for fetching `static.nanoka.cc` JSON).
+Prerequisites: Python 3 with `Pillow` (WebP support), `node` (for evaluating upstream JS modules without `npm install`), and `curl` (for fetching `static.nanoka.cc` JSON & avatars).
 ```bash
 python3 -m scripts.genshin.sync_paimon_data
 ```
 Review the summary output:
 - **Latest patch detected** (e.g. `7.2` → `7.3`)
-- **Characters counts**: verify `webp` matches total characters, `nanoka` matches **100%** of characters, and `birthdays` matches **100%** of non-Traveler characters (total minus 7 Traveler elements).
+- **Characters counts**: verify `webp` matches total characters (with `[129 @ 256px]` hi-res Nanoka portraits), `nanoka` matches **100%** of characters, and `birthdays` matches **100%** of non-Traveler characters (total minus 7 Traveler elements).
 - **Weapons counts**: verify `webp` and `nanoka` both match **100%** of weapons.
 - If any new character or weapon is missing a `nanokaId` or `birthday`, check for an EN/ZH spelling discrepancy between `paimon-moe` and `https://static.nanoka.cc/gi/<live>/{character,weapon}.json` (or check if a new character was added to `paimon-moe` before Nanoka published it).
 - If any new character/weapon is missing a WebP icon, check whether upstream named the PNG differently in `scripts/genshin/.cache/paimon-moe/static/images/{characters,weapons}/`.
@@ -70,4 +70,4 @@ Commit with a concise message naming the patch and upstream commit (e.g., `Refre
 - Never commit `scripts/genshin/.cache/` or any personal `paimon-moe-local-data.json` export.
 - Never hand-edit generated files in `genshin/data/`; fix `scripts/genshin/sync_paimon_data.py` and re-run with `--no-fetch` (or full fetch for Nanoka updates) so fixes survive future refreshes.
 - Keep MIT attribution to `MadeBaruna/paimon-moe` intact in `genshin/data/catalog.json` and `genshin/index.html`.
-- Keep icon sizes compact (`<= 96×96` WebP) and avoid mirroring `static/images/characters/full/` splash art into the repo.
+- Keep icon sizes compact (`<= 256×256` WebP for characters, `<= 96×96` for weapons) and avoid mirroring `static/images/characters/full/` splash art into the repo.

@@ -1141,7 +1141,7 @@ export function createCharactersController({ container, store, getCatalog, openM
         <div class="gi-char-card-top">
           ${
             char.hasIcon
-              ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="${escapeHtml(displayName)}" width="96" height="96" loading="lazy" decoding="async" class="gi-char-portrait">`
+              ? `<img src="./img/characters/${escapeHtml(char.id)}.webp" alt="${escapeHtml(displayName)}" width="256" height="256" loading="lazy" decoding="async" class="gi-char-portrait">`
               : `<div class="gi-char-portrait-fallback">${escapeHtml(displayName.slice(0, 2))}</div>`
           }
           <div class="gi-char-card-pill ${isC6 ? "is-c6" : ""}">

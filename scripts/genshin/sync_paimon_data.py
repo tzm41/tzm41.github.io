@@ -2,20 +2,22 @@
 
 Upstream sources:
   - https://github.com/MadeBaruna/paimon-moe (MIT License)
-      Characters, weapons, banners, achievements (EN + Simplified Chinese), and PNG icons.
-  - https://static.nanoka.cc/manifest.json -> gi/<live>/{character,weapon}.json (gi.nanoka.cc)
-      Numeric `nanokaId` out-links (Aether 10000005-* for Traveler variants) and
-      character `birthday` ([month, day], omitted for player-chosen Travelers).
+      Characters, weapons, banners, achievements (EN + Simplified Chinese), and weapon/UI PNG icons.
+  - https://static.nanoka.cc/manifest.json -> gi/<live>/{character,weapon}.json & assets/gi/*.webp (gi.nanoka.cc)
+      Numeric `nanokaId` out-links (Aether 10000005-* for Traveler variants),
+      character `birthday` ([month, day], omitted for player-chosen Travelers), and
+      native 256x256 character portrait avatars (with paimon-moe PNG fallback).
 
-Cache directory:
-  scripts/genshin/.cache/paimon-moe (gitignored, sparse shallow clone)
+Cache directories (gitignored):
+  - scripts/genshin/.cache/paimon-moe    Sparse shallow clone
+  - scripts/genshin/.cache/nanoka-icons  Cached 256x256 Nanoka WebP character avatars
 
 Outputs:
   - genshin/data/catalog.json         Compact characters + weapons catalog (EN/ZH names, stats, nanokaId, birthday) + metadata
   - genshin/data/banners.json         Banner history (characters, weapons, chronicled, standard, beginners, dual)
   - genshin/data/achievements.json    Achievement database (en.json) matching Paimon.moe IDs 1:1
   - genshin/data/achievements.zh.json Achievement database (zh.json) matching Paimon.moe IDs 1:1
-  - genshin/img/characters/*.webp     Compressed 96x96 WebP character portraits
+  - genshin/img/characters/*.webp     Crisp 256x256 WebP character portraits (from Nanoka, paimon-moe fallback)
   - genshin/img/weapons/*.webp        Compressed 96x96 WebP weapon icons
   - genshin/img/elements/*.webp       Compressed 64x64 WebP element icons
   - genshin/img/weapon-types/*.webp   Compressed 64x64 WebP weapon-type icons
@@ -24,12 +26,13 @@ Outputs:
 
 Usage:
   python3 -m scripts.genshin.sync_paimon_data
-  python3 -m scripts.genshin.sync_paimon_data --no-fetch   # Offline rebuild using cached clone & catalog nanokaId/birthday
+  python3 -m scripts.genshin.sync_paimon_data --no-fetch   # Offline rebuild using cached clone, icons & catalog metadata
 """
 
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import shutil
@@ -43,6 +46,7 @@ from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = REPO_ROOT / "scripts" / "genshin" / ".cache" / "paimon-moe"
+NANOKA_ICON_CACHE_DIR = REPO_ROOT / "scripts" / "genshin" / ".cache" / "nanoka-icons"
 OUT_DATA_DIR = REPO_ROOT / "genshin" / "data"
 OUT_IMG_DIR = REPO_ROOT / "genshin" / "img"
 
@@ -70,6 +74,8 @@ SPARSE_PATHS = [
     "/static/images/intertwined_fate.png",
 ]
 
+CHAR_ICON_MAX_PX = 256
+CHAR_WEBP_QUALITY = 84
 ICON_MAX_PX = 96
 UI_ICON_MAX_PX = 64
 WEBP_QUALITY = 80
@@ -106,6 +112,7 @@ TRAVELER_LV90_STATS: dict[str, int] = {"hp": 10875, "atk": 212, "def": 683}
 
 NANOKA_MANIFEST_URL = "https://static.nanoka.cc/manifest.json"
 NANOKA_GI_BASE_URL = "https://static.nanoka.cc/gi"
+NANOKA_ASSET_BASE_URL = "https://static.nanoka.cc/assets/gi"
 AETHER_TRAVELER_NANOKA_IDS: dict[str, str] = {
     "traveler_pyro": "10000005-2",
     "traveler_hydro": "10000005-3",
@@ -278,27 +285,61 @@ process.stdout.write(JSON.stringify({
         return json.loads(res.stdout)
 
 
-def convert_png_to_webp(src_path: Path, dst_path: Path, *, max_px: int) -> tuple[int, int]:
-    """Convert PNG icon to compressed WebP, preserving alpha channel."""
+def convert_png_to_webp(
+    src_path: Path,
+    dst_path: Path,
+    *,
+    max_px: int,
+    quality: int = WEBP_QUALITY,
+) -> tuple[int, int]:
+    """Convert PNG or WebP icon to compressed WebP, preserving alpha channel."""
     dst_path.parent.mkdir(parents=True, exist_ok=True)
     raw_bytes = src_path.stat().st_size
     with Image.open(src_path) as img:
         rgba = img.convert("RGBA")
         if max(rgba.size) > max_px:
             rgba.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
-        rgba.save(dst_path, format="WEBP", quality=WEBP_QUALITY, method=WEBP_METHOD)
+        rgba.save(dst_path, format="WEBP", quality=quality, method=WEBP_METHOD)
     return raw_bytes, dst_path.stat().st_size
+
+
+def _fetch_nanoka_icon(icon_name: str, *, no_fetch: bool = False) -> Path | None:
+    """Return local cached path for a Nanoka 256x256 WebP avatar, downloading if needed."""
+    if not icon_name or not re.fullmatch(r"[A-Za-z0-9_.-]+", icon_name):
+        return None
+    NANOKA_ICON_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cached = NANOKA_ICON_CACHE_DIR / f"{icon_name}.webp"
+    if cached.is_file() and cached.stat().st_size > 0:
+        return cached
+    if no_fetch:
+        return None
+    url = f"{NANOKA_ASSET_BASE_URL}/{icon_name}.webp"
+    tmp = cached.with_suffix(".tmp")
+    try:
+        _run(["curl", "-fsSL", "--retry", "2", "--retry-delay", "1", "--max-time", "20", "-o", str(tmp), url])
+        if tmp.is_file() and tmp.stat().st_size > 0:
+            tmp.replace(cached)
+            return cached
+    except Exception:
+        pass
+    finally:
+        if tmp.exists():
+            tmp.unlink(missing_ok=True)
+    return None
 
 
 def mirror_webp_icons(
     characters: dict,
     weapons: dict,
     *,
+    nanoka_icon_names: dict[str, str] | None = None,
+    no_fetch: bool = False,
     prune: bool = True,
 ) -> dict[str, int]:
-    """Mirror character, weapon, and UI PNGs to compressed WebP under genshin/img/."""
+    """Mirror character (256x256 from Nanoka, paimon-moe fallback), weapon, and UI icons to WebP."""
     stats = {
         "char_icons": 0,
+        "char_hires": 0,
         "char_missing": 0,
         "weapon_icons": 0,
         "weapon_missing": 0,
@@ -312,8 +353,26 @@ def mirror_webp_icons(
     char_dst_dir.mkdir(parents=True, exist_ok=True)
     keep_char_files: set[str] = set()
 
+    icon_names = nanoka_icon_names or {}
+    unique_nanoka_names = sorted({n for n in icon_names.values() if n})
+    nanoka_paths: dict[str, Path] = {}
+    if unique_nanoka_names:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            fetched = list(pool.map(lambda nm: (nm, _fetch_nanoka_icon(nm, no_fetch=no_fetch)), unique_nanoka_names))
+        for nm, path in fetched:
+            if path is not None:
+                nanoka_paths[nm] = path
+
+    char_jobs: list[tuple[str, dict, Path, Path, int, int, bool]] = []
     for cid, entry in characters.items():
-        # Match paimon-moe filename convention: <id>.png (fallback to key, then local icon fallback)
+        nano_name = icon_names.get(entry["id"]) or icon_names.get(cid)
+        nano_src = nanoka_paths.get(nano_name) if nano_name else None
+        if nano_src and nano_src.is_file():
+            dst = char_dst_dir / f"{entry['id']}.webp"
+            char_jobs.append((cid, entry, nano_src, dst, CHAR_ICON_MAX_PX, CHAR_WEBP_QUALITY, True))
+            continue
+
+        # Fallback to paimon-moe PNG: <id>.png -> <cid>.png -> CHARACTER_ICON_FALLBACKS
         src = char_src_dir / f"{entry['id']}.png"
         if not src.is_file():
             src = char_src_dir / f"{cid}.png"
@@ -323,12 +382,7 @@ def mirror_webp_icons(
                 src = char_src_dir / f"{fallback_name}.png"
         if src.is_file():
             dst = char_dst_dir / f"{entry['id']}.webp"
-            raw_b, webp_b = convert_png_to_webp(src, dst, max_px=ICON_MAX_PX)
-            entry["hasIcon"] = True
-            keep_char_files.add(dst.name)
-            stats["char_icons"] += 1
-            stats["raw_bytes"] += raw_b
-            stats["webp_bytes"] += webp_b
+            char_jobs.append((cid, entry, src, dst, CHAR_ICON_MAX_PX, CHAR_WEBP_QUALITY, False))
         else:
             entry["hasIcon"] = False
             stats["char_missing"] += 1
@@ -338,21 +392,44 @@ def mirror_webp_icons(
     weapon_dst_dir.mkdir(parents=True, exist_ok=True)
     keep_weapon_files: set[str] = set()
 
+    weapon_jobs: list[tuple[dict, Path, Path]] = []
     for wid, entry in weapons.items():
         src = weapon_src_dir / f"{entry['id']}.png"
         if not src.is_file():
             src = weapon_src_dir / f"{wid}.png"
         if src.is_file():
             dst = weapon_dst_dir / f"{entry['id']}.webp"
-            raw_b, webp_b = convert_png_to_webp(src, dst, max_px=ICON_MAX_PX)
-            entry["hasIcon"] = True
-            keep_weapon_files.add(dst.name)
-            stats["weapon_icons"] += 1
-            stats["raw_bytes"] += raw_b
-            stats["webp_bytes"] += webp_b
+            weapon_jobs.append((entry, src, dst))
         else:
             entry["hasIcon"] = False
             stats["weapon_missing"] += 1
+
+    def _run_char_job(job: tuple[str, dict, Path, Path, int, int, bool]) -> tuple[dict, str, int, int, bool]:
+        _, entry, src, dst, max_px, quality, is_hires = job
+        raw_b, webp_b = convert_png_to_webp(src, dst, max_px=max_px, quality=quality)
+        return entry, dst.name, raw_b, webp_b, is_hires
+
+    def _run_weapon_job(job: tuple[dict, Path, Path]) -> tuple[dict, str, int, int]:
+        entry, src, dst = job
+        raw_b, webp_b = convert_png_to_webp(src, dst, max_px=ICON_MAX_PX)
+        return entry, dst.name, raw_b, webp_b
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for entry, fname, raw_b, webp_b, is_hires in pool.map(_run_char_job, char_jobs):
+            entry["hasIcon"] = True
+            keep_char_files.add(fname)
+            stats["char_icons"] += 1
+            if is_hires:
+                stats["char_hires"] += 1
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
+
+        for entry, fname, raw_b, webp_b in pool.map(_run_weapon_job, weapon_jobs):
+            entry["hasIcon"] = True
+            keep_weapon_files.add(fname)
+            stats["weapon_icons"] += 1
+            stats["raw_bytes"] += raw_b
+            stats["webp_bytes"] += webp_b
 
     # UI icons (primogem + intertwined fate)
     for ui_name in ("primogem", "intertwined_fate"):
@@ -481,18 +558,45 @@ def _curl_json(url: str) -> dict:
     return json.loads(res.stdout)
 
 
-def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False) -> dict[str, int]:
-    """Attach gi.nanoka.cc numeric IDs (`nanokaId`) and character birthdays (`birthday`).
+def _load_cached_nanoka_icon_index() -> dict[str, str]:
+    idx_path = NANOKA_ICON_CACHE_DIR / "index.json"
+    if not idx_path.is_file():
+        return {}
+    try:
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
+        return {str(k): str(v) for k, v in data.items() if k and v} if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_cached_nanoka_icon_index(mapping: dict[str, str]) -> None:
+    if not mapping:
+        return
+    try:
+        NANOKA_ICON_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        (NANOKA_ICON_CACHE_DIR / "index.json").write_text(
+            json.dumps(mapping, ensure_ascii=False, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
+def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False) -> dict:
+    """Attach gi.nanoka.cc numeric IDs (`nanokaId`), character birthdays (`birthday`),
+    and resolve Nanoka `icon` basenames for 256x256 character portraits.
 
     Uses https://static.nanoka.cc/manifest.json -> gi/<live>/{character,weapon}.json,
     maps Traveler variants to Aether (10000005-*), omits Traveler placeholder [1, 1]
-    birthdays, and falls back to cached catalog values when --no-fetch is passed or
+    birthdays, and falls back to cached catalog/icon values when --no-fetch is passed or
     static.nanoka.cc is temporarily unreachable.
     """
     cached_chars, cached_weapons, cached_bdays = _load_existing_nanoka_cache()
+    cached_icons = _load_cached_nanoka_icon_index()
     char_by_en: dict[str, str] = {}
     char_by_zh: dict[str, str] = {}
     birth_by_nid: dict[str, list[int]] = {}
+    icon_by_nid: dict[str, str] = {}
     weap_by_en: dict[str, str] = {}
     weap_by_zh: dict[str, str] = {}
 
@@ -507,6 +611,9 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
                     if not isinstance(meta, dict):
                         continue
                     nid_str = str(nid)
+                    ic_name = str(meta.get("icon") or "").strip()
+                    if ic_name:
+                        icon_by_nid[nid_str] = ic_name
                     if nid_str.startswith("10000005-") or nid_str.startswith("10000007-"):
                         continue
                     en = str(meta.get("en") or "").strip().lower()
@@ -535,6 +642,7 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
 
     char_matched = 0
     bday_matched = 0
+    char_icon_names: dict[str, str] = {}
     for cid, entry in characters.items():
         en = str(entry.get("name") or "").strip().lower()
         zh = str(entry.get("name_zh") or "").strip()
@@ -550,6 +658,9 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
         if nid:
             entry["nanokaId"] = str(nid)
             char_matched += 1
+            ic_name = icon_by_nid.get(str(nid)) or cached_icons.get(entry["id"]) or cached_icons.get(cid)
+            if ic_name:
+                char_icon_names[entry["id"]] = ic_name
         if not is_traveler:
             bday = (
                 (birth_by_nid.get(str(nid)) if nid else None)
@@ -559,6 +670,9 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
             if bday:
                 entry["birthday"] = bday
                 bday_matched += 1
+
+    if char_icon_names and not no_fetch:
+        _save_cached_nanoka_icon_index(char_icon_names)
 
     weap_matched = 0
     for wid, entry in weapons.items():
@@ -574,7 +688,12 @@ def attach_nanoka_ids(characters: dict, weapons: dict, *, no_fetch: bool = False
             entry["nanokaId"] = str(nid)
             weap_matched += 1
 
-    return {"characters": char_matched, "weapons": weap_matched, "birthdays": bday_matched}
+    return {
+        "characters": char_matched,
+        "weapons": weap_matched,
+        "birthdays": bday_matched,
+        "char_icon_names": char_icon_names,
+    }
 
 
 def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
@@ -621,7 +740,13 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
     banners = extracted["banners"]
     banners_dual = extracted["bannersDual"]
 
-    icon_stats = mirror_webp_icons(characters, weapons, prune=prune)
+    icon_stats = mirror_webp_icons(
+        characters,
+        weapons,
+        nanoka_icon_names=nanoka_stats.get("char_icon_names"),
+        no_fetch=no_fetch,
+        prune=prune,
+    )
 
     latest_version = _detect_latest_version(banners, achievements)
     ach_count, ach_primos = _count_achievements(achievements)
@@ -701,7 +826,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Latest patch detected : {m['latest_version']}")
     print(
         f"Characters            : {c['characters']} "
-        f"({ic['char_icons']} webp, {nk['characters']} nanoka, {nk['birthdays']} birthdays)"
+        f"({ic['char_icons']} webp [{ic['char_hires']} @ 256px], {nk['characters']} nanoka, {nk['birthdays']} birthdays)"
     )
     print(f"Weapons               : {c['weapons']} ({ic['weapon_icons']} webp, {nk['weapons']} nanoka)")
     print(
