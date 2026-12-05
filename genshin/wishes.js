@@ -178,12 +178,41 @@ function computeAggregateStats(store, catalog) {
   };
 }
 
+export function buildPaginationItems(currentPage, totalPages) {
+  if (totalPages <= 1) return [1];
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  const pages = new Set([1, totalPages, currentPage, currentPage - 1, currentPage + 1]);
+  if (currentPage <= 3) {
+    pages.add(2);
+    pages.add(3);
+    pages.add(4);
+  }
+  if (currentPage >= totalPages - 2) {
+    pages.add(totalPages - 1);
+    pages.add(totalPages - 2);
+    pages.add(totalPages - 3);
+  }
+  const sorted = Array.from(pages)
+    .filter((p) => p >= 1 && p <= totalPages)
+    .sort((a, b) => a - b);
+  const out = [];
+  for (let i = 0; i < sorted.length; i++) {
+    if (i > 0 && sorted[i] - sorted[i - 1] > 1) out.push("…");
+    out.push(sorted[i]);
+  }
+  return out;
+}
+
 export function createWishController({ container, store, getCatalog, getBanners, openModal, closeModal }) {
   let activeDetailBanner = null;
   let detailFilterRarity = { 5: true, 4: true, 3: false };
   let detailSearch = "";
+  let detailPage = 1;
   let kpiExpanded = false;
   const collapsedBanners = new Set(["chronicled", "beginners"]);
+  const expandedFiveStarBanners = new Set();
   let chartMode = "recent"; // "recent" (bar) | "full" (line)
   let latestLineGeometry = null;
 
@@ -311,11 +340,12 @@ export function createWishController({ container, store, getCatalog, getBanners,
         ? (fiveStars.reduce((s, e) => s + (Number(e.pull.pity) || 0), 0) / fiveStars.length).toFixed(1)
         : "—";
 
+    const showAllFive = expandedFiveStarBanners.has(cfg.id);
+    const visibleFive = showAllFive ? fiveStars : fiveStars.slice(0, 10);
     const recent5Html =
       fiveStars.length > 0
         ? `<div class="gi-recent-5-list">
-            ${fiveStars
-              .slice(0, 10)
+            ${visibleFive
               .map(({ pull, item }) => {
                 const name = getItemDisplayName(item, pull.id, locale);
                 const pity = Number(pull.pity) || "?";
@@ -342,7 +372,11 @@ export function createWishController({ container, store, getCatalog, getBanners,
                 return `<span class="gi-pull-chip ${tone}" title="${escapeHtml(chipTitle)}">${chipInner}</span>`;
               })
               .join("")}
-            ${fiveStars.length > 10 ? `<span class="gi-more-chip">+${fiveStars.length - 10} more</span>` : ""}
+            ${
+              fiveStars.length > 10
+                ? `<button type="button" class="gi-more-chip is-btn" data-wish-action="toggle-recent5" data-banner="${cfg.id}" aria-expanded="${showAllFive}">${showAllFive ? "Show less" : `+${fiveStars.length - 10} more`}</button>`
+                : ""
+            }
           </div>`
         : `<p class="gi-muted-note">No 5★ recorded on this banner yet.</p>`;
 
@@ -424,15 +458,43 @@ export function createWishController({ container, store, getCatalog, getBanners,
       rows.push({ idx: i, rollNum: i + 1, pull: p, item, rarity, name });
     }
 
-    const MAX_RENDER = 250;
-    const shown = rows.slice(0, MAX_RENDER);
+    const DETAIL_PAGE_SIZE = 100;
+    const totalPages = Math.max(1, Math.ceil(rows.length / DETAIL_PAGE_SIZE));
+    const page = Math.min(Math.max(1, detailPage), totalPages);
+    detailPage = page;
+    const startIdx = (page - 1) * DETAIL_PAGE_SIZE;
+    const shown = rows.slice(startIdx, startIdx + DETAIL_PAGE_SIZE);
+    const endIdx = startIdx + shown.length;
+
+    const rangeSummary =
+      rows.length === 0
+        ? `0 matching pulls (${NUMBER_FMT.format(pulls.length)} total)`
+        : `Showing ${NUMBER_FMT.format(startIdx + 1)}–${NUMBER_FMT.format(endIdx)} of ${NUMBER_FMT.format(rows.length)} matching pulls (${NUMBER_FMT.format(pulls.length)} total)`;
+
+    const paginationHtml =
+      totalPages > 1
+        ? `<nav class="gi-pagination" aria-label="Wish history pages">
+            <span class="gi-pagination-info gi-mono">Page ${page} of ${totalPages}</span>
+            <div class="gi-pagination-btns">
+              <button type="button" class="gi-btn gi-btn-sm gi-page-btn" data-wish-action="detail-page" data-page="${page - 1}" ${page <= 1 ? "disabled" : ""} aria-label="Previous page">&lsaquo; Prev</button>
+              ${buildPaginationItems(page, totalPages)
+                .map((item) =>
+                  item === "…"
+                    ? `<span class="gi-page-ellipsis" aria-hidden="true">&hellip;</span>`
+                    : `<button type="button" class="gi-btn gi-btn-sm gi-page-btn ${item === page ? "is-active" : ""}" data-wish-action="detail-page" data-page="${item}" ${item === page ? `aria-current="page"` : ""}>${item}</button>`
+                )
+                .join("")}
+              <button type="button" class="gi-btn gi-btn-sm gi-page-btn" data-wish-action="detail-page" data-page="${page + 1}" ${page >= totalPages ? "disabled" : ""} aria-label="Next page">Next &rsaquo;</button>
+            </div>
+          </nav>`
+        : "";
 
     return `
       <section class="gi-detail-panel" aria-label="${escapeHtml(cfg.name)} pull history">
         <header class="gi-detail-head">
           <div>
             <h3>${escapeHtml(cfg.name)} — Wish History</h3>
-            <p class="gi-muted-note">Showing ${shown.length} of ${rows.length} matching pulls (${pulls.length} total)</p>
+            <p class="gi-muted-note">${rangeSummary}</p>
           </div>
           <div class="gi-detail-controls">
             <input type="search" class="gi-input gi-input-sm" id="wish-detail-search" placeholder="Filter name or date…" value="${escapeHtml(detailSearch)}">
@@ -496,7 +558,8 @@ export function createWishController({ container, store, getCatalog, getBanners,
                       .join("")}
                   </tbody>
                 </table>
-              </div>`
+              </div>
+              ${paginationHtml}`
         }
       </section>
     `;
@@ -1103,10 +1166,21 @@ export function createWishController({ container, store, getCatalog, getBanners,
       render();
       return;
     }
+    if (action === "toggle-recent5") {
+      const bid = btn.dataset.banner;
+      if (expandedFiveStarBanners.has(bid)) {
+        expandedFiveStarBanners.delete(bid);
+      } else {
+        expandedFiveStarBanners.add(bid);
+      }
+      render();
+      return;
+    }
     if (action === "toggle-detail") {
       const bid = btn.dataset.banner;
       activeDetailBanner = activeDetailBanner === bid ? null : bid;
       detailSearch = "";
+      detailPage = 1;
       render();
       if (activeDetailBanner) {
         container.querySelector(".gi-detail-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1121,7 +1195,17 @@ export function createWishController({ container, store, getCatalog, getBanners,
     if (action === "toggle-rarity") {
       const r = Number(btn.dataset.rarity);
       detailFilterRarity[r] = !detailFilterRarity[r];
+      detailPage = 1;
       render();
+      return;
+    }
+    if (action === "detail-page") {
+      const targetPage = Number(btn.dataset.page);
+      if (Number.isInteger(targetPage) && targetPage >= 1 && targetPage !== detailPage) {
+        detailPage = targetPage;
+        render();
+        container.querySelector(".gi-detail-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       return;
     }
     if (action === "open-manual-add") {
@@ -1207,6 +1291,7 @@ export function createWishController({ container, store, getCatalog, getBanners,
   container.addEventListener("input", (e) => {
     if (e.target.id === "wish-detail-search") {
       detailSearch = e.target.value;
+      detailPage = 1;
       const pos = e.target.selectionStart;
       render();
       const input = container.querySelector("#wish-detail-search");

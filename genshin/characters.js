@@ -1068,12 +1068,6 @@ export function createCharactersController({ container, store, getCatalog, openM
       btn.setAttribute("aria-pressed", String(act));
     });
 
-    const quickBtn = toolbarEl.querySelector("#gi-char-quick-edit");
-    if (quickBtn) {
-      quickBtn.classList.toggle("active", state.quickEdit);
-      quickBtn.setAttribute("aria-pressed", String(state.quickEdit));
-    }
-
     toolbarEl.querySelectorAll("[data-filter-elem]").forEach((btn) => {
       const active = Boolean(state.elements[btn.dataset.filterElem]);
       btn.classList.toggle("is-dimmed", !active);
@@ -1350,8 +1344,6 @@ export function createCharactersController({ container, store, getCatalog, openM
             <button type="button" class="seg-btn" data-char-view="grid" aria-pressed="true">Grid</button>
             <button type="button" class="seg-btn" data-char-view="table" aria-pressed="false">Table</button>
           </div>
-          <button type="button" id="gi-char-quick-edit" class="gi-btn gi-btn-sm gi-char-quick-toggle" aria-pressed="false" title="Show inline -/+ buttons on every character">Quick Edit</button>
-          <button type="button" id="gi-char-sync-wishes" class="gi-btn gi-btn-sm" title="Recount character pulls from Wish Counter while keeping manual adjustments">Sync Wishes</button>
         </div>
 
         <div class="gi-char-filter-row">
@@ -1443,20 +1435,6 @@ export function createCharactersController({ container, store, getCatalog, openM
         saveFilters(state);
         renderToolbarControls();
         renderList();
-        return;
-      }
-
-      if (e.target.closest("#gi-char-quick-edit")) {
-        state.quickEdit = !state.quickEdit;
-        renderToolbarControls();
-        renderList();
-        return;
-      }
-
-      if (e.target.closest("#gi-char-sync-wishes")) {
-        const synced = store.syncCharactersFromWishes();
-        const count = Object.values(synced).filter((entry) => getCharacterEntryStats(entry).owned).length;
-        showToast(`Synced characters from Wish Counter (${count} owned).`);
         return;
       }
 
@@ -1566,7 +1544,16 @@ export function createCharactersController({ container, store, getCatalog, openM
     renderList();
   }
 
+  function setQuickEdit(enabled) {
+    state.quickEdit = Boolean(enabled);
+    if (shellBuilt) {
+      renderList();
+    }
+  }
+
   return {
     render,
+    getQuickEdit: () => state.quickEdit,
+    setQuickEdit,
   };
 }

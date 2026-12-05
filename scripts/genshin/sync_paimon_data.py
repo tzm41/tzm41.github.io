@@ -102,6 +102,8 @@ CHARACTER_ICON_FALLBACKS: dict[str, str] = {
     "traveler_cryo": "traveler",
 }
 
+TRAVELER_LV90_STATS: dict[str, int] = {"hp": 10875, "atk": 212, "def": 683}
+
 NANOKA_MANIFEST_URL = "https://static.nanoka.cc/manifest.json"
 NANOKA_GI_BASE_URL = "https://static.nanoka.cc/gi"
 AETHER_TRAVELER_NANOKA_IDS: dict[str, str] = {
@@ -605,6 +607,8 @@ def sync(*, no_fetch: bool = False, prune: bool = True) -> dict:
         zh_name = override_zh or items_zh.get(entry["name"])
         if zh_name:
             entry["name_zh"] = str(zh_name)
+        if cid in AETHER_TRAVELER_NANOKA_IDS or entry["id"] in AETHER_TRAVELER_NANOKA_IDS:
+            entry["stats"] = dict(TRAVELER_LV90_STATS)
 
     weapons = dict(sorted(extracted["weapons"].items()))
     for wid, entry in weapons.items():

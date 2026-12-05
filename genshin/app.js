@@ -331,6 +331,19 @@ function openSettingsModal() {
       </section>
 
       <section class="gi-modal-section">
+        <h3>Characters</h3>
+        <div class="gi-settings-grid">
+          <label class="gi-setting-row" style="cursor:pointer">
+            <span class="gi-setting-info">
+              <span class="gi-setting-label">Quick edit mode</span>
+              <span class="gi-muted-note">Show inline &minus;/+ constellation buttons on every character</span>
+            </span>
+            <input type="checkbox" id="gi-settings-quick-edit" class="gi-ach-checkbox" ${charCtrl.getQuickEdit() ? "checked" : ""}>
+          </label>
+        </div>
+      </section>
+
+      <section class="gi-modal-section">
         <button type="button" class="gi-settings-submenu-btn" id="gi-open-data-submenu">
           <span class="gi-setting-info">
             <span class="gi-settings-submenu-title">Data &amp; Sync</span>
@@ -345,7 +358,12 @@ function openSettingsModal() {
       const commSel = modalEl.querySelector("#gi-settings-comm");
       const statusSel = modalEl.querySelector("#gi-settings-status");
       const sortBox = modalEl.querySelector("#gi-settings-sort");
+      const quickEditBox = modalEl.querySelector("#gi-settings-quick-edit");
       const resetBtn = modalEl.querySelector("#gi-settings-reset-filters");
+
+      quickEditBox?.addEventListener("change", () => {
+        charCtrl.setQuickEdit(quickEditBox.checked);
+      });
 
       modalEl.querySelector("#gi-open-data-submenu")?.addEventListener("click", () => {
         openDataModal({ backToSettings: true });

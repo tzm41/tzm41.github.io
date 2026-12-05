@@ -36,7 +36,7 @@ import {
   parseBirthday,
   toggleSmartFilterGroup,
 } from "../genshin/characters.js";
-import { buildFullMonthlySeries } from "../genshin/wishes.js";
+import { buildFullMonthlySeries, buildPaginationItems } from "../genshin/wishes.js";
 import { getItemDisplayName, normalizeLocale } from "../genshin/i18n.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -143,6 +143,23 @@ describe("Genshin reference datasets & compressed WebP mirror integrity", () => 
     }
     const feb29 = cal.byMonthDay.get("2-29") || [];
     assert.ok(feb29.some((e) => e.id === "bennett"), "Expected Bennett on Feb 29");
+
+    for (const tid of [
+      "traveler_anemo",
+      "traveler_geo",
+      "traveler_electro",
+      "traveler_dendro",
+      "traveler_hydro",
+      "traveler_pyro",
+      "traveler_cryo",
+    ]) {
+      assert.deepEqual(catalog.characters[tid].stats, { hp: 10875, atk: 212, def: 683 }, `Wrong stats for ${tid}`);
+    }
+
+    assert.deepEqual(buildPaginationItems(1, 5), [1, 2, 3, 4, 5]);
+    assert.deepEqual(buildPaginationItems(1, 12), [1, 2, 3, 4, "…", 12]);
+    assert.deepEqual(buildPaginationItems(6, 12), [1, "…", 5, 6, 7, "…", 12]);
+    assert.deepEqual(buildPaginationItems(12, 12), [1, "…", 9, 10, 11, 12]);
   });
 });
 

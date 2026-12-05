@@ -739,10 +739,23 @@ a.gi-pull-chip.is-link:focus-visible {
   align-items: center;
   padding: 3px 9px;
   border-radius: 999px;
+  border: 1px solid var(--border);
   background: var(--surface-subtle);
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-muted);
+}
+
+.gi-more-chip.is-btn {
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.gi-more-chip.is-btn:hover,
+.gi-more-chip.is-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .gi-item-icon {
@@ -961,6 +974,50 @@ a.gi-pull-chip.is-link:focus-visible {
 .gi-icon-del:hover {
   background: var(--neg-soft);
   color: var(--neg);
+}
+
+.gi-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.gi-pagination-info {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.gi-pagination-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.gi-page-btn {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.gi-page-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gi-page-ellipsis {
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 /* ---------- Monthly Bar Chart ---------- */
@@ -2019,12 +2076,6 @@ a.gi-pull-chip.is-link:focus-visible {
 .gi-char-toolbar-row .gi-btn-sm {
   height: 36px;
   padding: 0 11px;
-}
-
-.gi-char-quick-toggle.active {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  color: var(--accent);
 }
 
 .gi-char-filter-row {
