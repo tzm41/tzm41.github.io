@@ -1,17 +1,574 @@
 {
-  "updated_at": "2026-12-05T01:08:40Z",
+  "updated_at": "2026-12-05T15:10:05Z",
   "window_days": 7,
   "editions": [
+    "2026-12-05",
     "2026-12-04",
     "2026-12-03",
     "2026-12-02",
     "2026-12-01",
     "2026-11-30",
     "2026-11-29",
-    "2026-11-28",
-    "2026-11-27"
+    "2026-11-28"
   ],
   "items": [
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-yemen-s-houthis-target-saudi-red-sea-port-amid-sanaa-strikes-as-bab-cbfccf",
+      "headline": "Yemen's Houthis Target Saudi Red Sea Port Amid Sanaa Strikes as Bab al-Mandeb Traffic Rebounds",
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition",
+        "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat"
+      ],
+      "tokens": [
+        "houthis",
+        "mandeb",
+        "port",
+        "rebounds",
+        "sanaa",
+        "saudi",
+        "strikes",
+        "target",
+        "traffic",
+        "yemen"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-winter-storms-flood-22-000-tents-in-gaza-putting-nearly-a-million-r-afd43c",
+      "headline": "Winter Storms Flood 22,000 Tents in Gaza, Putting Nearly a Million Residents at Risk",
+      "urls": [
+        "https://www.aljazeera.com/video/newsfeed/2026/12/5/jerusalem-daily-22000-tents-flooded-in-gaza"
+      ],
+      "tokens": [
+        "flood",
+        "gaza",
+        "million",
+        "nearly",
+        "putting",
+        "residents",
+        "risk",
+        "storms",
+        "tents",
+        "winter"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-u-s-cities-deploy-disaster-protocols-to-brace-for-steep-federal-med-eeebae",
+      "headline": "U.S. Cities Deploy Disaster Protocols to Brace for Steep Federal Medicaid Cuts",
+      "urls": [
+        "https://www.npr.org/2026/12/05/nx-s1-6062429/medicaid-work-boston-portland-disaster-incident-command"
+      ],
+      "tokens": [
+        "brace",
+        "cities",
+        "cuts",
+        "deploy",
+        "disaster",
+        "federal",
+        "medicaid",
+        "protocols",
+        "steep"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-researchers-call-for-closer-focus-on-persistent-side-effects-after-997e97",
+      "headline": "Researchers Call for Closer Focus on Persistent Side Effects After Psychedelic Therapy",
+      "urls": [
+        "https://www.npr.org/2026/12/05/nx-s1-6065496/psychedelic-side-effects"
+      ],
+      "tokens": [
+        "call",
+        "closer",
+        "effects",
+        "focus",
+        "persistent",
+        "psychedelic",
+        "researchers",
+        "side",
+        "therapy"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-openai-s-annualized-revenue-hovers-near-50-billion-amid-flat-quarte-1ac574",
+      "headline": "OpenAI's Annualized Revenue Hovers Near $50 Billion Amid Flat Quarter and Billing Glitches",
+      "urls": [
+        "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b",
+        "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZjd2NmxZREpRMDZmRGJzOU52S1JxUkpUOUZxWThFX0dnTkxJelN3aF9zQkE2b1J1ZlNUWWZlVHVPSUZscHFyVHpfQWlYeXZ5MWhIdmtpekxmMmJvTDNxY2JvaE8tZ0c4Sl9lQzhuU2dDbUpBdVJ6X0VjNENvaVRudTZCdjgxeUdQbnlzMzJfNA"
+      ],
+      "tokens": [
+        "annualized",
+        "billing",
+        "billion",
+        "flat",
+        "glitches",
+        "hovers",
+        "near",
+        "openai",
+        "quarter",
+        "revenue"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-house-releases-jensen-huang-transcript-showing-260-non-recall-answe-cc2a9f",
+      "headline": "House Releases *Jensen Huang* Transcript Showing 260 Non-Recall Answers as *Donald Trump* Softens Tone",
+      "urls": [
+        "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+        "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno",
+        "https://www.npr.org/2026/12/04/nx-s1-6066030/jensen-huang-nvidia-house-testimony"
+      ],
+      "tokens": [
+        "answers",
+        "donald",
+        "house",
+        "huang",
+        "jensen",
+        "recall",
+        "releases",
+        "showing",
+        "softens",
+        "tone",
+        "transcript",
+        "trump"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-five-killed-and-roughly-two-dozen-hostages-seized-in-attack-on-paki-aa6154",
+      "headline": "Five Killed and Roughly Two Dozen Hostages Seized in Attack on Pakistan's Reko Diq Mine",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm782xw1dw56o",
+        "https://www.npr.org/2026/12/05/g-s1-157664/pakistani-official-says-5-killed-in-balochistan-mine-camp-attack-and-many-held-hostage",
+        "https://www.aljazeera.com/news-analysis/2026/12/5/reko-diq-attack-can-pakistan-protect-its-biggest-mining-bet"
+      ],
+      "tokens": [
+        "attack",
+        "dozen",
+        "five",
+        "hostages",
+        "killed",
+        "mine",
+        "pakistan",
+        "reko",
+        "roughly",
+        "seized"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-arrest-of-kenya-s-ol-pejeta-conservancy-chief-justin-heath-sparks-d-11b278",
+      "headline": "Arrest of Kenya's Ol Pejeta Conservancy Chief *Justin Heath* Sparks Debate After Rhino Deaths",
+      "urls": [
+        "https://www.theguardian.com/environment/2026/dec/04/justin-heath-ol-pejeta-conservancy-kenya-arrested-rhino-deaths-aoe"
+      ],
+      "tokens": [
+        "arrest",
+        "chief",
+        "conservancy",
+        "deaths",
+        "debate",
+        "heath",
+        "justin",
+        "kenya",
+        "pejeta",
+        "rhino",
+        "sparks"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-anthropic-investor-jaan-tallinn-warns-governments-must-act-on-ai-co-a05d71",
+      "headline": "Anthropic Investor *Jaan Tallinn* Warns Governments Must Act on AI Control or Risk Extinction",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o"
+      ],
+      "tokens": [
+        "anthropic",
+        "control",
+        "extinction",
+        "governments",
+        "investor",
+        "jaan",
+        "must",
+        "risk",
+        "tallinn",
+        "warns"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "top_news",
+      "id": "story-donald-trump-names-un-ambassador-mike-waltz-as-next-white-house-pre-92cd68",
+      "headline": "*Donald Trump* Names UN Ambassador *Mike Waltz* as Next White House Press Secretary",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwvg2vqem094o",
+        "https://www.npr.org/2026/12/05/g-s1-157657/trump-picks-un-ambassador-mike-waltz-who-added-a-journalist-to-a-signal-chat-as-press-secretary"
+      ],
+      "tokens": [
+        "ambassador",
+        "donald",
+        "house",
+        "mike",
+        "names",
+        "next",
+        "press",
+        "secretary",
+        "trump",
+        "waltz",
+        "white"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "positive_news",
+      "id": "story-virginia-tech-engineers-convert-hard-to-recycle-pvc-plastic-into-en-a56dd6",
+      "headline": "Virginia Tech Engineers Convert Hard-to-Recycle PVC Plastic Into Engine Lubricants",
+      "urls": [
+        "https://www.goodnewsnetwork.org/hard-to-recycle-pvc-plastic-turned-into-valuable-engine-lubricants"
+      ],
+      "tokens": [
+        "convert",
+        "engine",
+        "engineers",
+        "hard",
+        "lubricants",
+        "plastic",
+        "recycle",
+        "tech",
+        "virginia"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "positive_news",
+      "id": "story-massachusetts-golf-course-restored-into-flood-absorbing-wetland-par-85bc17",
+      "headline": "Massachusetts Golf Course Restored Into Flood-Absorbing Wetland Park With $2.8M Rewilding",
+      "urls": [
+        "https://www.goodnewsnetwork.org/massachusetts-golf-course-is-becoming-a-wetland-wonderland-with-2-8-million-for-rewilding"
+      ],
+      "tokens": [
+        "absorbing",
+        "course",
+        "flood",
+        "golf",
+        "massachusetts",
+        "park",
+        "restored",
+        "rewilding",
+        "wetland"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "positive_news",
+      "id": "story-fossil-of-10-foot-tall-fanged-camel-identified-in-texas-panhandle-h-8f6494",
+      "headline": "Fossil of 10-Foot-Tall Fanged Camel Identified in Texas Panhandle",
+      "urls": [
+        "https://www.goodnewsnetwork.org/10-foot-tall-vampire-camel-with-fang-like-teeth-roamed-north-america-9-12-million-years-ago"
+      ],
+      "tokens": [
+        "camel",
+        "fanged",
+        "foot",
+        "fossil",
+        "identified",
+        "panhandle",
+        "tall",
+        "texas"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-16-https-www-ftchinese-com-story-f85df3d3-39d1-4b36-8d54-e225247fa9-360794",
+      "headline": "评论梳理中俄美元首峰会16个看点，强调坦诚沟通胜于对抗",
+      "urls": [
+        "https://www.ftchinese.com/story/f85df3d3-39d1-4b36-8d54-e225247fa99b"
+      ],
+      "tokens": [
+        "个看",
+        "中俄",
+        "于对",
+        "俄美",
+        "元首",
+        "坦诚",
+        "对抗",
+        "峰会",
+        "强调",
+        "梳理",
+        "沟通",
+        "理中",
+        "看点",
+        "美元",
+        "胜于",
+        "论梳",
+        "评论",
+        "诚沟",
+        "调坦",
+        "通胜",
+        "首峰"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-2610-5-https-www-chinanews-com-cn-sh-2026-12-05-10743530-shtml-1a9603",
+      "headline": "沈海高速福鼎段吉坑隧道事故致26死10伤，5人被公安机关控制",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-05/10743530.shtml"
+      ],
+      "tokens": [
+        "事故",
+        "人被",
+        "公安",
+        "关控",
+        "吉坑",
+        "坑隧",
+        "安机",
+        "控制",
+        "故致",
+        "机关",
+        "段吉",
+        "沈海",
+        "海高",
+        "福鼎",
+        "被公",
+        "速福",
+        "道事",
+        "隧道",
+        "高速",
+        "鼎段"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-30-https-news-google-com-rss-articles-cbmicefvx3lxte9rmew2suu1bfjwq-dd12cb",
+      "headline": "中国航展走过30年历程，盘点中国航空航天高光时刻",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE9rMEw2SUU1bFJwQTc4NWpneDl4aTktaTBnMFdqekIxdHZ3azQyalUwLU1DNEtkSnEwY1BnTGVaZWExcGZBdURTcHlDVVNWMzVaQTZ1Y3hRMUNRNGdzNi01UWNsekY0ajQ0WGJoekRvNDM"
+      ],
+      "tokens": [
+        "中国",
+        "光时",
+        "历程",
+        "国航",
+        "天高",
+        "展走",
+        "年历",
+        "时刻",
+        "点中",
+        "盘点",
+        "空航",
+        "航天",
+        "航展",
+        "航空",
+        "走过",
+        "高光"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-2610-5-https-www-chinanews-com-cn-sh-2026-12-05-10743530-shtml-1a9603",
+      "headline": "Shenhai Expressway Tunnel Fire in Fujian Kills 26 and Injures 10; Five Detained",
+      "urls": [
+        "https://www.chinanews.com.cn/sh/2026/12-05/10743530.shtml"
+      ],
+      "tokens": [
+        "detained",
+        "expressway",
+        "fire",
+        "five",
+        "fujian",
+        "injures",
+        "kills",
+        "shenhai",
+        "tunnel"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-16-https-www-ftchinese-com-story-f85df3d3-39d1-4b36-8d54-e225247fa9-360794",
+      "headline": "Analysis Highlights 16 Takeaways From China-Russia-U.S. Summit, Stressing Dialogue",
+      "urls": [
+        "https://www.ftchinese.com/story/f85df3d3-39d1-4b36-8d54-e225247fa99b"
+      ],
+      "tokens": [
+        "analysis",
+        "china",
+        "dialogue",
+        "highlights",
+        "russia",
+        "stressing",
+        "summit",
+        "takeaways"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-30-https-news-google-com-rss-articles-cbmicefvx3lxte9rmew2suu1bfjwq-dd12cb",
+      "headline": "Airshow China Marks 30 Years, Highlighting Milestones in Domestic Aerospace",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE9rMEw2SUU1bFJwQTc4NWpneDl4aTktaTBnMFdqekIxdHZ3azQyalUwLU1DNEtkSnEwY1BnTGVaZWExcGZBdURTcHlDVVNWMzVaQTZ1Y3hRMUNRNGdzNi01UWNsekY0ajQ0WGJoekRvNDM"
+      ],
+      "tokens": [
+        "aerospace",
+        "airshow",
+        "china",
+        "domestic",
+        "highlighting",
+        "marks",
+        "milestones"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-2026-https-news-google-com-rss-articles-cbmiykfvx3lxte56m2lnv3hivu0-07af2e",
+      "headline": "2026中国企业竞争力年会成功举办，聚焦企业发展新格局",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56M2lnV3hiVU0zSXliOGZwY0pPd0lRaGl3aERqb1otM2U1cXVJQXZlZF9BNFB2eWxMejlPSmtwLWF3cnVTVVJOYXFFS1ZzQ3RheUUyUjJrTHFCMGVZSExGU3Jn"
+      ],
+      "tokens": [
+        "业发",
+        "业竞",
+        "中国",
+        "举办",
+        "争力",
+        "企业",
+        "会成",
+        "力年",
+        "功举",
+        "发展",
+        "国企",
+        "展新",
+        "年会",
+        "成功",
+        "新格",
+        "格局",
+        "焦企",
+        "竞争",
+        "聚焦"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:china",
+      "id": "story-2026-https-news-google-com-rss-articles-cbmiykfvx3lxte56m2lnv3hivu0-07af2e",
+      "headline": "2026 China Corporate Competitiveness Annual Forum Convenes on Business Strategy",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56M2lnV3hiVU0zSXliOGZwY0pPd0lRaGl3aERqb1otM2U1cXVJQXZlZF9BNFB2eWxMejlPSmtwLWF3cnVTVVJOYXFFS1ZzQ3RheUUyUjJrTHFCMGVZSExGU3Jn"
+      ],
+      "tokens": [
+        "annual",
+        "business",
+        "china",
+        "competitiveness",
+        "convenes",
+        "corporate",
+        "forum",
+        "strategy"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:bay-area",
+      "id": "story-san-jose-holiday-lights-adds-snark-tank-show-to-seasonal-festivitie-e5587e",
+      "headline": "San Jose Holiday Lights Adds *Snark Tank* Show to Seasonal Festivities",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUURLcXJzV2RqVHNDYjg1VkhsSUNDU3d4a3VlZHdpc1hqRmdLMjlMQ1JPaFlkc3ZiV2ItaGJuRzZFMEtZMVc5akNiLThVVEltSW9iV2xmSWh0blN4Q25UZ3MtZnF2d3NNcWhNUFM5OG5zM3dIZWhnXzhBQWVUa0NuSHh3Y2RtZm9fdDNGS2NoNEdoVVNjdXBIWERMWlRUU1h6MUpWNVlkeEFuMFk"
+      ],
+      "tokens": [
+        "adds",
+        "festivities",
+        "holiday",
+        "jose",
+        "lights",
+        "seasonal",
+        "show",
+        "snark",
+        "tank"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:bay-area",
+      "id": "story-oakland-roots-and-soul-soccer-club-to-cease-operations-after-fundin-499a82",
+      "headline": "Oakland Roots and Soul Soccer Club to Cease Operations After Funding Shortfall",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMirwFBVV95cUxNV1BtbDE1RmRNTXB1aTIzaVJMaGU4ekU2c0Zhc1FYWVpLZE9wMVZEN1E5S2JMZU4zUnZUa3BIUE94UUtDX21mMHJYUnlLaGVZQ1V4V1AtUWVBREZNYnhvSjROZk8xRXNIakVsTkd6Ty12c08tekhpV0RZOE5rWnJnSjl2NGNWT0JBbVhRMS13UXhRUUxEUTY5UTRKd29XTHdMZ2xHRmhuT1ZHVGFYajhF0gG0AUFVX3lxTE9iWG5zdXFuZHVsandWU2I1WHM5Q1ZIRDhFZ0NoQmhGb0ZxbjNPeVJTU2twNmhQSFpMRFV4VERETWd0eTRnU0FwTjZfX0NLUi1DaER1RnRWU2JOLW1RdWxxR0RxQUFXSnpHV1lGSmFPRzAtRkZsSjBMZzE4LW9SLXQtaktUbzRNTjdyTDBfQV96eEdZYkthdTFXUk5ZdVM5S0N4dDFEamFjdVVJOENwYjczYnBhOA",
+        "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMWtLekFaQlJtWW1yRE16UUI4QVkwZ0FWdmdRTE9VNG8teVhha0swYmJDS0s0Y1ZMTHVyX0pWZ2ExR3NaSG8tckVpRjd0VzJHYUV6bzBzNXZOVU1KRC1xcW9BVXNnTkgzOXdYVWpnWjUxSmdxQmdlYUFnSFFLRVZneXZxZWR2RVpGTl8wWEEtdHVMS2l6NHh1UUpmOGF1R0lDcmpweVh0STB3NzZk"
+      ],
+      "tokens": [
+        "cease",
+        "club",
+        "funding",
+        "oakland",
+        "operations",
+        "roots",
+        "shortfall",
+        "soccer",
+        "soul"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:bay-area",
+      "id": "story-mass-seabird-starvation-event-along-california-coast-raises-ecologi-5e39b2",
+      "headline": "Mass Seabird Starvation Event Along California Coast Raises Ecological Concerns",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYllKcUE1VDh0WUtKQVhhSmxNdnpwSGFjYzZVOTZodDVkTE1XLXk2XzFYQTlROVRwY1Z5SUg5dzdaTUFxektEWE10Y1Jfc2dyVGpiTk1DbDlvMXlZRWpjMUp1WUFuckpUOHY1ZzZDM000c3o5bGF1NG5XeUppU3ZFa2w0cV9Mc0VaNkNzTnpwa1FlYlHSAZsBQVVfeXFMTXVXWEhFOHNBc2FpYWpBa0VKeHRyUW9xVnQtTmlRaDRGb1dQbWoxZXh6cVRGYS0tXzhwMmlqWXhhNXg4eVhzUkZ0TFdNNTBuRXl0RUJvckFfNU9xY0s0c2tsaDI2alpPV291ZFY2X3QzWTNZZFZNMVZjNGFxcDhMalJVRWFSVEFvNWNlZXo5a3Z5VzJ0UkdFR05Jd00"
+      ],
+      "tokens": [
+        "along",
+        "california",
+        "coast",
+        "concerns",
+        "ecological",
+        "event",
+        "mass",
+        "raises",
+        "seabird",
+        "starvation"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "section": "local:bay-area",
+      "id": "story-jensen-huang-hearings-highlight-widening-divide-between-silicon-val-f63bf0",
+      "headline": "*Jensen Huang* Hearings Highlight Widening Divide Between Silicon Valley and Congress",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZ1UyVS1YenEyWnBiVW41SG8xRzBQTFNBNi1lZWFGejZOWmdLVkVJNWZ0enVDSEpXeERvaEcxbU8xQlNRdFJKTmFGX25BakR0T2dvOE5TNy1kN0FEaWpXZEM2Tk51SlpFV181amNKUzUxQ2puT1prX0NSUGhzN19Sb05FUmhsbUU",
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVk92TVlRcWVBQWkzeVp2SEQ4SDgxUkFGNEEzRE81YUtuOEpoZW1PcW4xei1Dc3ZkYzBvUENmeUdqb0x0VDNTMDh1MFp0Tm5pbVk5a3hiMWQyTEVLWER1VlZralY2NmhRSm1QdUZQS1ctLVRSMFhpM3J6M0luLW5fbl9MTDDSAYoBQVVfeXFMUDBkcW1Sc2x4R3NUMkI2VU0tQjRFMWlZRFN4UUJnZjFUR3FpM1dTX0djV2NmNGxiYTZVWXYzZlhLZmR5Ny1ZU2wxelUwQmtaVXRVMTRSWWxHWlF0ako2YnAtb1pqNUk3UVF6d0xYZUJINHhOV1hlVzd1dWVfMHF6U2RVLUxWMnd2WGh3"
+      ],
+      "tokens": [
+        "congress",
+        "divide",
+        "hearings",
+        "highlight",
+        "huang",
+        "jensen",
+        "silicon",
+        "valley",
+        "widening"
+      ]
+    },
     {
       "date": "2026-12-04",
       "section": "top_news",
@@ -3881,502 +4438,6 @@
         "mckivitz",
         "reaction",
         "team"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-zelensky-criticizes-trump-putin-ties-as-eu-deadlocks-on-ukraine-aid-39afca",
-      "headline": "Zelensky Criticizes Trump-Putin Ties as EU Deadlocks on Ukraine Aid Budget",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/c820q9wgrpyyo",
-        "https://thehill.com/policy/international/6245089-zelensky-calls-for-us-peace-progress",
-        "https://www.bbc.co.uk/news/articles/cw4gnm3m9deno"
-      ],
-      "tokens": [
-        "budget",
-        "criticizes",
-        "deadlocks",
-        "putin",
-        "ties",
-        "trump",
-        "ukraine",
-        "zelensky"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-venezuela-moves-to-scrap-law-barring-opposition-figures-from-public-117588",
-      "headline": "Venezuela Moves to Scrap Law Barring Opposition Figures From Public Office",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/c58j4pw9xjrlo"
-      ],
-      "tokens": [
-        "barring",
-        "figures",
-        "moves",
-        "office",
-        "opposition",
-        "public",
-        "scrap",
-        "venezuela"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-un-warns-famine-risks-are-rising-across-16-global-hotspots-amid-con-86b6d6",
-      "headline": "UN Warns Famine Risks Are Rising Across 16 Global Hotspots Amid Conflict and El Niño",
-      "urls": [
-        "https://www.aljazeera.com/news/2026/11/27/famine-expect-to-rise-due-to-global-conflict-el-nino-warns-un"
-      ],
-      "tokens": [
-        "across",
-        "conflict",
-        "famine",
-        "global",
-        "hotspots",
-        "rising",
-        "risks",
-        "warns"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-u-s-disables-ship-breaching-iran-blockade-as-italy-links-kuwait-dro-ede317",
-      "headline": "U.S. Disables Ship Breaching Iran Blockade as Italy Links Kuwait Drone to Tehran",
-      "urls": [
-        "https://www.aljazeera.com/news/2026/11/27/us-military-says-it-disabled-merchant-ship-trying-to-breach-iran-blockade",
-        "https://www.aljazeera.com/news/liveblog/2026/11/28/iran-war-live-italy-says-drone-in-deadly-kuwait-attack-was-made-in-iran"
-      ],
-      "tokens": [
-        "blockade",
-        "breaching",
-        "disables",
-        "drone",
-        "iran",
-        "italy",
-        "kuwait",
-        "links",
-        "ship",
-        "tehran"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-taiwan-votes-saturday-on-reviving-nuclear-power-to-meet-ai-energy-d-03634b",
-      "headline": "Taiwan Votes Saturday on Reviving Nuclear Power to Meet AI Energy Demand",
-      "urls": [
-        "https://www.aljazeera.com/news/2026/11/27/will-taiwan-vote-to-revive-nuclear-power-and-why-does-that-matter-for-ai"
-      ],
-      "tokens": [
-        "demand",
-        "energy",
-        "meet",
-        "nuclear",
-        "power",
-        "reviving",
-        "saturday",
-        "taiwan",
-        "votes"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-supreme-court-to-weigh-trump-asylum-overhaul-as-advocates-push-to-r-1713f4",
-      "headline": "Supreme Court to Weigh Trump Asylum Overhaul as Advocates Push to Restore Access",
-      "urls": [
-        "https://www.npr.org/2026/11/27/nx-s1-6037854/trump-effectively-ended-asylum-supreme-court"
-      ],
-      "tokens": [
-        "access",
-        "advocates",
-        "asylum",
-        "court",
-        "overhaul",
-        "push",
-        "restore",
-        "supreme",
-        "trump",
-        "weigh"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-kenyan-doomsday-cult-leader-convicted-over-123-more-starvation-deat-0beacf",
-      "headline": "Kenyan Doomsday Cult Leader Convicted Over 123 More Starvation Deaths",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/cmy49de4xx1zo",
-        "https://www.aljazeera.com/news/2026/11/27/kenyan-cult-leader-guilty-of-manslaughter-more-than-123-starvation-deaths"
-      ],
-      "tokens": [
-        "convicted",
-        "cult",
-        "deaths",
-        "doomsday",
-        "kenyan",
-        "leader",
-        "starvation"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-hundreds-of-thousands-without-power-after-thanksgiving-storms-as-bl-7980ed",
-      "headline": "Hundreds of Thousands Without Power After Thanksgiving Storms as Black Friday Begins",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/cre3dj5n7dpwo",
-        "https://www.npr.org/2026/11/27/nx-s1-6054884/thanksgiving-weather-black-friday",
-        "https://www.npr.org/2026/11/27/g-s1-156004/up-first-newsletter-thanksgiving-storm-black-friday-shopping-asylum-supreme-court"
-      ],
-      "tokens": [
-        "begins",
-        "black",
-        "friday",
-        "hundreds",
-        "power",
-        "storms",
-        "thanksgiving",
-        "thousands",
-        "without"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-hackers-breach-u-s-air-force-cloud-one-platform-risking-sensitive-d-d5f6c5",
-      "headline": "Hackers Breach U.S. Air Force Cloud One Platform, Risking Sensitive Data",
-      "urls": [
-        "https://thehill.com/policy/defense/6245197-air-force-cloud-one-hack"
-      ],
-      "tokens": [
-        "breach",
-        "cloud",
-        "data",
-        "force",
-        "hackers",
-        "platform",
-        "risking",
-        "sensitive"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-french-actor-gerard-depardieu-ordered-to-stand-trial-for-rape-and-s-e98ad5",
-      "headline": "French Actor Gérard Depardieu Ordered to Stand Trial for Rape and Sexual Assault",
-      "urls": [
-        "https://www.npr.org/2026/11/27/nx-s1-6055559/gerard-depardieu-trial-rape-france"
-      ],
-      "tokens": [
-        "actor",
-        "assault",
-        "depardieu",
-        "french",
-        "ordered",
-        "rape",
-        "rard",
-        "sexual",
-        "stand",
-        "trial"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-canada-s-top-court-largely-upholds-quebec-religious-symbols-ban-for-72c8b5",
-      "headline": "Canada's Top Court Largely Upholds Quebec Religious Symbols Ban for Public Servants",
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/cq3dgpy9lem3o"
-      ],
-      "tokens": [
-        "canada",
-        "court",
-        "largely",
-        "public",
-        "quebec",
-        "religious",
-        "servants",
-        "symbols",
-        "upholds"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "top_news",
-      "id": "story-android-rolls-out-ai-powered-diy-widgets-with-gemini-https-www-thev-072acf",
-      "headline": "Android Rolls Out AI-Powered DIY Widgets With Gemini",
-      "urls": [
-        "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini"
-      ],
-      "tokens": [
-        "android",
-        "gemini",
-        "powered",
-        "rolls",
-        "widgets"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "positive_news",
-      "id": "story-texas-volunteers-farm-borrowed-land-to-fund-3-million-in-college-sc-515e48",
-      "headline": "Texas Volunteers Farm Borrowed Land to Fund $3 Million in College Scholarships",
-      "urls": [
-        "https://www.goodnewsnetwork.org/texans-work-for-free-on-farms-that-arent-theirs-to-send-others-kids-to-college"
-      ],
-      "tokens": [
-        "borrowed",
-        "college",
-        "farm",
-        "fund",
-        "land",
-        "million",
-        "scholarships",
-        "texas",
-        "volunteers"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "positive_news",
-      "id": "story-classical-roman-glass-unearthed-in-elite-xiongnu-silk-road-tomb-in-aeb4d9",
-      "headline": "Classical Roman Glass Unearthed in Elite Xiongnu Silk Road Tomb in Mongolia",
-      "urls": [
-        "https://www.goodnewsnetwork.org/roman-glass-among-the-silk-road-treasures-unearthed-in-nomadic-nobles-tomb"
-      ],
-      "tokens": [
-        "classical",
-        "elite",
-        "glass",
-        "mongolia",
-        "road",
-        "roman",
-        "silk",
-        "tomb",
-        "unearthed",
-        "xiongnu"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "positive_news",
-      "id": "story-aerial-photos-show-florida-bay-recovering-as-everglades-restoration-3455bd",
-      "headline": "Aerial Photos Show Florida Bay Recovering as Everglades Restoration Flows",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiywFBVV95cUxOU0FxcDBkcF90cDhMenZuTnN0Tm9KZjRMd3RLTVBGREtpQWpWOXd4Y09VRkY0bGhtc29mOXR3eEVqNGJHLWc2U092S2tweFZ3ajc2YnJtbnFzTVdBWkJoWWJfOV9jVGJjU1BQd2JpdTBPNlFCeW1YeVlUMUlpUXZlN09INUI0T2NiMjFreTBKUG9SYVRMTHZyNkZxUU5DZXg1eG1lUldmUXFKSm1iNlpzdko4UDVwWHh2dTlQTC1ONGdhNUtteHFNaWVzcw"
-      ],
-      "tokens": [
-        "aerial",
-        "everglades",
-        "florida",
-        "flows",
-        "photos",
-        "recovering",
-        "restoration",
-        "show"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-90-https-news-google-com-rss-articles-cbmivkfvx3lxte1twwhjtgxtwu5vs-4573b7",
-      "headline": "中国科大实现效率超过90%的可集成量子存储",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1tWWhJTGxtWU5vSVNyRWUwMlBJVDhHNGtZOFdRZkUwSW1KMGZtLWR2MkljRHRLQ1NhNWhxcGRGbmV2YlNFUXcxSUh5c3Jwek1GODFicnpB"
-      ],
-      "tokens": [
-        "中国科大实现效率超过",
-        "的可集成量子存储"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-6g-https-news-google-com-rss-articles-cbmiyefvx3lxte9bckvpb0x3b2jnu-9611b8",
-      "headline": "中国正式启动6G试点工作",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9BckVPb0x3b2JNUlZmTlNoVThRTjlzTzNZLWlMNVduUUJOeUR3RF9WaXFZM3EyX1pyc1FHUjlwbG5Fc0d6VVVpSDE2UTlNZEpRdkprb3FFaUFtNWZqUjAyVg"
-      ],
-      "tokens": [
-        "中国正式启动",
-        "试点工作"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-04-https-www-chinanews-com-cn-gn-2026-11-27-10739085-shtml-ee09b9",
-      "headline": "中国成功发射遥感五十号04星",
-      "urls": [
-        "https://www.chinanews.com.cn/gn/2026/11-27/10739085.shtml"
-      ],
-      "tokens": [
-        "中国成功发射遥感五十号"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-90-https-news-google-com-rss-articles-cbmivkfvx3lxte1twwhjtgxtwu5vs-4573b7",
-      "headline": "USTC Achieves Over 90% Efficiency in Integrable Quantum Memory",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1tWWhJTGxtWU5vSVNyRWUwMlBJVDhHNGtZOFdRZkUwSW1KMGZtLWR2MkljRHRLQ1NhNWhxcGRGbmV2YlNFUXcxSUh5c3Jwek1GODFicnpB"
-      ],
-      "tokens": [
-        "achieves",
-        "efficiency",
-        "integrable",
-        "memory",
-        "quantum",
-        "ustc"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-04-https-www-chinanews-com-cn-gn-2026-11-27-10739085-shtml-ee09b9",
-      "headline": "China Successfully Launches Yaogan-50 04 Remote Sensing Satellite",
-      "urls": [
-        "https://www.chinanews.com.cn/gn/2026/11-27/10739085.shtml"
-      ],
-      "tokens": [
-        "china",
-        "launches",
-        "remote",
-        "satellite",
-        "sensing",
-        "successfully",
-        "yaogan"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-6g-https-news-google-com-rss-articles-cbmiyefvx3lxte9bckvpb0x3b2jnu-9611b8",
-      "headline": "China Officially Launches 6G Pilot Trials",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9BckVPb0x3b2JNUlZmTlNoVThRTjlzTzNZLWlMNVduUUJOeUR3RF9WaXFZM3EyX1pyc1FHUjlwbG5Fc0d6VVVpSDE2UTlNZEpRdkprb3FFaUFtNWZqUjAyVg"
-      ],
-      "tokens": [
-        "china",
-        "launches",
-        "officially",
-        "pilot",
-        "trials"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-2026-https-www-chinanews-com-cn-cj-2026-11-27-10739072-shtml-666ee0",
-      "headline": "2026兴隆湖能源电力创新发展大会在成都举行 聚焦“人工智能+能源”",
-      "urls": [
-        "https://www.chinanews.com.cn/cj/2026/11-27/10739072.shtml"
-      ],
-      "tokens": [
-        "2026",
-        "人工智能",
-        "兴隆湖能源电力创新发展大会在成都举行",
-        "聚焦",
-        "能源"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:china",
-      "id": "story-2026-https-www-chinanews-com-cn-cj-2026-11-27-10739072-shtml-666ee0",
-      "headline": "2026 Xinglong Lake Energy Innovation Conference in Chengdu Focuses on 'AI + Energy'",
-      "urls": [
-        "https://www.chinanews.com.cn/cj/2026/11-27/10739072.shtml"
-      ],
-      "tokens": [
-        "2026",
-        "chengdu",
-        "conference",
-        "energy",
-        "focuses",
-        "innovation",
-        "lake",
-        "xinglong"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:bay-area",
-      "id": "story-san-jose-s-christmas-in-the-park-opens-with-two-new-holiday-display-efa5e5",
-      "headline": "San Jose's Christmas in the Park Opens With Two New Holiday Displays",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZmNVWFZZMUhiWHdPQ0hOWVh5blU5TzhiOGhsWWhOY3FRUWtPVE1UVkJBQW1zSDg5RG9BRHl2amYtTDh1QngyWkJfNGd1Mno3ZGo0N0FLZ25JdU9IQ1B1V08xRG02cE9Na09WZ3lmazI1WjlCTWtOcDlKZ1p0bHpXTkhlZmhIb3VOSGI0YmZCaS1KQlBDQTBMSEVvOXZfdUdpZWtF"
-      ],
-      "tokens": [
-        "christmas",
-        "displays",
-        "holiday",
-        "jose",
-        "opens",
-        "park"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:bay-area",
-      "id": "story-oakland-s-underground-art-scene-endures-and-evolves-ten-years-after-a1aae4",
-      "headline": "Oakland's Underground Art Scene Endures and Evolves Ten Years After Ghost Ship",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVjNnUVFzUUtvdGlZRVhwYlk0RkVFNlVaVGEwOHNZU255U3kxS0ozWVl6SDFqenhlRG00ZEUzWHJFTDVvMVJYQkp1OC1KU3B6ZFZDUmxRWmhtZXFGbTVvTDh3YTFIZkZxSno5NlZXZHlOc0NqMXo0UDBGYzVoZk1WcWtKeTBieDh4cDJjTmJqY0JweVQ1VGVlSzhYUUpUN2c"
-      ],
-      "tokens": [
-        "endures",
-        "evolves",
-        "ghost",
-        "oakland",
-        "scene",
-        "ship",
-        "underground"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:bay-area",
-      "id": "story-coastal-flood-advisory-extended-for-san-francisco-county-through-su-c2f781",
-      "headline": "Coastal Flood Advisory Extended for San Francisco County Through Sunday Evening",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMib0FVX3lxTE01Vzgzd3B3WW5ZN3VadHpaNzVxdWNCdG9qNzByYVEwUFNfa2lLRDJxTUxHUVhmbTFxLVJYazhFQjVQeExiR2lZQnphMW1YT3lIajJyWEVpc0pzWnJBcERpb3VCbXFod25ZcHhJOUdXNA"
-      ],
-      "tokens": [
-        "advisory",
-        "coastal",
-        "county",
-        "evening",
-        "extended",
-        "flood",
-        "francisco",
-        "sunday"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "section": "local:bay-area",
-      "id": "story-ai-giants-continue-to-dominate-bay-area-s-largest-venture-capital-d-7e33bf",
-      "headline": "AI Giants Continue to Dominate Bay Area's Largest Venture Capital Deals",
-      "urls": [
-        "https://news.google.com/rss/articles/CBMipwFBVV95cUxQa3ZjYkd4anBPbG5jNTFOQjZkZzlyMFU2MHJhSTRhRG1jUVNpdU9fSUlleXNlb015V1NwZ194Y3RrQ0JvXzFpMkFtcnlaZkVNS1cwYzJkWVZZbmpIOURacjhfYjZRU3Jua3Q2U29OQUZ5TE9Xazh0SmhUeEpjVTBER2J0Z0ZrTXRtTEJhNXlvYXREN2twT0ZhdlIwZ3dpX1dsZmxRdXNnaw"
-      ],
-      "tokens": [
-        "area",
-        "capital",
-        "continue",
-        "deals",
-        "dominate",
-        "giants",
-        "largest",
-        "venture"
       ]
     }
   ]
